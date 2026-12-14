@@ -1,0 +1,23 @@
+{
+  "id": "eu-digital-fairness-act-com-2026-1100-draft",
+  "title": "DRAFT, NOT IN FORCE - Proposal for a Regulation of the European Parliament and of the Council on promoting fair business-to-consumer commercial practices in the offline and digital single market, and repealing Directive 2005/29/EC (Digital Fairness Act), COM(2026) 1100 final",
+  "short_name": "Digital Fairness Act - DRAFT",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "proposal for a regulation (DRAFT)",
+  "celex": "52026PC1100",
+  "eli": "n/a (proposal; no ELI)",
+  "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1100 (COM(2026) 1100 final, 11.11.2026)",
+  "source_url": "http://publications.europa.eu/resource/celex/52026PC1100 (CELLAR manifestation ce41d25c-de86-11f1-ba80-01aa75ed71a1.0001.03, DOC_1 + DOC_2)",
+  "language": "en",
+  "version_date": "2026-11-11",
+  "status": "draft",
+  "entry_into_force": null,
+  "application_dates": [],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 199756,
+  "approx_tokens": 49939,
+  "notes": "Text = Commission proposal: citations, recitals, Articles 1-40 (incl. Art. 10 dark patterns, 12 personalised advertising, 13 personalised pricing, 14-16 virtual currencies/reward systems/pay-to-win for minors, 17 addictive design, 20-23 free trials, automatic renewals and online termination function, 25-27 human customer-service contact and automated contracting systems, Art. 38 repeal of Directive 2005/29/EC) and Annexes. Proposed Art. 40: application 12 months after entry into force. Explanatory memorandum and footnotes omitted. Companion proposals of the same date, not included: COM(2026) 1110 (2026/0357(COD), amending Directives 2011/83/EU and 2002/58/EC) and COM(2026) 1120 (2026/0358(COD), new CPC Regulation)."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "eu-uctd",
+  "title": "Council Directive 93/13/EEC of 5 April 1993 on unfair terms in consumer contracts - consolidated version 28.05.2022",
+  "short_name": "Unfair Contract Terms Directive (UCTD)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "31993L0013 (consolidated: 01993L0013-20220528)",
+  "eli": "http://data.europa.eu/eli/dir/1993/13/oj (consolidated: http://data.europa.eu/eli/dir/1993/13/2022-05-28)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/1993/13/oj (OJ L 95, 21.4.1993, p. 29)",
+  "source_url": "http://publications.europa.eu/resource/celex/01993L0013-20220528 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01993L0013-20220528); recitals: http://publications.europa.eu/resource/celex/31993L0013",
+  "language": "en",
+  "version_date": "2022-05-28",
+  "status": "in_force",
+  "entry_into_force": "1993-04-16",
+  "application_dates": [
+    {
+      "date": "1995-01-01",
+      "scope": "Applies to all contracts concluded after 31 December 1994 (Art. 10(1)); transposition deadline 31.12.1994"
+    },
+    {
+      "date": "2014-06-13",
+      "scope": "Art. 8a (information to Commission on stricter national provisions) inserted by Directive 2011/83/EU (M1)"
+    },
+    {
+      "date": "2022-05-28",
+      "scope": "Art. 8b (penalties) inserted by Directive (EU) 2019/2161 (M2) applies"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 27945,
+  "approx_tokens": 6986,
+  "notes": "Entry-into-force date as recorded in CELLAR metadata. Amended by M1 = Directive 2011/83/EU and M2 = Directive (EU) 2019/2161. Corrigenda R(01)-(13) (latest 23.9.2026, DA) concern other language versions only. Part B = preamble with unnumbered recitals ('Whereas ...') of the 1993 act."
+}

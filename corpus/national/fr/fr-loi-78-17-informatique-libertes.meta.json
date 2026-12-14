@@ -1,0 +1,31 @@
+{
+  "id": "fr-loi-78-17-informatique-libertes",
+  "title": "Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés",
+  "title_en": "Act No. 78-17 of 6 January 1978 on Information Technology, Data Files and Civil Liberties (French Data Protection Act, 'loi Informatique et Libertés')",
+  "jurisdiction": "FR",
+  "layer": "national",
+  "instrument_type": "loi (Act of Parliament) - national data protection act supplementing the GDPR, transposing Directive (EU) 2016/680 and establishing the CNIL",
+  "official_identifier": "Loi n° 78-17 du 6 janvier 1978 (JORF du 7 janvier 1978); Légifrance JORFTEXT000000886460 / LEGITEXT000006068624; consolidated version in force on 2026-12-14 (last modification in force: 2026-10-01)",
+  "official_url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068624",
+  "source_url": "https://echanges.dila.gouv.fr/OPENDATA/LEGI/Freemium_legi_global_20261108-140000.tar.gz + daily LEGI increments LEGI_20261108-210452.tar.gz ... LEGI_20261213-212749.tar.gz (same directory)",
+  "language": "fr",
+  "version_date": "2026-12-14",
+  "status": "in_force",
+  "entry_into_force": "1978-01-07",
+  "application_dates": {
+    "original_publication_jorf": "1978-01-07",
+    "current_structure_in_force": "2019-06-01 (recast by ordonnance n° 2018-1125 du 12 décembre 2018, in force with décret n° 2019-536 du 29 mai 2019)",
+    "consolidated_as_of": "2026-12-14 (Version en vigueur au 14 décembre 2026)",
+    "last_modification_in_force": "2026-10-01 (art. 22, following Conseil constitutionnel décision n° 2025-1154 QPC du 8 août 2025)",
+    "future_versions_not_included": [
+      "2027-11-26: art. 66 (loi n° 2026-403 du 26 mai 2026, art. 54)",
+      "2029-01-01: art. 8 (ordonnance n° 2025-1091 du 19 novembre 2025, art. 49)"
+    ]
+  },
+  "license": "No copyright in legislation under French law, by settled case law rather than statute: the Code de la propriété intellectuelle contains no exclusion for official texts (art. L. 111-1 and L. 112-1 protect all works; the exceptions in art. L. 122-5 include none for official texts), but since CA Paris, 5 avril 1867 (Dentu c/ Lebigre) courts hold that laws, regulations and court decisions are 'par leur nature et par leur destination à la libre disposition de tous' (public domain) - see CJEU Direction de la recherche et documentation, note 'Protection par le droit d'auteur des textes officiels et des normes techniques' (2025), French contribution. Data: DILA open-data LEGI dataset (the Légifrance database), made available free of charge under the public service of legal dissemination (décret n° 2002-1064 du 7 août 2002, art. 1-3) and released under the Etalab Licence Ouverte / Open Licence (data.gouv.fr dataset licence 'fr-lo'; DILA CGU API Légifrance v1.1: Licence Ouverte 2.0), a reuse licence listed in CRPA art. D. 323-2-1.",
+  "attribution": "Source : DILA - Légifrance, base LEGI (open data, Licence Ouverte / Etalab), Loi n° 78-17 du 6 janvier 1978, version en vigueur au 14 décembre 2026 (données LEGI mises à jour le 13 décembre 2026 ; dernière modification du texte : 1er octobre 2026), https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068624. Texte consolidé non opposable ; seul le Journal officiel de la République française fait foi.",
+  "retrieved_at": "2026-12-14T19:39:00Z",
+  "char_count": 228711,
+  "approx_tokens": 57177,
+  "notes": "legifrance.gouv.fr returned a Cloudflare challenge (HTTP 403) to scripted clients and the Légifrance PISTE API requires registration/OAuth, so the text was rebuilt from the official DILA LEGI open-data XML: Freemium_legi_global_20261108-140000.tar.gz streamed and filtered to JORFTEXT000000886460 (569 XML files), then all 39 daily increments LEGI_20261108-210452 ... LEGI_20261213-212749 applied (latest file wins; no deletions affecting this text). Version selected: all sections/articles in force on 2026-12-14 (133 articles, 38 Titre/Chapitre/Section headings; Titre/Chapitre/Section/Article numbering kept; visas, signataires and NOTA blocks kept). LEGI metadata: DERNIERE_MODIFICATION 2026-10-01; VERSIONS_A_VENIR 2027-11-26 and 2029-01-01 (not included). Amendments in force since 2025: art. 18 (loi n° 2025-594 du 30 juin 2025, in force 2025-07-02); art. 38 and 128 (loi n° 2025-391 du 30 avril 2025, in force 2025-05-03; the same law abrogated art. 37 and 127); art. 8, 21, 22-1, 66, 73, 76, 125 (loi n° 2026-403 du 26 mai 2026, in force 2026-05-28); art. 65 (loi n° 2026-534 du 25 juin 2026, in force 2026-06-27); art. 22 (version in force 2026-10-01 following Conseil constitutionnel décision n° 2025-1154 QPC du 8 août 2025). Article citations: 'art. 45 loi n° 78-17' etc. Consolidated text is not legally authentic."
+}

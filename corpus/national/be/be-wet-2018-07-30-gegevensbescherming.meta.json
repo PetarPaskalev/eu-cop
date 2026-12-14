@@ -1,0 +1,29 @@
+{
+  "id": "be-wet-2018-07-30-gegevensbescherming",
+  "title": "Wet van 30 juli 2018 betreffende de bescherming van natuurlijke personen met betrekking tot de verwerking van persoonsgegevens",
+  "title_en": "Law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (Belgian GDPR implementation and LED transposition act)",
+  "jurisdiction": "BE",
+  "layer": "national",
+  "instrument_type": "act (wet/loi) - federal law implementing Regulation (EU) 2016/679 and transposing Directive (EU) 2016/680",
+  "official_identifier": "numac 2018040581; dossiernummer 2018-07-30/46; Belgisch Staatsblad 5 september 2018, p. 68616; latest amendment: Wet van 30 maart 2026 (BS 2 april 2026; W 2026-03-30/01), in force 1 september 2026",
+  "official_url": "https://www.ejustice.just.fgov.be/eli/wet/2018/07/30/2018040581/justel",
+  "source_url": "https://www.ejustice.just.fgov.be/eli/wet/2018/07/30/2018040581/justel",
+  "language": "nl",
+  "version_date": "2026-09-01",
+  "status": "in_force",
+  "entry_into_force": "2018-09-05",
+  "application_dates": {
+    "publication_belgisch_staatsblad": "2018-09-05",
+    "general_entry_into_force": "2018-09-05",
+    "art_20_entry_into_force": "2019-04-01",
+    "justel_text_update_up_to": "2026-04-02",
+    "latest_amendment": "Wet van 30 maart 2026, BS 2 april 2026 (arts. 8, 73, 107, 139, 169, 203, 222-227, 230, 233, 245 amended), in force 2026-09-01",
+    "consolidated_version_valid_from": "2026-09-01"
+  },
+  "license": "No copyright on official acts of the authorities: Wetboek van economisch recht art. XI.172, § 2 ('Er bestaat geen auteursrecht op officiële akten van de overheid.'). Justel/eJustice terms of use (Gebruiksvoorwaarden, FOD Justitie): information on the site is free of rights unless otherwise stated and may be reused unconditionally for private, associative, scientific and commercial purposes; citing source and date is recommended; Justel texts are not authentic - only the text published in the Belgisch Staatsblad is authentic.",
+  "attribution": "Bron: Justel-databank, FOD Justitie (www.ejustice.just.fgov.be), numac 2018040581, geconsolideerde tekst (tekstbijwerking tot 02-04-2026), geraadpleegd op 14-12-2026. Niet-authentieke versie; alleen de in het Belgisch Staatsblad bekendgemaakte tekst is authentiek.",
+  "retrieved_at": "2026-12-14T19:26:17Z",
+  "char_count": 298488,
+  "approx_tokens": 74622,
+  "notes": "Language: Dutch (nl), as preferred; Justel offers the consolidated text in NL and FR, both updated to 02-04-2026. Downloaded as Justel HTML (ISO-8859-1) from the ELI URL and converted to UTF-8 text with be_justel2txt.py: title/publication block, preamble (Aanhef), full body (Voorafgaande titel, Titels 1-8, Ondertitels, Hoofdstukken, Afdelingen, Art. 1-286 incl. 10/1, 10/2, 157/1), signature and parliamentary works (Doc 54 3126) kept; site navigation, table of contents and links dropped. Justel lists 8 amending laws: W 2019-05-02 (BS 24-05-2019), W 2021-12-21 (BS 31-12-2021), W 2024-03-29 (BS 16-04-2024), W 2024-03-29 (BS 29-04-2024), W 2024-05-15 (BS 28-05-2024), W 2024-05-16 (BS 05-07-2024), W 2024-06-02 (BS 08-07-2024), W 2026-03-30 (BS 02-04-2026). A Justel search for texts published 2026-04-03..2026-12-14 found three later data-protection laws (numac 2026005048, 2026008029, 2026008461), none of which amends this law. Titles 2-7 cover law enforcement (LED), intelligence/security services, armed forces, OCAM, PIU, research/archiving (Title 4), representation (Title 5), sanctions (Title 6) and the Controleorgaan op de politionele informatie (Title 7); Title 8 contains amendments to other laws (arts. 254-281 mostly spent amending provisions). Justel disclaimer: the consolidated text is not authentic; only the Belgisch Staatsblad text is."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "de-ki-mig",
+  "title": "Gesetz zur Marktüberwachung und Innovationsförderung von künstlicher Intelligenz (KI-Marktüberwachungs-und-Innovationsförderungs-Gesetz – KI-MIG)",
+  "title_en": "Act on Market Surveillance and Innovation Promotion of Artificial Intelligence (KI-MIG) - Germany's national implementing act for the EU AI Act (Regulation (EU) 2024/1689)",
+  "jurisdiction": "DE",
+  "layer": "national",
+  "instrument_type": "act (Bundesgesetz) - national implementing law for Regulation (EU) 2024/1689 (AI Act); enacted as Art. 1 of the Gesetz zur Durchführung der Verordnung über künstliche Intelligenz",
+  "official_identifier": "KI-MIG = Art. 1 des Gesetzes zur Durchführung der Verordnung über künstliche Intelligenz vom 22. Juli 2026 (BGBl. 2026 I Nr. 223, ausgegeben 28.07.2026); ELI https://www.recht.bund.de/eli/bund/bgbl-1/2026/223; FNA 706-2; gesetze-im-internet.de doknr BJNR0DF0B0026; Gesetzgebungsverfahren: BT-Drs. 21/4594, 21/5143, 21/6407; BR-Drs. 97/26, 375/26",
+  "official_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/223",
+  "source_url": "https://www.gesetze-im-internet.de/ki-mig/xml.zip",
+  "language": "de",
+  "version_date": "2026-07-29",
+  "status": "in_force",
+  "entry_into_force": "2026-07-29",
+  "application_dates": {
+    "ausfertigung": "2026-07-22",
+    "verkuendung_bgbl": "2026-07-28",
+    "entry_into_force_art5": "2026-07-29",
+    "consolidated_xml_builddate": "2026-10-28",
+    "amendments_as_of_retrieval": "none (original version)"
+  },
+  "license": "Gemeinfrei (public domain): § 5 Abs. 1 UrhG - 'Gesetze, Verordnungen, amtliche Erlasse und Bekanntmachungen sowie Entscheidungen und amtlich verfaßte Leitsätze zu Entscheidungen genießen keinen urheberrechtlichen Schutz.' gesetze-im-internet.de (BMJV/BfJ) publishes no separate licence; its Hinweise (https://www.gesetze-im-internet.de/hinweise.html) describe the XML format as intended for automated further processing and expressly permit deep links; the consolidated texts are non-official, only the Bundesgesetzblatt is authentic.",
+  "attribution": "Quelle: KI-Marktüberwachungs-und-Innovationsförderungs-Gesetz vom 22. Juli 2026 (BGBl. 2026 I Nr. 223), Artikel 1 des Gesetzes zur Durchführung der Verordnung über künstliche Intelligenz; Text von www.gesetze-im-internet.de (Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz), abgeglichen mit dem Bundesgesetzblatt (www.recht.bund.de), abgerufen am 14.12.2026. Maßgeblich ist allein die im Bundesgesetzblatt verkündete Fassung.",
+  "retrieved_at": "2026-12-14T19:28:00Z",
+  "char_count": 53023,
+  "approx_tokens": 13255,
+  "notes": "Downloaded as gii-norm XML (BJNR0DF0B0026.xml, builddate 2026-10-28) from gesetze-im-internet.de; no Stand line (original version, Vollzitat 'KI-Marktüberwachungs-und-Innovationsförderungs-Gesetz vom 22. Juli 2026 (BGBl. 2026 I Nr. 223)'). Text cross-checked line by line against Art. 1 of the authentic BGBl. 2026 I Nr. 223 PDF (https://www.recht.bund.de/bgbl/1/2026/223/regelungstext.pdf, MD5 0b43e1460bfa2a6eecb23486fdc48354 matching the hash published on recht.bund.de): all 158 provision text lines matched; only the 8 reformatted heading lines differ. Typos 'Marküberwachungsbehörden' (§ 2 Abs. 2, § 10) are in the official text. Legislative history: Referentenentwurf BMDS (11.09.2025); Regierungsentwurf BR-Drs. 97/26 (13.02.2026), BT-Drs. 21/4594 (09.03.2026); Bundesrat Stellungnahme 27.03.2026 / Gegenäußerung BT-Drs. 21/5143 (01.04.2026); 1st reading Bundestag 20.03.2026; Beschlussempfehlung Ausschuss für Digitales und Staatsmodernisierung BT-Drs. 21/6407 (10.06.2026); adopted by Bundestag 11.06.2026 (83rd sitting); Gesetzesbeschluss BR-Drs. 375/26 (19.06.2026); Bundesrat 10.07.2026 (1067th sitting): no request for Vermittlungsausschuss (BR-Drs. 375/26 (B)); Ausfertigung 22.07.2026; Verkündung BGBl. 2026 I Nr. 223 on 28.07.2026; in force 29.07.2026. Key content: Bundesnetzagentur as default market surveillance authority and single point of contact (§§ 2, 6), sectoral authorities for Annex I products, BaFin for financial-sector AI, independent KI-Marktüberwachungskammer at BNetzA for certain Annex III systems (§ 4), central complaints office (§ 8), KI-Reallabore (§ 13), fines (§§ 15-17), register (§ 20)."
+}

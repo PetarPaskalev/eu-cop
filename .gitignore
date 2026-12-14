@@ -1,0 +1,16 @@
+# secrets
+.env*
+!.env.example
+# deps / build
+node_modules/
+.next/
+__pycache__/
+.venv/
+# owned by the frontend session (web/ has its own git repo)
+web/
+marketing/
+# large raw downloads (clean texts live in corpus/eu and corpus/national)
+corpus/_raw/
+# runtime data
+engine/data/
+.DS_Store

@@ -1,0 +1,28 @@
+{
+  "id": "eu-pld-2024-2853",
+  "title": "Directive (EU) 2024/2853 of the European Parliament and of the Council of 23 October 2024 on liability for defective products and repealing Council Directive 85/374/EEC - consolidated version incorporating corrigendum C1",
+  "short_name": "Product Liability Directive (revised, 2024/2853)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32024L2853 (consolidated: 02024L2853-20241118)",
+  "eli": "http://data.europa.eu/eli/dir/2024/2853/oj (consolidated: http://data.europa.eu/eli/dir/2024/2853/2024-11-18)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj (OJ L, 2024/2853, 18.11.2024); corrigendum OJ L, 2026/90364, 7.5.2026",
+  "source_url": "http://publications.europa.eu/resource/celex/02024L2853-20241118 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024L2853-20241118); recitals: http://publications.europa.eu/resource/celex/32024L2853; corrigendum: http://publications.europa.eu/resource/celex/32024L2853R%2801%29",
+  "language": "en",
+  "version_date": "2024-11-18",
+  "status": "in_force",
+  "entry_into_force": "2024-12-08",
+  "application_dates": [
+    {
+      "date": "2026-12-09",
+      "scope": "Applies to products (incl. software and AI systems) placed on the market or put into service after 8 December 2026 (Art. 2(1) as corrected by C1, OJ L, 2026/90364, 7.5.2026); transposition deadline 9.12.2026 (Art. 22); Directive 85/374/EEC repealed with effect from 9.12.2026 but continues to apply to products placed on the market or put into service before that date (Art. 21)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 86842,
+  "approx_tokens": 21710,
+  "notes": "Consolidated version 02024L2853-20241118 (layer 000) incorporates English corrigendum C1 (32024L2853R(01), OJ L, 2026/90364, 7.5.2026), which changed Art. 2(1) from 'after 9 December 2026' to 'after 8 December 2026'. Later corrigenda R(02) (29.9.2026, NL) and R(03) (11.11.2026, SV) do not concern English. 'Product' includes software (Art. 4(1)). National transposition status was not checked. Part B = recitals (1)-(64) of the OJ text."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "eu-gdpr",
+  "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) - consolidated version incorporating corrigendum C1",
+  "short_name": "GDPR",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "regulation",
+  "celex": "32016R0679 (consolidated: 02016R0679-20160504)",
+  "eli": "http://data.europa.eu/eli/reg/2016/679/oj (consolidated: http://data.europa.eu/eli/reg/2016/679/2016-05-04)",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj (OJ L 119, 4.5.2016, p. 1); corrigendum OJ L 127, 23.5.2018, p. 2",
+  "source_url": "http://publications.europa.eu/resource/celex/02016R0679-20160504 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504); recitals: http://publications.europa.eu/resource/celex/32016R0679; corrigendum: http://publications.europa.eu/resource/celex/32016R0679R%2802%29",
+  "language": "en",
+  "version_date": "2016-05-04",
+  "status": "in_force",
+  "entry_into_force": "2016-05-24",
+  "application_dates": [
+    {
+      "date": "2018-05-25",
+      "scope": "Whole Regulation applies (Art. 99(2)); Directive 95/46/EC repealed with effect from that date (Art. 94)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 350605,
+  "approx_tokens": 87651,
+  "notes": "No amending act exists as of 2026-12-14 (CELLAR shows no act amending 32016R0679). English corrigendum: 32016R0679R(02), OJ L 127, 23.5.2018 (marked C1 in Part A; its correction of recital 71 has been applied in Part B and flagged inline). Corrigendum 32016R0679R(01) (2016) and R(03) (OJ L 74, 4.3.2021) do not exist in English. Pending: Digital Omnibus COM(2025) 837, procedure 2025/0360(COD) (Council mandate 21.10.2026; EP committee stage). Related but separate act in force: Regulation (EU) 2025/2518 laying down additional procedural rules on the enforcement of the GDPR (in force 1.1.2026, applies from 2.4.2027) - not included."
+}

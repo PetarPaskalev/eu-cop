@@ -1,0 +1,32 @@
+{
+  "id": "eu-pld-85-374",
+  "title": "Council Directive 85/374/EEC of 25 July 1985 on the approximation of the laws, regulations and administrative provisions of the Member States concerning liability for defective products - consolidated version 04.06.1999 (as amended by Directive 1999/34/EC)",
+  "short_name": "Product Liability Directive 85/374/EEC (repealed, transitional)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "31985L0374 (consolidated: 01985L0374-19990604)",
+  "eli": "http://data.europa.eu/eli/dir/1985/374/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/1985/374/oj (OJ L 210, 7.8.1985, p. 29)",
+  "source_url": "http://publications.europa.eu/resource/celex/01985L0374-19990604 (PDF only; EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01985L0374-19990604)",
+  "language": "en",
+  "version_date": "1999-06-04",
+  "status": "repealed",
+  "entry_into_force": "1985-07-30",
+  "application_dates": [
+    {
+      "date": "1988-07-30",
+      "scope": "Transposition deadline (three years from notification on 30.7.1985, Art. 19)"
+    },
+    {
+      "date": "2026-12-09",
+      "scope": "Repealed with effect from this date (Directive (EU) 2024/2853, Art. 21); still applies to products placed on the market or put into service before it"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 21226,
+  "approx_tokens": 5306,
+  "notes": "Text extracted from the official EUR-Lex consolidated PDF (only format available in CELLAR for this consolidation) with Ghostscript and reflowed; minor PDF layout artefacts may remain (e.g. page-break markers, hyphenation). Includes the original preamble (unnumbered 'Whereas' recitals). M1 = Directive 1999/34/EC (OJ L 141, 4.6.1999, p. 20). CELLAR metadata records end of validity 2026-12-08."
+}

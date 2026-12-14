@@ -1,0 +1,27 @@
+{
+  "id": "nl-uaiv-draft-consultatie-2026",
+  "title": "Wet tot uitvoering van Verordening (EU) 2024/1689 [...] (Uitvoeringswet verordening artificiële intelligentie) - voorstel van wet, consultatieversie",
+  "title_en": "AI Act Implementation Act (Netherlands) - DRAFT bill, internet-consultation version",
+  "jurisdiction": "NL",
+  "layer": "national",
+  "instrument_type": "draft bill (voorstel van wet), internet consultation version; not yet submitted to the Tweede Kamer",
+  "official_identifier": "Internetconsultatie 'Uitvoeringswet AI-verordening' (internetconsultatie.nl/uaiv), consultation 2026-04-20 to 2026-06-01; KetenID WGK26950; announced submission to Tweede Kamer Q1 2027 (Kamerstuk 26 643, nr. 1554)",
+  "official_url": "https://www.internetconsultatie.nl/uaiv/b1",
+  "source_url": "https://www.internetconsultatie.nl/uaiv/document/15486",
+  "language": "nl",
+  "version_date": "2026-04-20",
+  "status": "draft",
+  "entry_into_force": null,
+  "application_dates": {
+    "consultation_open": "2026-04-20",
+    "consultation_closed": "2026-06-01",
+    "planned_submission_to_parliament": "Q1 2027 (per Planningsbrief Digitale Zaken, Kamerstuk 26 643, nr. 1554, 31 Aug 2026)",
+    "entry_into_force": "PM (blank in draft art. 9.2)"
+  },
+  "license": "Government work made public by the government: reproduction is not an infringement unless copyright is expressly reserved (Auteurswet art. 15b); no reservation found on the consultation page. Not yet 'uitgevaardigd', so Auteurswet art. 11 does not yet apply.",
+  "attribution": "Bron: Ministerie van Economische Zaken en Klimaat (Staatssecretaris Digitale Economie en Soevereiniteit), consultatieversie wetsvoorstel Uitvoeringswet AI-verordening, internetconsultatie.nl/uaiv (20-04-2026). CONCEPT - NIET IN WERKING.",
+  "retrieved_at": "2026-12-14T19:20:00Z",
+  "char_count": 70216,
+  "approx_tokens": 17554,
+  "notes": "Text extracted from the consultation PDF (22 pages) with pypdf and reflowed; article/lid/list numbering preserved but PDF line-wrapping artefacts may remain. Only the bill text was downloaded (not the draft explanatory memorandum, document 15487). Status check 2026-12-14: SRU search of officielebekendmakingen.nl found no Kamerstuk 'voorstel van wet' for this bill; the government's Planningsbrief Digitale Zaken (Kamerstuk 26 643, nr. 1554) lists 'Q1 2027 Uitvoeringswet AI Verordening'. Draft art. 2.2 designates market surveillance authorities: AP, AFM and DNB for art. 4 and ch. II; the AP for most Annex III areas; the Minister and the Minister of IenW for Annex III pt 2; judicial bodies for Annex III pt 8(a); AP and AFM for ch. IV. The Minister is the single point of contact (art. 2.3). Sectoral product legislation is amended in ch. 8."
+}
