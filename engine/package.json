@@ -1,0 +1,33 @@
+{
+  "name": "eu-cop-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EU Cop: long-context EU compliance auditor on SubQ Savant. Not legal advice.",
+  "engines": {
+    "node": ">=26"
+  },
+  "bin": {
+    "eu-cop": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "serve": "node src/server/main.ts",
+    "cli": "node src/cli.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/subquadratic": "^3.0.7",
+    "@hono/node-server": "^2.1.12",
+    "ai": "^7.1.5",
+    "fflate": "^0.8.4",
+    "gpt-tokenizer": "^4.1.2",
+    "hono": "^5.0.3",
+    "ignore": "^7.0.17",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
