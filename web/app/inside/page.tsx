@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
 import { REPO_URL } from "@/lib/config";
-import { showcase } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -20,7 +19,7 @@ const pct = (n: number) => `${(n / WINDOW) * 100}%`;
 
 /**
  * Size of one SubQ Savant request, as SubQ counted it (prompt_tokens of the run's first call, 15 Dec 2026 traces in
- * engine/data/eu-cop.db; the real codebase from lib/showcase.ts). The code share is the total minus the law, so it is
+ * engine/data/eu-cop.db). The code share is the total minus the law, so it is
  * approximate; the retrieval split assumes its 100k law budget was filled.
  */
 const contexts: {
@@ -36,7 +35,6 @@ const contexts: {
   { name: "HireFlow audit", note: "AI hiring demo, NL and BG", total: 1_400_000, law: LAW },
   { name: "Flip test", note: "HireFlow before and after one change", total: 1_486_000, law: LAW, rest: "two repo versions and both audits", approxTotal: true },
   { name: "Quillon audit", note: "AI finance demo, DE, FR and NL", total: 2_080_000, law: LAW },
-  { name: "A real codebase", note: showcase.repo, total: showcase.firstRequest.prompt, law: LAW },
   { name: "Retrieval baseline", note: "what a search returned on Quillon", total: 192_000, law: 100_000, approxLaw: true },
 ];
 
@@ -501,8 +499,8 @@ export default function Inside() {
                 </p>
                 <More>
                   <p>
-                    The cache works across repos: the first request of the {showcase.repo} audit got{" "}
-                    {fmt(showcase.firstRequest.cached)} tokens from cache, left there by an audit of a different repo.
+                    The cache works across repos: in the cache test below, a HireFlow request read 1.33M of its 1.39M
+                    tokens from cache, left there by a Quillon request with the same key.
                   </p>
                   <p>
                     It works the other way too: incremental HireFlow runs read 1.33M law tokens from cache that Quillon
@@ -546,7 +544,7 @@ export default function Inside() {
         <section id="experiments" className="mx-auto mt-28 max-w-6xl scroll-mt-24 px-5 sm:mt-32 sm:px-8">
           <h2 className={h2}>What we tested</h2>
           <p className={lead}>
-            Six experiments, from planted problems with a known answer to a real pull request. We report them as they
+            Five experiments, from planted problems with a known answer to a real pull request. We report them as they
             came out, including where full context lost.
           </p>
 
@@ -655,25 +653,7 @@ export default function Inside() {
               </More>
             </article>
 
-            <article className="bg-surface p-6">
-              <Status done>Done &middot; with the owner&rsquo;s permission</Status>
-              <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">A real codebase</h3>
-              <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
-                {showcase.repo}: {fmt(showcase.firstRequest.prompt)} tokens in one request. Both runs found three
-                problems. Only full context found a German employee-monitoring issue that needed the project notes, code
-                in another folder and German law together.
-              </p>
-              <More>
-                <p>
-                  One repo is an example, not a benchmark.{" "}
-                  <Link href="/#real-case" className="text-eu hover:underline">
-                    See the finding
-                  </Link>
-                </p>
-              </More>
-            </article>
-
-            <article className="bg-surface p-6">
+            <article className="bg-surface p-6 lg:col-span-2">
               <Status done>Done &middot; 15 Dec 2026</Status>
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">A live audit in the app</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">

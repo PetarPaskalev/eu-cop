@@ -37,7 +37,7 @@ EUCOP_FAKE_GATEWAY=test/fixtures/fake-audit.json EUCOP_FAKE_DELAY_MS=6000 \
 
 | Page | What you do there |
 |---|---|
-| `/audits` | Paste a repo path or Git URL, choose **Full context** or **RAG**, optionally **Skip files** (globs), run. Tick two audits to compare them. A worked example is in [`docs/real-case.md`](../docs/real-case.md). |
+| `/audits` | Paste a repo path or Git URL, choose **Full context** or **RAG**, optionally **Skip files** (globs), run. Tick two audits to compare them. |
 | `/audits/:id` | Live progress while it runs: the code and law token split of the one SubQ Savant request, each stage with a clock. When done: the applicability profile (change a field and only stage 2 re-runs), findings, and each finding's chain from code to law to fix. Exports: SARIF, Obsidian vault and canvas, Markdown, JSON. |
 | `/audits/compare?a=&b=` | **Full context vs RAG** on the same repo: tokens sent, findings, cost and time, then the findings matched (only full context / both / only RAG). With two full-context audits, e.g. a repo and a variant, **What changed**: Savant reads the law and both versions in one request and explains why the legal picture moved. |
 | Agent (⌘K) | Chat over the audit's cached context. It shows which files and articles it looked at. It only proposes profile changes and exports, as cards you approve. Its first reply says it is an AI system (AI Act Art. 50(1)). |

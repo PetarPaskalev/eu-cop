@@ -1,7 +1,6 @@
 import { EvalResults } from "@/components/site/eval-results";
 import { EvidenceChain } from "@/components/site/evidence-chain";
 import { FlipTest } from "@/components/site/flip-test";
-import { RealCase } from "@/components/site/real-case";
 import { Mark } from "@/components/site/mark";
 import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
 import { REPO_URL } from "@/lib/config";
@@ -105,8 +104,8 @@ export default function Home() {
               <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-[1.65] text-quiet">
                 SubQ Savant takes up to 4 million tokens in a single request, so
                 EU Cop sends all of it at once and the model can connect them.{" "}
-                <a href="#real-case" className="font-medium text-eu underline-offset-4 hover:underline">
-                  See it on a real codebase
+                <a href="#evals" className="font-medium text-eu underline-offset-4 hover:underline">
+                  See the test results
                 </a>
                 .
               </p>
@@ -153,8 +152,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <RealCase />
 
         {/* How it works */}
         <section id="how" className="mx-auto mt-28 max-w-6xl scroll-mt-24 px-5 sm:mt-36 sm:px-8">
@@ -358,8 +355,8 @@ export default function Home() {
             </h2>
             <p className="relative mt-5 max-w-[36rem] text-[1.05rem] leading-[1.65] text-white/80">
               EU Cop runs on SubQ Savant and its 4M-token context. The code is
-              open under the MIT license; the first real audit and both
-              experiments are above.
+              open under the MIT license; both experiments and how we grade
+              them are above.
             </p>
             <a
               href={REPO_URL}
