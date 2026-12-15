@@ -11,14 +11,21 @@ import type { Experiment } from "@/lib/contract";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-/** Plain names for the HireFlow test cases; unknown ids fall back to the id itself. */
+/** Plain names for the test cases; unknown ids fall back to the id itself. */
 const CASE_NAMES: Record<string, string> = {
   "hireflow-base": "Base app",
   "hireflow-no-consumer-plan": "No consumer plan",
   "hireflow-no-bg-locale": "No Bulgarian locale",
   "hireflow-no-student-jobs": "No student jobs",
   "hireflow-emotion-flag-on": "Emotion flag on",
+  "quillon-base": "Base monorepo",
+  "quillon-no-fr-market": "No French market",
+  "quillon-workforce-affect-off": "Staff emotion scoring off",
+  "quillon-eu-llm-region": "LLM hosted in the EU",
+  "quillon-no-teen": "No teen accounts",
 };
+const DATASET_NAMES: Record<string, string> = { hireflow: "HireFlow", quillon: "Quillon" };
+const datasetName = (id: string) => DATASET_NAMES[id] ?? id;
 const caseName = (id: string) => CASE_NAMES[id] ?? id;
 
 const ROWS = [
@@ -26,26 +33,68 @@ const ROWS = [
   { key: "recall", label: "Finds the real issues", hint: "Recall" },
   { key: "precision", label: "Right when it flags", hint: "Precision" },
   { key: "profile.overall", label: "Picks the right laws", hint: "Which laws apply" },
+  // Only in datasets with issues whose evidence sits in two or more files (Quillon); hidden otherwise.
+  { key: "recall_cross_file", label: "Finds issues that span files", hint: "Recall where the evidence is in 2+ files" },
 ];
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
 /** Latest full-context run for the dataset, and the RAG run with the same prompt version when there is one. */
-function pickPair(list: Experiment[]) {
-  const live = list.filter((e) => e.status !== "error").sort((a, b) => b.created_at.localeCompare(a.created_at));
+function pickPair(list: Experiment[], dataset: string | undefined) {
+  const live = list
+    .filter((e) => e.status !== "error" && e.dataset_id === dataset)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
   const full = live.find((e) => e.target === "auditor");
   const rag = live.find((e) => e.target === "rag" && e.prompt_version === full?.prompt_version) ?? live.find((e) => e.target === "rag");
   return { full, rag };
 }
 
+/** Datasets with a run, newest first; the default is the newest one with a finished full-context run. */
+function datasetsOf(list: Experiment[]) {
+  const live = list.filter((e) => e.status !== "error").sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const ids = [...new Set(live.map((e) => e.dataset_id))];
+  const settled = live.find((e) => e.target === "auditor" && e.status === "done")?.dataset_id;
+  const running = new Set(live.filter((e) => e.status === "running").map((e) => e.dataset_id));
+  return { ids, initial: settled ?? ids[0], running };
+}
+
 export default function ExperimentsPage() {
   const { data, error, isLoading } = useExperiments();
-  const pair = useMemo(() => pickPair(data ?? []), [data]);
+  const sets = useMemo(() => datasetsOf(data ?? []), [data]);
+  const [picked, setPicked] = useState<string>();
+  const dataset = picked && sets.ids.includes(picked) ? picked : sets.initial;
+  const pair = useMemo(() => pickPair(data ?? [], dataset), [data, dataset]);
 
   return (
     <>
       <PageHeader title="Experiments">
-        <span className="text-[0.85rem] text-quiet">Full context vs a RAG baseline, same test cases</span>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="text-[0.85rem] text-quiet">Full context vs a RAG baseline, same test cases</span>
+          {sets.ids.length > 1 && (
+            <div role="radiogroup" aria-label="Test app" className="flex flex-wrap gap-1">
+              {sets.ids.map((id) => (
+                <button
+                  key={id}
+                  role="radio"
+                  aria-checked={dataset === id}
+                  onClick={() => setPicked(id)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[0.8rem]",
+                    dataset === id ? "bg-ink text-paper" : "text-quiet hover:bg-paper hover:text-ink"
+                  )}
+                >
+                  {datasetName(id)}
+                  {sets.running.has(id) && (
+                    <>
+                      <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-eu" />
+                      <span className="sr-only">(running)</span>
+                    </>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </PageHeader>
       {error ? (
         <ErrorNote error={error} />
@@ -53,7 +102,11 @@ export default function ExperimentsPage() {
         <Loading />
       ) : (
         <div className="space-y-6">
-          {pair.full || pair.rag ? <Report full={pair.full} rag={pair.rag} /> : <p className="text-quiet">No experiments yet.</p>}
+          {pair.full || pair.rag ? (
+            <Report key={dataset} full={pair.full} rag={pair.rag} />
+          ) : (
+            <p className="text-quiet">No experiments yet.</p>
+          )}
           <AllRuns list={data} />
         </div>
       )}
@@ -118,7 +171,11 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
         </div>
         <Legend className="mt-5" />
         <div className="mt-4">
-          <PairBars rows={ROWS.map((row) => ({ ...row, ...s(row.key) }))} />
+          <PairBars
+            rows={ROWS.map((row) => ({ ...row, ...s(row.key) })).filter(
+              (row) => row.key !== "recall_cross_file" || row.full != null || row.rag != null
+            )}
+          />
         </div>
       </section>
 
