@@ -13,20 +13,22 @@ export const metadata: Metadata = {
 
 const M = 1_000_000;
 const WINDOW = 4 * M;
-const LAW = 1_430_447;
+/** SubQ's own count of the law corpus (47 acts), from a request that sent only the law (15 Dec 2026). */
+const LAW = 1_325_432;
 const fmt = (n: number) => `${(n / M).toFixed(2)}M`;
 const pct = (n: number) => `${(n / WINDOW) * 100}%`;
 
 /**
- * Size of one SubQ Savant request. Sources: the engine's audit records and dry runs (15 Dec 2026),
- * eval/results/2026-12-15-summary.md (flip tests) and lib/showcase.ts (the real codebase).
+ * Size of one SubQ Savant request, as SubQ counted it (prompt_tokens of the run's first call, 15 Dec 2026 traces in
+ * engine/data/eu-cop.db; the real codebase from lib/showcase.ts). The code share is the total minus the law, so it is
+ * approximate; the retrieval split assumes its 100k law budget was filled.
  */
-const contexts: { name: string; note: string; law: number; code: number; approx?: boolean; approxLaw?: boolean }[] = [
-  { name: "HireFlow audit", note: "AI hiring demo, NL and BG", law: LAW, code: 69_681 },
-  { name: "Flip test", note: "HireFlow before and after one change", law: LAW, code: 139_553, approx: true },
-  { name: "Quillon audit", note: "AI finance demo, DE, FR and NL", law: LAW, code: 776_448 },
-  { name: "A real codebase", note: showcase.repo, law: showcase.full.lawTokens, code: showcase.full.codeTokens },
-  { name: "RAG baseline", note: "what a search returned", law: 100_000, code: 100_000, approx: true, approxLaw: true },
+const contexts: { name: string; note: string; total: number; law: number; approxTotal?: boolean; approxLaw?: boolean }[] = [
+  { name: "HireFlow audit", note: "AI hiring demo, NL and BG", total: 1_400_000, law: LAW },
+  { name: "Flip test", note: "HireFlow before and after one change", total: 1_486_000, law: LAW, approxTotal: true },
+  { name: "Quillon audit", note: "AI finance demo, DE, FR and NL", total: 2_080_000, law: LAW },
+  { name: "A real codebase", note: showcase.repo, total: showcase.firstRequest.prompt, law: LAW },
+  { name: "Retrieval baseline", note: "what a search returned on Quillon", total: 192_000, law: 100_000, approxLaw: true },
 ];
 
 const parts: { name: string; does: string; where: string; href: string; link: string }[] = [
@@ -73,7 +75,7 @@ const uses: { step: string; model: "Savant" | "Snap"; what: string }[] = [
   { step: "Repair", model: "Savant", what: "Gets one round to fix citations that failed the mechanical check. Whatever still fails is shown as unverified." },
   { step: "Flip test", model: "Savant", what: "Reads the law and both versions of the repo in one request and explains what a single change did to the legal picture." },
   { step: "Chat and corrections", model: "Savant", what: "Answers follow-ups and applies corrections such as “we don’t serve Bulgaria” on the cached context." },
-  { step: "Retrieval baseline", model: "Savant", what: "Same model and prompts, but only 0.2M tokens a search returned. It shows what full context adds." },
+  { step: "Retrieval baseline", model: "Savant", what: "Same model and prompts, but only the 0.16–0.19M tokens a search returned. It shows what full context adds." },
   { step: "Judge", model: "Snap", what: "Scores each finding 1–5 on evidence, applicability, provision fit and fix, and how likely it is real. A different model, so Savant never grades itself." },
 ];
 
@@ -187,8 +189,9 @@ function ContextMap() {
         </div>
         <ul>
           {contexts.map((c) => {
-            const total = c.law + c.code;
-            const tilde = c.approx ? "~" : "";
+            const code = c.total - c.law;
+            const lawT = c.approxLaw ? "~" : "";
+            const totT = c.approxTotal ? "~" : "";
             return (
               <li key={c.name} className="grid gap-x-6 gap-y-1.5 border-b border-rule/60 py-3 last:border-0 sm:grid-cols-[13rem_minmax(0,1fr)]">
                 <div>
@@ -198,22 +201,21 @@ function ContextMap() {
                 <div>
                   <div
                     className="relative flex h-6 gap-[2px] rounded-[4px] outline outline-1 -outline-offset-1 outline-dashed outline-rule"
-                    title={`${c.name}: ${c.approxLaw ? "~" : ""}${fmt(c.law)} law + ${tilde}${fmt(c.code)} code = ${tilde}${fmt(total)} of 4M`}
+                    title={`${c.name}: ${lawT}${fmt(c.law)} law + ~${fmt(code)} code = ${totT}${fmt(c.total)} of 4M`}
                     aria-hidden
                   >
                     {[1, 2, 3].map((t) => (
                       <span key={t} className="absolute inset-y-0 w-px bg-rule" style={{ left: `${t * 25}%` }} />
                     ))}
                     <span className="relative rounded-l-[4px] bg-viz-law" style={{ width: pct(c.law) }} />
-                    <span className="relative rounded-r-[4px] bg-viz-code" style={{ width: pct(c.code) }} />
+                    <span className="relative rounded-r-[4px] bg-viz-code" style={{ width: pct(code) }} />
                   </div>
                   <p className="mt-1.5 text-[0.8rem] text-quiet">
-                    {c.approxLaw ? "~" : ""}
-                    {fmt(c.law)} law + {tilde}
-                    {fmt(c.code)} code ={" "}
+                    {lawT}
+                    {fmt(c.law)} law + ~{fmt(code)} code ={" "}
                     <span className="font-semibold text-ink">
-                      {tilde}
-                      {fmt(total)}
+                      {totT}
+                      {fmt(c.total)}
                     </span>
                   </p>
                 </div>
@@ -223,10 +225,9 @@ function ContextMap() {
         </ul>
       </div>
       <p className="border-t border-rule px-5 py-2.5 text-[0.78rem] leading-snug text-quiet">
-        The law goes first and is the same for every audit, so SubQ serves it from cache. Sizes are the engine&rsquo;s
-        estimates; SubQ counts the law at 1.33M, so measured requests are smaller: about 2.1M for Quillon, 2.72M
-        for the real codebase. Quillon&rsquo;s size is from a
-        dry run; the flip test and baseline sizes are approximate.
+        Totals are SubQ&rsquo;s own token counts for the first request of each run. The code share is the rest after
+        the law, so it is approximate. The law goes first and is the same for every audit, so SubQ serves it from
+        cache.
       </p>
     </figure>
   );
@@ -463,7 +464,7 @@ export default function Inside() {
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">One change, the whole legal picture</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
                 We change one thing in HireFlow and audit both versions. Then Savant reads the law and both repos in one
-                request, about 1.57M tokens, and explains what the change did.
+                request, about 1.49M tokens, and explains what the change did.
               </p>
               <ul className="mt-4 space-y-3 text-[0.92rem] leading-[1.55]">
                 {flips.slice(0, 1).map((f) => (
@@ -561,8 +562,8 @@ export default function Inside() {
               <Status done>Done &middot; 15 Dec 2026</Status>
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">A live audit in the app</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
-                HireFlow, audited from the web app: 1.50M tokens by the engine&rsquo;s estimate, 17 findings (1 critical,
-                7 high, 9 medium) in 24.5 minutes for $0.25.
+                HireFlow, audited from the web app: 1.40M tokens a request, 17 findings (1 critical, 7 high, 9 medium)
+                in 24.5 minutes for $0.25.
               </p>
               <More>
                 <p>
@@ -584,7 +585,7 @@ export default function Inside() {
               <h2 className={cn(h2, "max-w-[12ch]")}>Time and cost</h2>
               <p className={lead}>
                 A full audit takes 12&ndash;40 minutes and costs $0.20&ndash;$0.35. Most of that time is Savant
-                reasoning, not reading: a retrieval run that sends only 0.2M tokens takes about as long.
+                reasoning, not reading: a retrieval run that sends under 0.2M tokens a request takes about as long.
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule text-[0.92rem]">
                 {[
@@ -606,7 +607,7 @@ export default function Inside() {
               <PullRequestSpeed />
               <More label="Why a full audit takes so long">
                 <p>
-                  Savant reasons before it writes, and on a 1.5M-token request that thinking is most of the wait. The
+                  Savant reasons before it writes, and on a 1.4M-token request that thinking is most of the wait. The
                   GitHub job allows 60 minutes.
                 </p>
               </More>
