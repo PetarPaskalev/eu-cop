@@ -79,6 +79,16 @@ node src/cli.ts eval compare <auditor-experiment-id> <rag-experiment-id>
 
 Offline mode, with no SubQ spend (for UI work and tests): `EUCOP_FAKE_GATEWAY=test/fixtures/fake-audit.json`, plus optionally `EUCOP_FAKE_DELAY_MS=20000`.
 
+### Web app
+
+```bash
+cd web && npm install
+NEXT_PUBLIC_USE_MOCKS=0 npm run dev   # talks to the engine on :8787
+npm run dev                           # sample data only, no engine needed
+```
+
+See [`web/README.md`](web/README.md).
+
 Tests: `cd engine && npm test` (node:test; no network).
 
 ## The eval system (ours, inspired by Langfuse)
