@@ -9,12 +9,16 @@ import type { AuditRecord, Usage } from "@/lib/contract";
 import { fmtTokens } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-/** The engine's stages, in order. Stage 1 and 2 are each one SubQ Savant read of the whole context. */
+/**
+ * The engine's stages, in order. Stage 1 is one SubQ Savant read of the whole context; stage 2 is a
+ * second read plus the coverage sweep on the same cached context. `est` is the median from 20 local
+ * full audits (stage 1: 3–13 min, stage 2 with sweep: 2–33 min); Savant's reasoning sets the pace.
+ */
 const STEPS = [
   { key: "pack", label: "Pack your code and the law" },
-  { key: "stage1", label: "Work out which laws apply", est: 105 },
+  { key: "stage1", label: "Work out which laws apply", est: 300 },
   { key: "verify1", label: "Check that profile" },
-  { key: "stage2", label: "Find what breaks them", est: 125 },
+  { key: "stage2", label: "Find what breaks them", est: 900 },
   { key: "verify2", label: "Check every quote and line" },
 ] as const;
 
