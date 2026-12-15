@@ -83,7 +83,7 @@ There is no baseline until the first push to the default branch (or a manual `wo
 
 ## Spend control on busy or public repos
 
-Every run reads the whole repo plus about 1.4M tokens of law. To run only when it matters:
+Every run reads the whole repo plus about 1.3M tokens of law. To run only when it matters:
 
 ```yaml
 on:
@@ -98,7 +98,7 @@ jobs:
 
 ## What it costs and how long it takes
 
-The law corpus is about 1.4M tokens. A typical web repo adds 0.2–1.5M. Measured on 15 Dec 2026 over 20 full audits of two test apps (1.4M and 2.1M tokens in context):
+The law corpus is about 1.3M tokens. A typical web repo adds 0.2–1.5M. Measured on 15 Dec 2026 over 20 full audits of two test apps (1.4M and 2.1M tokens in context):
 
 - **Time:** a full audit took 12–40 minutes, about 24 typically. Stage 1 took 4–13 minutes, stage 2 took 4–20, and the coverage sweep took 6–13. Most of that is Savant reasoning, not reading: a RAG run that sends only 0.2M tokens took about as long. The job timeout in the examples is 60 minutes for that reason.
 - **Cost:** about $0.20–$0.35 per full audit at list price ($0.10 per M input tokens, $0.01 per M cached, $0.50 per M output).

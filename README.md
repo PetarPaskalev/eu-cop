@@ -1,6 +1,6 @@
 # EU Cop
 
-EU Cop checks a code repository against EU and national law. It puts **the whole repo and the whole law (47 acts, ~1.43M tokens) into one SubQ Savant context**, works out which laws apply, and reports findings whose citations are checked against the code and the law text.
+EU Cop checks a code repository against EU and national law. It puts **the whole repo and the whole law (47 acts, 1.33M tokens as SubQ counts them) into one SubQ Savant context**, works out which laws apply, and reports findings whose citations are checked against the code and the law text.
 
 > **Not legal advice.** EU Cop is an engineering aid; no findings does not mean compliant. Draft laws are always labelled as drafts.
 
