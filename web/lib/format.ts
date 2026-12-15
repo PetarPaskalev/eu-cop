@@ -31,3 +31,10 @@ export function fmtDate(iso: string) {
     minute: "2-digit",
   });
 }
+
+/** A short name for an audited repo: owner/repo for a Git URL, the folder name for a local path. */
+export function repoName(source: { kind: string; value: string }) {
+  const parts = source.value.replace(/\.git$/, "").split(/[/\\]/).filter(Boolean);
+  if (source.kind === "git" && parts.length >= 2) return parts.slice(-2).join("/");
+  return parts.pop() ?? source.value;
+}

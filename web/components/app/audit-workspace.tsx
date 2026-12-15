@@ -21,7 +21,7 @@ import {
 import { exportUrl, patchProfile, useAudit, useContextTokens } from "@/lib/api";
 import { isLive } from "@/lib/config";
 import type { ApplicabilityProfile, AuditRecord, Finding, Severity } from "@/lib/contract";
-import { fmtMs, fmtTokens, fmtUsd } from "@/lib/format";
+import { fmtMs, fmtTokens, fmtUsd, repoName } from "@/lib/format";
 import { COUNTRY_NAMES } from "@/lib/laws";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
     <div className="border-b border-rule bg-white px-6 py-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="truncate font-mono text-[1rem] font-medium">{audit.source.value}</h1>
+          <h1 className="truncate font-mono text-[1rem] font-medium" title={audit.source.value}>{repoName(audit.source)}</h1>
           <p className="text-[0.78rem] text-quiet">{audit.disclaimer}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -164,7 +164,10 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
     <div className="grid flex-1 @3xl:grid-cols-[20rem_minmax(0,1fr)] @6xl:grid-cols-[16rem_22rem_minmax(0,1fr)]">
       <ProfilePane auditId={audit.id} profile={profile} />
 
-      <section aria-label="Findings" className="border-b border-rule bg-white @3xl:border-r @3xl:border-b-0">
+      <section
+        aria-label="Findings"
+        className="border-b border-rule bg-white @3xl:sticky @3xl:top-0 @3xl:h-[calc(100dvh-3rem)] @3xl:overflow-y-auto @3xl:border-r @3xl:border-b-0"
+      >
         <div className="flex gap-1 overflow-x-auto border-b border-rule px-3 py-2">
           {(["all", "critical", "high", "medium", "low"] as const).map((s) => {
             const n = s === "all" ? audit.findings.length : audit.findings.filter((f) => f.severity === s).length;
@@ -232,7 +235,7 @@ function ProfilePane({ auditId, profile }: { auditId: string; profile: Applicabi
   return (
     <aside
       aria-label="Which laws apply"
-      className="grid content-start gap-5 border-b border-rule bg-[#FBFCFE] p-4 @3xl:col-span-2 @3xl:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] @6xl:col-span-1 @6xl:grid-cols-1 @6xl:border-r @6xl:border-b-0"
+      className="grid content-start gap-5 border-b border-rule bg-[#FBFCFE] p-4 @3xl:col-span-2 @3xl:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] @6xl:sticky @6xl:top-0 @6xl:col-span-1 @6xl:h-[calc(100dvh-3rem)] @6xl:grid-cols-1 @6xl:overflow-y-auto @6xl:border-r @6xl:border-b-0"
     >
       <Group title="Countries">
         <div className="flex flex-wrap gap-1.5">

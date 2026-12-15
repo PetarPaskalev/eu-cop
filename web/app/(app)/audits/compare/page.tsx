@@ -8,7 +8,7 @@ import { TargetPill } from "@/components/app/metrics";
 import { Chip, ErrorNote, Loading, More, PageHeader, severityStyle } from "@/components/app/ui";
 import { startFlip, useAudit, useContextTokens, useFlip } from "@/lib/api";
 import type { AuditRecord, Finding } from "@/lib/contract";
-import { fmtMs, fmtTokens, fmtUsd } from "@/lib/format";
+import { fmtMs, fmtTokens, fmtUsd, repoName } from "@/lib/format";
 import { lawLabel } from "@/lib/laws";
 import { cn } from "@/lib/utils";
 
@@ -87,7 +87,7 @@ function Comparison({ left, right, mode }: { left: AuditRecord; right: AuditReco
     <>
       <PageHeader title={mode === "rag" ? "Full context vs RAG" : "What changed"}>
         <span className="truncate font-mono text-[0.82rem] text-quiet">
-          {mode === "rag" || left.source.value === right.source.value ? left.source.value : `${tail(left.source.value)} vs ${tail(right.source.value)}`}
+          {mode === "rag" || left.source.value === right.source.value ? repoName(left.source) : `${repoName(left.source)} vs ${repoName(right.source)}`}
         </span>
       </PageHeader>
 
@@ -99,8 +99,8 @@ function Comparison({ left, right, mode }: { left: AuditRecord; right: AuditReco
         )}
 
         <section aria-label="Side by side" className="grid gap-4 md:grid-cols-2">
-          <Side audit={left} label={mode === "flip" ? tail(left.source.value) : undefined} />
-          <Side audit={right} label={mode === "flip" ? tail(right.source.value) : undefined} />
+          <Side audit={left} label={mode === "flip" ? repoName(left.source) : undefined} />
+          <Side audit={right} label={mode === "flip" ? repoName(right.source) : undefined} />
         </section>
 
         {mode === "flip" && !running && <FlipPanel base={left} variant={right} />}
@@ -123,7 +123,6 @@ function Comparison({ left, right, mode }: { left: AuditRecord; right: AuditReco
   );
 }
 
-const tail = (path: string) => path.split("/").filter(Boolean).pop() ?? path;
 
 function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
   const u = audit.usage;
@@ -218,7 +217,7 @@ function Group({
                     <div className="mt-1.5 flex flex-wrap items-center gap-1">
                       {showReach && (fileCount > 1 || lawIds.length > 1) && (
                         <Chip tone="eu">
-                          {fileCount} file{fileCount === 1 ? "" : "s"}, {lawIds.length} law{lawIds.length === 1 ? "" : "s"}
+                          {`${fileCount} file${fileCount === 1 ? "" : "s"}, ${lawIds.length} law${lawIds.length === 1 ? "" : "s"}`}
                         </Chip>
                       )}
                       {lawIds.map((l) => (

@@ -10,7 +10,7 @@ import { ErrorNote, Loading, PageHeader, severityStyle } from "@/components/app/
 import { startAudit, useAudits } from "@/lib/api";
 import { isLive } from "@/lib/config";
 import type { AuditRecord, Severity } from "@/lib/contract";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, repoName } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const order: Severity[] = ["critical", "high", "medium", "low"];
@@ -156,12 +156,12 @@ function AuditRow({ a, picked, onPick }: { a: AuditRecord; picked: boolean; onPi
   return (
     <li className="flex items-center bg-white hover:bg-paper">
       <label className="grid place-items-center self-stretch pl-5" title="Pick to compare">
-        <input type="checkbox" checked={picked} onChange={onPick} className="size-4 accent-[#003399]" aria-label={`Compare ${a.source.value}`} />
+        <input type="checkbox" checked={picked} onChange={onPick} className="size-4 accent-[#003399]" aria-label={`Compare ${repoName(a.source)}`} />
       </label>
       <Link href={`/audits/${a.id}`} className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-2 py-4 pr-6 pl-4">
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2">
-            <span className="truncate font-mono text-[0.88rem]">{a.source.value}</span>
+            <span className="truncate font-mono text-[0.88rem]" title={a.source.value}>{repoName(a.source)}</span>
             {a.target === "rag" && <TargetPill target="rag" />}
           </span>
           <span className="text-[0.8rem] text-quiet">

@@ -95,9 +95,19 @@ export function useContextTokens(audit: AuditRecord) {
     !known && audit.status === "done" ? `/api/traces?audit_id=${audit.id}&kind=audit` : null,
     fetcher
   );
-  if (known) return known;
   const t = data?.find((x) => typeof x.metadata.est_tokens === "number");
-  return (t?.metadata.est_tokens as number | undefined) ?? null;
+  // Older RAG traces carry the estimate only on the stage 1 call itself.
+  const { data: detail } = useSWR<Trace & { observations: Observation[] }>(
+    !known && data && !t && data[0] ? `/api/traces/${data[0].id}` : null,
+    fetcher
+  );
+  if (known) return known;
+  if (t) return t.metadata.est_tokens as number;
+  const est = detail?.observations
+    .filter((o) => o.name === "stage1")
+    .map((o) => (o.input as { est_tokens?: unknown } | null)?.est_tokens)
+    .find((v): v is number => typeof v === "number");
+  return est ?? null;
 }
 
 export function useTrace(id: string) {
