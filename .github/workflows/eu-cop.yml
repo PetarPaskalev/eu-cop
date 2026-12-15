@@ -41,3 +41,5 @@ jobs:
             engine/test/**
             docs/superpowers/**
             marketing/**
+            **/*.test.*
+            **/__tests__/**

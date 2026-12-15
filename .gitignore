@@ -6,9 +6,11 @@ node_modules/
 .next/
 __pycache__/
 .venv/
-# owned by the frontend session (web/ has its own git repo)
-web/
+# internal notes and reference material: never published
 marketing/
+# web app build output / deps
+web/node_modules/
+web/.next/
 # large raw downloads (clean texts live in corpus/eu and corpus/national)
 corpus/_raw/
 # runtime data
