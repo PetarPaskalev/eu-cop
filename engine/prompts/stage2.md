@@ -13,7 +13,7 @@ Audit the WHOLE repository in `<REPO>` against the law in `<LAW>` that this prof
 
 1. **evidence**: the exact code locations (`file`, `line_start`, `line_end`, verbatim `snippet`).
 2. **applicability**: which profile fields make the law apply (`profile_fields`, e.g. `jurisdictions.BG`, `business_model`, `minors`, `ai_features.<id>`, `gdpr_roles.<data_flow>`) and why.
-3. **provisions**: every legal provision the finding rests on. Use one provision per entry: `law_id` is the `<law id>`, `article` is a single article or annex label as the law writes it, and `quote` is copied verbatim from that article, in its original language, with `quote_en` as an English rendering.
+3. **provisions**: every legal provision the finding rests on. Use one provision per entry: `law_id` is the `<law id>`, `article` is a single article or annex label as the law writes it, including the paragraph and point when the rule sits in one (e.g. `Art. 5(1)(f)`, `Art. 22(3)`, `Annex III point 4(a)`, `чл. 25в`), and `quote` is copied verbatim from that article, in its original language, with `quote_en` as an English rendering.
    - Where a national law in `<LAW>` sets a different rule for a country in the profile (e.g. the age of digital consent, employment-context processing, national ID numbers, automated decisions), cite the national provision for that country next to the EU provision.
    - Write `applies_because` as one line in this form: "Applies because: <profile evidence with file:line> + <second fact>".
    - Set `jurisdictions` to the countries the finding applies to.

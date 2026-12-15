@@ -173,7 +173,8 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
 
 function firstSentence(s: string): string {
   const m = /^(.+?[.!?])(\s|$)/s.exec(s.trim());
-  return (m ? m[1] : s).trim();
+  const t = (m ? m[1] : s).trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
 function cleanSuggestion(patch: string | null): string | null {

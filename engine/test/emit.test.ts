@@ -204,3 +204,9 @@ test("review: inline comments are concise — one screen, details folded, eviden
   assert.match(c.body, /Also cites: AI Act Art\. 113, AI Act Annex III/);
   assert.match(c.body, /✓ Quote and lines verified · Not legal advice/);
 });
+
+test("review: the comment's one-sentence body starts with a capital letter", () => {
+  const lower = { ...f1, chain: { ...f1.chain, finding: "this pull request switches on emotion inference. More text." } };
+  const c = toReview({ ...withCtx, findings: [lower] }, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([11])]]), previousFingerprints: [] }).comments[0];
+  assert.match(c.body, /\n\nThis pull request switches on emotion inference\.\n\n/);
+});
