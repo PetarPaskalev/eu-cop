@@ -21,7 +21,7 @@ export interface AuditOutput {
   };
 }
 
-/** 2_870_000 → "2.87M", 70_000 → "70k". */
+/** 2_080_000 → "2.08M", 70_000 → "70k". */
 export const tok = (x: number): string => (x >= 1_000_000 ? `${(x / 1_000_000).toFixed(2)}M` : `${Math.round(x / 1000)}k`);
 
 export function contextLine(meta: AuditOutput["meta"]): string | null {
