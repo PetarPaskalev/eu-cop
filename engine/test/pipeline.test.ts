@@ -184,3 +184,13 @@ test("prompts: version is a 12-char hash and render fills variables", () => {
   assert.ok(p.render("stage2", { profile_json: "{X}", today: "2026-12-15", diff_block: "", topic_block: "" }).includes("{X}"));
   assert.ok(!p.render("stage2", { profile_json: "{}", today: "t", diff_block: "", topic_block: "" }).includes("{{"));
 });
+
+test("pipeline: the pack stage event reports context token counts up front", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
+  const { events } = await run(gw);
+  const pack = events[0] as { type: string; stage: string; tokens?: { code: number; law: number; total: number; window: number } };
+  assert.equal(pack.stage, "pack");
+  assert.ok(pack.tokens && pack.tokens.law > 100_000 && pack.tokens.code > 0);
+  assert.equal(pack.tokens.window, 4_000_000);
+  assert.ok(pack.tokens.total >= pack.tokens.law + pack.tokens.code);
+});

@@ -16,8 +16,10 @@ import {
 } from "../contract.ts";
 
 export type AuditStage = "pack" | "stage1" | "verify1" | "stage2" | "verify2" | "done";
+export const CONTEXT_WINDOW = 4_000_000;
+export interface ContextTokens { code: number; law: number; total: number; window: number }
 export type AuditEvent =
-  | { type: "stage"; stage: AuditStage }
+  | { type: "stage"; stage: AuditStage; tokens?: ContextTokens }
   | { type: "finding"; finding: Finding }
   | { type: "usage"; usage: Usage }
   | { type: "error"; message: string };
@@ -37,6 +39,8 @@ export interface RunAuditOptions {
   traceName?: string;
   /** Attach to an existing trace (e.g. an experiment item) instead of starting an audit trace. */
   trace_id?: string;
+  /** Replace the [LAW][REPO] prefix (RAG baseline: retrieved excerpts). */
+  prefixOverride?: { system: string; prefix: string; cacheKey: string; estTokens: number };
 }
 
 export interface AuditResult {
@@ -100,11 +104,12 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
   const emit = (e: AuditEvent) => o.onEvent?.(e);
   const prompts = o.prompts ?? loadPrompts();
   const today = o.today ?? new Date().toISOString().slice(0, 10);
-  emit({ type: "stage", stage: "pack" });
 
   const prefixPack = o.diff?.base ?? o.pack;
-  const pre = buildPrefix(o.corpus, prefixPack, prompts.version);
-  const mode = o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
+  const pre = o.prefixOverride ?? buildPrefix(o.corpus, prefixPack, prompts.version);
+  const codeTokens = o.prefixOverride ? Math.min(prefixPack.manifest.est_tokens, o.prefixOverride.estTokens) : prefixPack.manifest.est_tokens;
+  emit({ type: "stage", stage: "pack", tokens: { code: codeTokens, law: Math.max(0, pre.estTokens - codeTokens), total: pre.estTokens, window: CONTEXT_WINDOW } });
+  const mode = o.prefixOverride ? "rag" : o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
   const meta = {
     mode, cache_key: pre.cacheKey, corpus_version: o.corpus.version, pack_hash: o.pack.hash, est_tokens: pre.estTokens,
     prompt_version: prompts.version, files: o.pack.files.length, laws: o.corpus.laws.length, model: o.gateway.modelId,

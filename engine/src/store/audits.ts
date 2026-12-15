@@ -9,18 +9,18 @@ type Row = Record<string, unknown>;
 function toAudit(r: Row): AuditRecord {
   return {
     id: String(r.id), revision: Number(r.revision), status: r.status as AuditRecord["status"], stage: String(r.stage),
-    source: parse(r.source, { kind: "path", value: "" }), profile: parse(r.profile, null), findings: parse(r.findings, []),
+    source: parse(r.source, { kind: "path", value: "" }), target: r.target === "rag" ? "rag" : "auditor", profile: parse(r.profile, null), findings: parse(r.findings, []),
     overrides: parse(r.overrides, []), usage: parse(r.usage, ZERO_USAGE), corpus_version: (r.corpus_version as string) ?? null,
     prompt_version: (r.prompt_version as string) ?? null, cache_key: (r.cache_key as string) ?? null,
     error: (r.error as string) ?? null, created_at: String(r.created_at), updated_at: String(r.updated_at), disclaimer: DISCLAIMER,
   };
 }
 
-export function createAudit(db: Db, source: AuditSource): AuditRecord {
+export function createAudit(db: Db, source: AuditSource, target: AuditRecord["target"] = "auditor"): AuditRecord {
   const t = now();
   const row = { id: id(), revision: 1, status: "queued", stage: "queued", source: j(source), usage: j(ZERO_USAGE), created_at: t, updated_at: t };
-  db.prepare("insert into audits (id,revision,status,stage,source,usage,created_at,updated_at) values (?,?,?,?,?,?,?,?)")
-    .run(row.id, row.revision, row.status, row.stage, row.source, row.usage, row.created_at, row.updated_at);
+  db.prepare("insert into audits (id,revision,status,stage,source,usage,created_at,updated_at,target) values (?,?,?,?,?,?,?,?,?)")
+    .run(row.id, row.revision, row.status, row.stage, row.source, row.usage, row.created_at, row.updated_at, target);
   return getAudit(db, row.id)!;
 }
 

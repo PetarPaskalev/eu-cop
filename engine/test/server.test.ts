@@ -171,3 +171,22 @@ test("server: audits left running by a previous process are marked as errors on 
   assert.match(getAudit(db, a.id)!.error ?? "", /restarted/);
   assert.equal(getAudit(db, done.id)!.status, "done");
 });
+
+test("server: POST /api/audits with options.target rag runs the RAG baseline and records the target", async () => {
+  const { createAuditJob } = await import("../src/server/auditJob.ts");
+  const { createFakeGateway } = await import("../src/subq/fake.ts");
+  const { listTraces, getTrace } = await import("../src/store/traces.ts");
+  const db = openDb(":memory:");
+  const gateway = createFakeGateway(resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json"));
+  const runner = createRunner(createAuditJob({ db, corpus, gateway }));
+  const app = createApp({ db, corpus, runner, allowedRoots: [resolve(ENGINE_ROOT, "test/fixtures")], webOrigin: "*" });
+  const r = await post(app, { source: { kind: "path", value: MINI }, options: { target: "rag" } });
+  const { audit_id } = (await r.json()) as { audit_id: string };
+  await runner.idle();
+  const a = getAudit(db, audit_id)!;
+  assert.equal(a.status, "done", a.error ?? "");
+  assert.equal(a.target, "rag");
+  const t = getTrace(db, listTraces(db, { audit_id })[0].id)!;
+  assert.ok(t.observations.some((o) => o.name === "rag-queries") || t.metadata.mode === "rag");
+  assert.equal((await post(app, { source: { kind: "path", value: MINI }, options: { target: "nope" } })).status, 400);
+});

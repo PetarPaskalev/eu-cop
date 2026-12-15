@@ -154,6 +154,7 @@ export const AuditRecord = z.object({
   status: AuditStatus,
   stage: z.string(),
   source: AuditSource,
+  target: z.enum(["auditor", "rag"]).describe("auditor = whole repo + whole law in context; rag = retrieved excerpts baseline"),
   profile: ApplicabilityProfile.nullable(),
   findings: z.array(Finding),
   overrides: z.array(Override),

@@ -8,6 +8,7 @@ import { getAudit, updateAudit } from "../store/audits.ts";
 import type { Corpus } from "../corpus/load.ts";
 import { packRepo } from "../pack/pack.ts";
 import { runAudit } from "../audit/pipeline.ts";
+import { runRagAudit } from "../rag/baseline.ts";
 import { loadPrompts } from "../audit/prompts.ts";
 import type { Gateway } from "../subq/gateway.ts";
 import type { JobFn } from "./jobs.ts";
@@ -38,17 +39,16 @@ export function createAuditJob(deps: { db: Db; corpus: Corpus; gateway: Gateway 
     try {
       const pack = packRepo(ensureSource(a));
       updateAudit(deps.db, audit_id, { status: job.baseProfile ? "stage2" : "stage1", stage: "pack", corpus_version: deps.corpus.version, prompt_version: prompts.version });
-      const res = await runAudit({
-        gateway: deps.gateway, db: deps.db, corpus: deps.corpus, pack, prompts, audit_id,
-        overrides: job.overrides, baseProfile: job.baseProfile ?? null,
-        onEvent: (e) => {
+      const onEvent = (e: Parameters<NonNullable<Parameters<typeof runAudit>[0]["onEvent"]>>[0]) => {
           if (e.type === "stage") {
             const status = e.stage === "stage2" || e.stage === "verify2" ? "stage2" : e.stage === "done" ? undefined : e.stage === "pack" ? undefined : "stage1";
             updateAudit(deps.db, audit_id, status ? { stage: e.stage, status } : { stage: e.stage });
           }
           if (e.type !== "stage" || e.stage !== "done") emit(e);
-        },
-      });
+      };
+      const res = a.target === "rag" && !job.baseProfile
+        ? await runRagAudit({ gateway: deps.gateway, db: deps.db, corpus: deps.corpus, pack, prompts, onEvent, trace_id: undefined, auditId: audit_id })
+        : await runAudit({ gateway: deps.gateway, db: deps.db, corpus: deps.corpus, pack, prompts, audit_id, overrides: job.overrides, baseProfile: job.baseProfile ?? null, onEvent });
       updateAudit(deps.db, audit_id, {
         status: "done", stage: "done", profile: res.profile, findings: res.findings, usage: res.usage,
         cache_key: res.cacheKey, corpus_version: res.corpusVersion, prompt_version: res.promptVersion, error: null,
