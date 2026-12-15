@@ -1,0 +1,131 @@
+==============================================================================
+TITLE: Gesetz über den Datenschutz und den Schutz der Privatsphäre in der Telekommunikation und bei digitalen Diensten (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz - TDDDG) - Auszug
+TITLE (EN): Telecommunications and Digital Services Data Protection Act (Germany) (TDDDG, formerly TTDSG) - EXCERPT: scope, definitions, terminal-equipment/cookie rule (§ 25), consent management services, fines, BfDI competence
+JURISDICTION: DE   LAYER: national   LANGUAGE: de
+INSTRUMENT TYPE: act (Bundesgesetz) - transposition of Directive 2002/58/EC (ePrivacy), incl. Art. 5(3) cookie rule (§ 25)
+OFFICIAL IDENTIFIER: Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz vom 23. Juni 2021 (BGBl. I S. 1982; 2022 I S. 1045), erlassen als Art. 1 des G v. 23.6.2021; Überschrift/Kurzbezeichnung TDDDG idF Art. 8 G v. 6.5.2024 (BGBl. 2024 I Nr. 149); gesetze-im-internet.de doknr BJNR198210021 (Kürzel ttdsg); zuletzt geändert durch Art. 7 des Gesetzes vom 8. Dezember 2026 (BGBl. 2026 I Nr. 372)
+VERSION DATE (consolidated as of): 2026-12-12
+STATUS: IN_FORCE
+EXCERPT: § 1 (Anwendungsbereich), § 2 (Begriffsbestimmungen), § 25 (Schutz der Privatsphäre bei Endeinrichtungen - cookie rule), § 26 (Einwilligungsverwaltung), § 28 (Bußgeldvorschriften; § 25 at Abs. 1 Nr. 13), § 29 (BfDI competence). Omitted: §§ 3-24a, § 27, § 30 (marked '[... nicht in diesem Auszug ...]').
+OFFICIAL URL: https://www.gesetze-im-internet.de/ttdsg/
+SOURCE URL (downloaded from): https://www.gesetze-im-internet.de/ttdsg/xml.zip
+RETRIEVED: 2026-12-14T20:05:00Z
+LICENSE: Gemeinfrei (public domain): § 5 Abs. 1 UrhG - 'Gesetze, Verordnungen, amtliche Erlasse und Bekanntmachungen sowie Entscheidungen und amtlich verfaßte Leitsätze zu Entscheidungen genießen keinen urheberrechtlichen Schutz.' gesetze-im-internet.de (BMJV/BfJ) publishes no separate licence; its Hinweise (https://www.gesetze-im-internet.de/hinweise.html) describe the XML format as intended for automated further processing and expressly permit deep links; the consolidated texts are non-official, only the Bundesgesetzblatt is authentic.
+ATTRIBUTION: Quelle: Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz vom 23. Juni 2021 (BGBl. I S. 1982; 2022 I S. 1045), zuletzt geändert durch Artikel 7 des Gesetzes vom 8. Dezember 2026 (BGBl. 2026 I Nr. 372); nichtamtliche konsolidierte Fassung von www.gesetze-im-internet.de (Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz), abgerufen am 14.12.2026; Auszug. Maßgeblich ist allein die im Bundesgesetzblatt verkündete Fassung.
+NOTE: EXCERPT. gesetze-im-internet.de 'Stand: Zuletzt geändert durch Art. 7 G v. 8.12.2026 I Nr. 372' (XML builddate 2026-12-11). The two 2026-12 amendments (BGBl. 2026 I Nr. 364 Art. 4: § 19 Abs. 5-6; Nr. 372 Art. 7: § 7 Abs. 2) do not touch §§ 1, 2, 25, 26, 28, 29; checked against the BGBl PDFs. § 2 Abs. 1 imports the definitions of the TKG, the DDG and the GDPR; not reproduced here: TKG § 3 Nr. 13 'Endnutzer', Nr. 41 'Nutzer', Nr. 42 'öffentliches Telekommunikationsnetz', Nr. 61 'Telekommunikationsdienste' (TKG Stand: Art. 2 G v. 20.11.2026 I Nr. 355) and DDG § 1 Abs. 4 Nr. 1 'digitaler Dienst' (= Dienst der Informationsgesellschaft, Art. 1 Abs. 1 lit. b RL (EU) 2015/1535) and Nr. 5 'Diensteanbieter' (DDG Stand: Art. 1 G v. 12.5.2026 I Nr. 138). Supervision of § 25 for private digital services lies with the Länder data protection authorities (§ 1 Abs. 1 Nr. 8; BDSG § 40); the BfDI only for telecoms providers and federal bodies (§ 29 Abs. 2). Paragraph citation: '§ 25 Abs. 1 TDDDG'.
+==============================================================================
+
+Gesetz über den Datenschutz und den Schutz der Privatsphäre in der Telekommunikation und bei digitalen Diensten (TDDDG)
+
+Teil 1 – Allgemeine Vorschriften
+
+§ 1 Anwendungsbereich des Gesetzes
+
+(1) Dieses Gesetz regelt
+  1. das Fernmeldegeheimnis, einschließlich des Abhörverbotes und der Geheimhaltungspflicht der Betreiber von Funkanlagen,
+  2. besondere Vorschriften zum Schutz personenbezogener Daten bei der Nutzung von Telekommunikationsdiensten und digitalen Diensten,
+  3. die Anforderungen an den Schutz der Privatsphäre im Hinblick auf die Mitteilung ankommender Verbindungen, die Rufnummernunterdrückung und -anzeige und die automatische Anrufweiterschaltung,
+  4. die Anforderungen an die Aufnahme in Endnutzerverzeichnisse und die Bereitstellung von Endnutzerdaten an Auskunftsdienste, Dienste zur Unterrichtung über einen individuellen Gesprächswunsch eines anderen Nutzers und Anbieter von Endnutzerverzeichnissen,
+  5. die von Anbietern von digitalen Diensten zu beachtenden technischen und organisatorischen Vorkehrungen,
+  6. die Anforderungen an die Erteilung von Auskünften über Bestands- und Nutzungsdaten durch Anbieter von digitalen Diensten,
+  7. den Schutz der Privatsphäre bei Endeinrichtungen hinsichtlich der Anforderungen an die Speicherung von Informationen in Endeinrichtungen der Endnutzer und den Zugriff auf Informationen, die bereits in Endeinrichtungen der Endnutzer gespeichert sind, und
+  8. die Aufsichtsbehörden und die Aufsicht im Hinblick auf den Datenschutz und den Schutz der Privatsphäre in der Telekommunikation; bei digitalen Diensten bleiben die Aufsicht durch die nach Landesrecht zuständigen Behörden und § 40 des Bundesdatenschutzgesetzes unberührt.
+
+(2) Dem Fernmeldegeheimnis unterliegende Einzelangaben über Verhältnisse einer bestimmten oder bestimmbaren juristischen Person oder Personengesellschaft, die mit der Fähigkeit ausgestattet ist, Rechte zu erwerben oder Verbindlichkeiten einzugehen, stehen den personenbezogenen Daten gleich.
+
+(3) Diesem Gesetz unterliegen alle Unternehmen und Personen, die im Geltungsbereich dieses Gesetzes eine Niederlassung haben oder Dienstleistungen erbringen oder daran mitwirken oder Waren auf dem Markt bereitstellen. § 3 des Digitale-Dienste-Gesetzes bleibt unberührt.
+
+§ 2 Begriffsbestimmungen
+
+(1) Die Begriffsbestimmungen des Telekommunikationsgesetzes, des Digitale-Dienste-Gesetzes und der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung) gelten auch für dieses Gesetz, soweit in Absatz 2 keine abweichende Begriffsbestimmung getroffen wird.
+
+(2) Im Sinne dieses Gesetzes ist oder sind
+  1. „Anbieter von digitalen Diensten“ jede natürliche oder juristische Person, die eigene oder fremde digitale Dienste erbringt, an der Erbringung mitwirkt oder den Zugang zur Nutzung von eigenen oder fremden digitalen Diensten vermittelt,
+  2. „Bestandsdaten“ im Sinne des Teils 3 dieses Gesetzes die personenbezogenen Daten, deren Verarbeitung zum Zweck der Begründung, inhaltlichen Ausgestaltung oder Änderung eines Vertragsverhältnisses zwischen dem Anbieter von digitalen Diensten und dem Nutzer über die Nutzung von digitalen Diensten erforderlich ist,
+  3. „Nutzungsdaten“ die personenbezogenen Daten eines Nutzers von digitalen Diensten, deren Verarbeitung erforderlich ist, um die Inanspruchnahme von digitalen Diensten zu ermöglichen und abzurechnen; dazu gehören insbesondere
+    a) Merkmale zur Identifikation des Nutzers,
+    b) Angaben über Beginn und Ende sowie über den Umfang der jeweiligen Nutzung und
+    c) Angaben über die vom Nutzer in Anspruch genommenen digitalen Dienste,
+  4. „Nachricht“ jede Information, die zwischen einer endlichen Zahl von Beteiligten über einen Telekommunikationsdienst ausgetauscht oder weitergeleitet wird; davon ausgenommen sind Informationen, die als Teil eines Rundfunkdienstes über ein öffentliches Telekommunikationsnetz an die Öffentlichkeit weitergeleitet werden, soweit die Informationen nicht mit dem identifizierbaren Nutzer, der sie erhält, in Verbindung gebracht werden können,
+  5. „Dienst mit Zusatznutzen“ jeder von einem Anbieter eines Telekommunikationsdienstes bereitgehaltene zusätzliche Dienst, der die Verarbeitung von Verkehrsdaten oder anderen Standortdaten als Verkehrsdaten in einem Maße erfordert, das über das für die Übermittlung einer Nachricht oder für die Entgeltabrechnung des Telekommunikationsdienstes erforderliche Maß hinausgeht,
+  6. „Endeinrichtung“ jede direkt oder indirekt an die Schnittstelle eines öffentlichen Telekommunikationsnetzes angeschlossene Einrichtung zum Aussenden, Verarbeiten oder Empfangen von Nachrichten; sowohl bei direkten als auch bei indirekten Anschlüssen kann die Verbindung über Draht, optische Faser oder elektromagnetisch hergestellt werden; bei einem indirekten Anschluss ist zwischen der Endeinrichtung und der Schnittstelle des öffentlichen Netzes ein Gerät geschaltet.
+
+[... nicht in diesem Auszug: §§ 3–18 ...]
+
+Teil 3 – Datenschutz bei digitalen Diensten, Endeinrichtungen
+
+[... nicht in diesem Auszug: §§ 19–24a ...]
+
+Kapitel 2 – Endeinrichtungen
+
+§ 25 Schutz der Privatsphäre bei Endeinrichtungen
+
+(1) Die Speicherung von Informationen in der Endeinrichtung des Endnutzers oder der Zugriff auf Informationen, die bereits in der Endeinrichtung gespeichert sind, sind nur zulässig, wenn der Endnutzer auf der Grundlage von klaren und umfassenden Informationen eingewilligt hat. Die Information des Endnutzers und die Einwilligung haben gemäß der Verordnung (EU) 2016/679 zu erfolgen.
+
+(2) Die Einwilligung nach Absatz 1 ist nicht erforderlich,
+  1. wenn der alleinige Zweck der Speicherung von Informationen in der Endeinrichtung des Endnutzers oder der alleinige Zweck des Zugriffs auf bereits in der Endeinrichtung des Endnutzers gespeicherte Informationen die Durchführung der Übertragung einer Nachricht über ein öffentliches Telekommunikationsnetz ist oder
+  2. wenn die Speicherung von Informationen in der Endeinrichtung des Endnutzers oder der Zugriff auf bereits in der Endeinrichtung des Endnutzers gespeicherte Informationen unbedingt erforderlich ist, damit der Anbieter eines digitalen Dienstes einen vom Nutzer ausdrücklich gewünschten digitalen Dienst zur Verfügung stellen kann.
+
+§ 26 Anerkannte Dienste zur Einwilligungsverwaltung, Endnutzereinstellungen
+
+(1) Dienste zur Verwaltung von nach § 25 Absatz 1 erteilten Einwilligungen, die
+  1. nutzerfreundliche und wettbewerbskonforme Verfahren und technische Anwendungen zur Einholung und Verwaltung der Einwilligung haben,
+  2. kein wirtschaftliches Eigeninteresse an der Erteilung der Einwilligung und an den verwalteten Daten haben und unabhängig von Unternehmen sind, die ein solches Interesse haben können,
+  3. die personenbezogenen Daten und die Informationen über die Einwilligungsentscheidungen für keine anderen Zwecke als die Einwilligungsverwaltung verarbeiten und
+  4. ein Sicherheitskonzept vorlegen, das eine Bewertung der Qualität und Zuverlässigkeit des Dienstes und der technischen Anwendungen ermöglicht und aus dem sich ergibt, dass der Dienst sowohl technisch als auch organisatorisch die rechtlichen Anforderungen an den Datenschutz und die Datensicherheit, die sich insbesondere aus der Verordnung (EU) 2016/679 ergeben, erfüllt,
+können von einer unabhängigen Stelle nach Maßgabe der Rechtsverordnung nach Absatz 2 anerkannt werden.
+
+(2) Die Bundesregierung bestimmt durch Rechtsverordnung mit Zustimmung des Bundestages und des Bundesrates die Anforderungen
+  1. an das nutzerfreundliche und wettbewerbskonforme Verfahren und technische Anwendungen nach Absatz 1 Nummer 1 und
+  2. an das Verfahren der Anerkennung, insbesondere
+    a) den erforderlichen Inhalt des Antrags auf Anerkennung,
+    b) den Inhalt des Sicherheitskonzepts nach Absatz 1 Nummer 4 und
+    c) die für die Anerkennung zuständige unabhängige Stelle, und
+  3. die technischen und organisatorischen Maßnahmen, dass
+    a) Software zum Abrufen und Darstellen von Informationen aus dem Internet,
+      aa) Einstellungen der Endnutzer hinsichtlich der Einwilligung nach § 25 Absatz 1 befolgt und
+      bb) die Einbindung von anerkannten Diensten zur Einwilligungsverwaltung berücksichtigt und
+    b) Anbieter von digitalen Diensten bei der Verwaltung der von Endnutzern erteilten Einwilligung die Einbindung von anerkannten Diensten zur Einwilligungsverwaltung und Einstellungen durch die Endnutzer berücksichtigen.
+
+(3) Die Bundesregierung bewertet innerhalb von zwei Jahren nach Inkrafttreten einer Rechtsverordnung nach Absatz 1 die Wirksamkeit der getroffenen Maßnahmen im Hinblick auf die Errichtung nutzerfreundlicher und wettbewerbskonformer Einwilligungsverfahren und legt dazu einen Bericht an den Bundestag und den Bundesrat vor.
+
+Teil 4 – Straf- und Bußgeldvorschriften und Aufsicht
+
+[... nicht in diesem Auszug: § 27 ...]
+
+§ 28 Bußgeldvorschriften
+
+(1) Ordnungswidrig handelt, wer vorsätzlich oder fahrlässig
+  1. entgegen § 8 Absatz 6 für eine Telekommunikationsanlage wirbt,
+  2. entgegen § 9 Absatz 1 Satz 1 oder Absatz 2 Satz 1 Verkehrsdaten verarbeitet,
+  3. entgegen § 10 Absatz 2 Satz 3 dort genannte Daten nicht oder nicht rechtzeitig löscht,
+  4. entgegen § 12 Absatz 1 Satz 3 Verkehrsdaten verarbeitet,
+  5. entgegen § 12 Absatz 2 Verkehrsdaten nicht oder nicht rechtzeitig löscht,
+  6. entgegen § 12 Absatz 3 Satz 2 eine dort genannte Aufzeichnung nicht oder nicht rechtzeitig löscht,
+  7. entgegen § 12 Absatz 4 Satz 5 oder § 14 Absatz 5 die Aufsichtsbehörde nicht oder nicht rechtzeitig in Kenntnis setzt,
+  8. entgegen § 13 Absatz 1 Satz 2 den Endnutzer nicht, nicht richtig oder nicht rechtzeitig informiert,
+  9. entgegen § 15 Absatz 2 erster Halbsatz die Rufnummernanzeige unterdrückt oder veranlasst, dass diese unterdrückt wird,
+  10. entgegen § 19 Absatz 1 nicht sicherstellt, dass der Nutzer einen dort genannten Dienst beenden oder in Anspruch nehmen kann,
+  11. entgegen § 20 personenbezogene Daten verarbeitet,
+  12. entgegen § 22 Absatz 5 Satz 1, § 23 Absatz 3 Satz 1 oder § 24 Absatz 4 Satz 1 die dort genannten Daten nicht, nicht richtig, nicht vollständig oder nicht rechtzeitig übermittelt oder
+  13. entgegen § 25 Absatz 1 Satz 1 eine Information speichert oder auf eine Information zugreift.
+
+(2) Die Ordnungswidrigkeit kann in den Fällen des Absatzes 1 Nummer 2, 3, 9, 11, 12 und 13 mit einer Geldbuße bis zu dreihunderttausend Euro, in den Fällen des Absatzes 1 Nummer 4 und 5 mit einer Geldbuße bis zu hunderttausend Euro, in den Fällen des Absatzes 1 Nummer 8 mit einer Geldbuße bis zu fünfzigtausend Euro und in den übrigen Fällen mit einer Geldbuße bis zu zehntausend Euro geahndet werden.
+
+(3) Verwaltungsbehörde im Sinne des § 36 Absatz 1 Nummer 1 des Gesetzes über Ordnungswidrigkeiten ist
+  1. die Bundesnetzagentur in den Fällen des Absatzes 1 Nummer 1 und 9,
+  2. der Bundesbeauftragte oder die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit in den Fällen des Absatzes 1 Nummer 2 bis 8 und im Fall des Absatzes 1 Nummer 13, soweit die Speicherung von oder der Zugriff auf Informationen durch Anbieter von Telekommunikationsdiensten oder durch Bundesbehörden erfolgt.
+
+(4) Gegen Behörden und sonstige öffentliche Stellen im Sinne des § 2 Absatz 1 oder Absatz 2 des Bundesdatenschutzgesetzes werden keine Geldbußen verhängt.
+
+§ 29 Zuständigkeit, Aufgaben und Befugnisse der oder des Bundesbeauftragten für den Datenschutz und die Informationsfreiheit
+
+(1) Soweit für die geschäftsmäßige Erbringung von Telekommunikationsdiensten Daten von natürlichen oder juristischen Personen verarbeitet werden, ist der oder die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit die zuständige Aufsichtsbehörde.
+
+(2) Erfolgt die Speicherung von Informationen in der Endeinrichtung des Endnutzers oder der Zugriff auf Informationen, die bereits in der Endeinrichtung gespeichert sind, durch Anbieter von Telekommunikationsdiensten oder durch öffentliche Stellen des Bundes, ist der oder die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit zuständige Aufsichtsbehörde für die Einhaltung des § 25.
+
+(3) Im Hinblick auf die Befugnisse des oder der Bundesbeauftragten für den Datenschutz und die Informationsfreiheit im Rahmen seiner oder ihrer Aufsichtstätigkeit über die Einhaltung der Bestimmungen nach diesem Gesetz findet Artikel 58 der Verordnung (EU) 2016/679 entsprechende Anwendung.
+
+(4) Das Fernmeldegeheimnis des Artikels 10 des Grundgesetzes wird eingeschränkt, soweit die Wahrnehmung der Befugnisse nach Absatz 3 dies erfordert.
+
+[... nicht in diesem Auszug: § 30 ...]

@@ -185,3 +185,152 @@ This is about 6.3% of the 4M-token SubQ Savant context.
 - PDF-derived text (NL draft) may contain line-wrapping artefacts. Article, paragraph and list numbering was checked.
 - **BE**: Justel's amendment markers ("[1 ...]1" and "(1)<W ...>" footnotes) are kept. The supervisory authority (Wet 3 december 2017) and the Rijksregister law (Wet 8 augustus 1983) are cited but not in the corpus. The Belgisch Staatsblad search would not answer scripted queries, so checks for newer amending laws relied on Justel full-text search and a Chamber scan.
 - **FR**: legifrance.gouv.fr blocks scripts (Cloudflare 403) and PISTE needs OAuth, so the text was rebuilt from the DILA LEGI XML, filtered to this law with increments applied up to 2026-12-13. Arts. 37 and 127 (abrogated 2025-05-03) are left out, and NOTA blocks are kept. Changes scheduled for 2027-11-26 (art. 66) and 2029-01-01 (art. 8) are not included.
+
+## Extension (2026-12-14)
+
+This adds the national hiring, anti-discrimination, cookie, consumer, intermediary and pay-transparency texts for HireFlow (AI hiring SaaS, B2B and paid B2C, targeting NL and BG).
+- Same layout as above: corpus files are in `/Users/raptep/subq/corpus/national/<cc>/`, and raw downloads are in `/Users/raptep/subq/corpus/_raw/national/<cc>/` with an `ext_` prefix (untrusted, never executed).
+- Scripts and specs are in `/private/tmp/claude-501/s/220655473002/scratchpad/corpus-scripts-national-ext/`. `finalize_ext.py` writes the header, adds an `EXCERPT:` line, and writes `"excerpt"` to meta.json.
+- Every quote below was grepped from the corpus files.
+- Fetches ran 2026-12-14/15. Currency was checked against official sources: BWB SRU and WTI, officiele-bekendmakingen SRU, gesetze-im-internet.de and the BGBl, the DILA LEGI increments to 2026-12-14, Justel, parliament.bg and dv.parliament.bg.
+
+### E1. Status table
+
+| CC | File (slug) | Instrument | Version / Stand | Status | Excerpt? | Source used | Official? | ~Tokens |
+|---|---|---|---|---|---|---|---|---|
+| NL | `nl-telecommunicatiewet-excerpt` | Telecommunicatiewet (BWBR0009950): art. 1.1, ch. 11 (incl. **art. 11.7a cookies**), art. 15.1, 15.4 | valid from 2026-08-15 (Stb. 2026, 187); art. 11.7a last amended Stb. 2018, 247 | in force | yes | KOOP BWB XML | Yes (non-authentic consolidation) | 18,325 |
+| NL | `nl-awgb` | Algemene wet gelijke behandeling (BWBR0006502) | 2026-01-01 (Stb. 2025, 389) | in force | no | KOOP BWB XML | Yes | 4,527 |
+| NL | `nl-wgbl` | Wet gelijke behandeling op grond van leeftijd bij de arbeid (BWBR0016185) | 2026-01-01 (Stb. 2025, 389) | in force | no | KOOP BWB XML | Yes | 2,741 |
+| NL | `nl-bw6-excerpt` | BW Boek 6: afd. 6.3.3A (arts. 6:193a-193j) and afd. 6.5.2B (arts. 6:230g-230z, incl. new 230oa) | 2026-12-09; excerpted articles last changed by Stb. 2026, 153 (2026-06-25) and Stb. 2026, 152 (2026-07-16) | in force | yes | KOOP BWB XML | Yes | 23,056 |
+| NL | `nl-waadi` | Wet allocatie arbeidskrachten door intermediairs (BWBR0009616) | 2026-07-01. The Wtta provisions not yet in force (Stb. 2025, 385, BWB status `nogniet`) are **omitted** and listed in the header | in force | no | KOOP BWB XML; Wtta commencement checked in Stb. 2026, 159 | Yes | 11,377 |
+| NL | `nl-wet-implementatie-loontransparantie-draft` | Wet implementatie Richtlijn loontransparantie mannen en vrouwen: Kamerstuk 36 949 nr. 2 (bill) plus nr. 7 (nota van wijziging) | nr. 7 of 2026-09-02 | **DRAFT** | no | officielebekendmakingen XML (repository.overheid.nl) | Yes (official parliamentary paper) | 10,418 |
+| BG | `bg-zet` | Закон за електронната търговия (**чл. 4а = BG cookie rule**) | ДВ 55/16.06.2026 | in force | no (small act, taken whole) | KZP (kzp.bg) consolidation, later amendments checked | Partly (state-body consolidation; no official one exists) | 7,484 |
+| BG | `bg-zzdisk` | Закон за защита от дискриминация | ДВ 88/25.09.2026 | in force | no | КЗД (equality body) PDF to ДВ 51/2026, plus § 4 of ДВ 88/2026 applied from the Gazette text | Partly | 18,424 |
+| BG | `bg-zzp-excerpt` | Закон за защита на потребителите: ch. 1; ch. 4 sec. I-III (distance contracts, чл. 43-68м); ch. 6 unfair terms (чл. 143-148а); ДР; annex 6 | ДВ 87/24.09.2026 | in force | yes | KZP docx to ДВ 58/2026, plus ДВ 87/2026 applied from the Gazette | Partly | 36,041 |
+| BG | `bg-znz-excerpt` | Закон за насърчаване на заетостта: чл. 1-3, 25а-25в, 26-29 (intermediaries), 75-86, ДР | ДВ 26/27.03.2025 (no later amendment through ДВ 111/2026) | in force | yes | Агенция по заетостта docx (matches the МТСП PDF) | Partly | 12,039 |
+| DE | `de-tdddg-excerpt` | TDDDG §§ 1, 2, **25**, 26, 28, 29 | Stand: Art. 7 G v. 8.12.2026 I Nr. 372 (the Dec. 2026 changes are outside the excerpt) | in force | yes | gesetze-im-internet.de XML (path `ttdsg`) | Yes (non-authentic) | 4,112 |
+| DE | `de-agg` | Allgemeines Gleichbehandlungsgesetz | Stand: Art. 15 G v. 22.12.2023 (in force 2025-01-01) | in force | no | gesetze-im-internet.de XML | Yes | 11,975 |
+| FR | `fr-code-du-travail-excerpt` | Code du travail L1131-1, L1131-2, L1132-1 to L1132-4 (incl. -3-1 to -3-3), L1134-1, L1142-1, L1221-6 to L1221-9 | version en vigueur 2026-12-14 (latest change: loi 2022-401) | in force | yes | DILA LEGI global dump of 2026-11-08 plus 40 increments to 2026-12-14 | Yes (non opposable) | 3,075 |
+| FR | (existing) `fr-loi-78-17-informatique-libertes` | art. 82 (cookies) **confirmed present** (line 1066; LEGIARTI000037813978, in force since 2019-06-01, unchanged by the increments) | - | in force | - | - | - | - |
+| BE | `be-wec-excerpt` | Wet 13 juni 2005 elektronische communicatie: art. 1, 2, 124, 125, 129 | Justel tekstbijwerking to 02-04-2026 | in force | yes | Justel | Yes (non-authentic) | 12,704 |
+| BE | `be-antidiscriminatiewet` | Wet 10 mei 2007 (Antidiscriminatiewet) | Justel tekstbijwerking to 13-03-2026 (latest change in force 2026-09-01) | in force | no | Justel | Yes | 19,645 |
+
+Corrections to the brief, all verified:
+- **BG cookie rule:** it is not in the ЗЕС. Since ДВ 20/2021, ЗЕС чл. 4а is about radio spectrum, and the CRC's ЗЕС text (to ДВ 17/2026) has no terminal-equipment rule. The rule is **ЗЕТ чл. 4а** (ДВ 105/2011), so `bg-zet` replaces the planned `bg-zes-excerpt`.
+- **BE cookie rule:** WEC art. 129 was repealed with effect from 10-01-2022 (W 2021-12-21/05, art. 173). The rule now sits in **art. 10/2 Wet 30 juli 2018**, which is already in the corpus (`be-wet-2018-07-30-gegevensbescherming`, line 108). The WEC excerpt supplies the definitions and art. 125 § 1, 1° that art. 10/2 points to.
+- **Article headings:** BW 6 headings follow wetten.overheid.nl ("Artikel 193a."); cite them as art. 6:193a BW.
+- **Draft bill structure:** in the NL draft, only the bill's own articles ("Artikel I." to "Artikel VII.", and "Artikel Va." in the nota van wijziging) start at line start. Text it inserts into other acts is indented.
+
+### E2. Licence and attribution
+
+| Source | Copyright / licence | Attribution pattern |
+|---|---|---|
+| NL BWB (all in-force NL files) | Auteurswet art. 11 (no copyright on laws); BWB open data CC0 1.0 (data.overheid.nl `basis-wetten-bestand`) | "Bron: wetten.overheid.nl / Basis Wetten Bestand (KOOP), <BWBR>, geldend vanaf <datum> [(uittreksel: ...)]. Geconsolideerde tekst; alleen de publicatie in het Staatsblad is authentiek." |
+| NL Kamerstuk 36 949 | A bill is not yet "uitgevaardigd", so art. 11 does not apply. Auteurswet art. 15b applies (no reservation found). The officiële bekendmakingen are open data under CC0 1.0 (data.overheid.nl dataset `officiele-bekendmakingen`) | "Bron: officielebekendmakingen.nl (KOOP), Kamerstukken II 2025/26, 36 949, nr. 2 (voorstel van wet) en nr. 7 (nota van wijziging). WETSVOORSTEL - NIET IN WERKING." |
+| BG (KZP, КЗД, Агенция по заетостта; ДВ for amendments) | ЗАПСП чл. 4, т. 1 (statutes are not copyright works). The sites state no reuse terms. The КЗД PDF is a Ciela export republished by the state body; only the statute text and amendment notes were kept | "<Закон> (обн. ДВ ..., посл. изм. ДВ ...). Консолидиран текст на <КЗП / КЗД / Агенцията по заетостта> (към ДВ ...)[, допълнен с измененията от ДВ бр. 87/88 от 2026 г. по текста, обнародван в „Държавен вестник“]. Неофициален текст; автентичен е текстът, обнародван в „Държавен вестник“." (exact strings are in each meta.json) |
+| DE gesetze-im-internet.de | § 5 Abs. 1 UrhG; site Hinweise (no separate licence) | "Quelle: <Gesetz> ...; nichtamtliche konsolidierte Fassung von www.gesetze-im-internet.de (BMJV / Bundesamt für Justiz), abgerufen am 14.12.2026[; Auszug]. Maßgeblich ist allein die im Bundesgesetzblatt verkündete Fassung." |
+| FR DILA LEGI | Case law (CA Paris 1867, *Dentu*); Licence Ouverte / Etalab 2.0 | « Source : DILA - Légifrance, base LEGI (open data, Licence Ouverte / Etalab), Code du travail (LEGITEXT000006072050), articles ..., version en vigueur au 14 décembre 2026 ; extrait. Texte consolidé non opposable ; seul le Journal officiel fait foi. » |
+| BE Justel | WER art. XI.172 § 2; eJustice Gebruiksvoorwaarden ("vrij van rechten") | "Bron: Justel-databank, FOD Justitie (www.ejustice.just.fgov.be), numac <...>, geconsolideerde tekst (tekstbijwerking tot <...>), geraadpleegd op 14-12-2026[; uittreksel]. Niet-authentieke versie; alleen de in het Belgisch Staatsblad bekendgemaakte tekst is authentiek." |
+
+### E3. Key provisions for an AI hiring platform
+
+**Discrimination in recruitment**
+
+| Citation | Original quote | English gloss |
+|---|---|---|
+| NL art. 5 lid 1 AWGB | "Onderscheid is verboden bij: a. de aanbieding van een betrekking en de behandeling bij de vervulling van een openstaande betrekking; b arbeidsbemiddeling;" | Discrimination on AWGB grounds (art. 1: religion, belief, political opinion, race, sex incl. gender identity, nationality, sexual orientation, civil status) is banned in job offers, the filling of vacancies and employment mediation. Indirect discrimination is covered (art. 1 lid 1 c). |
+| NL art. 7 lid 1 AWGB | "Onderscheid is verboden bij het aanbieden van of verlenen van toegang tot goederen of diensten [...] alsmede bij het geven van loopbaanoriëntatie en advies" | This also covers the B2C candidate service and career advice. |
+| NL art. 3 WGBL | "Onderscheid is verboden bij: a. de aanbieding van een betrekking en de behandeling bij de vervulling van een openstaande betrekking; b. de arbeidsbemiddeling;" | Age discrimination in recruitment and mediation is banned unless objectively justified (art. 7 lid 1 c). |
+| NL art. 10 lid 1 AWGB / art. 12 lid 1 WGBL | "[...] in rechte feiten aanvoert die dat onderscheid kunnen doen vermoeden, dient de wederpartij te bewijzen dat niet in strijd met deze wet is gehandeld." | Shifted burden of proof. |
+| BG чл. 12, ал. 1-2 ЗЗДискр | "При обявяване на свободно работно място работодателят няма право да поставя изисквания, свързани с признаците по чл. 4, ал. 1 [...]" / "Преди сключване на трудовия договор работодателят няма право да иска от кандидата информация за признаците по чл. 4, ал. 1 [...]" | No requirements tied to protected grounds in job ads, and no questions to candidates about protected grounds. ал. 4 bans refusal to hire on those grounds. |
+| BG чл. 23, ал. 1 ЗЗДискр | "При поискване работодателят предоставя информация на лицето, което твърди, че са нарушени правата му по този раздел." | A rejected candidate can demand information, including the basis of the decision (ал. 2). Relevant to explaining AI screening. |
+| BG чл. 9 ЗЗДискр | "[...] ответната страна трябва да докаже, че принципът на равно третиране не е нарушен." | Shifted burden of proof. чл. 4, ал. 3 covers "привидно неутрални разпоредба, критерий или практика" (indirect discrimination). |
+| DE § 2 Abs. 1 Nr. 1, § 6 Abs. 1 S. 2, § 7 Abs. 1, § 11 AGG | "die Bedingungen, einschließlich Auswahlkriterien und Einstellungsbedingungen [...]" / "Als Beschäftigte gelten auch die Bewerberinnen und Bewerber [...]" / "Ein Arbeitsplatz darf nicht unter Verstoß gegen § 7 Abs. 1 ausgeschrieben werden." | Selection criteria are covered, applicants are protected, and job ads must be non-discriminatory. § 15 gives damages (up to 3 months' pay when the candidate would not have been hired anyway; 2-month written claim deadline), and § 22 shifts the burden of proof. |
+| FR art. L1132-1 C. trav. | « Aucune personne ne peut être écartée d'une procédure de recrutement [...] en raison de son origine, de son sexe, [...] de son nom de famille, de son lieu de résidence ou de sa domiciliation bancaire [...] » | About 25 grounds; name, residence and bank domicile can act as proxy variables in AI models. L1132-4: discriminatory acts are void ("est nul"). L1134-1: shifted burden. L1142-1 1°: no sex or family status in job offers. |
+| FR art. L1131-2 C. trav. | « dans toute entreprise spécialisée dans le recrutement, les employés chargés des missions de recrutement reçoivent une formation à la non-discrimination à l'embauche au moins une fois tous les cinq ans » | Recruitment firms must train recruiters in non-discrimination at least every 5 years. |
+| BE art. 4, 4° and art. 28 § 1 Antidiscriminatiewet | "beschermde criteria : leeftijd, [...] burgerlijke staat, geboorte, vermogen, geloof of levensbeschouwing, [...] taal, [...] gezondheidstoestand, een handicap, een fysieke of genetische eigenschap, sociale afkomst [...]" / "dient de verweerder te bewijzen dat er geen discriminatie is geweest" | Covers "arbeidsbetrekkingen", including access to work (art. 4, 1°; art. 5 § 1, 5°). Lump-sum damages of 6 months' gross pay (art. 18 § 2, 2°); shifted burden, and statistics are accepted as evidence (art. 28). Race and sex are covered by separate laws that are not in the corpus. |
+
+**Informing candidates about recruitment methods (AI screening)**
+
+| Citation | Original quote | English gloss |
+|---|---|---|
+| FR art. L1221-8 C. trav. | « Le candidat à un emploi est expressément informé, préalablement à leur mise en oeuvre, des méthodes et techniques d'aide au recrutement utilisées à son égard. » | Candidates must be told in advance about recruitment methods and techniques, which includes AI screening. The methods must be relevant to the purpose, and results are confidential. |
+| FR art. L1221-6 / L1221-9 C. trav. | « lien direct et nécessaire avec l'emploi proposé » / « Aucune information concernant personnellement un candidat [...] ne peut être collectée par un dispositif qui n'a pas été porté préalablement à sa connaissance. » | Data collected from candidates must be directly relevant to the job, and no data may be collected by a device the candidate was not told about. |
+| BG чл. 23 ЗЗДискр | (see above) | The rejected candidate's right to information is the closest BG equivalent. |
+| NL, DE, BE | **No national equivalent of L1221-8 in the acts collected.** | Only the GDPR (Arts. 13-15, 22) and the AI Act apply. |
+
+**Cookies / terminal equipment**
+
+| Citation | Original quote | English gloss |
+|---|---|---|
+| NL art. 11.7a lid 1 Tw | "[...] is het via een elektronisch communicatienetwerk opslaan van of toegang verkrijgen tot informatie in de randapparatuur van een gebruiker, alleen toegestaan op voorwaarde dat de betrokken gebruiker: a. is voorzien van duidelijke en volledige informatie [...] en b. daarvoor toestemming heeft verleend." | Consent plus information. Exceptions in lid 3 (transmission; strictly necessary; analytics with little or no privacy impact). Lid 4 presumes tracking across services to be personal-data processing. ACM supervises (art. 15.1 lid 3). |
+| BG чл. 4а, ал. 1 ЗЕТ | "Доставчикът на услуги на информационното общество съхранява информация или получава достъп до информация, съхранена в крайното устройство на получателя на услугата, при условие че:" | Condition (т. 2) is information plus a "възможност да откаже" (option to refuse): opt-out wording. EU Cop should flag that it falls short of the ePrivacy/GDPR consent standard (background: CJEU C-673/17 *Planet49*; not checked in this run). ал. 4 exempts transmission and services the user requested. |
+| DE § 25 Abs. 1, 2 Nr. 2 TDDDG | "nur zulässig, wenn der Endnutzer auf der Grundlage von klaren und umfassenden Informationen eingewilligt hat" / "unbedingt erforderlich ist, damit der Anbieter eines digitalen Dienstes einen vom Nutzer ausdrücklich gewünschten digitalen Dienst zur Verfügung stellen kann" | Consent is required unless strictly necessary. Fines up to €300,000 (§ 28 Abs. 1 Nr. 13, Abs. 2). |
+| FR art. 82 loi 78-17 | « Ces accès ou inscriptions ne peuvent avoir lieu qu'à condition que l'abonné ou la personne utilisatrice ait exprimé, après avoir reçu cette information, son consentement » | Consent after information. |
+| BE art. 10/2 Wet 30 juli 2018 | "is de opslag van informatie of het verkrijgen van toegang tot informatie die reeds is opgeslagen in de eindapparatuur van een abonnee of een gebruiker slechts toegestaan op voorwaarde dat: [...]" | Consent rule; definitions are in WEC art. 2 and art. 125 § 1, 1° (`be-wec-excerpt`). |
+
+**Recruitment-intermediary rules: is a hiring platform in scope?**
+
+| Citation | Original quote | English gloss |
+|---|---|---|
+| NL art. 1 lid 1 b Waadi | "arbeidsbemiddeling: dienstverlening in de uitoefening van beroep of bedrijf ten behoeve van een werkgever, een werkzoekende, dan wel beiden, inhoudende het behulpzaam zijn bij het zoeken van arbeidskrachten onderscheidenlijk arbeidsgelegenheid [...]" | AI matching or shortlisting for employers or candidates is arbeidsbemiddeling. **In scope.** |
+| NL art. 1 lid 2 Waadi | "[...] wordt onder arbeidsbemiddeling niet verstaan: het openbaar maken van gegevens betreffende werkzoekenden of arbeidsplaatsen door middel van drukpers, radio, televisie of een ander communicatiemedium." | Merely publishing vacancies or CVs (a pure job board) is excluded; active matching is not. |
+| NL art. 3 lid 1 Waadi | "Bij het verrichten van arbeidsbemiddeling wordt geen tegenprestatie van de werkzoekende bedongen." | **No fee may be charged to job-seekers for mediation. This bears directly on HireFlow's paid candidate plan.** Exceptions only by AMvB (lid 3; Besluit allocatie arbeidskrachten door intermediairs, not in the corpus). No licence or registration is needed for mediation itself: art. 2 is repealed, and registration (art. 7a) concerns only labour supply. Art. 16 does not list art. 3 as a fineable offence. |
+| BG чл. 26, т. 1 and чл. 28, ал. 2 ЗНЗ | "информиране и/или консултиране на търсещите работа лица и на работодателите" / "[...] по чл. 26, т. 1, 2, 4 и 5 в съвкупност или поотделно." | Any one of these services, including informing and matching, is intermediation. **In scope on the wording**: there is no platform exception. |
+| BG чл. 28, ал. 1, ал. 7, т. 2 ЗНЗ | "безплатно - без събиране пряко или косвено, изцяло или частично на такси или други плащания от страна на търсещите работа или наетите на работа лица." | Prior registration with the Агенция по заетостта, written contracts and vacancy reporting are required. **Job-seekers may not be charged, which conflicts with the paid candidate plan.** Unregistered intermediation is fined 5,000 лв (чл. 81, ал. 1). A pure employer-side ATS that refers no candidates is arguably outside the act; the statute does not draw that line. |
+
+**Consumer law for the paid B2C plan (summary)**
+- **NL:**
+  - 6:193b BW: "Een handelaar handelt onrechtmatig jegens een consument indien hij een handelspraktijk verricht die oneerlijk is."
+  - 6:230m: pre-contract information.
+  - 6:230o lid 1: "De consument kan een overeenkomst op afstand [...] zonder opgave van redenen ontbinden tot een termijn van veertien dagen is verstreken".
+  - **6:230oa** (new, in force 2026-06-25): withdrawal function, "duidelijk zichtbaar op de online-interface".
+- **BG:**
+  - ЗЗП чл. 50: 14-day withdrawal right.
+  - **чл. 52а** (new, ДВ 87/2026, in force 24.09.2026): "функция за отказ", labelled „откажете се от договора тук“.
+  - чл. 62а: no tacit renewal of fixed-term contracts without express consent.
+  - чл. 143: unfair terms.
+  - чл. 68г-68л: unfair commercial practices.
+
+### E4. Pay transparency (Directive (EU) 2023/970; transposition deadline 2026-06-07)
+
+- **NL: bill pending, deadline missed.**
+  - Kamerstuk 36 949, Wet implementatie Richtlijn loontransparantie mannen en vrouwen, submitted 27-05-2026.
+  - Parliamentary history: nr. 4 RvS advice; nr. 5 verslag (02-07-2026); nr. 6 nota n.a.v. verslag (02-09-2026); nr. 7 nota van wijziging (02-09-2026).
+  - The Minister of SZW's letter of 30-11-2026 (Kamerstuk 36 949, A, sent to the Eerste Kamer) says 1-1-2027 "niet haalbaar" and targets "waarschijnlijk per 1 juli 2027". Mandatory pay reporting would first cover calendar year 2028.
+  - The Tweede Kamer Langetermijnagenda of 11-12-2026 lists the bill for plenary in week 3 (19-21 January 2027).
+  - Included as a DRAFT (`nl-wet-implementatie-loontransparantie-draft`). Proposed art. 3 lid 5-7 WGB m/v: pay or pay range must be given "[...] bij de aanbieding van een betrekking, bij de behandeling bij de vervulling van een openstaande betrekking of bij arbeidsbemiddeling [...]", "in ieder geval voorafgaand aan de onderhandelingen over het loon", and "Het is niet toegestaan vragen te stellen over het loon in de huidige of eerdere arbeidsverhoudingen."
+  - New art. 12b Waadi covers pay information in labour supply. Art. 11a extends the shifted burden of proof to the pay-history ban (via the nota van wijziging).
+- **BG: bill pending, deadline missed.**
+  - Government bill amending the ЗЗДискр, № 52-602-01-42, submitted 11-09-2026.
+  - Committee steps: the lead committee passed it at first reading on 01-10-2026; the labour committee reported on 11-12-2026. No plenary vote yet.
+  - Proposed new чл. 12, ал. 4: "Работодателят осигурява на кандидата за работа информация за [...] размера на основната работна заплата или за нейния диапазон". The bill also bans pay-history questions and requires gender-neutral job titles.
+  - Status only: the bill RTF is kept in raw (`ext_bills/`) and is not in the corpus.
+  - Neither the Labour Code consolidation (09.2026) nor ДВ 88/2026 transposes the directive.
+
+### E5. Token totals (characters ÷ 4; BG Cyrillic is probably underestimated)
+
+| CC | New files | ~Tokens |
+|---|---|---|
+| NL | 6 (5 in force, 1 draft) | 70,444 |
+| BG | 4 | 73,988 |
+| DE | 2 | 16,087 |
+| FR | 1 | 3,075 |
+| BE | 2 | 32,349 |
+| **Extension total** | **15** | **~195,943** (of which draft 10,418) |
+| **National corpus total** | **22 files** | **~447,917** (in force ~419,945) |
+
+That is about 11% of the 4M-token context, well under the ~600k budget for this extension, so nothing was dropped for size.
+
+### E6. Gaps, caveats and items not added
+
+- **NL Waadi:** the Wtta (Stb. 2025, 385) enters into force on **2027-01-01**; the lending and hiring bans in arts. 12c lid 1 and 12d lid 1 follow on 2028-01-01. Further amendments to arts. 8, 8a, 9a, 10 and 12a take effect 2026-12-31 and 2027-01-01. Those provisions are not in the text, so **re-download after 2027-01-01**. The Besluit allocatie arbeidskrachten door intermediairs (exceptions to the fee ban) is not in the corpus.
+- **NL BW 6:** afd. 6.5.3 (algemene voorwaarden, arts. 6:231-247, the black and grey lists) was not requested and is not included. It is the NL unfair-terms regime for the B2C plan, so it is a recommended next addition (~6k tokens).
+- **NL draft:** the memorie van toelichting (nr. 3) was not downloaded. There is no consolidated "gewijzigd voorstel"; read nr. 2 together with nr. 7.
+- **BG:** no official consolidations exist. The base texts come from state bodies (some are Ciela exports republished by those bodies), and 2026 amendments were applied from the Gazette text.
+  - Currency was checked through ДВ 111/2026. ДВ 112 (15-12-2026) was not yet readable; its three laws concern public finance and audit.
+  - ДВ 87/2026 adoption date: the Gazette says 10.09 and parliament.bg says 09.06; the Gazette text was used.
+  - The ЗЗП sanctions and the ЗНЗ implementing regulation are not included. ЗНЗ fines are still in leva, as in the source.
+- **DE:** the AGG reform (BT-Drs. 21/6178 of 01-06-2026: claim deadline in § 15 Abs. 4 extended from 2 to 4 months, plus a Schlichtungsstelle) is pending, not adopted. The TKG and DDG definitions that the TDDDG uses are cited in the header, not reproduced.
+- **FR:** Code pénal arts. 225-1 and 225-2 (hiring discrimination as a crime) are not included.
+- **BE:** the Antiracismewet (1981) and the Genderwet (2007) are not in the corpus, so race and sex discrimination in hiring is uncovered for BE. Justel may lag the Belgisch Staatsblad.

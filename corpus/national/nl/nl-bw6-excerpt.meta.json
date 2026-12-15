@@ -1,0 +1,26 @@
+{
+  "id": "nl-bw6-excerpt",
+  "title": "Burgerlijk Wetboek Boek 6 (uittreksel: afdelingen 6.3.3A en 6.5.2B)",
+  "title_en": "Dutch Civil Code Book 6 - EXCERPT: Title 3 Section 3A (unfair commercial practices, arts. 6:193a-193j) and Title 5 Section 2B (contracts between traders and consumers, arts. 6:230g-230z)",
+  "jurisdiction": "NL",
+  "layer": "national",
+  "instrument_type": "act (wet) - Civil Code (law of obligations); the excerpt transposes the Unfair Commercial Practices Directive 2005/29/EC and the Consumer Rights Directive 2011/83/EU (as amended by Directives (EU) 2019/2161, 2023/2673 and 2024/825)",
+  "official_identifier": "BWBR0005289; Burgerlijk Wetboek Boek 6 (Stb. 1991, 600; in force 1992-01-01); version valid from 2026-12-09 (latest amendment of the whole Book: Stb. 2026, 422, product liability, outside the excerpt); excerpted articles last amended by Stb. 2026, 153 (Kamerstuk 36860; in force 2026-06-25) and Stb. 2026, 152 (Kamerstuk 36873; in force 2026-07-16)",
+  "official_url": "https://wetten.overheid.nl/BWBR0005289/2026-12-09",
+  "source_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2026-12-09_0/xml/BWBR0005289_2026-12-09_0.xml",
+  "language": "nl",
+  "version_date": "2026-12-09",
+  "status": "in_force",
+  "entry_into_force": "1992-01-01",
+  "application_dates": {
+    "consolidated_version_valid_from": "2026-12-09",
+    "consolidated_version_valid_until": "9999-12-31 (current)"
+  },
+  "license": "No copyright on legislation: Auteurswet art. 11 ('Er bestaat geen auteursrecht op wetten, besluiten en verordeningen, door de openbare macht uitgevaardigd'). The Basis Wetten Bestand (BWB) open data set is published by KOOP under CC0 1.0 (data.overheid.nl dataset 'basis-wetten-bestand').",
+  "attribution": "Bron: wetten.overheid.nl / Basis Wetten Bestand (KOOP), BWBR0005289, geldend vanaf 09-12-2026 (uittreksel: Boek 6, titel 3, afdeling 3A en titel 5, afdeling 2b). Geconsolideerde tekst; alleen de publicatie in het Staatsblad is authentiek.",
+  "retrieved_at": "2026-12-14T20:13:00Z",
+  "char_count": 92226,
+  "approx_tokens": 23056,
+  "notes": "Downloaded as BWB 'toestand' XML from the official KOOP repository (repository.officiele-overheidspublicaties.nl), version selected via the BWB SRU service (zoekservice.overheid.nl) as the one valid on 2026-12-14; amendment history checked in the BWB WTI file. wetten.overheid.nl itself serves a bot-check to scripts. Converted with nl_bwb2txt_ext.py: article headings 'Artikel <nr>.' (+ title where the act has article titles), lid/list numbering kept, repealed articles shown as 'Vervallen', repealed chapters as heading + 'Vervallen'; provisions with BWB status 'nogniet' (enacted but not yet in force) are omitted. Excerpt selectors titeldeel=3/afdeling=3A and titeldeel=5/afdeling=2b; whole sections. WTI changes to the excerpted articles in 2026: Stb. 2026, 153 (Kamerstuk 36860; in force 2026-06-25) new art. 230oa and amended 230g, 230h, 230m, 230w-230y; Stb. 2026, 152 (Kamerstuk 36873; in force 2026-07-16) amended 193a, 193c, 193e, 193g, 230g, 230l, 230m, 230v. The 2026-12-09 version (Stb. 2026, 422) changed only product-liability articles 6:173 and 6:184a-197, outside the excerpt. No scheduled later change listed in WTI on 2026-12-14.",
+  "excerpt": true
+}

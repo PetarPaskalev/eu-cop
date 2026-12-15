@@ -1,0 +1,40 @@
+{
+  "id": "eu-eaa-2019-882",
+  "title": "Directive (EU) 2019/882 of the European Parliament and of the Council of 17 April 2019 on the accessibility requirements for products and services",
+  "short_name": "European Accessibility Act (EAA)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32019L0882 (consolidated: 02019L0882-20190607, no English manifestation; identical to OJ text in EN)",
+  "eli": "http://data.europa.eu/eli/dir/2019/882/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj (OJ L 151, 7.6.2019, p. 70)",
+  "source_url": "http://publications.europa.eu/resource/celex/32019L0882 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882)",
+  "language": "en",
+  "version_date": "2019-06-07",
+  "status": "in_force",
+  "entry_into_force": "2019-06-27",
+  "application_dates": [
+    {
+      "date": "2022-06-28",
+      "scope": "Transposition deadline: adopt and publish national measures (Art. 31(1))"
+    },
+    {
+      "date": "2025-06-28",
+      "scope": "National measures apply (Art. 31(2)), incl. accessibility requirements for e-commerce services and consumer-facing services listed in Art. 2(2) (Annex I)"
+    },
+    {
+      "date": "2027-06-28",
+      "scope": "Latest date from which Member States may apply the built-environment obligations of Art. 4(8) (Art. 31(3))"
+    },
+    {
+      "date": "2030-06-28",
+      "scope": "End of the transitional period for services provided with products lawfully used before 28.6.2025; service contracts agreed before 28.6.2025 may continue until they expire, at most until 28.6.2030 (Art. 32(1))"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 167989,
+  "approx_tokens": 41997,
+  "notes": "No amending acts. Corrigenda R(01)-(05) (latest 29.10.2026) have no English version. Full OJ text: preamble, recitals (1)-(104), Articles 1-35, Annexes I-VI, footnotes. Self-service terminals lawfully used before 28.6.2025 may stay in use until the end of their economically useful life, at most 20 years after entry into use (Art. 32(2)). Microenterprises providing services are exempt (Art. 4(5)). HireFlow relevance: the paid consumer plan sold online may be an 'e-commerce service' (Art. 2(2)(f), Art. 3(30)) subject to Annex I accessibility requirements."
+}

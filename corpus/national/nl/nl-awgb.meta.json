@@ -1,0 +1,26 @@
+{
+  "id": "nl-awgb",
+  "title": "Algemene wet gelijke behandeling",
+  "title_en": "General Equal Treatment Act (Netherlands) (AWGB)",
+  "jurisdiction": "NL",
+  "layer": "national",
+  "instrument_type": "act (wet) - national general anti-discrimination act (religion, belief, political opinion, race, sex, nationality, sexual orientation, civil status); employment, liberal professions, goods and services",
+  "official_identifier": "BWBR0006502; Wet van 2 maart 1994, Stb. 1994, 230; latest amendment Stb. 2025, 389 (Kamerstuk 36551; in force 2026-01-01, inwerkingtredingsbesluit Stb. 2025, 433)",
+  "official_url": "https://wetten.overheid.nl/BWBR0006502/2026-01-01",
+  "source_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0006502/2026-01-01_0/xml/BWBR0006502_2026-01-01_0.xml",
+  "language": "nl",
+  "version_date": "2026-01-01",
+  "status": "in_force",
+  "entry_into_force": "1994-09-01",
+  "application_dates": {
+    "consolidated_version_valid_from": "2026-01-01",
+    "consolidated_version_valid_until": "9999-12-31 (current)"
+  },
+  "license": "No copyright on legislation: Auteurswet art. 11 ('Er bestaat geen auteursrecht op wetten, besluiten en verordeningen, door de openbare macht uitgevaardigd'). The Basis Wetten Bestand (BWB) open data set is published by KOOP under CC0 1.0 (data.overheid.nl dataset 'basis-wetten-bestand').",
+  "attribution": "Bron: wetten.overheid.nl / Basis Wetten Bestand (KOOP), BWBR0006502, geldend vanaf 01-01-2026. Geconsolideerde tekst; alleen de publicatie in het Staatsblad is authentiek.",
+  "retrieved_at": "2026-12-14T20:13:00Z",
+  "char_count": 18110,
+  "approx_tokens": 4527,
+  "notes": "Downloaded as BWB 'toestand' XML from the official KOOP repository (repository.officiele-overheidspublicaties.nl), version selected via the BWB SRU service (zoekservice.overheid.nl) as the one valid on 2026-12-14; amendment history checked in the BWB WTI file. wetten.overheid.nl itself serves a bot-check to scripts. Converted with nl_bwb2txt_ext.py: article headings 'Artikel <nr>.' (+ title where the act has article titles), lid/list numbering kept, repealed articles shown as 'Vervallen', repealed chapters as heading + 'Vervallen'; provisions with BWB status 'nogniet' (enacted but not yet in force) are omitted. Version 2026-01-01 (Stb. 2025, 389, Kamerstuk 36551, extending the act to Bonaire, Sint Eustatius and Saba) amended arts. 5, 8 and 10 and inserted a new art. 11 in Hoofdstuk 1; the old arts. 11-21 belonged to the repealed Hoofdstuk 2 and are rendered only as 'Hoofdstuk 2 ... Vervallen' so that article numbers stay unique. No scheduled later change listed in WTI on 2026-12-14.",
+  "excerpt": false
+}

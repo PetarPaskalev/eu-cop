@@ -1,0 +1,27 @@
+{
+  "id": "be-antidiscriminatiewet",
+  "title": "Wet van 10 mei 2007 ter bestrijding van bepaalde vormen van discriminatie (Antidiscriminatiewet)",
+  "title_en": "Law of 10 May 2007 to combat certain forms of discrimination (Belgium) (General Anti-Discrimination Act)",
+  "jurisdiction": "BE",
+  "layer": "national",
+  "instrument_type": "act (wet/loi) - federal anti-discrimination act; transposes Directive 2000/78/EC (age, sexual orientation, religion or belief, disability) and adds further protected criteria; covers labour relations incl. access to employment",
+  "official_identifier": "numac 2007002099; dossiernummer 2007-05-10/35; Belgisch Staatsblad 30 mei 2007, p. 29016 (erratum BS 5 juni 2007); latest amendments listed by Justel: Wet van 3 maart 2026 (W 2026-03-03/04, BS 10 maart 2026; art. 21-26, in force 1 september 2026) and Ministerieel Besluit van 3 maart 2026 (BS 13 maart 2026; art. 18 indexation)",
+  "official_url": "https://www.ejustice.just.fgov.be/eli/wet/2007/05/10/2007002099/justel",
+  "source_url": "https://www.ejustice.just.fgov.be/eli/wet/2007/05/10/2007002099/justel",
+  "language": "nl",
+  "version_date": "2026-09-01",
+  "status": "in_force",
+  "entry_into_force": "2007-06-09",
+  "application_dates": {
+    "original_entry_into_force": "2007-06-09",
+    "latest_change_in_force": "2026-09-01 (W 2026-03-03/04, art. 126-127: art. 21-23 repealed, art. 24 penalty reworded)",
+    "justel_text_update": "tekstbijwerking tot 13-03-2026"
+  },
+  "license": "No copyright on official acts of the authorities: Wetboek van economisch recht art. XI.172, § 2 ('Er bestaat geen auteursrecht op officiële akten van de overheid.'). Justel/eJustice terms of use (Gebruiksvoorwaarden, FOD Justitie): information on the site is free of rights unless otherwise stated and may be reused unconditionally for private, associative, scientific and commercial purposes; citing source and date is recommended; Justel texts are not authentic - only the text published in the Belgisch Staatsblad is authentic.",
+  "attribution": "Bron: Justel-databank, FOD Justitie (www.ejustice.just.fgov.be), numac 2007002099, geconsolideerde tekst (tekstbijwerking tot 13-03-2026), geraadpleegd op 14-12-2026. Niet-authentieke versie; alleen de in het Belgisch Staatsblad bekendgemaakte tekst is authentiek.",
+  "retrieved_at": "2026-12-14T20:20:00Z",
+  "char_count": 78582,
+  "approx_tokens": 19645,
+  "notes": "Full text. Downloaded the Dutch Justel consolidated page (ISO-8859-1 HTML) and converted with be_justel2txt.py (title block, preamble, text, signature, parliamentary works); article headings normalised to 'Art. N.' with be_excerpt.py. Justel 'Wijziging(en)' box (verbatim order): MB 03-03-2026 (BS 13-03-2026, art. 18); Wet 03-03-2026 (BS 10-03-2026, art. 21-26); MB 28-01-2025 (art. 18); Wet 15-05-2024 (art. 32); Wet 29-02-2024 (art. 21-26); Wet 28-06-2023 (BS 20-07-2023, in force 30-07-2023; main reform: multiple and cumulative discrimination (art. 9/1), criteria may be actual, perceived or by association (art. 4, 4°), 'sociale afkomst of toestand'; earlier additions to art. 4, 4°: 'syndicale overtuiging' by W 2009-12-30/01 and 'gezondheidstoestand' by W 2022-07-20/47); Wet 07-04-2023 (art. 6, 16, 17: protection against retaliation). No employment-related amendment of this act in 2025-2026: the 2025-2026 changes are only the indexation of the lump-sum damages in art. 18 (MB) and changes to the penal provisions (W 2026-03-03/04, in force 01-09-2026: art. 21-23 repealed, art. 24 reworded to 'een straf van niveau 2' with reference to art. 52 Strafwetboek). Later Staatsblad publications not yet processed by Justel cannot be excluded (scripted Staatsblad search unavailable).",
+  "excerpt": false
+}

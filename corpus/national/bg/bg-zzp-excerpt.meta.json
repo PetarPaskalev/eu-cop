@@ -1,0 +1,27 @@
+{
+  "id": "bg-zzp-excerpt",
+  "title": "Закон за защита на потребителите (извадка)",
+  "title_en": "Consumer Protection Act (Bulgaria) (ZZP) - EXCERPT: general provisions, distance and off-premises contracts, sales methods, unfair commercial practices, unfair contract terms, definitions",
+  "jurisdiction": "BG",
+  "layer": "national",
+  "instrument_type": "act (закон) - consumer protection act; the excerpt transposes Directive 2011/83/EU (consumer rights, as amended by (EU) 2019/2161, (EU) 2023/2673 and (EU) 2024/825), Directive 2005/29/EC (unfair commercial practices) and Directive 93/13/EEC (unfair terms)",
+  "official_identifier": "Обн. ДВ, бр. 99 от 9.12.2005 г., в сила от 10.06.2006 г.; last amended ДВ, бр. 87 от 24.09.2026 г. (ЗИД на ЗЗП, in force 24.09.2026, parts from 27.09.2026)",
+  "official_url": "https://kzp.bg/bg/zakoni-i-reglamenti?category=5 (КЗП reference consolidation). Authentic text: Държавен вестник, https://dv.parliament.bg/ (original act and amending acts only; Bulgaria has no official consolidated text)",
+  "source_url": "https://kzp.bg/upload/171815/ZAKON_za_zashtita_na_potrebitelite%20%284%29.docx (SHA-256 b4d5a34f7a470922d33b5bc8b0ac360bf4bd7e15e01d5cd93ad5145dc6c1076a; current to ДВ бр. 58/2026). Amendment ДВ бр. 87/2026 taken from the State Gazette: https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245888 (adopted text also at https://www.parliament.bg/api/v1/act/167077)",
+  "language": "bg",
+  "version_date": "2026-09-27",
+  "status": "in_force",
+  "entry_into_force": "2006-06-10",
+  "application_dates": {
+    "original_entry_into_force": "2006-06-10",
+    "latest_amendment_published": "2026-09-24 (ДВ бр. 87/2026: in force 24.09.2026, except § 1-2, § 4 т. 1 re т. 7 and т. 2-4, § 6, § 16-19, § 73 т. 3 and т. 4 re т. 15, in force 27.09.2026)",
+    "excerpt_text_valid_from": "2026-09-27"
+  },
+  "license": "Statutory text is not subject to copyright: ЗАПСП чл. 4, т. 1 ('Не са обект на авторското право: 1. нормативни и индивидуални актове на държавни органи за управление, актовете на съдилищата, както и официалните им преводи'). The base text is the reference consolidation published on kzp.bg by the Commission for Consumer Protection (a state body); kzp.bg shows no specific reuse terms for its law files. The State Gazette and parliament.bg are public and free.",
+  "attribution": "Закон за защита на потребителите (обн. ДВ, бр. 99 от 2005 г., посл. изм. и доп. ДВ, бр. 87 от 2026 г.), извадка. Консолидиран текст на Комисията за защита на потребителите (kzp.bg, към ДВ бр. 58/2026), допълнен с измененията от ДВ бр. 87/2026 по текста, обнародван в „Държавен вестник“. Неофициален текст; автентичен е текстът, обнародван в „Държавен вестник“.",
+  "retrieved_at": "2026-12-14T20:15:24Z",
+  "char_count": 144166,
+  "approx_tokens": 36041,
+  "notes": "Why an excerpt: the full ЗЗП is ~400k characters (~100k tokens). The excerpt keeps what an online B2C subscription (HireFlow's paid consumer plan) needs: pre-contract information and confirmation for distance contracts (чл. 47, 49), the 14-day withdrawal right and its exceptions (чл. 50-57), the new online withdrawal function (чл. 52а, 'откажете се от договора тук', in force 24.09.2026), automatic renewal of fixed-term contracts (чл. 62а), unfair/misleading/aggressive practices incl. the blacklists (чл. 68г-68л; new green-claims and software-update items чл. 68ж т. 28-39 from 27.09.2026), unfair terms (чл. 143-148а, incl. the indicative list in чл. 143, ал. 2), and the definitions (§ 13). Sanctions (чл. 197-233, converted to euro by ДВ 87/2026) are not included. Base: KZP docx extracted with bg_docx2txt.py. Build: bg_zzp_build.py; every inserted text is copied verbatim from the State Gazette text (dv.parliament.bg material 245888) and checked by assertions; technical punctuation changes (final '.' to ';' before appended items) are listed in the editorial note. Amendment scan: all 194 laws promulgated from ДВ бр. 26/2025 to бр. 107/2026 (parliament.bg API) were grepped for 'Закона за защита на потребителите'; after the base date only ДВ 71/2026 (cross-reference, no amendment) and ДВ 87/2026 (applied). State Gazette issues 108-111/2026 contain no amendment; issue 112 (15.12.2026) materials were not yet viewable (titles: public finance, fiscal council, audit). Note: the DV text of ДВ 87/2026 states adoption on 10.09.2026, whereas the parliament.bg list shows 09.06.2026 (likely first-reading date); the DV text was used.",
+  "excerpt": true
+}

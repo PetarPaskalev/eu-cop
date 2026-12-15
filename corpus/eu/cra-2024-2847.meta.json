@@ -1,0 +1,44 @@
+{
+  "id": "eu-cra-2024-2847",
+  "title": "Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) - consolidated version incorporating corrigenda C1-C3",
+  "short_name": "Cyber Resilience Act (CRA)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "regulation",
+  "celex": "32024R2847 (consolidated: 02024R2847-20241120)",
+  "eli": "http://data.europa.eu/eli/reg/2024/2847/oj (consolidated: http://data.europa.eu/eli/reg/2024/2847/2024-11-20)",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj (OJ L, 2024/2847, 20.11.2024); corrigenda OJ L, 2024/90780, 5.12.2024; OJ L, 2025/90555, 2.7.2025; OJ L, 2025/90828, 17.10.2025; amendment: https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+  "source_url": "http://publications.europa.eu/resource/celex/02024R2847-20241120 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R2847-20241120); recitals: http://publications.europa.eu/resource/celex/32024R2847; amendment (Part C): http://publications.europa.eu/resource/celex/32025R0327",
+  "language": "en",
+  "version_date": "2024-11-20",
+  "status": "in_force",
+  "entry_into_force": "2024-12-10",
+  "application_dates": [
+    {
+      "date": "2026-06-11",
+      "scope": "Chapter IV (Arts 35-51, notification of conformity assessment bodies) applies (Art. 71(2), second subparagraph)"
+    },
+    {
+      "date": "2026-09-11",
+      "scope": "Art. 14 applies: manufacturers must notify actively exploited vulnerabilities and severe incidents (early warning 24 h, notification 72 h, final report) via the single reporting platform (Art. 71(2)); this also covers products placed on the market before 11.12.2027 (Art. 69(3))"
+    },
+    {
+      "date": "2027-03-26",
+      "scope": "Amendments by Regulation (EU) 2025/327 (EHDS) Art. 104 to Arts 13(4), 31(3) and new Art. 32(5a) (EHR systems) apply (general application date of Regulation (EU) 2025/327, its Art. 105)"
+    },
+    {
+      "date": "2027-12-11",
+      "scope": "General date of application (Art. 71(2)): essential cybersecurity requirements (Annex I), manufacturer obligations, conformity assessment, CE marking, market surveillance. Products placed on the market before 11.12.2027 are covered only if substantially modified after that date (Art. 69(2))"
+    },
+    {
+      "date": "2028-06-11",
+      "scope": "EU type-examination certificates and approval decisions issued under other Union harmonisation legislation for cybersecurity requirements remain valid until this date unless they expire earlier (Art. 69(1))"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-15",
+  "char_count": 346547,
+  "approx_tokens": 86636,
+  "notes": "Consolidated version 02024R2847-20241120 (layer 000.003) incorporates English corrigenda C1 (32024R2847R(01), OJ L, 2024/90780, 5.12.2024), C2 (R(02), OJ L, 2025/90555, 2.7.2025) and C3 (R(04), OJ L, 2025/90828, 17.10.2025). Other corrigenda (R(03), R(05)-(08), latest 9.10.2026) have no English version. Amending act M1 = Regulation (EU) 2025/327 on the European Health Data Space (OJ L, 2025/327, 5.3.2025; in force 26.3.2025): its Art. 104 amends Arts 13(4), 31(3) and inserts Art. 32(5a); no consolidated version with it exists in CELLAR on 2026-12-14, so Part C reproduces Art. 104 verbatim. Supplementing acts not included: Delegated Reg. (EU) 2025/1535, Implementing Reg. (EU) 2025/2392 (technical description of important/critical products), Delegated Reg. (EU) 2026/881. Part B = recitals (1)-(130) of the OJ text. HireFlow relevance: SaaS is generally outside the CRA unless it is 'remote data processing' essential to a product with digital elements (Art. 3(2), recitals 11-12); any downloadable app or on-premise component placed on the EU market is in scope. Part C retrieved 2026-12-15."
+}

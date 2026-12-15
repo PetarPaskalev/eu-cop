@@ -1,0 +1,28 @@
+{
+  "id": "de-agg",
+  "title": "Allgemeines Gleichbehandlungsgesetz (AGG)",
+  "title_en": "General Equal Treatment Act (Germany) (AGG)",
+  "jurisdiction": "DE",
+  "layer": "national",
+  "instrument_type": "act (Bundesgesetz) - anti-discrimination act; transposes Directives 2000/43/EC, 2000/78/EC, 2002/73/EC (now 2006/54/EC) and 2004/113/EC; covers access to employment incl. recruitment (§ 2 Abs. 1 Nr. 1, § 6 Abs. 1 Satz 2, §§ 7, 11, 15, 22)",
+  "official_identifier": "Allgemeines Gleichbehandlungsgesetz vom 14. August 2006 (BGBl. I S. 1897), erlassen als Art. 1 des Gesetzes zur Umsetzung europäischer Richtlinien zur Verwirklichung des Grundsatzes der Gleichbehandlung; FNA 402-40; gesetze-im-internet.de doknr BJNR189710006 (Kürzel agg); zuletzt geändert durch Art. 15 des Gesetzes vom 22. Dezember 2023 (BGBl. 2023 I Nr. 414)",
+  "official_url": "https://www.gesetze-im-internet.de/agg/",
+  "source_url": "https://www.gesetze-im-internet.de/agg/xml.zip",
+  "language": "de",
+  "version_date": "2025-01-01",
+  "status": "in_force",
+  "entry_into_force": "2006-08-18",
+  "application_dates": {
+    "original_entry_into_force": "2006-08-18",
+    "last_amendment": "Art. 15 G v. 22.12.2023 (BGBl. 2023 I Nr. 414, ausgegeben 29.12.2023), in force 2025-01-01 (Art. 25 Abs. 4 of that law, per the BGBl PDF): repeals the temporary § 26g Abs. 5 inserted by Art. 14",
+    "consolidated_xml_builddate": "2026-05-06",
+    "pending_reform": "Entwurf eines Zweiten Gesetzes zur Änderung des AGG, BT-Drs. 21/6178 (1.6.2026); not adopted as of 2026-12-14"
+  },
+  "license": "Gemeinfrei (public domain): § 5 Abs. 1 UrhG - 'Gesetze, Verordnungen, amtliche Erlasse und Bekanntmachungen sowie Entscheidungen und amtlich verfaßte Leitsätze zu Entscheidungen genießen keinen urheberrechtlichen Schutz.' gesetze-im-internet.de (BMJV/BfJ) publishes no separate licence; its Hinweise (https://www.gesetze-im-internet.de/hinweise.html) describe the XML format as intended for automated further processing and expressly permit deep links; the consolidated texts are non-official, only the Bundesgesetzblatt is authentic.",
+  "attribution": "Quelle: Allgemeines Gleichbehandlungsgesetz vom 14. August 2006 (BGBl. I S. 1897), zuletzt geändert durch Artikel 15 des Gesetzes vom 22. Dezember 2023 (BGBl. 2023 I Nr. 414); nichtamtliche konsolidierte Fassung von www.gesetze-im-internet.de (Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz), abgerufen am 14.12.2026. Maßgeblich ist allein die im Bundesgesetzblatt verkündete Fassung.",
+  "retrieved_at": "2026-12-14T20:05:00Z",
+  "char_count": 47901,
+  "approx_tokens": 11975,
+  "notes": "Full text. Downloaded as gii-norm XML (BJNR189710006.xml, builddate 2026-05-06) from gesetze-im-internet.de and converted with de_gii2txt.py; the Inhaltsübersicht and '(+++ ... +++)' documentation notes were dropped. Stand (verbatim): 'Zuletzt geändert durch Art. 15 G v. 22.12.2023 I Nr. 414'. Version date 2025-01-01: Art. 15 of that law (BGBl. 2023 I Nr. 414, Gesetz zur Anpassung der Bundesbesoldung und -versorgung für die Jahre 2023 und 2024) only repeals § 26g Abs. 5 (temporary inflation payments to the Federal Anti-Discrimination Commissioner) and entered into force on 1.1.2025 (checked in the BGBl PDF: 'Die Artikel 4, 6, 8, 10, 12, 15, 17 und 19 treten am 1. Januar 2025 in Kraft.'). The substantive rules (§§ 1-24) were last changed by Art. 4 G v. 19.12.2022 (BGBl. I S. 2510) and earlier acts; this was not traced further. Reform status checked on 2026-12-14 via bundestag.de: Textarchiv kw24 (first reading 11.6.2026), kw41 (hearing), and the Tagesordnung of the 47th session of the Ausschuss für Arbeit und Soziales on 16.12.2026 (1. Ergänzungsmitteilung of 14.12.2026, TOP 9 'Beratung, Abschluss'). No BGBl promulgation was found.",
+  "excerpt": false
+}

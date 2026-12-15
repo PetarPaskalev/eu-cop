@@ -1,0 +1,29 @@
+{
+  "id": "de-tdddg-excerpt",
+  "title": "Gesetz über den Datenschutz und den Schutz der Privatsphäre in der Telekommunikation und bei digitalen Diensten (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz - TDDDG) - Auszug",
+  "title_en": "Telecommunications and Digital Services Data Protection Act (Germany) (TDDDG, formerly TTDSG) - EXCERPT: scope, definitions, terminal-equipment/cookie rule (§ 25), consent management services, fines, BfDI competence",
+  "jurisdiction": "DE",
+  "layer": "national",
+  "instrument_type": "act (Bundesgesetz) - transposition of Directive 2002/58/EC (ePrivacy), incl. Art. 5(3) cookie rule (§ 25)",
+  "official_identifier": "Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz vom 23. Juni 2021 (BGBl. I S. 1982; 2022 I S. 1045), erlassen als Art. 1 des G v. 23.6.2021; Überschrift/Kurzbezeichnung TDDDG idF Art. 8 G v. 6.5.2024 (BGBl. 2024 I Nr. 149); gesetze-im-internet.de doknr BJNR198210021 (Kürzel ttdsg); zuletzt geändert durch Art. 7 des Gesetzes vom 8. Dezember 2026 (BGBl. 2026 I Nr. 372)",
+  "official_url": "https://www.gesetze-im-internet.de/ttdsg/",
+  "source_url": "https://www.gesetze-im-internet.de/ttdsg/xml.zip",
+  "language": "de",
+  "version_date": "2026-12-12",
+  "status": "in_force",
+  "entry_into_force": "2021-12-01",
+  "application_dates": {
+    "original_entry_into_force": "2021-12-01",
+    "renamed_TTDSG_to_TDDDG": "2024-05-14 (Art. 8 G v. 6.5.2024, BGBl. 2024 I Nr. 149)",
+    "amendment_art4_G_2026-11-30_BGBl_2026_I_Nr_364": "ausgegeben 2026-12-02; inserts § 19 Abs. 5-6 (not in excerpt)",
+    "amendment_art7_G_2026-12-08_BGBl_2026_I_Nr_372": "ausgegeben 2026-12-11, in force the day after promulgation (2026-12-12); replaces § 7 Abs. 2 (not in excerpt)",
+    "consolidated_xml_builddate": "2026-12-11"
+  },
+  "license": "Gemeinfrei (public domain): § 5 Abs. 1 UrhG - 'Gesetze, Verordnungen, amtliche Erlasse und Bekanntmachungen sowie Entscheidungen und amtlich verfaßte Leitsätze zu Entscheidungen genießen keinen urheberrechtlichen Schutz.' gesetze-im-internet.de (BMJV/BfJ) publishes no separate licence; its Hinweise (https://www.gesetze-im-internet.de/hinweise.html) describe the XML format as intended for automated further processing and expressly permit deep links; the consolidated texts are non-official, only the Bundesgesetzblatt is authentic.",
+  "attribution": "Quelle: Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz vom 23. Juni 2021 (BGBl. I S. 1982; 2022 I S. 1045), zuletzt geändert durch Artikel 7 des Gesetzes vom 8. Dezember 2026 (BGBl. 2026 I Nr. 372); nichtamtliche konsolidierte Fassung von www.gesetze-im-internet.de (Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz), abgerufen am 14.12.2026; Auszug. Maßgeblich ist allein die im Bundesgesetzblatt verkündete Fassung.",
+  "retrieved_at": "2026-12-14T20:05:00Z",
+  "char_count": 16450,
+  "approx_tokens": 4112,
+  "notes": "EXCERPT (whole §§ only). Downloaded as gii-norm XML (BJNR198210021.xml, builddate 2026-12-11) from gesetze-im-internet.de under the legacy path 'ttdsg' (the path 'tdddg' returns 404; jurabk TTDSG, amtabk TDDDG). Converted with de_gii2txt.py (Inhaltsübersicht and '(+++ ... +++)' notes dropped) and cut to whole §§ with de_excerpt.py. Stand line (verbatim): 'Zuletzt geändert durch Art. 7 G v. 8.12.2026 I Nr. 372'. Recent amendments verified in the BGBl PDFs on recht.bund.de: Art. 4 Gesetz zur Stärkung der Cybersicherheit v. 30.11.2026 (BGBl. 2026 I Nr. 364, ausgegeben 2.12.2026) inserts § 19 Abs. 5 and 6; Art. 7 Gesetz zur Durchführung der unionsrechtlichen Vorschriften über die Europäische Brieftasche für die Digitale Identität v. 8.12.2026 (BGBl. 2026 I Nr. 372, ausgegeben 11.12.2026, in force the following day) replaces § 7 Abs. 2; earlier: Art. 3 G v. 10.3.2026 (BGBl. 2026 I Nr. 64, e-evidence; §§ 13a, 24a). None changes § 25. Borrowed definitions (TKG § 3, DDG § 1 Abs. 4) were checked in the current gesetze-im-internet.de XML of the TKG and DDG but are not reproduced (whole-article rule); see header note.",
+  "excerpt": true
+}

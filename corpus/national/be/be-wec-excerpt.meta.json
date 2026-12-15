@@ -1,0 +1,28 @@
+{
+  "id": "be-wec-excerpt",
+  "title": "Wet van 13 juni 2005 betreffende de elektronische communicatie - uittreksel",
+  "title_en": "Electronic Communications Act of 13 June 2005 (Belgium) (WEC/LCE) - EXCERPT: scope, definitions, secrecy of communications (art. 124-125), former cookie article 129 (repealed; rule now in art. 10/2 Wet 30 juli 2018)",
+  "jurisdiction": "BE",
+  "layer": "national",
+  "instrument_type": "act (wet/loi) - federal electronic communications act (transposes the EECC 2018/1972 and parts of the ePrivacy Directive 2002/58/EC)",
+  "official_identifier": "numac 2005011238; dossiernummer 2005-06-13/32; Belgisch Staatsblad 20 juni 2005, p. 28070; latest amendment listed by Justel: Wet van 30 maart 2026 (BS 2 april 2026; art. 126/3); latest amendment to the excerpted articles: Wet van 11 maart 2026 (W 2026-03-11/08, BS 27 maart 2026), art. 17-18, in force 6 april 2026 (art. 1 and 2)",
+  "official_url": "https://www.ejustice.just.fgov.be/eli/wet/2005/06/13/2005011238/justel",
+  "source_url": "https://www.ejustice.just.fgov.be/eli/wet/2005/06/13/2005011238/justel",
+  "language": "nl",
+  "version_date": "2026-04-06",
+  "status": "in_force",
+  "entry_into_force": "2005-06-30",
+  "application_dates": {
+    "original_entry_into_force": "2005-06-30",
+    "art_129_repealed": "2022-01-10 (W 2021-12-21/05, art. 173); rule moved to art. 10/2 Wet 30 juli 2018 (inserted by W 2021-12-21/05, art. 256, in force 2022-01-10)",
+    "latest_change_to_excerpted_articles": "2026-04-06 (W 2026-03-11/08, art. 17-18: art. 1 and art. 2)",
+    "justel_text_update": "tekstbijwerking tot 02-04-2026"
+  },
+  "license": "No copyright on official acts of the authorities: Wetboek van economisch recht art. XI.172, § 2 ('Er bestaat geen auteursrecht op officiële akten van de overheid.'). Justel/eJustice terms of use (Gebruiksvoorwaarden, FOD Justitie): information on the site is free of rights unless otherwise stated and may be reused unconditionally for private, associative, scientific and commercial purposes; citing source and date is recommended; Justel texts are not authentic - only the text published in the Belgisch Staatsblad is authentic.",
+  "attribution": "Bron: Justel-databank, FOD Justitie (www.ejustice.just.fgov.be), numac 2005011238, geconsolideerde tekst (tekstbijwerking tot 02-04-2026), geraadpleegd op 14-12-2026; uittreksel. Niet-authentieke versie; alleen de in het Belgisch Staatsblad bekendgemaakte tekst is authentiek.",
+  "retrieved_at": "2026-12-14T20:20:00Z",
+  "char_count": 50818,
+  "approx_tokens": 12704,
+  "notes": "EXCERPT (whole articles only). Downloaded the Dutch Justel consolidated page (ISO-8859-1 HTML) and converted with be_justel2txt.py; article headings normalised to 'Art. N.' and articles selected with be_excerpt.py. Justel 'Wijziging(en)' box lists amending acts up to the Wet van 30-03-2026 (BS 02-04-2026, art. 126/3); later amendments published in the Belgisch Staatsblad but not yet processed by Justel cannot be excluded, because the Staatsblad search does not answer scripted queries. Only art. 74 has a 'TOEKOMSTIG RECHT' version, and it is outside the excerpt. Art. 145 (penal sanctions) was checked and does not cover art. 10/2 Wet 30 juli 2018, so it was not included.",
+  "excerpt": true
+}

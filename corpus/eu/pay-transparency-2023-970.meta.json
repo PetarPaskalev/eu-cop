@@ -1,0 +1,40 @@
+{
+  "id": "eu-pay-transparency-2023-970",
+  "title": "Directive (EU) 2023/970 of the European Parliament and of the Council of 10 May 2023 to strengthen the application of the principle of equal pay for equal work or work of equal value between men and women through pay transparency and enforcement mechanisms",
+  "short_name": "Pay Transparency Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32023L0970 (consolidated: 02023L0970-20230517, no English manifestation; identical to OJ text in EN)",
+  "eli": "http://data.europa.eu/eli/dir/2023/970/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2023/970/oj (OJ L 132, 17.5.2023, p. 21)",
+  "source_url": "http://publications.europa.eu/resource/celex/32023L0970 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L0970)",
+  "language": "en",
+  "version_date": "2023-05-17",
+  "status": "in_force",
+  "entry_into_force": "2023-06-06",
+  "application_dates": [
+    {
+      "date": "2026-06-07",
+      "scope": "Transposition deadline (Art. 34(1)); from then the national rules apply, incl. pay information for job applicants and ban on pay-history questions (Art. 5), pay-setting/progression transparency (Art. 6), workers' right to information (Art. 7), remedies and burden of proof (Arts 14-23)"
+    },
+    {
+      "date": "2027-06-07",
+      "scope": "First report on the gender pay gap due from employers with 250 or more workers (then annually) and with 150-249 workers (then every three years), on the previous calendar year (Art. 9(2), (3))"
+    },
+    {
+      "date": "2028-01-31",
+      "scope": "Member States start transmitting national data on the unadjusted gender pay gap to the Commission (Eurostat), for reference year 2026 (Art. 31)"
+    },
+    {
+      "date": "2031-06-07",
+      "scope": "First report on the gender pay gap due from employers with 100-149 workers (then every three years) (Art. 9(4))"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 93062,
+  "approx_tokens": 23265,
+  "notes": "No amending acts and no pending amending proposal found (CELLAR, 2026-12-14). Corrigendum R(01) (27.7.2023) has no English version. Full OJ text: preamble and recitals (1)-(66); Articles 1-37. Key for HireFlow: Art. 5 (pay range information to applicants, no pay-history questions, gender-neutral vacancy notices and job titles, non-discriminatory recruitment), Art. 4 (gender-neutral job evaluation), Art. 3 definitions."
+}

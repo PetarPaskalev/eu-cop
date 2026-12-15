@@ -1,0 +1,27 @@
+{
+  "id": "bg-zzdisk",
+  "title": "Закон за защита от дискриминация",
+  "title_en": "Protection against Discrimination Act (Bulgaria) (ZZDiskr)",
+  "jurisdiction": "BG",
+  "layer": "national",
+  "instrument_type": "act (закон) - general anti-discrimination act; transposes Directives 2000/43/EC, 2000/78/EC, 2006/54/EC, 2010/41/EU, (EU) 2024/1499, (EU) 2024/1500 and (EU) 2022/2381; establishes the equality body КЗД",
+  "official_identifier": "Обн. ДВ, бр. 86 от 30.09.2003 г., в сила от 01.01.2004 г.; last amended ДВ, бр. 88 от 25.09.2026 г. (§ 4 ЗИД на Закона за равнопоставеност на жените и мъжете)",
+  "official_url": "https://kzd-nondiscrimination.com/?page_id=14583 (КЗД - Комисия за защита от дискриминация, 'Документи'; reference consolidation). Authentic text: Държавен вестник, https://dv.parliament.bg/ (original act and amending acts only; Bulgaria has no official consolidated text)",
+  "source_url": "https://kzd-nondiscrimination.com/wp-content/uploads/2026/06/Закон-за-защита-от-дискриминация.pdf (SHA-256 5bb4e0a5047ca1a56cbd37b9290e99dfbb5310b88bf80100e04871c583bc4639; Ciela export dated 19.06.2026, current to ДВ бр. 51/2026). Amendment ДВ бр. 88/2026 taken from the State Gazette: https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=245998 (identical to the adopted text at https://www.parliament.bg/api/v1/act/167131)",
+  "language": "bg",
+  "version_date": "2026-09-25",
+  "status": "in_force",
+  "entry_into_force": "2004-01-01",
+  "application_dates": {
+    "original_entry_into_force": "2004-01-01",
+    "equality_body_directives_amendment": "ДВ бр. 30 от 27.03.2026 (Directives (EU) 2024/1499 and 2024/1500; fines in euro)",
+    "latest_amendment_published": "2026-09-25 (ДВ бр. 88/2026, in force the same day: чл. 39а-39г board gender balance, чл. 47 т. 13, § 1 т. 18-19, § 1ж, annex)"
+  },
+  "license": "Statutory text is not subject to copyright: ЗАПСП чл. 4, т. 1 ('Не са обект на авторското право: 1. нормативни и индивидуални актове на държавни органи за управление, актовете на съдилищата, както и официалните им преводи'). The base text is the consolidation published by the Commission for Protection against Discrimination (a state body), which is an export from the commercial Ciela legal-information system (footer 'Източник: Правно-информационни системи \"Сиела\" 19.06.2026 г.', removed here); only the statutory text and the customary amendment annotations are reproduced. The State Gazette and parliament.bg are public and free.",
+  "attribution": "Закон за защита от дискриминация (обн. ДВ, бр. 86 от 2003 г., посл. изм. и доп. ДВ, бр. 88 от 2026 г.). Консолидиран текст, публикуван от Комисията за защита от дискриминация (към ДВ бр. 51/2026), допълнен с измененията от ДВ бр. 88/2026 по текста, обнародван в „Държавен вестник“. Неофициален текст; автентичен е текстът, обнародван в „Държавен вестник“.",
+  "retrieved_at": "2026-12-14T20:15:24Z",
+  "char_count": 73696,
+  "approx_tokens": 18424,
+  "notes": "Source choice: the equality body (КЗД, kzd-nondiscrimination.com; www.kzd.bg redirects there) publishes the act as a PDF uploaded 2026/06 whose history line ends at ДВ бр. 51/2026; it is an export from the Ciela legal-information system. Extraction: pypdf, then bg_pdf_reflow.py (removes the 'Източник: ...Сиела' page footer; joins wrapped lines, which end in a space; compound hyphens 'по-'/'заместник-' joined without space; forced breaks before Чл./Глава/Раздел/§/headings). Build: bg_zzdisk_build.py applies § 4 ЗИД ЗРЖМ (ДВ 88/2026) with exact-match anchors, using the State Gazette text (dv.parliament.bg material 245998), which was checked to be identical to the parliament.bg adopted text for §§ 3-4; § 3 and § 6 of that act are added as its transitional and final provisions, in the Ciela block style. Amendment scan: all 194 laws promulgated from ДВ бр. 26/2025 to бр. 107/2026 (parliament.bg API) were grepped for 'Закона за защита от дискриминация'; amending clauses after the base date: only § 4 ЗИД ЗРЖМ (ДВ 88/2026). State Gazette issues 108-111/2026 contain no amendment; issue 112 (15.12.2026) materials were not yet viewable (titles: public finance, fiscal council, audit). Line count check: 88 articles (чл. 1-84 plus 39а-39г). Key provisions for hiring: чл. 12 (job ads and pre-contract questions), чл. 13-14 (equal conditions, equal pay), чл. 23 (employer's duty to give reasons on request), чл. 9 (shifted burden of proof), чл. 71 and 74 (court actions, damages), чл. 78 (fines 500-2000 euro).",
+  "excerpt": false
+}

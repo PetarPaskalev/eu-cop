@@ -1,0 +1,270 @@
+==============================================================================
+TITLE: Wet van 13 juni 2005 betreffende de elektronische communicatie - uittreksel
+TITLE (EN): Electronic Communications Act of 13 June 2005 (Belgium) (WEC/LCE) - EXCERPT: scope, definitions, secrecy of communications (art. 124-125), former cookie article 129 (repealed; rule now in art. 10/2 Wet 30 juli 2018)
+JURISDICTION: BE   LAYER: national   LANGUAGE: nl
+INSTRUMENT TYPE: act (wet/loi) - federal electronic communications act (transposes the EECC 2018/1972 and parts of the ePrivacy Directive 2002/58/EC)
+OFFICIAL IDENTIFIER: numac 2005011238; dossiernummer 2005-06-13/32; Belgisch Staatsblad 20 juni 2005, p. 28070; latest amendment listed by Justel: Wet van 30 maart 2026 (BS 2 april 2026; art. 126/3); latest amendment to the excerpted articles: Wet van 11 maart 2026 (W 2026-03-11/08, BS 27 maart 2026), art. 17-18, in force 6 april 2026 (art. 1 and 2)
+VERSION DATE (consolidated as of): 2026-04-06
+STATUS: IN_FORCE
+EXCERPT: Title block and preamble; art. 1 (transposed directives); art. 2 (all definitions, incl. 12° gebruiker, 13° eindgebruiker, 15° abonnee); art. 124 (secrecy of communications) and art. 125 (exceptions; art. 125, § 1, 1° is the legal hook of the cookie rule); art. 129 (former cookie article, repealed by W 2021-12-21/05, art. 173, in force 10-01-2022). Omitted: art. 3-123, 126-128, 130-end, signature and parliamentary works (marked '[... niet opgenomen in dit uittreksel ...]'). THE COOKIE RULE ITSELF IS ART. 10/2 OF THE WET VAN 30 JULI 2018 (corpus file be-wet-2018-07-30-gegevensbescherming).
+OFFICIAL URL: https://www.ejustice.just.fgov.be/eli/wet/2005/06/13/2005011238/justel
+SOURCE URL (downloaded from): https://www.ejustice.just.fgov.be/eli/wet/2005/06/13/2005011238/justel
+RETRIEVED: 2026-12-14T20:20:00Z
+LICENSE: No copyright on official acts of the authorities: Wetboek van economisch recht art. XI.172, § 2 ('Er bestaat geen auteursrecht op officiële akten van de overheid.'). Justel/eJustice terms of use (Gebruiksvoorwaarden, FOD Justitie): information on the site is free of rights unless otherwise stated and may be reused unconditionally for private, associative, scientific and commercial purposes; citing source and date is recommended; Justel texts are not authentic - only the text published in the Belgisch Staatsblad is authentic.
+ATTRIBUTION: Bron: Justel-databank, FOD Justitie (www.ejustice.just.fgov.be), numac 2005011238, geconsolideerde tekst (tekstbijwerking tot 02-04-2026), geraadpleegd op 14-12-2026; uittreksel. Niet-authentieke versie; alleen de in het Belgisch Staatsblad bekendgemaakte tekst is authentiek.
+NOTE: EXCERPT. Justel consolidated text; amendment markers kept as in Justel ([n ... ]n with footnotes '(n)<W ...; Inwerkingtreding : ...>'). Article headings normalised to 'Art. N.'. WHERE THE COOKIE RULE IS TODAY: former art. 129 WEC was repealed with effect from 10-01-2022 by the Wet van 21 december 2021 (W 2021-12-21/05, art. 173), which inserted the rule as art. 10/2 into the Wet van 30 juli 2018 betreffende de bescherming van natuurlijke personen met betrekking tot de verwerking van persoonsgegevens (art. 256 of the 2021 law); art. 10/2 applies 'in toepassing van artikel 125, § 1, 1°' of this act and uses the terms abonnee, gebruiker and eindgebruiker defined in art. 2 below. Supervision of art. 10/2 lies with the Gegevensbeschermingsautoriteit. Cite as 'art. 2, 13°, WEC'.
+==============================================================================
+
+2005011238
+13 JUNI 2005. - Wet betreffende de elektronische communicatie. (NOTA : Raadpleging van vroegere versies vanaf 20-06-2005 en tekstbijwerking tot 02-04-2026)
+Bron: Economie, KMO, Middenstand en Energie
+Publicatie: 20 juni 2005
+Nummer: 2005011238
+bladzijde: 28070
+Dossiernummer: 2005-06-13/32
+Inwerkingtreding : 30 juni 2005
+Deze tekst heeft de volgende teksten gewijzigd:
+1979073001 1998000389 2003014009 1991021064
+45 gearchiveerde versies
+154 uitvoeringbesluiten
+
+ALBERT II, Koning der Belgen,
+Aan allen die nu zijn en hierna wezen zullen, Onze Groet.
+De Kamers hebben aangenomen en Wij bekrachtigen, hetgeen volgt :
+
+TITEL I. - Definities en algemene principes.
+
+HOOFDSTUK I. - Algemeen.
+
+Art. 1. Deze wet regelt een aangelegenheid als bedoeld in artikel 78 van de Grondwet.
+[4 Deze wet voorziet in de gedeeltelijke omzetting van volgende richtlijnen:
+1° Richtlijn 2002/58/EG van het Europees Parlement en de Raad van 12 juli 2002 betreffende de verwerking van persoonsgegevens en de bescherming van de persoonlijke levenssfeer in de sector elektronische-communicatie ("Privacy- en elektronische communicatierichtlijn") (PbEG 31 juli 2002, L 201/37);
+2° Richtlijn 2002/77/EG van de Commissie van 16 september 2002 betreffende de mededinging op de markten voor elektronische-communicatienetwerken en -diensten ("Mededingingsrichtlijn") (PbEG 17 september 2002, L 249/21);
+3° Richtlijn 2014/53/EU van het Europees Parlement en de Raad van 16 april 2014 betreffende de harmonisatie van de wetgevingen van de lidstaten inzake het op de markt aanbieden van radioapparatuur en tot intrekking van Richtlijn 1999/5/EG;
+[7 ...]7
+5° Richtlijn (EU) 2018/1808 van het Europees Parlement en de Raad van 14 november 2018 tot wijziging van Richtlijn 2010/13/EU betreffende de coördinatie van bepaalde wettelijke en bestuursrechtelijke bepalingen in de lidstaten inzake het aanbieden van audiovisuele mediadiensten (richtlijn "audiovisuele mediadiensten") in het licht van een veranderende marktsituatie;
+6° Richtlijn (EU) 2018/1972 van het Europees Parlement en de Raad van 11 december 2018 tot vaststelling van het Europees wetboek voor elektronische communicatie;]4
+[5 7° Richtlijn (EU) 2022/2555 van het Europees Parlement en de Raad van 14 december 2022 betreffende maatregelen voor een hoog gezamenlijk niveau van cyberbeveiliging in de Unie, tot wijziging van Verordening (EU) nr. 910/2014 en Richtlijn (EU) 2018/1972 en tot intrekking van Richtlijn (EU) 2016/1148;]5
+[6 7° Richtlijn (EU) 2019/882 van het Europees Parlement en de Raad van 17 april 2019 betreffende de toegankelijkheidsvoorschriften voor producten en diensten.]6
+[4 ...]4
+
+(NOTA : bij arrest nr 84/2015 van 11-06-2015 (B.St. 11-08-2015, p. 50983) heeft het Grondwettelijk Hof de wijziging met inwerkingtreding 30/07/2013 vernietigd)
+----------
+(1)<W 2012-07-10/04, art. 13, 017; Inwerkingtreding : 04-08-2012>
+(2)<W 2013-07-30/10, art. 3, 020; Inwerkingtreding : 02-09-2013>
+(3)<W 2015-12-18/54, art. 3, 023; Inwerkingtreding : 13-06-2016>
+(4)<W 2021-12-21/05, art. 29, 032; Inwerkingtreding : 10-01-2022>
+(5)<W 2024-04-26/19, art. 84, 041; Inwerkingtreding : 18-10-2024>
+(6)<W 2023-07-20/24, art. 2, 042; Inwerkingtreding : 28-06-2025>
+(7)<W 2026-03-11/08, art. 17, 044; Inwerkingtreding : 06-04-2026>
+
+Art. 2. Voor de toepassing van deze wet wordt verstaan onder :
+1° " Instituut " : Het Belgisch Instituut voor postdiensten en telecommunicatie zoals bedoeld in artikel 13 van de wet van 17 januari 2003 met betrekking tot het statuut van de regulator van de Belgische post- en telecommunicatiesector;
+2° " minister " : de ministers of staatssecretaris die bevoegd zijn voor de aangelegenheden die de elektronische communicatie betreffen als bedoeld in deze wet;
+3° [10 "elektronische-communicatienetwerk": de transmissiesystemen, al dan niet gebaseerd op een permanente infrastructuur of gecentraliseerde beheercapaciteit, en in voorkomend geval de schakel- of routeringsapparatuur en andere middelen, waaronder netwerk-elementen die niet actief zijn, die het mogelijk maken signalen over te brengen via draad, radiogolven, optische of andere elektromagnetische middelen waaronder satellietnetwerken, vaste (circuit- en pakketgeschakelde, met inbegrip van internet) en mobiele netwerken, elektriciteitsnetten voor zover deze voor overdracht van andere signalen dan die voor audiovisuele en auditieve mediadiensten worden gebruikt;]10
+[10 3/1° "netwerk met zeer hoge capaciteit": hetzij een netwerk voor elektronische communicatie dat ten minste tot aan het distributiepunt volledig uit optische-vezelelementen bestaat, hetzij een elektronischecommunicatienetwerk dat, in gebruikelijke piekomstandigheden, in staat is om soortgelijke netwerkprestaties te bieden wat betreft downlink- en uplinkbandbreedte, veerkrachtigheid van het netwerk, parameters met betrekking tot fouten, latentietijden en de veranderingen daarin; de netwerkprestaties kunnen ook als vergelijkbaar worden beschouwd als de eindgebruiker een andere gebruikservaring heeft vanwege de inherent verschillende kenmerken van het medium dat op het netwerk wordt aangesloten;]10
+4° " aanbieden van een elektronische-communicatienetwerk " : het bouwen, exploiteren, toezicht houden op of beschikbaar stellen van een elektronisch communicatienetwerk;
+5° [10 "elektronische-communicatiedienst": een gewoonlijk tegen vergoeding via elektronische-communicatienetwerken aangeboden dienst, die, met uitzondering van diensten waarbij met behulp van elektronische-communicatienetwerken en -diensten overgebrachte inhoud wordt geleverd of redactioneel wordt gecontroleerd en met uitzondering van audiovisuele en auditieve mediadiensten, de volgende soorten diensten omvat:
+a) internettoegangsdienst;
+b) interpersoonlijke communicatiedienst; en
+c) diensten die geheel of hoofdzakelijk bestaan in het overbrengen van signalen zoals transmissiediensten die voor het verlenen van intermachinale diensten worden gebruikt;]10
+[10 5/1° "internettoegangsdienst": een voor het publiek beschikbare elektronische-communicatiedienst die toegang tot het internet biedt en derhalve connectiviteit met vrijwel alle eindpunten van het internet, ongeacht de gebruikte netwerktechnologie en eindapparatuur;
+5/2° "interpersoonlijke communicatiedienst": een gewoonlijk tegen vergoeding aangeboden dienst die directe persoonlijke en interactieve uitwisseling van informatie via elektronische-communicatienetwerken tussen een eindig aantal personen mogelijk maakt, waarbij de personen die de communicatie starten of eraan deelnemen, bepalen welke de ontvangers zijn, en die geen diensten omvat die persoonlijke en interactieve communicatie mogelijk maken als een louter bijkomstig kenmerk dat onlosmakelijk verbonden is met een andere dienst;
+5/3° "nummergebaseerde interpersoonlijke communicatiedienst": een interpersoonlijke communicatiedienst die verbinding maakt met openbaar toegewezen nummervoorraden, namelijk een nummer of een aantal nummers in nationale of internationale nummerplannen, of die communicatie mogelijk maakt met een nummer of een aantal nummers in nationale of internationale nummerplannen;
+5/4° "nummeronafhankelijke interpersoonlijke communicatiedienst": een interpersoonlijke communicatiedienst die geen verbinding maakt met openbaar toegewezen nummervoorraden, namelijk een nummer of een aantal nummers in nationale of internationale nummerplannen, of die geen communicatie mogelijk maakt met een nummer of een aantal nummers in nationale of internationale nummerplannen;]10
+[12 5/5° "fraude": een oneerlijke daad gepleegd met de bedoeling om te misleiden, indruisend tegen de wet, de reglementen of een contract, om voor zichzelf of iemand anders een onrechtmatig voordeel te verkrijgen, ten nadele van de operator of eindgebruiker, via het gebruik van een elektronische-communicatiedienst;]12
+[12 5/6° "kwaadwillig gebruik van het netwerk of van de dienst": gebruik van het elektronische-communicatienetwerk of van de elektronische-communicatiedienst om overlast te veroorzaken aan zijn correspondent of om schade te berokkenen;]12
+6° " verkeersgegeven " : gegeven dat wordt verwerkt voor het overbrengen van communicatie over een elektronische-communicatienetwerk of voor het factureren van een dergelijke communicatie;
+7° [10 "informatie over de locatie van de oproeper": in een openbaar mobiel netwerk, de verwerkte gegevens, afkomstig van netwerkinfrastructuur of van handsets, waaruit de geografische positie van de mobiele eindapparatuur van een eindgebruiker blijkt en, in een openbaar vast netwerk, de gegevens over het fysieke adres van het netwerkaansluitpunt;]10
+8° " dienst met verkeersgegevens " : een dienst die een bijzondere behandeling van de verkeersgegevens vereist die verder gaat dan wat strikt noodzakelijk is voor het versturen of aanrekenen van de communicatie;
+9° " dienst met locatiegegevens " : een dienst die een bijzondere behandeling van de locatiegegevens vereist die verder gaat dan wat strikt noodzakelijk is voor het versturen of aanrekenen van de communicatie;
+10° " openbaar elektronische-communicatienetwerk " : een elektronische-communicatienetwerk dat geheel of hoofdzakelijk wordt gebruikt om [2 voor het publiek beschikbare]2 elektronische-communicatiediensten [2 ...]2 [2 aan te bieden ter ondersteuning van de overdracht van informatie tussen netwerkaansluitpunten]2;
+[7 10/1°[15 gigabitinfrastructuurverordening 2024/1309": Verordening (EU) 2024/1309 van het Europees Parlement en de Raad van 29 april 2024 inzake maatregelen om de kosten van de uitrol van elektronischecommunicatienetwerken met gigabitsnelheden te verlagen, tot wijziging van Verordening (EU) 2015/2120 en tot intrekking van Richtlijn 2014/61/EU (gigabitinfrastructuurverordening)]15]7
+11° [10 "operator": persoon of onderneming die een openbaar elektronische-communicatienetwerk of een voor het publiek beschikbare elektronische-communicatiedienst aanbiedt;]10
+[10 11/1° [13 ...]13]10
+[10 11/2° "algemene machtiging": regelgeving waarbij rechten worden verleend voor het aanbieden van elektronische-communicatienetwerken of -diensten en specifieke sectorgebonden verplichtingen worden vastgesteld die kunnen gelden voor alle of voor specifieke soorten elektronische-communicatienetwerken en -diensten;]10
+12° " gebruiker " : een natuurlijke of rechtspersoon die gebruik maakt van of verzoekt om een [9 voor het publiek beschikbare]9 elektronische-communicatiedienst;
+13° " eindgebruiker " : een gebruiker die geen openbaar elektronische-communicatienetwerk of [9 voor het publiek beschikbare]9 elektronische-communicatiediensten aanbiedt;
+14° " consument " : een natuurlijke persoon die gebruik maakt van of verzoekt om een [9 voor het publiek beschikbare]9 elektronische-communicatiedienst voor [10 andere doeleinden dan deze in het kader van zijn bedrijfs- of beroepsdoeleinden]10;
+[10 14/1° "micro-onderneming": onderneming die het jaargemiddelde van 9 tewerkgestelde werknemers, berekend overeenkomstig artikel 1:24 van het Wetboek van vennootschappen en verenigingen, niet overschrijdt;
+14/2° "kleine onderneming": onderneming die het jaargemiddelde van 49 tewerkgestelde werknemers, berekend overeenkomstig artikel 1:24 van het Wetboek van vennootschappen en verenigingen, niet overschrijdt;
+14/3° "middelgrote onderneming": onderneming die het jaargemiddelde van 249 tewerkgestelde werknemers, berekend overeenkomstig artikel 1:24 van het Wetboek van vennootschappen en verenigingen, niet overschrijdt;
+14/4° "micro-organisatie zonder winstoogmerk": vereniging zonder winstoogmerk, internationale vereniging zonder winstoogmerk of stichting die het jaargemiddelde van 9 tewerkgestelde werknemers, berekend overeenkomstig artikel 1:28 van het Wetboek van vennootschappen en verenigingen, niet overschrijdt;
+14/5° "kleine organisatie zonder winstoogmerk": vereniging zonder winstoogmerk, internationale vereniging zonder winstoogmerk of stichting die het jaargemiddelde van 49 tewerkgestelde werknemers, berekend overeenkomstig artikel 1:28 van het Wetboek van vennootschappen en verenigingen, niet overschrijdt;]10
+15° " abonnee " : een natuurlijke of rechtspersoon [2 ...]2 [10 die geen operator is en die partij is bij een overeenkomst met een operator, die voor het publiek beschikbare elektronische-communicatiediensten aanbiedt voor de levering van die diensten]10;
+[10 15/1° "abonnee met maximum 9 werknemers": abonnee die het jaargemiddelde van 9 tewerkgestelde werknemers, berekend overeenkomstig, naar gelang het geval, artikel 1:24 of 1:28 van het Wetboek van vennootschappen en verenigingen, niet overschrijdt;]10
+16° [10 "netwerkaansluitpunt": het fysieke punt waarop een eindgebruiker de toegang tot een openbaar elektronische-communicatienetwerk wordt geboden; in het geval van netwerken met schakelings- of routeringsfuncties wordt het netwerkaansluitpunt bepaald door middel van een specifiek netwerkadres dat met een nummer of naam van een eindgebruiker kan zijn verbonden;]10
+[7 16/1° [15 ...]15
+17° [10 "bijbehorende faciliteiten": de bij een elektronische-communicatienetwerk of een elektronische-communicatiedienst behorende diensten, fysieke infrastructuren en andere faciliteiten of elementen die het aanbieden van diensten via dat netwerk of dienst mogelijk maken of ondersteunen of het potentieel hiertoe bezitten en onder meer gebouwen of toegangen tot gebouwen, bekabeling van gebouwen, antennes, torens en andere ondersteunende constructies, kabelgoten, kabelbuizen, masten, mangaten en straatkasten omvatten;]10
+[2 17/1° [10 "bijbehorende dienst": een bij een elektronische-communicatienetwerk of een elektronische-communicatiedienst behorende dienst die het aanbieden, het zelf verstrekken of het geautomatiseerd aanbieden van diensten via dat netwerk of dienst mogelijk maakt of ondersteunt of het potentieel hiertoe bezit en onder meer nummervertaalsystemen of systemen met soortgelijke functies en voorwaardelijke-toegangssystemen en elektronische programmagidsen, kort "EPG's", alsmede andere diensten zoals identiteit, locatie en presentie-informatiediensten omvat (met uitzondering van diensten en systemen die uitsluitend worden gebruikt voor audiovisuele of auditieve mediadiensten);]10]2
+[7 17/2° [15 ...]15
+[8 17/3° "nomadiciteit": eigenschap van een elektronische-communicatiedienst waardoor deze dienst gebruikt kan worden vanuit potentieel om het even welke aansluiting op een elektronische-communicatienetwerk;]8
+18° [2 " toegang " : het beschikbaar stellen aan een operator van faciliteiten en/of diensten onder uitdrukkelijke voorwaarden, hetzij op exclusieve hetzij op niet-exclusieve basis, met het oog op het aanbieden van elektronische-communicatiediensten [10 of het aanbieden van diensten van de informatiemaatschappij]10. Deze term [10 omvat met name]10 toegang tot netwerkelementen en verwante faciliteiten waarbij eventueel apparatuur kan worden verbonden met vaste of niet-vaste middelen (dit houdt met name toegang in tot het aansluitnet en tot faciliteiten en diensten die noodzakelijk zijn om diensten te kunnen aanbieden via het aansluitnet); toegang tot materiële infrastructuur waaronder gebouwen, kabelgoten en masten; toegang tot relevante programmatuursystemen waaronder operationele ondersteuningssystemen; toegang tot informatiesystemen of databases voor reservering, levering, bestelling, onderhouds- en herstelverzoeken en facturering; toegang tot nummervertaling of systemen met vergelijkbare functionaliteit; toegang tot vaste en mobiele netwerken, met name voor roaming; toegang tot virtuele netwerkdiensten;]2
+19° [10 "interconnectie": een specifiek type toegang dat tussen operatoren van openbare netwerken wordt gerealiseerd door het fysiek en logisch verbinden van openbare elektronische-communicatienetwerken die door dezelfde of een andere onderneming worden gebruikt om het de gebruikers van een onderneming mogelijk te maken te communiceren met die van dezelfde of van een andere onderneming of toegang te hebben tot diensten die door een andere onderneming worden aangeboden, wanneer die diensten worden aangeboden door de betrokken partijen of andere partijen die toegang hebben tot het netwerk;]10
+20° " interface " : een netwerkaansluitpunt en/of een radio-interface en de bijhorende technische specificaties;
+21° [2 ...]2;
+22° [10 "spraakcommunicatiedienst": een voor het publiek beschikbare elektronische-communicatiedienst voor direct of indirect uitgaande en binnenkomende nationale of nationale en internationale gesprekken, met behulp van een nummer of een aantal nummers in een nationaal of internationaal nummerplan;]10
+[2 22/1° oproep " : door middel van een [10 voor het publiek beschikbare interpersoonlijke communicatiedienst]10 tot stand gebrachte verbinding die tweewegspraak-communicatie mogelijk maakt;]2
+[10 22/2° "dienst voor totale conversatie": een multimediale dienst voor in werkelijke tijd conversatie die bidirectionele symmetrische in werkelijke tijd overdracht van videofilm, realtime tekst en stem tussen gebruikers in twee of meer locaties biedt;]10
+23° " aansluitnetwerk " : [10 een fysiek pad dat door elektronische-communicatiesignalen wordt gebruikt en]10 het netwerkaansluitpunt verbindt [2 met een verdeler]2 of een soortgelijke voorziening in het [2 vaste [9 voor het publiek beschikbare]9 elektronische-communicatienetwerk]2;
+24° [2 subnetwerk " : gedeelte van een aansluitnetwerk dat het netwerkaansluitpunt verbindt met een concentratiepunt of een ander bepaald tussenliggend aansluitpunt gelegen in het vaste openbare elektronische-communicatienetwerk;]2
+25° " volledig ontbundelde toegang tot het aansluitnetwerk " : het verlenen van toegang tot het aansluitnetwerk of het [2 subnetwerk [10 van een onderneming met aanmerkelijke marktmacht]10 op een relevante markt]2, waarbij toestemming wordt verleend voor het gebruik van [2 de volledige capaciteit van netwerkinfrastructuur]2;
+26° " toegang tot binair debiet " : toegang die bestaat uit het verlenen van [2 transportcapaciteit met de bijbehorende schakeling]2 naar een gebruiker waarbij de toegangsleverancier de interface bij de gebruiker vastlegt;
+27° " gedeelde toegang tot het aansluitnetwerk " : het verlenen van toegang tot het aansluitnetwerk of het [2 subnetwerk [10 van een onderneming met aanmerkelijke marktmacht]10 op een relevante markt]2, waarbij toestemming wordt verleend voor het gebruik van [2 een gespecificeerd deel van de capaciteit van de netwerkinfrastructuur, zoals een deel van de frequentie of iets gelijkwaardigs]2;
+28° " ontbundelde toegang tot het aansluitnetwerk " : het verlenen van volledig ontbundelde toegang of gedeelde toegang tot het aansluitnetwerk, wat geen verandering behelst in de eigendom van het aansluitnetwerk;
+29° " co-locatie " : het leveren van fysieke ruimte en technische faciliteiten, nodig om het installeren en aansluiten van apparatuur van een operator onder redelijke voorwaarden mogelijk te maken in het kader van een referentieaanbod;
+[2 29/1° " kabelgoot " : omhulsel dat dient om glasvezel-, telefoon- en/of coaxkabels en/of netwerkfaciliteiten te laten passeren en te beschermen;]2
+30° " huurlijn " : elektronische-communicatiedienst bestaande uit de levering van communicatiefaciliteiten met behulp waarvan transparante transmissiecapaciteit tussen netwerkaansluitpunten wordt geboden, met uitzondering van de schakeling op aanvraag;
+31° " radiogolven " [10 ...]10 : elektromagnetische golven die zich in de ruimte voortplanten zonder kunstmatige geleider, en waarvan de frequentie onder 3000 GHz ligt;
+32° [10 ...]10
+33° " radiospectrum " : het geheel van [10 de radiogolven]10;
+[2 33/1° [10 "radiospectrumtoewijzing": de aanwijzing van een specifieke radiospectrumband voor gebruik door een of meer soorten radiocommunicatiediensten, in voorkomend geval onder duidelijk omschreven voorwaarden;]10]2
+[10 33/2° "nationaal frequentietoewijzingsplan": document dat voor elke band van het radiospectrum de informatie bevat in verband met de toewijzingen van het radiospectrum en de toegestane toepassingen;
+33/3° "geharmoniseerd radiospectrum": radiospectrum waarvoor geharmoniseerde voorwaarden in verband met de beschikbaarheid en het doelmatig gebruik ervan zijn vastgesteld door middel van technische uitvoeringsmaatregelen overeenkomstig artikel 4 van Beschikking nr. 676/2002/EG van het Europees Parlement en de Raad van 7 maart 2002 inzake een regelgevingskader voor het radio-spectrumbeleid in de Europese Gemeenschap, hierna te noemen "Radiospectrumbeschikking";
+33/4° "gedeeld gebruik van radiospectrum": toegang door twee of meer gebruikers om gebruik te maken van dezelfde radiospectrumbanden in het kader van een bepaalde regeling inzake gedeeld gebruik, toegestaan op basis van een algemene machtiging, gebruiksrechten voor radiospectrum of een combinatie daarvan, met inbegrip van regelgevingsbenaderingen, zoals vergunningsplichtige gedeelde toegang, die als doel hebben het gedeeld gebruik van een radiospectrumband te vergemakkelijken, en onderworpen aan een bindende overeenkomst tussen alle betrokken partijen, overeenkomstig de regels inzake gedeeld gebruik die zijn opgenomen in hun gebruiksrechten voor radiospectrum, zodat aan alle gebruikers voorspelbare en betrouwbare regelingen inzake delen kunnen worden gewaarborgd, en zonder afbreuk te doen aan de toepassing van het mededingingsrecht;
+33/5° "gebruiksrechten voor radiospectrum": individuele gebruiksrechten voor radiospectrum die geheel of gedeeltelijk gebruikt worden voor het aanbieden van openbare elektronische-communicatienetwerken of voor het publiek beschikbare elektronische-communicatiediensten;]10
+34° [10 "radiocommunicatie": communicatie door middel van radiogolven, met uitsluiting van de exclusieve transmissie van signalen van audiovisuele en auditieve mediadiensten;]10
+35° [10 ...]10
+36° [10 ...]10
+37° [10 ...]10
+38° [10 "radiostation": radioapparatuur, eventueel aangevuld met antennes alsook alle onderdelen die nodig zijn om het geheel te laten functioneren, dat doelbewust radiogolven uitzendt of ontvangt ten behoeve van radiocommunicatie of radiodeterminatie;]10
+[7 38/1° [10 "radionet": het geheel samengesteld uit verscheidene radiostations die met elkaar in verbinding mogen treden binnen de grenzen van een vergunning voor private radiocommunicatie of een gebruiksrecht voor radiospectrum;]10]7
+[10 38/2° "vergunning voor private radiocommunicatie": vergunning om een radiostation of een radionetwerk te mogen gebruiken voor andere doeleinden dan het aanbieden van openbare elektronische-communicatienetwerken of voor het publiek beschikbare elektronische-communicatiediensten;
+38/3° "omroepstation": radioapparatuur, eventueel aangevuld met de bijbehorende antennes alsook alle onderdelen die nodig zijn om het geheel te laten functioneren, dat doelbewust radiogolven uitzendt of ontvangt ten behoeve van het aanbieden van audiovisuele en auditieve mediadiensten;
+38/4° "storing": effect op de ontvangst in een radiocommunicatiesysteem van een niet-gewenste energie, te wijten aan een uitzending, aan een straling of aan een inductie (of aan een combinatie van die uitzendingen, stralingen of inducties), dat zich manifesteert door een verslechtering van de transmissiekwaliteit, een vervorming of een verlies van informatie die men had kunnen verkrijgen indien die niet-gewenste energie er niet was geweest;]10
+39° " schadelijke storing " : storing die het functioneren van een radionavigatiedienst of van andere veiligheidsdiensten in gevaar brengt, of die een overeenkomstig de van toepassing zijnde voorschriften werkende radiocommunicatiedienst [7 , dienst voor de verstrekking van audiovisuele [10 en auditieve]10 mediadiensten]7 of elektronische-communicatiedienst ernstig [2 verslechtert]2, hindert of herhaaldelijk onderbreekt;
+40° " versleuteling " : alle diensten die de beginselen, middelen en methodes voor de omzetting van gegevens aanwenden met de bedoeling de semantische inhoud ervan te verbergen, de authenticiteit ervan vast te stellen, te verhinderen dat zij onopgemerkt worden gewijzigd, te verhinderen dat zij worden verworpen en te verhinderen dat zij zonder toestemming worden gebruikt;
+41° [10 "eindapparatuur":
+a) de apparaten die voor overbrenging, verwerking of ontvangst van informatie direct of indirect op de interface van een openbaar elektronische-communicatienetwerk zijn aangesloten; in beide gevallen, direct of indirect, kan de aansluiting geschieden per draad, per optische vezel of via elektromagnetische golven; een aansluiting is indirect wanneer een apparaat geplaatst is tussen de eindapparaatuur en de interface van het net;
+b) satellietgrondstationapparatuur;]10
+42° [5 "radioapparatuur" : elektrisch of elektronisch product dat doelbewust radiogolven uitzendt en/of ontvangt ten behoeve van radiocommunicatie [7 , verstrekking [10 , van audiovisuele en auditieve mediadiensten of radiodeterminatie, of elektrisch of elektronisch product dat moet worden aangevuld met een accessoire, zoals een antenne, om doelbewust radiogolven uit te zenden of ontvangen ten behoeve van radiocommunicatie, verstrekking van audiovisuele en auditieve mediadiensten en/of]10]7 radiodeterminatie;]5
+43° " apparatuur " : alle producten die als radioapparatuur of als eindapparatuur, of als beide fungeren;
+44° " technische specificatie " : de omschrijving van de kenmerken van alle elektronische-communicatiediensten die via het netwerkaansluitpunt of de radiointerface verstrekt worden;
+45° " nummeringsruimte " : het geheel van nummers, adressen en namen die aangewend worden om operatoren of gebruikers te identificeren;
+46 " geografisch nummer " : een nummer van het [10 nationale nummerplan]10 waarvan een deel van de cijferstructuur een geografische betekenis heeft die wordt gebruikt voor het routeren van gesprekken naar de fysieke locatie van het netwerkaansluitpunt;
+47° " niet-geografisch nummer " : een nummer van het [10 nationale nummerplan]10 dat geen geografisch nummer is; het betreft hier onder meer nummers voor mobiele oproepen, nummers die gratis zijn voor de oproepers en betaalnummers;
+48° " nummeroverdraagbaarheid " : de faciliteit die het de abonnees [2 ...]2 mogelijk maakt hun nummer te behouden, ongeacht de operator [2 die de dienst levert,]2 binnen een welbepaald geografisch gebied in geval van een geografisch nummer en op ongeacht welke locatie in geval van andere dan geografische nummers; de faciliteit omvat niet de mogelijkheid om het [2 nationale telefoonnummer]2 te behouden tussen een operator van [9 voor het publiek beschikbare]9 telefoondiensten aangeboden op een vaste locatie en een operator van openbare telefoondiensten aangeboden op een mobiel elektronisch communicatienetwerk;
+[2 48/1° [14 "register voor topleveldomeinnamen": een entiteit waaraan een specifieke topleveldomeinnaam is gedelegeerd en die verantwoordelijk is voor het beheer van de topleveldomeinnaam, met inbegrip van de registratie van domeinnamen onder de topleveldomeinnaam en de technische exploitatie van de topleveldomeinnaam, met inbegrip van de exploitatie van de naamservers, het onderhoud van de databases en de verdeling van de zonebestanden van de topleveldomeinnaam over de naamservers, ongeacht of die activiteiten door de entiteit zelf worden uitgevoerd of worden uitbesteed, maar met uitzondering van situaties waarin topleveldomeinnamen uitsluitend voor eigen gebruik worden aangewend door een register;]14]2
+[2 48/2° " universele dienst " : het minimumpakket van diensten als gedefinieerd in artikel 68 van een bepaalde kwaliteit dat voor alle gebruikers, ongeacht hun geografische locatie, beschikbaar is voor een in het licht van specifieke nationale omstandigheden betaalbare prijs;]2
+[14 48/3° "entiteit die domeinnaamregistratiediensten aanbiedt": een registrator of een agent die namensregistrators optreedt, zoals een aanbieder van privacy- of proxy-registratiediensten of wederverkoper;]14
+49° " telefoongids " : boek, lijst of bestand dat of die hoofdzakelijk of uitsluitend gegevens bevat over de abonnees van een openbare telefoondienst en die beschikbaar wordt gesteld voor het publiek om uitsluitend of hoofdzakelijk de oproepnummers van de eindgebruikers te kunnen identificeren;
+50° [10 ...]10
+51° " antenne " : een onderdeel van een apparaat of radiostation voor het uitstralen en/of opvangen van radiogolven;
+52° " basisstation " : een radiostation van een elektronische-communicatienetwerk opgesteld en gebruikt op een bepaalde plaats en bestemd voor radiodekking van een gegeven geografische zone;
+53° " steun " : structuur waarop antennes van basisstations kunnen worden geplaatst;
+54° " antennesite " : geheel van constructies dat ten minste één steun, één antenne en lokalen omvat voor de elektrische en elektronische apparatuur, dat de installatie en de exploitatie van een of meer basisstations mogelijk maakt;
+55° " nationale raming " : de mogelijkheid voor een operator om zijn klanten in staat te stellen in hetzelfde land toegang te krijgen tot de basisdiensten die verstrekt worden door een andere operator van een mobiel communicatienetwerk;
+56° " identificatie van de lijn " : nummer, teken of geheel van tekens dat aan een abonnee, eindgebruiker, gebruiker of eindapparaat is toegewezen, waarmee deze door andere abonnees, eindgebruikers of gebruikers van [9 voor het publiek beschikbare]9 elektronische-communicatienetwerken of -diensten kan worden bereikt;
+57° " identificatie van de oproeper " : elk gegeven, rechtstreeks of onrechtstreeks beschikbaar, in de netwerken en diensten van een operator, dat het oproepnummer van het eindapparaat, de naam van [10 de eindgebruiker]10 en de plaats waar [10 de eindapparatuur]10 zich bevindt op het ogenblik van de oproep bepaalt;
+58° [1 " nooddienst " : elke overheidsdienst of dienst van openbaar nut zoals geviseerd in artikel 107, § 1, eerste lid, of vastgesteld door de Koning overeenkomstig artikel 107, § 1, tweede lid, 1°;]1
+59° " noodnummer " : oproepnummer van een nooddienst, bepaald overeenkomstig de procedure in artikel [1 107, § 1, tweede lid, 2°]1 van deze wet;
+60° [10 "noodcommunicatie": communicatie door middel van interpersoonlijke communicatiediensten tussen een eindgebruiker en een PSAP met het doel noodhulp te ontvangen van hulpdiensten;]10
+61° [10 "PSAP" ("Public Safety Answering Point") of "centrale voor het beheer van noodoproepen": de fysieke locatie waar noodcommunicatie initieel wordt ontvangen onder de verantwoordelijkheid van een openbare instantie of een erkende private organisatie;]10
+62° [10 "werkingsgebied van een PSAP": geografisch gebied waarvoor een PSAP alle noodcommunicatie naar de nooddienst beheert, hierna "werkingsgebied" genoemd;]10
+[10 62/1° "meest geschikte PSAP": een PSAP die door de bevoegde instanties is opgericht om noodcommunicatie uit een bepaald gebied of van een bepaald type te behandelen;
+62/2° [14 "netwerk- en informatiesysteem":
+a) een elektronische-communicatienetwerk bedoeld in de bepaling onder3°;
+b) elk apparaat of elke groep van onderling verbonden of bij elkaar behorende apparaten, waarvan er een of meer, in uitvoering van een programma, digitale gegevens automatisch verwerken, met inbegrip van de digitale, elektronische of mechanische componenten van dat apparaat die met name de automatisering van het operationele proces, de controle op afstand of het verkrijgen van werkingsgegevens in real time mogelijk maken; of
+c) digitale gegevens die worden opgeslagen, verwerkt, opgehaald of verzonden met behulp van de in de bepalingen onder a) en b) bedoelde elementen met het oog op de werking, het gebruik, de bescherming en het onderhoud ervan;]14
+62/3° [14 "beveiliging van netwerk- en informatiesystemen": het vermogen van netwerk- en informatiesystemen om op een bepaald niveau van betrouwbaarheid weerstand te bieden aan elke gebeurtenis die de beschikbaarheid, authenticiteit, integriteit of vertrouwelijkheid van opgeslagen, verzonden of verwerkte gegevens of van de diensten die door of via deze netwerk- en informatiesystemen worden aangeboden, in gevaar kan brengen;]14]10
+[14 62/4° "beveiligingsincident": een gebeurtenis die de beschikbaarheid, authenticiteit, integriteit of vertrouwelijkheid van opgeslagen, verzonden of verwerkte gegevens of van de diensten die worden aangeboden door of toegankelijk zijn via netwerk- en informatiesystemen, in gevaar brengt;
+62/5° "cyberbeveiliging": cyberbeveiliging bedoeld in artikel 2, punt 1), van Verordening (EU) 2019/881 van het Europees Parlement en de Raad van 17 april 2019 inzake Enisa (het Agentschap van de Europese Unie voor cyberbeveiliging), en inzake de certificering van de cyberbeveiliging van informatie- en communicatietechnologie en tot intrekking van Verordening (EU) nr. 526/2013 (de cyberbeveiligingsverordening);
+62/6° "incidentenbehandeling": alle acties en procedures die gericht zijn op het voorkomen, opsporen, analyseren en indammen van of het reageren op en het herstellen van een beveiligingsincident;
+62/7° "cyberdreiging": een cyberdreiging als bedoeld in artikel 2, punt 8), van Verordening (EU) 2019/881;
+62/8° "significante cyberdreiging": een cyberdreiging waarvan op basis van de technische kenmerken kan worden aangenomen dat zij ernstige gevolgen kan hebben voor de netwerk- en informatiesystemen van een entiteit of de gebruikers van de diensten van de entiteit door het veroorzaken van aanzienlijke materiële, lichamelijke of immateriële schade;]14
+63° " erkend revisor " : bedrijfsrevisor ingeschreven op de rol van het Instituut voor Bedrijfsrevisoren;
+64° " ziekenhuizen " : de instellingen voor gezondheidszorg zoals bepaald in artikel 2 van de wet op de ziekenhuizen, gecoördineerd op 7 augustus 1987;
+65° " scholen " : alle instellingen van het [1 lager,]1 secundair of hoger onderwijs die behoren tot het net van een Gemeenschap, van een provincie, van een gemeente of tot een vrij gesubsidieerd net;
+66° " openbare bibliotheken " : elke bibliotheek erkend door de federale Staat of door een Gemeenschap;
+(67° " openbaar bureau voor elektronische communicatie " : voor het publiek toegankelijke ruimte of inrichting voor de tijdelijke beschikbaarstelling van eindapparatuur waarmee tegen betaling een elektronische-communicatienetwerk of -dienst ter plaatse kan worden gebruikt zonder contractuele betrekking met de leverancier van het netwerk of de dienst.) <W 2006-07-20/39, art. 91, 1°, 004; Inwerkingtreding : 07-08-2006>
+[2 68° " inbreuk in verband met persoonsgegevens " : een inbreuk op de beveiliging die resulteert in een accidentele of onwettige vernietiging, verlies, wijziging, niet-geautoriseerde vrijgave van of toegang tot persoonsgegevens die zijn verstuurd, opgeslagen of anderszins verwerkt in verband met de levering van een [9 voor het publiek beschikbare]9 elektronische-communicatiedienst in de Gemeenschap;]2
+[2 69° " ENISA " : Europees Agentschap voor netwerk- en informatiebeveiliging opgericht door Verordening (EG) nr. 460/2004 van het Europees Parlement en de Raad van 10 maart 2004 tot oprichting van het Europees Agentschap voor netwerk- en informatiebeveiliging;]2
+[2 70° [10 "Berec": Orgaan van Europese regelgevende instanties voor elektronische communicatie, in het Engels "Body of European Regulators for Electronic Communications (Berec)", opgericht door Verordening (EU) 2018/1971 van het Europees Parlement en de Raad van 11 december 2018 tot instelling van het Orgaan van Europese regulerende instanties voor elektronische communicatie (Berec) en het Bureau voor ondersteuning van Berec (Berec-Bureau), tot wijziging van Verordening (EU) 2015/2120 en tot intrekking van Verordening (EG) nr. 1211/2009, hierna "Verordening (EU) 2018/1971" genoemd;]10]2
+[2 71° [10 "Bureau": Bureau voor ondersteuning van Berec, ingesteld door de Verordening (EU) 2018/1971;]10]2
+[10 71/1° "RSPG": Beleidsgroep radiospectrum, in het Engels "Radio Spectrum Policy Group", opgericht bij besluit van de Europese Commissie van 11 juni 2019 tot oprichting van de Beleidsgroep radiospectrum en tot intrekking van Besluit 2002/622/EG;]10
+[2 72° " Prioritair gebruiker " : gebruiker van elektronische-communicatiediensten of -netwerken die door de taken die hij uitoefent of zijn activiteiten een door de overheden erkende belangrijke maatschappelijke functie heeft en die door een gebrek aan toegang tot elektronische-communicatiediensten of -netwerken niet meer in staat is zijn taken of activiteiten adequaat uit te voeren wat tot een toestand kan leiden die de openbare veiligheid, of de civiele veiligheid en de civiele bescherming, of de civiele verdediging, of de crisisplanning, of de veiligheid of de bescherming van het economische en wetenschappelijke potentieel van het land, kan schaden;]2
+[2 73° [10 ...]10]2
+[3 74° [12 "oproeppoging zonder resultaat": iedere communicatie waarbij een oproep wel werd doorgezonden, maar onbeantwoord is gebleven of door de netwerkbeheerder is beantwoord;]12]3
+[5 75° "radiodeterminatie" : het vaststellen van de positie, snelheid en/of andere kenmerken van een object of het verkrijgen van informatie over deze parameters door middel van de voortplantingseigenschappen van radiogolven;
+76° "op de markt aanbieden" : het in het kader van een handelsactiviteit, al dan niet tegen betaling, verstrekken van radioapparatuur met het oog op distributie, consumptie of gebruik op de markt van de Unie;
+77° "in de handel brengen" : het voor het eerst in de Unie op de markt aanbieden van radioapparatuur;
+78° "ingebruikneming" : het eerste gebruik van radioapparatuur in de Unie door de eindgebruiker ervan;
+79° "fabrikant" : natuurlijke of rechtspersoon die radioapparatuur vervaardigt of laat ontwerpen of vervaardigen, en deze apparatuur onder zijn naam of merknaam verhandelt;
+80° "invoerder" : in de Europese Unie gevestigde natuurlijke of rechtspersoon die radioapparatuur uit een derde land in de Europese Unie in de handel brengt;
+81° "distributeur" : natuurlijke of rechtspersoon in de toeleveringsketen, verschillend van de fabrikant of de invoerder, die radioapparatuur op de markt aanbiedt;
+82° "terugroepen" : maatregel waarmee wordt beoogd radioapparatuur te doen terugkeren die al aan de eindgebruiker ter beschikking is gesteld;
+83° "uit de handel nemen" : maatregel waarmee wordt beoogd te voorkomen dat radioapparatuur die zich in de toeleveringsketen bevindt, op de markt wordt aangeboden;
+84° "radio-interface" : specificatie van het gereguleerd gebruik van het radiospectrum;]5
+[7 85° "dienstenaanbieder" : persoon wiens dienst of inhoud geleverd via een elektronische-communicatienetwerk door een operator aan de eindgebruiker in rekening wordt gebracht;]7
+[7 86° "faciliterende operator" : operator die nummers of andere middelen ter beschikking stelt van een dienstenaanbieder, zodat deze een vergoeding voor zijn dienst of inhoud kan laten invorderen via facturatie door een operator of aanrekening op een voorafbetaalde kaart van een operator;]7
+[10 87° "passieve infrastructuur": elk element van een elektronische-communicatienetwerk dat bedoeld is om er andere elementen van een ander elektronische-communicatienetwerk in onder te brengen zonder dat het zelf een actief element van dat laatste netwerk wordt, zoals buizen, masten, kabelgoten, inspectieputten, mangaten, straatkasten, gebouwen of ingangen in gebouwen, antenne-installaties, torens of palen;
+[15 ...]15
+[11 89° "MNO": een operator die mobiele elektronische-communicatiediensten aanbiedt en die beschikt over een eigen radiotoegangsnetwerk, alsook over alle nuttige elementen voor de exploitatie van het netwerk;
+"90° "MVNO": een operator die mobiele elektronische-communicatiediensten aanbiedt zonder MNO te zijn;]11
+[12 91° "elektronische-communicatiegegevens": de inhoud en de metagegevens van elektronische communicatie;
+92° "inhoud van elektronische communicatie": de inhoud die wordt uitgewisseld door middel van elektronische-communicatiediensten, met name tekst, spraak, video, beelden en geluid;
+93° "elektronische-communicatiemetagegevens": de gegevens die worden verwerkt in een elektronische-communicatienetwerk met het oog op de transmissie, de distributie of de uitwisseling van de inhoud van elektronische communicatie, met inbegrip van gegevens waarmee een communicatie kan worden getraceerd en de bron en de bestemming van de communicatie kunnen worden bepaald, alsmede gegevens betreffende de locatie van de apparatuur die in het kader van het aanbieden van elektronische-communicatiediensten zijn gegenereerd, en de datum, het tijdstip, de duur en de aard van de communicatie;]12
+[14 94° "aanbieder van digitale infrastructuur": een entiteit die behoort tot de sector digitale infrastructuur, met uitzondering van de verleners van vertrouwensdiensten, in de zin van artikel 8, 24°, van de wet van 26 april 2024 tot vaststelling van een kader voor de cyberbeveiliging van netwerk- en informatiesystemen van algemeen belang voor de openbare veiligheid.]14
+
+(NOTA : bij arrest nr 84/2015 van 11-06-2015 (B.St. 11-08-2015, p. 50983) heeft het Grondwettelijk Hof dit artikel vernietigd)
+----------
+(1)<W 2009-05-18/04, art. 8, 007; Inwerkingtreding : 14-06-2009>
+(2)<W 2012-07-10/04, art. 14, 017; Inwerkingtreding : 04-08-2012>
+(3)<W 2013-07-30/10, art. 4, 020; Inwerkingtreding : 02-09-2013>
+(4)<W 2014-03-27/35, art. 10, 021; Inwerkingtreding : 08-05-2014>
+(5)<W 2015-12-18/54, art. 4, 023; Inwerkingtreding : 13-06-2016>
+(6)<W 2016-05-29/03, art. 2, 024; Inwerkingtreding : 28-07-2016, (NOTA : bij arrest nr. 57/2021 van 22-04-2021 (2021-04-22/20, B.St. 28-06-2021, p. 65587), heeft het Grondwettelijk Hof 74°van dit artikel vernietigd) >
+(7)<W 2017-07-31/30, art. 7, 028; Inwerkingtreding : 22-09-2017>
+(8)<W 2021-11-26/17, art. 2, 031; Inwerkingtreding : 02-01-2022>
+(9)<W 2021-12-21/05, art. 30, 032; Inwerkingtreding : 10-01-2022>
+(10)<W 2021-12-21/05, art. 33, 032; Inwerkingtreding : 10-01-2022>
+(11)<W 2022-02-17/16, art. 5, 033; Inwerkingtreding : 21-03-2022>
+(12)<W 2022-07-20/14, art. 2, 034; Inwerkingtreding : 18-08-2022>
+(13)<W 2024-05-03/21, art. 56, 039; Inwerkingtreding : 10-06-2024>
+(14)<W 2024-04-26/19, art. 85, 041; Inwerkingtreding : 18-10-2024>
+(15)<W 2026-03-11/08, art. 18, 044; Inwerkingtreding : 06-04-2026>
+
+[... niet opgenomen in dit uittreksel: art. 3 - 123 ...]
+
+TITEL IV. - De bescherming van de belangen van de maatschappij en van de gebruikers.
+
+HOOFDSTUK III. - Bescherming van de eindgebruikers.
+
+Afdeling 2. - Geheimhouding van de communicatie, verwerking van de gegevens en bescherming van de persoonlijke levenssfeer.
+
+Art. 124. Indien men daartoe geen toestemming heeft gekregen van alle andere, direct of indirect betrokken personen, mag niemand :
+1° met opzet kennis nemen van het bestaan van informatie van alle aard die via elektronische weg is verstuurd en die niet persoonlijk voor hem bestemd is;
+2° met opzet de personen identificeren die bij de overzending van de informatie en de inhoud ervan betrokken zijn;
+3° onverminderd de toepassing van de artikel en 122 en 123, met opzet kennis nemen van gegevens inzake elektronische communicatie en met betrekking tot een andere persoon;
+4° de informatie, identificatie of gegevens die met of zonder opzet werden verkregen, wijzigen, schrappen, kenbaar maken, opslaan of er enig gebruik van maken.
+
+Art. 125. § 1. De bepalingen van artikel 124 van deze wet en de artikel en 259bis en 314bis van het Strafwetboek zijn niet van toepassing :
+1° wanneer de wet het stellen van de bedoelde handelingen toestaat of oplegt;
+2° wanneer de bedoelde handelingen worden gesteld met als enig doel de goede werking van het netwerk na te gaan en de goede uitvoering van een elektronische-communicatiedienst te garanderen;
+3° wanneer de handelingen worden gesteld om de interventie van hulp- en nooddiensten mogelijk te maken die antwoorden op aan hen gerichte verzoeken om hulp;
+4° wanneer de handelingen door het Instituut worden gesteld [1 op bevel van de onderzoeksrechter [2 , van de procureur des Konings, op verzoek van het diensthoofd bedoeld in artikel 3, 8°, van de wet van 30 november 1998 houdende regeling van de inlichtingen- en veiligheidsdienst,]2 [4 van de officier van gerechtelijke politie van de cel Vermiste Personen van de federale politie in het kader van zijn opdrachten]4 en/of]1 in het kader van zijn algemene opdracht inzake toezicht en controle;
+5° wanneer de handelingen door de ombudsdienst voor telecommunicatie of op zijn verzoek worden gesteld in het kader van zijn wettelijke onderzoeksopdrachten [1 en niet het afluisteren van communicaties betreffen]1;
+[1 5° /1 : wanneer de handelingen worden uitgevoerd door de ambtenaren die zijn gemachtigd door de minister die de economie onder zijn bevoegdheden heeft, in het kader van hun wettelijke bevoegdheden tot opsporing en niet het afluisteren van communicaties betreffen;
+5° /2 [4 ...]4]1
+6° wanneer de handelingen worden gesteld met als enig doel de eindgebruiker diensten aan te bieden die erin bestaan het ontvangen van ongewenste elektronische communicatie te verhinderen, mits hiertoe de nodige toestemming werd verkregen van de eindgebruiker;
+[4 7° wanneer de handelingen worden gesteld door operatoren met als enig doel het bestrijden van fraude gepleegd door middel van berichten die gebruik maken van telefoonnummers zoals sms en mms en onder de volgende voorwaarden:
+a) de handelingen blijven beperkt tot het machinaal onderzoeken van de berichten om fraude vast te stellen; een menselijke tussenkomst is uitsluitend toegestaan om de goede werking van de computeralgoritmes te controleren;
+b) de operatoren zijn transparant tegenover de eindgebruikers zodat voor hen duidelijk is dat berichten machinaal kunnen worden onderzocht in het kader van fraudebestrijding;
+c) de betrokken gegevens mogen alleen worden verwerkt door personen die in opdracht van de operator belast zijn met de fraude-bestrijding;
+d) de verwerking van de betrokken gegevens blijft beperkt tot de handelingen en de duur die nodig zijn voor de fraudebestrijding of tot het einde van de periode waarin een gerechtelijke betwisting mogelijk is.]4
+[4 Indien het in het eerste lid, 7°, a), bedoelde onderzoek fraude aantoont, nemen operatoren concrete maatregelen om de fraude te bestrijden, zoals het blokkeren van de berichten of in de berichten het vervangen van URL's die doorverwijzen naar een frauduleuze website door een waarschuwingsboodschap of een URL met waarschuwingsboodschap.
+Voor 1 februari bezorgen de operatoren het Instituut een jaarlijks verslag waarin minstens aan bod komen de maatregelen die zij het afgelopen jaar genomen hebben om fraude te bestrijden, de effectiviteit ervan alsook de evoluties inzake fraude.]4
+§ 2. [5 ...]5
+----------
+(1)<W 2012-07-10/04, art. 88, 017; Inwerkingtreding : 04-08-2012>
+(2)<W 2014-03-27/35, art. 34, 021; Inwerkingtreding : 08-05-2014>
+(3)<W 2016-05-29/03, art. 3, 024; Inwerkingtreding : 28-07-2016, (NOTA : bij arrest nr. 57/2021 van 22-04-2021 (2021-04-22/20, B.St. 28-06-2021, p. 65587), heeft het Grondwettelijk Hof de opheffing van § 2 van dit artikel vernietigd) >
+(4)<W 2021-12-21/05, art. 172, 032; Inwerkingtreding : 10-01-2022>
+(5)<W 2022-07-20/14, art. 7, 034; Inwerkingtreding : 18-08-2022>
+
+[... niet opgenomen in dit uittreksel: art. 126 - 128 ...]
+
+Art. 129.
+<Opgeheven bij W 2021-12-21/05, art. 173, 032; Inwerkingtreding : 10-01-2022>
+
+[... niet opgenomen in dit uittreksel: art. 130 - N2 ...]

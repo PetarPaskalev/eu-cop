@@ -1,0 +1,30 @@
+{
+  "id": "nl-wet-implementatie-loontransparantie-draft",
+  "title": "Wijziging van de Wet gelijke behandeling van mannen en vrouwen en enige andere wetten in verband met de implementatie van Richtlijn (EU) 2023/970 [...] (Wet implementatie Richtlijn loontransparantie mannen en vrouwen) - voorstel van wet en nota van wijziging",
+  "title_en": "Pay Transparency Directive (EU) 2023/970 Implementation Act (Netherlands) - DRAFT bill (Kamerstuk 36 949) as introduced, plus the nota van wijziging",
+  "jurisdiction": "NL",
+  "layer": "national",
+  "instrument_type": "draft bill (voorstel van wet) pending in the Tweede Kamer; amends the Wet gelijke behandeling van mannen en vrouwen, the Waadi, the Wet op de ondernemingsraden, the Wet medezeggenschap op scholen and the WHW",
+  "official_identifier": "Kamerstukken II 2025/26, 36 949, nr. 2 (voorstel van wet, 27 mei 2026) and nr. 7 (nota van wijziging, ontvangen 2 september 2026); Raad van State advice: Stcrt. 2026, 19318 / Kamerstuk 36 949, nr. 4",
+  "official_url": "https://zoek.officielebekendmakingen.nl/kst-36949-2.html",
+  "source_url": "https://repository.overheid.nl/frbr/officielepublicaties/kst/36949/kst-36949-2/1/xml/kst-36949-2.xml + https://repository.overheid.nl/frbr/officielepublicaties/kst/36949/kst-36949-7/1/xml/kst-36949-7.xml",
+  "language": "nl",
+  "version_date": "2026-09-02",
+  "status": "draft",
+  "entry_into_force": null,
+  "application_dates": {
+    "bill_submitted": "2026-05-27",
+    "nota_naar_aanleiding_van_het_verslag": "2026-09-02 (nr. 6)",
+    "nota_van_wijziging": "2026-09-02 (nr. 7, published 2026-09-10)",
+    "tweede_kamer_plenary": "scheduled week 3 of 2027 (19-21 January 2027) per Langetermijnagenda TK of 11 December 2026; the minister's letter of 30 November 2026 still mentioned 14 December 2026",
+    "planned_entry_into_force": "'waarschijnlijk per 1 juli 2027' (letter of the Minister of SZW, 30 November 2026, Kamerstuk 36 949, A); entry into force by royal decree (draft art. VI)",
+    "directive_transposition_deadline": "2026-06-07"
+  },
+  "license": "Parliamentary paper (Kamerstuk) published by the State. A bill is not yet 'uitgevaardigd', so Auteurswet art. 11 does not apply yet. Under Auteurswet art. 15b, works made public by or on behalf of the State may be reproduced unless copyright is expressly reserved; no reservation was found. The officiële bekendmakingen are open data (data.overheid.nl dataset 'officiele-bekendmakingen', CC0 1.0).",
+  "attribution": "Bron: officielebekendmakingen.nl (KOOP), Kamerstukken II 2025/26, 36 949, nr. 2 (voorstel van wet) en nr. 7 (nota van wijziging). WETSVOORSTEL - NIET IN WERKING.",
+  "retrieved_at": "2026-12-14T20:20:00Z",
+  "char_count": 41674,
+  "approx_tokens": 10418,
+  "notes": "Text from the official Kamerstuk XML (repository.overheid.nl), converted with nl_kst2txt.py. The bill's articles are rendered as 'Artikel I.'; amendment letters and numbers are kept; inserted text is indented 2 spaces per level. Status check on 2026-12-14: SRU search of the officielepublicaties repository for dossier 36949 returned nrs. 1-7 (nr. 5 verslag 2026-07-02; nr. 6 nota n.a.v. verslag 2026-09-02; nr. 7 nota van wijziging) and the Eerste Kamer letter A of 2026-12-03 (letter of 30 November 2026: entry into force on 1 January 2027 not feasible, 'waarschijnlijk per 1 juli 2027'; pay reporting first over calendar year 2028, 2027 a voluntary test year). The Tweede Kamer Langetermijnagenda of 11 December 2026 lists 36 949 for plenary in week 3 (19-21 January 2027). No Staatsblad publication. The memorie van toelichting (nr. 3) was not downloaded.",
+  "excerpt": false
+}

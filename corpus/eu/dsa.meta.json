@@ -1,0 +1,32 @@
+{
+  "id": "eu-dsa",
+  "title": "Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a Single Market For Digital Services and amending Directive 2000/31/EC (Digital Services Act)",
+  "short_name": "Digital Services Act (DSA)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "regulation",
+  "celex": "32022R2065 (consolidated: 02022R2065-20221027, no English manifestation; identical to OJ text in EN)",
+  "eli": "http://data.europa.eu/eli/reg/2022/2065/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj (OJ L 277, 27.10.2022, p. 1)",
+  "source_url": "http://publications.europa.eu/resource/celex/32022R2065 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065)",
+  "language": "en",
+  "version_date": "2022-10-27",
+  "status": "in_force",
+  "entry_into_force": "2022-11-16",
+  "application_dates": [
+    {
+      "date": "2022-11-16",
+      "scope": "Art. 24(2), (3) and (6), Art. 33(3) to (6), Art. 37(7), Art. 40(13), Art. 43 and Sections 4, 5 and 6 of Chapter IV apply (Art. 93(2), second subparagraph)"
+    },
+    {
+      "date": "2024-02-17",
+      "scope": "General date of application (Art. 93(2)); from that date Arts 12-15 of Directive 2000/31/EC are deleted and replaced by Arts 4, 5, 6 and 8 (Art. 89)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 417388,
+  "approx_tokens": 104347,
+  "notes": "No amending acts. Corrigenda R(01)-(11) (latest 23.10.2026) have no English version. Supplementing delegated acts (e.g. 2023/1127, 2024/436, 2025/2050) are not included. Full OJ text: preamble, recitals (1)-(156), Articles 1-93, footnotes (no annexes). HireFlow relevance: as a hosting service / online platform for job ads and candidate profiles - notice and action (Art. 16), statement of reasons (Art. 17), dark patterns (Art. 25), advertising transparency (Art. 26), recommender systems (Art. 27), minors (Art. 28); micro/small enterprises exemption (Arts 19, 29)."
+}

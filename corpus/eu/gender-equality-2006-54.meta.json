@@ -1,0 +1,36 @@
+{
+  "id": "eu-gender-equality-2006-54",
+  "title": "Directive 2006/54/EC of the European Parliament and of the Council of 5 July 2006 on the implementation of the principle of equal opportunities and equal treatment of men and women in matters of employment and occupation (recast) - consolidated version 19.06.2026",
+  "short_name": "Gender Equality (Employment) Directive (recast)",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32006L0054 (consolidated: 02006L0054-20260619)",
+  "eli": "http://data.europa.eu/eli/dir/2006/54/oj (consolidated: http://data.europa.eu/eli/dir/2006/54/2026-06-19)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2006/54/oj (OJ L 204, 26.7.2006, p. 23); amendment: https://eur-lex.europa.eu/eli/dir/2024/1500/oj",
+  "source_url": "http://publications.europa.eu/resource/celex/02006L0054-20260619 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0054-20260619); recitals: http://publications.europa.eu/resource/celex/32006L0054",
+  "language": "en",
+  "version_date": "2026-06-19",
+  "status": "in_force",
+  "entry_into_force": "2006-08-15",
+  "application_dates": [
+    {
+      "date": "2008-08-15",
+      "scope": "Transposition deadline (Art. 33; up to one additional year where justified by particular difficulties)"
+    },
+    {
+      "date": "2009-08-15",
+      "scope": "Directives 75/117/EEC, 76/207/EEC, 86/378/EEC and 97/80/EC repealed (Art. 34)"
+    },
+    {
+      "date": "2026-06-19",
+      "scope": "Art. 20 (equality bodies) deleted by Directive (EU) 2024/1500 (M1, Art. 23, applicable from 19.6.2026; transposition deadline of 2024/1500 also 19.6.2026)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 55158,
+  "approx_tokens": 13789,
+  "notes": "Amended by M1 = Directive (EU) 2024/1500 of 14 May 2024 (OJ L, 2024/1500, 29.5.2024; in force 18.6.2024). Art. 20 therefore no longer appears in Part A. Corrigenda R(01)-(04) have no English version. Pay discrimination between men and women (Art. 4) is complemented by the Pay Transparency Directive (EU) 2023/970 (pay-transparency-2023-970.txt). Part B = preamble and recitals (1)-(41) of the 2006 act. Directive (EU) 2024/1500 itself is not included."
+}

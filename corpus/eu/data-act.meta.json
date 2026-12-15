@@ -1,0 +1,44 @@
+{
+  "id": "eu-data-act",
+  "title": "Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data and amending Regulation (EU) 2017/2394 and Directive (EU) 2020/1828 (Data Act)",
+  "short_name": "Data Act",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "regulation",
+  "celex": "32023R2854 (consolidated: 02023R2854-20231222, no English manifestation)",
+  "eli": "http://data.europa.eu/eli/reg/2023/2854/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj (OJ L, 2023/2854, 22.12.2023); corrigendum OJ L, 2024/90790, 9.12.2024",
+  "source_url": "http://publications.europa.eu/resource/celex/32023R2854 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854); corrigendum: http://publications.europa.eu/resource/celex/32023R2854R%2801%29",
+  "language": "en",
+  "version_date": "2023-12-22",
+  "status": "in_force",
+  "entry_into_force": "2024-01-11",
+  "application_dates": [
+    {
+      "date": "2024-01-11",
+      "scope": "Entry into force; reduced switching charges permitted from 11.1.2024 to 12.1.2027 (Art. 29(2))"
+    },
+    {
+      "date": "2025-09-12",
+      "scope": "General date of application (Art. 50, second paragraph); Chapter IV (unfair contractual terms on data access and use between enterprises) applies to contracts concluded after 12.9.2025; Chapter III applies to obligations to make data available under Union/national law entering into force after 12.9.2025"
+    },
+    {
+      "date": "2026-09-12",
+      "scope": "Art. 3(1) (design obligation: product data and related service data accessible by default) applies to connected products and related services placed on the market after 12.9.2026 (Art. 50, third paragraph)"
+    },
+    {
+      "date": "2027-01-12",
+      "scope": "Providers of data processing services may no longer impose any switching charges (Art. 29(1))"
+    },
+    {
+      "date": "2027-09-12",
+      "scope": "Chapter IV applies to contracts concluded on or before 12.9.2025 that are of indefinite duration or due to expire at least 10 years from 11.1.2024 (Art. 50, sixth paragraph)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-15",
+  "char_count": 295599,
+  "approx_tokens": 73899,
+  "notes": "No amending acts. English corrigendum R(01) (OJ L, 2024/90790, 9.12.2024) renumbers the point inserted by Art. 48 into Annex I to Directive (EU) 2020/1828 from '68.' to '(69)'; it is reproduced in Part B and NOT applied to Part A. Corrigenda R(02)-(07) have no English version. The CELLAR consolidated version has no English manifestation. Full OJ text: preamble, recitals (1)-(119), Articles 1-50, footnotes. HireFlow relevance: Chapter VI switching between data processing services (Arts 23-31) if HireFlow is offered as SaaS to employers; Chapter IV unfair B2B data terms; Arts 3-5 only for connected products. Corrigendum retrieved 2026-12-15."
+}

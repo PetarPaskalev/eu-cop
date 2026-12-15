@@ -1,0 +1,32 @@
+{
+  "id": "eu-equality-framework-2000-78",
+  "title": "Council Directive 2000/78/EC of 27 November 2000 establishing a general framework for equal treatment in employment and occupation",
+  "short_name": "Employment Equality Framework Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32000L0078 (consolidated: 02000L0078-20001202, no English manifestation; identical to OJ text in EN)",
+  "eli": "http://data.europa.eu/eli/dir/2000/78/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2000/78/oj (OJ L 303, 2.12.2000, p. 16)",
+  "source_url": "http://publications.europa.eu/resource/celex/32000L0078 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0078)",
+  "language": "en",
+  "version_date": "2000-12-02",
+  "status": "in_force",
+  "entry_into_force": "2000-12-02",
+  "application_dates": [
+    {
+      "date": "2003-12-02",
+      "scope": "Transposition deadline (Art. 18, first paragraph)"
+    },
+    {
+      "date": "2006-12-02",
+      "scope": "Extended deadline for the provisions on age and disability discrimination for Member States that used the additional 3-year period (Art. 18, second paragraph)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 34657,
+  "approx_tokens": 8664,
+  "notes": "No amending acts. Corrigenda R(01)-(08) (latest 16.10.2026) have no English version. Text = legacy EUR-Lex HTML of the OJ publication: preamble, recitals (1)-(37), Articles 1-21, footnotes. Grounds: religion or belief, disability, age, sexual orientation; scope includes conditions for access to employment, selection criteria and recruitment conditions (Art. 3(1)(a)); indirect discrimination (Art. 2(2)(b)); burden of proof (Art. 10). Related act not included: Council Directive (EU) 2024/1499 on standards for equality bodies (covers the grounds of this Directive but does not amend its text; transposition 19.6.2026)."
+}

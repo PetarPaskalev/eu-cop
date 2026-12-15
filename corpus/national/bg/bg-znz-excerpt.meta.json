@@ -1,0 +1,27 @@
+{
+  "id": "bg-znz-excerpt",
+  "title": "Закон за насърчаване на заетостта (извадка)",
+  "title_en": "Employment Promotion Act (Bulgaria) (ZNZ) - EXCERPT: general provisions, register and rules for private employment intermediaries (посредническа дейност по наемане на работа), control and sanctions, definitions",
+  "jurisdiction": "BG",
+  "layer": "national",
+  "instrument_type": "act (закон) - employment promotion act; the excerpt covers private employment-intermediary services (cf. ILO Convention No. 181), registration with the Агенция по заетостта, non-discrimination, control and sanctions",
+  "official_identifier": "Обн. ДВ, бр. 112 от 29.12.2001 г., в сила от 01.01.2002 г.; last amended ДВ, бр. 26 от 27.03.2025 г.",
+  "official_url": "https://www.az.government.bg/pages/zakoni (Агенция по заетостта reference consolidation; same state also at https://www.mlsp.government.bg/zakoni). Authentic text: Държавен вестник, https://dv.parliament.bg/ (original act and amending acts only; Bulgaria has no official consolidated text)",
+  "source_url": "https://www.az.government.bg/web/files/PageFile/74/26813/zakon-za-nasyrchavane-na-zaetostta.docx (SHA-256 7120f3415a19f2499e18b8559faec9bb5eecbe2d8e0b334440fb45fc7bc433f7; current to ДВ бр. 26/2025). Cross-check: https://www.mlsp.government.bg/uploads/24/ppt/zakon-za-nasarchavane-na-zaetostta.pdf and the Agency's own excerpt https://www.az.government.bg/web/files/PageFile/150/26440/zakon-za-nasyrchavane-na-zaetostta-glava-va-chl-chl-25a-25b-25v-i-glava-vi-chl-chl-26-27-27a-28-i-29.docx (both current to ДВ бр. 26/2025)",
+  "language": "bg",
+  "version_date": "2025-03-27",
+  "status": "in_force",
+  "entry_into_force": "2002-01-01",
+  "application_dates": {
+    "original_entry_into_force": "2002-01-01",
+    "intermediary_register_chapter_5a": "ДВ бр. 25 от 22.03.2024",
+    "latest_amendment_published": "2025-03-27 (ДВ бр. 26/2025, § 19 Закон за държавния бюджет 2025; outside the excerpted parts)"
+  },
+  "license": "Statutory text is not subject to copyright: ЗАПСП чл. 4, т. 1 ('Не са обект на авторското право: 1. нормативни и индивидуални актове на държавни органи за управление, актовете на съдилищата, както и официалните им преводи'). The text is the reference consolidation published by the Employment Agency (Агенция по заетостта, a state body under the Ministry of Labour); no specific reuse terms are shown for its law files. The State Gazette and parliament.bg are public and free.",
+  "attribution": "Закон за насърчаване на заетостта (обн. ДВ, бр. 112 от 2001 г., посл. доп. ДВ, бр. 26 от 2025 г.), извадка. Консолидиран текст на Агенцията по заетостта (az.government.bg, към ДВ бр. 26/2025). Неофициален текст; автентичен е текстът, обнародван в „Държавен вестник“.",
+  "retrieved_at": "2026-12-14T20:15:34Z",
+  "char_count": 48157,
+  "approx_tokens": 12039,
+  "notes": "In-scope question (online hiring platform / AI matching SaaS): ЗНЗ has no carve-out for online platforms. Under чл. 28, ал. 2 the intermediary activity of private providers 'включва предоставяне на посредническите услуги по чл. 26, т. 1, 2, 4 и 5 в съвкупност или поотделно', and чл. 26, т. 1 covers 'информиране и/или консултиране на търсещите работа лица и на работодателите', т. 5 'насочване и подпомагане за започване на работа'. A platform that matches or refers candidates to employers in Bulgaria therefore falls within 'посредническа дейност по наемане на работа' on the statutory wording: it needs prior registration with the Агенция по заетостта (чл. 28, ал. 1; cross-border EU/EEA providers: notification, чл. 27а, ал. 3), written intermediary contracts with job seekers and employers (чл. 28, ал. 3), may charge only employers and must not collect any fee 'пряко или косвено, изцяло или частично' from job seekers (чл. 28, ал. 7, т. 2), must report its vacancies to the Agency (чл. 28, ал. 9), and must not discriminate (чл. 2). Sanction for intermediation without registration: 5000 лв., repeat 5000-10000 лв. (чл. 81, ал. 1). A pure B2B ATS tool used by an employer for its own hiring, without referring candidates between parties, is arguably not intermediation; that boundary is not drawn in the act and is a legal-interpretation point (the secondary Наредба за условията и реда за извършване на посредническа дейност по наемане на работа, PMS, was not downloaded). Consequence for HireFlow: a paid consumer plan sold to candidates conflicts with чл. 28, ал. 7, т. 2 if HireFlow qualifies as an intermediary. Base: AZ docx extracted with bg_docx2txt.py; build with bg_znz_build.py (whole articles; blank lines dropped). Amendment scan: all 194 laws promulgated from ДВ бр. 26/2025 to бр. 107/2026 (parliament.bg API) were grepped for 'насърчаване на заетостта': only ДВ 26/2025 (already in the base); State Gazette issues 108-111/2026: none; issue 112 (15.12.2026) materials not yet viewable (titles: public finance, fiscal council, audit).",
+  "excerpt": true
+}

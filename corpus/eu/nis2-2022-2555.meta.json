@@ -1,0 +1,32 @@
+{
+  "id": "eu-nis2-2022-2555",
+  "title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 on measures for a high common level of cybersecurity across the Union, amending Regulation (EU) No 910/2014 and Directive (EU) 2018/1972, and repealing Directive (EU) 2016/1148 (NIS 2 Directive) - consolidated version incorporating corrigendum C1",
+  "short_name": "NIS 2 Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32022L2555 (consolidated: 02022L2555-20221227)",
+  "eli": "http://data.europa.eu/eli/dir/2022/2555/oj (consolidated: http://data.europa.eu/eli/dir/2022/2555/2022-12-27)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj (OJ L 333, 27.12.2022, p. 80); corrigendum OJ L, 22.12.2023 (CELEX 32022L2555R(04))",
+  "source_url": "http://publications.europa.eu/resource/celex/02022L2555-20221227 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02022L2555-20221227); recitals: http://publications.europa.eu/resource/celex/32022L2555",
+  "language": "en",
+  "version_date": "2022-12-27",
+  "status": "in_force",
+  "entry_into_force": "2023-01-16",
+  "application_dates": [
+    {
+      "date": "2024-10-17",
+      "scope": "Transposition deadline: adopt and publish national measures (Art. 41(1))"
+    },
+    {
+      "date": "2024-10-18",
+      "scope": "National measures apply (Art. 41(1), second subparagraph); Directive (EU) 2016/1148 (NIS 1) repealed (Art. 44)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 273708,
+  "approx_tokens": 68427,
+  "notes": "Consolidated version 02022L2555-20221227 (layer 000.004) incorporates English corrigendum C1 (32022L2555R(04), OJ L, 22.12.2023, Art. 19(1) peer reviews). Other corrigenda R(01)-(03), R(05)-(09) have no English version. No amending acts. Part B = recitals (1)-(144) of the OJ text. HireFlow relevance: probably not an essential/important entity (Annexes I-II do not list HR SaaS; size-cap rule Art. 2(1)); relevant indirectly through supply-chain security requirements imposed by in-scope employer customers (Art. 21(2)(d)). Implementing Reg. (EU) 2024/2690 not included."
+}

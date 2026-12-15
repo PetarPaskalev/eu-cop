@@ -1,0 +1,32 @@
+{
+  "id": "eu-price-indication-98-6",
+  "title": "Directive 98/6/EC of the European Parliament and of the Council of 16 February 1998 on consumer protection in the indication of the prices of products offered to consumers - consolidated version 28.05.2022",
+  "short_name": "Price Indication Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "31998L0006 (consolidated: 01998L0006-20220528)",
+  "eli": "http://data.europa.eu/eli/dir/1998/6/oj (consolidated: http://data.europa.eu/eli/dir/1998/6/2022-05-28)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj (OJ L 80, 18.3.1998, p. 27)",
+  "source_url": "http://publications.europa.eu/resource/celex/01998L0006-20220528 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01998L0006-20220528); recitals: http://publications.europa.eu/resource/celex/31998L0006",
+  "language": "en",
+  "version_date": "2022-05-28",
+  "status": "in_force",
+  "entry_into_force": "1998-03-18",
+  "application_dates": [
+    {
+      "date": "2000-03-18",
+      "scope": "Transposition deadline; national provisions applicable from that date (Art. 11(1))"
+    },
+    {
+      "date": "2022-05-28",
+      "scope": "Amendments by Directive (EU) 2019/2161 (M1) apply: Art. 6a (announcement of a price reduction must state the prior price = lowest price in at least the previous 30 days) and Art. 8 penalties (Art. 7(1) of Directive (EU) 2019/2161)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 17709,
+  "approx_tokens": 4427,
+  "notes": "Amended by M1 = Directive (EU) 2019/2161 (OJ L 328, 18.12.2019). English corrigendum: none (R(01) of 1998 has no English version). Part B = preamble and recitals (1)-(14) of the 1998 act. Scope: 'products' offered by traders to consumers (Art. 1); services are not covered, so it applies to HireFlow's consumer plan only by analogy; price information for services is in the CRD (crd.txt) and UCPD (ucpd.txt)."
+}

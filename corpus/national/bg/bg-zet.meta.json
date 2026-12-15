@@ -1,0 +1,27 @@
+{
+  "id": "bg-zet",
+  "title": "Закон за електронната търговия",
+  "title_en": "Electronic Commerce Act (Bulgaria) (ZET) - contains the Bulgarian cookie / terminal-equipment rule (чл. 4а, ePrivacy Directive art. 5(3))",
+  "jurisdiction": "BG",
+  "layer": "national",
+  "instrument_type": "act (закон) - e-commerce act (Directive 2000/31/EC); чл. 4а transposes art. 5(3) of Directive 2002/58/EC as amended by Directive 2009/136/EC (inserted by ДВ бр. 105/2011); also unsolicited commercial e-mail (чл. 6) and P2B Regulation (EU) 2019/1150 measures",
+  "official_identifier": "Обн. ДВ, бр. 51 от 23.06.2006 г., в сила от 24.12.2006 г.; чл. 4а нов - ДВ, бр. 105 от 29.12.2011 г.; last amended ДВ, бр. 55 от 16.06.2026 г.",
+  "official_url": "https://kzp.bg/bg/zakoni-i-reglamenti?category=5 (КЗП reference consolidation). Authentic text: Държавен вестник, https://dv.parliament.bg/ (original act and amending acts only; Bulgaria has no official consolidated text)",
+  "source_url": "https://kzp.bg/upload/161215/ZAKON_za_elektronnata_targoviq%20%281%29.docx (SHA-256 b43467cc58b0f2f64c21b5213314518948de46d56e187b2b5f8776c37b430829). Currency check: parliament.bg API /api/v1/fn-acts and /api/v1/act/<id> (laws promulgated ДВ бр. 26/2025 - бр. 107/2026) and dv.parliament.bg issues бр. 108-111/2026",
+  "language": "bg",
+  "version_date": "2026-06-16",
+  "status": "in_force",
+  "entry_into_force": "2006-12-24",
+  "application_dates": {
+    "original_entry_into_force": "2006-12-24",
+    "art_4a_cookie_rule_in_force": "2011-12-29 (ДВ бр. 105/2011); чл. 4а, ал. 1, т. 1 amended ДВ бр. 17/2019",
+    "latest_amendment_published": "2026-06-16 (ДВ бр. 55/2026, чл. 21 - ministry name)"
+  },
+  "license": "Statutory text is not subject to copyright: ЗАПСП чл. 4, т. 1 ('Не са обект на авторското право: 1. нормативни и индивидуални актове на държавни органи за управление, актовете на съдилищата, както и официалните им преводи'). The text is the reference consolidation published on kzp.bg by the Commission for Consumer Protection (a state body); kzp.bg shows no specific reuse terms for its law files. The State Gazette and parliament.bg are public and free.",
+  "attribution": "Закон за електронната търговия (обн. ДВ, бр. 51 от 2006 г., посл. изм. ДВ, бр. 55 от 2026 г.). Консолидиран текст на Комисията за защита на потребителите (kzp.bg, към ДВ бр. 55/2026). Неофициален текст; автентичен е текстът, обнародван в „Държавен вестник“.",
+  "retrieved_at": "2026-12-14T20:18:11Z",
+  "char_count": 29938,
+  "approx_tokens": 7484,
+  "notes": "Why this act instead of the Закон за електронните съобщения (ЗЕС): the task assumed the cookie rule sits in the ЗЕС. A full-text search of the ЗЕС consolidation published by the regulator CRC/КРС (crc.bg, 'ЗЕС-13.02', current to ДВ бр. 17/2026; a Ciela export) found no rule on storing or accessing information in terminal equipment; ЗЕС чл. 4а (new, ДВ бр. 20/2021) is about radio-spectrum policy. The ePrivacy art. 5(3) rule is чл. 4а Закон за електронната търговия, inserted by ДВ бр. 105/2011 (the 2009/136/EC transposition package). Its wording is an information + right-to-refuse model: storage/access is allowed if the user got clear and comprehensive information under GDPR art. 13 (т. 1) and was offered the possibility to refuse (т. 2); exemptions for transmission and strictly requested services (ал. 4). ЗЕТ is small, so it is included in full (excerpt=false). Base: KZP docx extracted with bg_docx2txt.py (stdlib zipfile/ElementTree), one paragraph per line; article captions (e.g. 'Съхраняване на информация в крайното устройство на потребителя и достъп до нея') are part of the statute and kept. Currency: all laws promulgated from ДВ бр. 26/2025 to бр. 107/2026 (194 adopted-law texts from parliament.bg API) were grepped for 'Закона за електронната търговия'; the only amending clauses are § 21 ЗИД ЗЕС (ДВ 99/2025), § 37 ЗИД ЗЗП (ДВ 13/2026) and § 77 ЗИД ЗНИ (ДВ 55/2026), all reflected. State Gazette issues 108-111/2026 contain no amendment; issue 112 (15.12.2026) materials were not yet viewable, its three laws concern public finance, the fiscal council and audit. Citation: 'чл. 4а, ал. 1 ЗЕТ'.",
+  "excerpt": false
+}

@@ -1,0 +1,31 @@
+{
+  "id": "fr-code-du-travail-excerpt",
+  "title": "Code du travail (partie législative) - extrait : discriminations (L1131-1 à L1134-1), égalité femmes-hommes à l'embauche (L1142-1), recrutement (L1221-6 à L1221-9)",
+  "title_en": "French Labour Code (legislative part) - EXCERPT: non-discrimination in recruitment and employment, burden of proof, sex discrimination in job offers and hiring, rules on recruitment methods and candidate information",
+  "jurisdiction": "FR",
+  "layer": "national",
+  "instrument_type": "code (Code du travail, partie législative) - excerpt; transposes inter alia Directives 2000/43/EC, 2000/78/EC and 2006/54/EC",
+  "official_identifier": "Code du travail, LEGITEXT000006072050; partie législative codified by Ordonnance n° 2007-329 du 12 mars 2007 (JORF 13 mars 2007), in force 2008-05-01; articles as in force on 2026-12-14 (latest change among the excerpted articles: loi n° 2022-401 du 21 mars 2022, in force 2022-09-01)",
+  "official_url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050",
+  "source_url": "https://echanges.dila.gouv.fr/OPENDATA/LEGI/Freemium_legi_global_20261108-140000.tar.gz + daily LEGI increments LEGI_20261108-210452.tar.gz ... LEGI_20261214-215912.tar.gz (same directory)",
+  "language": "fr",
+  "version_date": "2026-12-14",
+  "status": "in_force",
+  "entry_into_force": "2008-05-01",
+  "application_dates": {
+    "recodified_legislative_part_in_force": "2008-05-01",
+    "L1132-1_L1132-3-3_L1132-4_current_wording_since": "2022-09-01 (loi n° 2022-401 du 21 mars 2022, art. 7 and 10)",
+    "L1131-2_since": "2017-01-29 (loi n° 2017-86 du 27 janvier 2017, art. 214)",
+    "L1134-1_current_wording_since": "2016-11-20",
+    "L1221-7_current_wording_since": "2015-08-19 (loi n° 2015-994 du 17 août 2015, art. 48)",
+    "L1221-6_L1221-8_L1221-9_L1142-1_unchanged_since": "2008-05-01",
+    "legi_data_updated_to": "2026-12-14 (increment LEGI_20261214-215912)"
+  },
+  "license": "No copyright in legislation under French law, by settled case law rather than statute: the Code de la propriété intellectuelle contains no exclusion for official texts (art. L. 111-1 and L. 112-1 protect all works; the exceptions in art. L. 122-5 include none for official texts), but since CA Paris, 5 avril 1867 (Dentu c/ Lebigre) courts hold that laws, regulations and court decisions are 'par leur nature et par leur destination à la libre disposition de tous' (public domain) - see CJEU Direction de la recherche et documentation, note 'Protection par le droit d'auteur des textes officiels et des normes techniques' (2025), French contribution. Data: DILA open-data LEGI dataset (the Légifrance database), made available free of charge under the public service of legal dissemination (décret n° 2002-1064 du 7 août 2002, art. 1-3) and released under the Etalab Licence Ouverte / Open Licence (data.gouv.fr dataset licence 'fr-lo'; DILA CGU API Légifrance v1.1: Licence Ouverte 2.0), a reuse licence listed in CRPA art. D. 323-2-1.",
+  "attribution": "Source : DILA - Légifrance, base LEGI (open data, Licence Ouverte / Etalab), Code du travail (LEGITEXT000006072050), articles L1131-1 à L1134-1, L1142-1 et L1221-6 à L1221-9, version en vigueur au 14 décembre 2026 (données LEGI mises à jour le 14 décembre 2026), https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050 ; extrait. Texte consolidé non opposable ; seul le Journal officiel de la République française fait foi.",
+  "retrieved_at": "2026-12-15T08:00:00Z",
+  "char_count": 12302,
+  "approx_tokens": 3075,
+  "notes": "EXCERPT (whole articles only). The LEGI global dump of 2026-11-08 was streamed and filtered with fr_legi_select.py (kept 32 article-version files of LEGITEXT000006072050 matching the listed NUMs); the 40 daily increments LEGI_20261108-210452 ... LEGI_20261214-215912 were streamed through the same filter (47 files; all republished versions of L1132-1, L1132-4, L1134-1 with unchanged dates). The deletion lists (liste_suppression_legi.dat) of all increments were checked: none lists an excerpted article. Text built with fr_code_excerpt.py. Articles chosen per brief (L1132-1 to L1132-4, L1221-6 to L1221-9) plus small directly relevant extras: L1131-1 (scope), L1131-2 (recruiter non-discrimination training), L1134-1 (burden of proof), L1142-1 (sex/family situation in job offers and hiring). L1221-1 to L1221-5 (contract formation, DPAE) were not included as not relevant to recruitment methods.",
+  "excerpt": true
+}

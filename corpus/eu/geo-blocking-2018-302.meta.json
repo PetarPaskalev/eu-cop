@@ -1,0 +1,32 @@
+{
+  "id": "eu-geo-blocking-2018-302",
+  "title": "Regulation (EU) 2018/302 of the European Parliament and of the Council of 28 February 2018 on addressing unjustified geo-blocking and other forms of discrimination based on customers' nationality, place of residence or place of establishment within the internal market and amending Regulations (EC) No 2006/2004 and (EU) 2017/2394 and Directive 2009/22/EC",
+  "short_name": "Geo-blocking Regulation",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "regulation",
+  "celex": "32018R0302 (consolidated: 02018R0302-20180302, no English manifestation)",
+  "eli": "http://data.europa.eu/eli/reg/2018/302/oj",
+  "official_url": "https://eur-lex.europa.eu/eli/reg/2018/302/oj (OJ L 60I, 2.3.2018, p. 1); corrigendum OJ L 66, 8.3.2018, p. 1",
+  "source_url": "http://publications.europa.eu/resource/celex/32018R0302 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0302); corrigendum: http://publications.europa.eu/resource/celex/32018R0302R%2801%29",
+  "language": "en",
+  "version_date": "2018-03-02",
+  "status": "in_force",
+  "entry_into_force": "2018-03-22",
+  "application_dates": [
+    {
+      "date": "2018-12-03",
+      "scope": "General date of application (Art. 11(1))"
+    },
+    {
+      "date": "2020-03-23",
+      "scope": "Art. 6 (agreements on passive sales) applies to provisions of agreements concluded before 2.3.2018 that comply with Art. 101 TFEU (Art. 11(2))"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-15",
+  "char_count": 66531,
+  "approx_tokens": 16632,
+  "notes": "No amending acts. English corrigendum R(01) (OJ L 66, 8.3.2018) only swaps the signatories in the concluding formula; reproduced in Part B, not applied. Corrigenda R(02)-(03) have no English version. Full OJ text: preamble, recitals (1)-(43), Articles 1-11, footnotes. HireFlow relevance: no blocking/redirecting of customers by nationality or residence (Arts 3-4; Art. 4(1)(b) electronically supplied services such as cloud/SaaS), no payment discrimination (Art. 5). Corrigendum retrieved 2026-12-15."
+}

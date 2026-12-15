@@ -1,0 +1,32 @@
+{
+  "id": "eu-racial-equality-2000-43",
+  "title": "Council Directive 2000/43/EC of 29 June 2000 implementing the principle of equal treatment between persons irrespective of racial or ethnic origin - consolidated version 19.06.2026",
+  "short_name": "Racial Equality Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32000L0043 (consolidated: 02000L0043-20260619)",
+  "eli": "http://data.europa.eu/eli/dir/2000/43/oj (consolidated: http://data.europa.eu/eli/dir/2000/43/2026-06-19)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2000/43/oj (OJ L 180, 19.7.2000, p. 22); amendment: https://eur-lex.europa.eu/eli/dir/2024/1499/oj",
+  "source_url": "http://publications.europa.eu/resource/celex/02000L0043-20260619 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02000L0043-20260619); recitals: http://publications.europa.eu/resource/celex/32000L0043",
+  "language": "en",
+  "version_date": "2026-06-19",
+  "status": "in_force",
+  "entry_into_force": "2000-07-19",
+  "application_dates": [
+    {
+      "date": "2003-07-19",
+      "scope": "Transposition deadline (Art. 16)"
+    },
+    {
+      "date": "2026-06-19",
+      "scope": "Chapter III (Art. 13, bodies for the promotion of equal treatment) deleted by Council Directive (EU) 2024/1499 (M1, Art. 23, applicable from 19.6.2026); references to those bodies are construed as references to the equality bodies under Directive (EU) 2024/1499 (transposition deadline also 19.6.2026)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 24939,
+  "approx_tokens": 6234,
+  "notes": "Amended by M1 = Council Directive (EU) 2024/1499 of 7 May 2024 (OJ L, 2024/1499, 29.5.2024; in force 18.6.2024). Art. 13 therefore no longer appears in Part A. Corrigenda R(01)-(07) (latest 11.12.2026) have no English version. Part B = preamble and recitals (1)-(28) of the 2000 act. Directive (EU) 2024/1499 itself is not included."
+}

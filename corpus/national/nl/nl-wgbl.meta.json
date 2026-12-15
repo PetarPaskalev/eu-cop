@@ -1,0 +1,26 @@
+{
+  "id": "nl-wgbl",
+  "title": "Wet gelijke behandeling op grond van leeftijd bij de arbeid",
+  "title_en": "Equal Treatment in Employment (Age Discrimination) Act (Netherlands) (WGBL)",
+  "jurisdiction": "NL",
+  "layer": "national",
+  "instrument_type": "act (wet) - national act transposing the age ground of Directive 2000/78/EC for employment, occupation and vocational training",
+  "official_identifier": "BWBR0016185; Wet van 17 december 2003, Stb. 2004, 30; latest amendment Stb. 2025, 389 (Kamerstuk 36551; in force 2026-01-01)",
+  "official_url": "https://wetten.overheid.nl/BWBR0016185/2026-01-01",
+  "source_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0016185/2026-01-01_0/xml/BWBR0016185_2026-01-01_0.xml",
+  "language": "nl",
+  "version_date": "2026-01-01",
+  "status": "in_force",
+  "entry_into_force": "2004-05-01",
+  "application_dates": {
+    "consolidated_version_valid_from": "2026-01-01",
+    "consolidated_version_valid_until": "9999-12-31 (current)"
+  },
+  "license": "No copyright on legislation: Auteurswet art. 11 ('Er bestaat geen auteursrecht op wetten, besluiten en verordeningen, door de openbare macht uitgevaardigd'). The Basis Wetten Bestand (BWB) open data set is published by KOOP under CC0 1.0 (data.overheid.nl dataset 'basis-wetten-bestand').",
+  "attribution": "Bron: wetten.overheid.nl / Basis Wetten Bestand (KOOP), BWBR0016185, geldend vanaf 01-01-2026. Geconsolideerde tekst; alleen de publicatie in het Staatsblad is authentiek.",
+  "retrieved_at": "2026-12-14T20:13:00Z",
+  "char_count": 10967,
+  "approx_tokens": 2741,
+  "notes": "Downloaded as BWB 'toestand' XML from the official KOOP repository (repository.officiele-overheidspublicaties.nl), version selected via the BWB SRU service (zoekservice.overheid.nl) as the one valid on 2026-12-14; amendment history checked in the BWB WTI file. wetten.overheid.nl itself serves a bot-check to scripts. Converted with nl_bwb2txt_ext.py: article headings 'Artikel <nr>.' (+ title where the act has article titles), lid/list numbering kept, repealed articles shown as 'Vervallen', repealed chapters as heading + 'Vervallen'; provisions with BWB status 'nogniet' (enacted but not yet in force) are omitted. Version 2026-01-01 amended arts. 3, 11, 12 and 14 (Stb. 2025, 389). No scheduled later change listed in WTI on 2026-12-14.",
+  "excerpt": false
+}

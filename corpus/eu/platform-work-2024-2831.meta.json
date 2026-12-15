@@ -1,0 +1,32 @@
+{
+  "id": "eu-platform-work-2024-2831",
+  "title": "Directive (EU) 2024/2831 of the European Parliament and of the Council of 23 October 2024 on improving working conditions in platform work - consolidated version incorporating corrigendum C1",
+  "short_name": "Platform Work Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32024L2831 (consolidated: 02024L2831-20241111)",
+  "eli": "http://data.europa.eu/eli/dir/2024/2831/oj (consolidated: http://data.europa.eu/eli/dir/2024/2831/2024-11-11)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2024/2831/oj (OJ L, 2024/2831, 11.11.2024); corrigendum OJ L, 2025/90196, 28.2.2025",
+  "source_url": "http://publications.europa.eu/resource/celex/02024L2831-20241111 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024L2831-20241111); recitals: http://publications.europa.eu/resource/celex/32024L2831; corrigendum: http://publications.europa.eu/resource/celex/32024L2831R%2801%29",
+  "language": "en",
+  "version_date": "2024-11-11",
+  "status": "in_force",
+  "entry_into_force": "2024-12-01",
+  "application_dates": [
+    {
+      "date": "2026-12-02",
+      "scope": "Transposition deadline (Art. 29(1)); from then the national rules apply: presumption of employment (Arts 4-6), algorithmic management - limits on personal data processing, transparency, human oversight and human review of automated monitoring and decision-making systems (Arts 7-15), declaration of platform work (Arts 16-17)"
+    },
+    {
+      "date": "2029-12-02",
+      "scope": "Commission review of the Directive due (Art. 30)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 112327,
+  "approx_tokens": 28081,
+  "notes": "Consolidated version 02024L2831-20241111 (layer 000.001) incorporates English corrigendum C1 (32024L2831R(01), OJ L, 2025/90196, 28.2.2025, definition of 'representatives of persons performing platform work'). No amending acts. Part B = preamble and recitals (1)-(73) of the OJ text. HireFlow note: an AI hiring/recruitment SaaS that matches candidates to employers is likely outside the definition of 'digital labour platform' unless it organises the work itself (Art. 2(1)(a)(iii)); Arts 7-11 are nevertheless a reference standard for automated decision-making about workers."
+}

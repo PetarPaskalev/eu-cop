@@ -1,0 +1,36 @@
+{
+  "id": "eu-eprivacy",
+  "title": "Directive 2002/58/EC of the European Parliament and of the Council of 12 July 2002 concerning the processing of personal data and the protection of privacy in the electronic communications sector (Directive on privacy and electronic communications) - consolidated version 19.12.2009",
+  "short_name": "ePrivacy Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32002L0058 (consolidated: 02002L0058-20091219)",
+  "eli": "http://data.europa.eu/eli/dir/2002/58/oj (consolidated: http://data.europa.eu/eli/dir/2002/58/2009-12-19)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj (OJ L 201, 31.7.2002, p. 37)",
+  "source_url": "http://publications.europa.eu/resource/celex/02002L0058-20091219 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219); recitals: http://publications.europa.eu/resource/celex/32002L0058",
+  "language": "en",
+  "version_date": "2009-12-19",
+  "status": "in_force",
+  "entry_into_force": "2002-07-31",
+  "application_dates": [
+    {
+      "date": "2003-10-30",
+      "scope": "Transposition deadline: national provisions to be in force 'before 31 October 2003' (Art. 17(1)); CELLAR records the deadline as 30.10.2003"
+    },
+    {
+      "date": "2006-05-03",
+      "scope": "Entry into force of Directive 2006/24/EC (M1, data retention), which inserted Art. 15(1a). Directive 2006/24/EC was declared invalid by the Court of Justice (Joined Cases C-293/12 and C-594/12, Digital Rights Ireland, 8.4.2014); CELLAR flags it as not in force"
+    },
+    {
+      "date": "2011-05-25",
+      "scope": "Transposition deadline of Directive 2009/136/EC (M2, Art. 4(1) of that Directive): consent rule for storing/accessing information in terminal equipment (cookies) in Art. 5(3), personal data breach notification (Art. 4(3)-(5)), unsolicited communications (Art. 13), penalties and enforcement (Arts 15(1b), 15a)"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 69711,
+  "approx_tokens": 17427,
+  "notes": "Amended by M1 = Directive 2006/24/EC (invalidated by the CJEU on 8.4.2014; its Art. 15(1a) still appears in the consolidated text) and M2 = Directive 2009/136/EC (OJ L 337, 18.12.2009). No act has amended the text since 2009 (CELLAR 'amends' relations checked 2026-12-14). Corrigenda R(01)-(04) have no English version. Related act in force but not incorporated: Regulation (EU) 2026/1881 of 24.7.2026 on a temporary derogation from certain provisions of Directive 2002/58/EC (Arts 5(1) and 6(1)) for number-independent interpersonal communications services combating online child sexual abuse (in force 31.7.2026, end of validity 3.4.2028 per CELLAR; successor to Regulation (EU) 2021/1232, expired 3.4.2026) - not relevant to HireFlow, not included. Pending (not law): COM(2025) 837 Digital Omnibus (moves cookie/terminal-equipment rules for personal data into the GDPR; Council mandate 21.10.2026, EP committee stage), COM(2026) 16 Digital Networks Act (EP: awaiting committee decision, ITRE draft report 20.10.2026), COM(2026) 1110 (EP: preparatory phase). Part B = recitals (1)-(49) of the 2002 act only; recitals of 2009/136/EC (e.g. recital 66 on cookies) are not included."
+}

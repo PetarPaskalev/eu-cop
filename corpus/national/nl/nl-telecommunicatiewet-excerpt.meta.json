@@ -1,0 +1,26 @@
+{
+  "id": "nl-telecommunicatiewet-excerpt",
+  "title": "Telecommunicatiewet (uittreksel)",
+  "title_en": "Telecommunications Act (Netherlands) - EXCERPT: definitions, chapter 11 (privacy; cookie rule art. 11.7a), supervision and fines",
+  "jurisdiction": "NL",
+  "layer": "national",
+  "instrument_type": "act (wet) - national electronic communications act; chapter 11 transposes the ePrivacy Directive 2002/58/EC (art. 11.7a = ePrivacy art. 5(3), cookies / terminal equipment)",
+  "official_identifier": "BWBR0009950; Wet van 19 oktober 1998, Stb. 1998, 610; latest amendment Stb. 2026, 187 (Kamerstuk 36764; in force 2026-08-15); art. 11.7a last amended by Stb. 2018, 247 (in force 2018-07-28)",
+  "official_url": "https://wetten.overheid.nl/BWBR0009950/2026-08-15",
+  "source_url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0009950/2026-08-15_0/xml/BWBR0009950_2026-08-15_0.xml",
+  "language": "nl",
+  "version_date": "2026-08-15",
+  "status": "in_force",
+  "entry_into_force": "1998-12-15",
+  "application_dates": {
+    "consolidated_version_valid_from": "2026-08-15",
+    "consolidated_version_valid_until": "9999-12-31 (current)"
+  },
+  "license": "No copyright on legislation: Auteurswet art. 11 ('Er bestaat geen auteursrecht op wetten, besluiten en verordeningen, door de openbare macht uitgevaardigd'). The Basis Wetten Bestand (BWB) open data set is published by KOOP under CC0 1.0 (data.overheid.nl dataset 'basis-wetten-bestand').",
+  "attribution": "Bron: wetten.overheid.nl / Basis Wetten Bestand (KOOP), BWBR0009950, geldend vanaf 15-08-2026 (uittreksel: art. 1.1, hoofdstuk 11, art. 15.1 en 15.4). Geconsolideerde tekst; alleen de publicatie in het Staatsblad is authentiek.",
+  "retrieved_at": "2026-12-14T20:13:00Z",
+  "char_count": 73302,
+  "approx_tokens": 18325,
+  "notes": "Downloaded as BWB 'toestand' XML from the official KOOP repository (repository.officiele-overheidspublicaties.nl), version selected via the BWB SRU service (zoekservice.overheid.nl) as the one valid on 2026-12-14; amendment history checked in the BWB WTI file. wetten.overheid.nl itself serves a bot-check to scripts. Converted with nl_bwb2txt_ext.py: article headings 'Artikel <nr>.' (+ title where the act has article titles), lid/list numbering kept, repealed articles shown as 'Vervallen', repealed chapters as heading + 'Vervallen'; provisions with BWB status 'nogniet' (enacted but not yet in force) are omitted. Excerpt selected with selectors hoofdstuk=1/artikel=1.1, hoofdstuk=11, artikel=15.1, artikel=15.4; whole articles only. Art. 11.7a history per WTI: inserted by Stb. 2012, 235 (in force 2012-06-05), amended Stb. 2012, 235 (2013-01-01), Stb. 2015, 100 (2015-03-11), Stb. 2018, 247 (2018-07-28). Version 2026-08-15 changed only arts. 11a.x and 15.1 (Stb. 2026, 187). No later version or scheduled change was listed in SRU/WTI on 2026-12-14. Art. 13.7 (status 'nogniet') lies outside the excerpt.",
+  "excerpt": true
+}

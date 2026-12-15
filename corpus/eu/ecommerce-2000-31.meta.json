@@ -1,0 +1,32 @@
+{
+  "id": "eu-ecommerce-2000-31",
+  "title": "Directive 2000/31/EC of the European Parliament and of the Council of 8 June 2000 on certain legal aspects of information society services, in particular electronic commerce, in the Internal Market ('Directive on electronic commerce') - consolidated version 17.02.2024",
+  "short_name": "E-Commerce Directive",
+  "jurisdiction": "EU",
+  "layer": "eu",
+  "instrument_type": "directive",
+  "celex": "32000L0031 (consolidated: 02000L0031-20240217)",
+  "eli": "http://data.europa.eu/eli/dir/2000/31/oj (consolidated: http://data.europa.eu/eli/dir/2000/31/2024-02-17)",
+  "official_url": "https://eur-lex.europa.eu/eli/dir/2000/31/oj (OJ L 178, 17.7.2000, p. 1)",
+  "source_url": "http://publications.europa.eu/resource/celex/02000L0031-20240217 (EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02000L0031-20240217); recitals: http://publications.europa.eu/resource/celex/32000L0031",
+  "language": "en",
+  "version_date": "2024-02-17",
+  "status": "in_force",
+  "entry_into_force": "2000-07-17",
+  "application_dates": [
+    {
+      "date": "2002-01-16",
+      "scope": "Transposition deadline: national provisions in force 'before 17 January 2002' (Art. 22(1))"
+    },
+    {
+      "date": "2024-02-17",
+      "scope": "Arts 12-15 deleted by Regulation (EU) 2022/2065 (M1, Art. 89(1)); references to them are construed as references to Arts 4, 5, 6 and 8 DSA (Art. 89(2))"
+    }
+  ],
+  "license": "EUR-Lex / Publications Office content. Reuse authorised for commercial or non-commercial purposes under Commission Decision 2011/833/EU on the reuse of Commission documents (OJ L 330, 14.12.2011, p. 39) as applied by the EUR-Lex legal notice; editorial content and consolidated texts licensed CC BY 4.0 (acknowledge source, indicate changes); EUR-Lex metadata CC0 1.0. Only the Official Journal (electronic edition, Regulation (EU) No 216/2013) is authentic.",
+  "attribution": "© European Union, https://eur-lex.europa.eu, 1998-2026. Retrieved from the Publications Office CELLAR repository (EUR-Lex data). Changes: converted from (X)HTML/PDF to plain text, navigation and page furniture removed, layout tables flattened.",
+  "retrieved_at": "2026-12-14",
+  "char_count": 65678,
+  "approx_tokens": 16419,
+  "notes": "Amended by M1 = Regulation (EU) 2022/2065. Arts 12-15 are therefore absent from Part A. Corrigenda R(01)-(04) (latest 20.11.2025) have no English version. Part B = preamble and recitals (1)-(65) of the 2000 act. HireFlow relevance: country-of-origin rule (Art. 3), general information requirements (Art. 5), commercial communications (Arts 6-7), contracts concluded by electronic means and order process (Arts 9-11)."
+}

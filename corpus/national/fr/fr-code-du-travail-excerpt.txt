@@ -1,0 +1,109 @@
+==============================================================================
+TITLE: Code du travail (partie législative) - extrait : discriminations (L1131-1 à L1134-1), égalité femmes-hommes à l'embauche (L1142-1), recrutement (L1221-6 à L1221-9)
+TITLE (EN): French Labour Code (legislative part) - EXCERPT: non-discrimination in recruitment and employment, burden of proof, sex discrimination in job offers and hiring, rules on recruitment methods and candidate information
+JURISDICTION: FR   LAYER: national   LANGUAGE: fr
+INSTRUMENT TYPE: code (Code du travail, partie législative) - excerpt; transposes inter alia Directives 2000/43/EC, 2000/78/EC and 2006/54/EC
+OFFICIAL IDENTIFIER: Code du travail, LEGITEXT000006072050; partie législative codified by Ordonnance n° 2007-329 du 12 mars 2007 (JORF 13 mars 2007), in force 2008-05-01; articles as in force on 2026-12-14 (latest change among the excerpted articles: loi n° 2022-401 du 21 mars 2022, in force 2022-09-01)
+VERSION DATE (consolidated as of): 2026-12-14
+STATUS: IN_FORCE
+EXCERPT: Partie législative, Première partie: Livre Ier Titre III (Discriminations) - articles L1131-1, L1131-2, L1132-1, L1132-2, L1132-3, L1132-3-1, L1132-3-2, L1132-3-3, L1132-4, L1134-1; Titre IV - article L1142-1; Livre II Titre II Chapitre Ier Section 2 (Recrutement) - articles L1221-6, L1221-7, L1221-8, L1221-9. All other articles of the code are omitted.
+OFFICIAL URL: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050
+SOURCE URL (downloaded from): https://echanges.dila.gouv.fr/OPENDATA/LEGI/Freemium_legi_global_20261108-140000.tar.gz + daily LEGI increments LEGI_20261108-210452.tar.gz ... LEGI_20261214-215912.tar.gz (same directory)
+RETRIEVED: 2026-12-15T08:00:00Z
+LICENSE: No copyright in legislation under French law, by settled case law rather than statute: the Code de la propriété intellectuelle contains no exclusion for official texts (art. L. 111-1 and L. 112-1 protect all works; the exceptions in art. L. 122-5 include none for official texts), but since CA Paris, 5 avril 1867 (Dentu c/ Lebigre) courts hold that laws, regulations and court decisions are 'par leur nature et par leur destination à la libre disposition de tous' (public domain) - see CJEU Direction de la recherche et documentation, note 'Protection par le droit d'auteur des textes officiels et des normes techniques' (2025), French contribution. Data: DILA open-data LEGI dataset (the Légifrance database), made available free of charge under the public service of legal dissemination (décret n° 2002-1064 du 7 août 2002, art. 1-3) and released under the Etalab Licence Ouverte / Open Licence (data.gouv.fr dataset licence 'fr-lo'; DILA CGU API Légifrance v1.1: Licence Ouverte 2.0), a reuse licence listed in CRPA art. D. 323-2-1.
+ATTRIBUTION: Source : DILA - Légifrance, base LEGI (open data, Licence Ouverte / Etalab), Code du travail (LEGITEXT000006072050), articles L1131-1 à L1134-1, L1142-1 et L1221-6 à L1221-9, version en vigueur au 14 décembre 2026 (données LEGI mises à jour le 14 décembre 2026), https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050 ; extrait. Texte consolidé non opposable ; seul le Journal officiel de la République française fait foi.
+NOTE: EXCERPT. Rebuilt from the DILA LEGI open-data XML (the dataset behind Légifrance); not legally authentic - only the Journal officiel is. For each article the single version with DATE_DEBUT <= 2026-12-14 < DATE_FIN was used; no future version (VIGUEUR_DIFF) exists for any excerpted article. NOTA blocks are kept after each article. Headings (Partie/Livre/Titre/Chapitre/Section) come from each article's LEGI context. The cookie rule for France is art. 82 of loi n° 78-17 (corpus file fr-loi-78-17-informatique-libertes), not the Code du travail. Criminal-law counterpart of hiring discrimination (Code pénal art. 225-1, 225-2) is not included. Cite as 'C. trav., art. L. 1221-8'.
+==============================================================================
+
+Code du travail
+
+Partie législative
+Première partie : Les relations individuelles de travail
+Livre Ier : Dispositions préliminaires
+Titre III : Discriminations
+Chapitre Ier : Champ d'application.
+
+Article L1131-1
+Les dispositions du présent titre sont applicables aux employeurs de droit privé ainsi qu'à leurs salariés.
+
+Elles sont également applicables au personnel des personnes publiques employé dans les conditions du droit privé.
+
+Article L1131-2
+Dans toute entreprise employant au moins trois cents salariés et dans toute entreprise spécialisée dans le recrutement, les employés chargés des missions de recrutement reçoivent une formation à la non-discrimination à l'embauche au moins une fois tous les cinq ans.
+
+Chapitre II : Principe de non-discrimination.
+
+Article L1132-1
+Aucune personne ne peut être écartée d'une procédure de recrutement ou de nomination ou de l'accès à un stage ou à une période de formation en entreprise, aucun salarié ne peut être sanctionné, licencié ou faire l'objet d'une mesure discriminatoire, directe ou indirecte, telle que définie à l'article 1er de la loi n° 2008-496 du 27 mai 2008 portant diverses dispositions d'adaptation au droit communautaire dans le domaine de la lutte contre les discriminations, notamment en matière de rémunération, au sens de l'article L. 3221-3, de mesures d'intéressement ou de distribution d'actions, de formation, de reclassement, d'affectation, de qualification, de classification, de promotion professionnelle, d'horaires de travail, d'évaluation de la performance, de mutation ou de renouvellement de contrat en raison de son origine, de son sexe, de ses mœurs, de son orientation sexuelle, de son identité de genre, de son âge, de sa situation de famille ou de sa grossesse, de ses caractéristiques génétiques, de la particulière vulnérabilité résultant de sa situation économique, apparente ou connue de son auteur, de son appartenance ou de sa non-appartenance, vraie ou supposée, à une ethnie, une nation ou une prétendue race, de ses opinions politiques, de ses activités syndicales ou mutualistes, de son exercice d'un mandat électif, de ses convictions religieuses, de son apparence physique, de son nom de famille, de son lieu de résidence ou de sa domiciliation bancaire, ou en raison de son état de santé, de sa perte d'autonomie ou de son handicap, de sa capacité à s'exprimer dans une langue autre que le français, de sa qualité de lanceur d'alerte, de facilitateur ou de personne en lien avec un lanceur d'alerte, au sens, respectivement, du I de l'article 6 et des 1° et 2° de l'article 6-1 de la loi n° 2016-1691 du 9 décembre 2016 relative à la transparence, à la lutte contre la corruption et à la modernisation de la vie économique.
+NOTA : Conformément à l’article 18 de la loi n° 2022-401 du 21 mars 2022, ces dispositions entrent en vigueur le premier jour du sixième mois suivant sa promulgation.
+
+Article L1132-2
+Aucun salarié ne peut être sanctionné, licencié ou faire l'objet d'une mesure discriminatoire mentionnée à l'article L. 1132-1 en raison de l'exercice normal du droit de grève.
+
+Article L1132-3
+Aucun salarié ne peut être sanctionné, licencié ou faire l'objet d'une mesure discriminatoire pour avoir témoigné des agissements définis aux articles L. 1132-1 et L. 1132-2 ou pour les avoir relatés.
+
+Article L1132-3-1
+Aucun salarié ne peut être sanctionné, licencié ou faire l'objet d'une mesure discriminatoire mentionnée à l'article L. 1132-1 en raison de l'exercice des fonctions de juré ou de citoyen assesseur.
+
+Article L1132-3-2
+Aucun salarié ne peut être sanctionné, licencié ou faire l'objet d'une mesure discriminatoire mentionnée à l'article L. 1132-1 pour avoir refusé en raison de son orientation sexuelle une mutation géographique dans un Etat incriminant l'homosexualité.
+
+Article L1132-3-3
+Aucune personne ayant témoigné, de bonne foi, de faits constitutifs d'un délit ou d'un crime dont elle a eu connaissance dans l'exercice de ses fonctions ou ayant relaté de tels faits ne peut faire l'objet des mesures mentionnées à l'article L. 1121-2.
+
+Les personnes mentionnées au premier alinéa du présent article bénéficient des protections prévues aux I et III de l'article 10-1 et aux articles 12 à 13-1 de la loi n° 2016-1691 du 9 décembre 2016 relative à la transparence, à la lutte contre la corruption et à la modernisation de la vie économique.
+NOTA : Conformément à l’article 18 de la loi n° 2022-401 du 21 mars 2022, ces dispositions entrent en vigueur le premier jour du sixième mois suivant sa promulgation.
+
+Article L1132-4
+Toute disposition ou tout acte pris à l'égard d'un salarié en méconnaissance des dispositions du présent chapitre ou du II de l'article 10-1 de la loi n° 2016-1691 du 9 décembre 2016 relative à la transparence, à la lutte contre la corruption et à la modernisation de la vie économique est nul.
+NOTA : Conformément à l’article 18 de la loi n° 2022-401 du 21 mars 2022, ces dispositions entrent en vigueur le premier jour du sixième mois suivant sa promulgation.
+
+Chapitre IV : Actions en justice.
+Section 1 : Dispositions communes
+
+Article L1134-1
+Lorsque survient un litige en raison d'une méconnaissance des dispositions du chapitre II, le candidat à un emploi, à un stage ou à une période de formation en entreprise ou le salarié présente des éléments de fait laissant supposer l'existence d'une discrimination directe ou indirecte, telle que définie à l'article 1er de la loi n° 2008-496 du 27 mai 2008 portant diverses dispositions d'adaptation au droit communautaire dans le domaine de la lutte contre les discriminations.
+
+Au vu de ces éléments, il incombe à la partie défenderesse de prouver que sa décision est justifiée par des éléments objectifs étrangers à toute discrimination.
+
+Le juge forme sa conviction après avoir ordonné, en cas de besoin, toutes les mesures d'instruction qu'il estime utiles.
+
+Titre IV : Egalité professionnelle entre les femmes et les hommes
+Chapitre II : Dispositions générales.
+
+Article L1142-1
+Sous réserve des dispositions particulières du présent code, nul ne peut :
+
+1° Mentionner ou faire mentionner dans une offre d'emploi le sexe ou la situation de famille du candidat recherché. Cette interdiction est applicable pour toute forme de publicité relative à une embauche et quels que soient les caractères du contrat de travail envisagé ;
+
+2° Refuser d'embaucher une personne, prononcer une mutation, résilier ou refuser de renouveler le contrat de travail d'un salarié en considération du sexe, de la situation de famille ou de la grossesse sur la base de critères de choix différents selon le sexe, la situation de famille ou la grossesse ;
+
+3° Prendre en considération du sexe ou de la grossesse toute mesure, notamment en matière de rémunération, de formation, d'affectation, de qualification, de classification, de promotion professionnelle ou de mutation.
+
+Livre II : Le contrat de travail
+Titre II : Formation et exécution du contrat de travail
+Chapitre Ier : Formation du contrat de travail
+Section 2 : Recrutement.
+
+Article L1221-6
+Les informations demandées, sous quelque forme que ce soit, au candidat à un emploi ne peuvent avoir comme finalité que d'apprécier sa capacité à occuper l'emploi proposé ou ses aptitudes professionnelles.
+
+Ces informations doivent présenter un lien direct et nécessaire avec l'emploi proposé ou avec l'évaluation des aptitudes professionnelles.
+
+Le candidat est tenu de répondre de bonne foi à ces demandes d'informations.
+
+Article L1221-7
+Les informations mentionnées à l'article L. 1221-6 et communiquées par écrit par le candidat à un emploi peuvent être examinées dans des conditions préservant son anonymat.
+
+Les modalités d'application du présent article sont déterminées par décret en Conseil d'Etat.
+
+Article L1221-8
+Le candidat à un emploi est expressément informé, préalablement à leur mise en oeuvre, des méthodes et techniques d'aide au recrutement utilisées à son égard.
+
+Les résultats obtenus sont confidentiels.
+
+Les méthodes et techniques d'aide au recrutement ou d'évaluation des candidats à un emploi doivent être pertinentes au regard de la finalité poursuivie.
+
+Article L1221-9
+Aucune information concernant personnellement un candidat à un emploi ne peut être collectée par un dispositif qui n'a pas été porté préalablement à sa connaissance.

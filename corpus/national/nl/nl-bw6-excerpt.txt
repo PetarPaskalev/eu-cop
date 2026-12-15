@@ -1,0 +1,600 @@
+==============================================================================
+TITLE: Burgerlijk Wetboek Boek 6 (uittreksel: afdelingen 6.3.3A en 6.5.2B)
+TITLE (EN): Dutch Civil Code Book 6 - EXCERPT: Title 3 Section 3A (unfair commercial practices, arts. 6:193a-193j) and Title 5 Section 2B (contracts between traders and consumers, arts. 6:230g-230z)
+JURISDICTION: NL   LAYER: national   LANGUAGE: nl
+INSTRUMENT TYPE: act (wet) - Civil Code (law of obligations); the excerpt transposes the Unfair Commercial Practices Directive 2005/29/EC and the Consumer Rights Directive 2011/83/EU (as amended by Directives (EU) 2019/2161, 2023/2673 and 2024/825)
+OFFICIAL IDENTIFIER: BWBR0005289; Burgerlijk Wetboek Boek 6 (Stb. 1991, 600; in force 1992-01-01); version valid from 2026-12-09 (latest amendment of the whole Book: Stb. 2026, 422, product liability, outside the excerpt); excerpted articles last amended by Stb. 2026, 153 (Kamerstuk 36860; in force 2026-06-25) and Stb. 2026, 152 (Kamerstuk 36873; in force 2026-07-16)
+VERSION DATE (consolidated as of): 2026-12-09
+STATUS: IN_FORCE
+EXCERPT: Titel 3 (Onrechtmatige daad), Afdeling 3A 'Oneerlijke handelspraktijken', artikelen 193a-193j (whole section); Titel 5 (Overeenkomsten in het algemeen), Afdeling 2b 'Bepalingen voor overeenkomsten tussen handelaren en consumenten', artikelen 230g-230z incl. 230oa (whole section, paragrafen 1-6). All other titles and sections omitted, incl. afdeling 6.5.3 (algemene voorwaarden, arts. 6:231-247).
+OFFICIAL URL: https://wetten.overheid.nl/BWBR0005289/2026-12-09
+SOURCE URL (downloaded from): https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/2026-12-09_0/xml/BWBR0005289_2026-12-09_0.xml
+RETRIEVED: 2026-12-14T20:13:00Z
+LICENSE: No copyright on legislation: Auteurswet art. 11 ('Er bestaat geen auteursrecht op wetten, besluiten en verordeningen, door de openbare macht uitgevaardigd'). The Basis Wetten Bestand (BWB) open data set is published by KOOP under CC0 1.0 (data.overheid.nl dataset 'basis-wetten-bestand').
+ATTRIBUTION: Bron: wetten.overheid.nl / Basis Wetten Bestand (KOOP), BWBR0005289, geldend vanaf 09-12-2026 (uittreksel: Boek 6, titel 3, afdeling 3A en titel 5, afdeling 2b). Geconsolideerde tekst; alleen de publicatie in het Staatsblad is authentiek.
+NOTE: EXCERPT. Article headings follow wetten.overheid.nl ('Artikel 193a.'); cite as 'art. 6:193a BW', 'art. 6:230m BW'. Art. 6:230oa is the withdrawal function ('herroepingsfunctie') inserted by Stb. 2026, 153.
+==============================================================================
+
+Burgerlijk Wetboek Boek 6, Verbintenissenrecht
+Burgerlijk Wetboek Boek 6
+
+Boek 6. Algemeen gedeelte van het verbintenissenrecht
+
+Titel 3. Onrechtmatige daad
+
+Afdeling 3A. Oneerlijke handelspraktijken
+
+Artikel 193a.
+
+1 In deze afdeling wordt verstaan onder:
+  a. consument: natuurlijk persoon die niet handelt in de uitoefening van een beroep of bedrijf;
+  b. handelaar: natuurlijk persoon of rechtspersoon die handelt in de uitoefening van een beroep of bedrijf of degene die ten behoeve van hem handelt;
+  c. product: goed of dienst, met inbegrip van elektriciteit, digitale diensten en digitale inhoud;
+  d. handelspraktijk: iedere handeling, omissie, gedraging, voorstelling van zaken of commerciële communicatie, met inbegrip van reclame en marketing, van een handelaar, die rechtstreeks verband houdt met de verkoopbevordering, verkoop of levering van een product aan consumenten;
+  e. besluit over een overeenkomst: een door een consument genomen besluit over de vraag of, en, zo ja, hoe en op welke voorwaarden hij een product koopt, geheel of gedeeltelijk betaalt, behoudt of van de hand doet, of een contractueel recht uitoefent in verband met het product, ongeacht of de consument overgaat tot handelen;
+  f. professionele toewijding: normale niveau van bijzondere vakkundigheid en van zorgvuldigheid dat redelijkerwijs van een handelaar ten aanzien van consumenten mag worden verwacht, in overeenstemming met de op hem rustende verantwoordelijkheid, voortvloeiend uit de voor die handelaar geldende professionele standaard en eerlijke marktpraktijken;
+  g. uitnodiging tot aankoop: commerciële boodschap die de kenmerken en de prijs van het product op een aan het gebruikte medium aangepaste wijze vermeldt en de consument aldus in staat stelt een aankoop te doen;
+  h. ongepaste beïnvloeding: uitbuiten van een machtspositie ten aanzien van de consument om, zelfs zonder gebruik van of dreiging met fysiek geweld, pressie uit te oefenen op een wijze die het vermogen van de consument om een geïnformeerd besluit te nemen, aanzienlijk beperkt;
+  i. gedragscode: regels die vaststellen hoe handelaren die zich aan de code binden, zich gedragen met betrekking tot een of meer bepaalde handelspraktijken of bedrijfssectoren en die niet bij of krachtens wettelijke voorschriften zijn vastgesteld;
+  j. houder van een gedragscode: rechtspersoon of groep van handelaren die verantwoordelijk is voor het opstellen en herzien van een gedragscode of het toezien op de naleving van de gedragscode door degenen die zich hieraan hebben gebonden;
+  k. richtlijn: richtlijn nr. 2005/29/EG van het Europees Parlement en de Raad van de Europese Unie van 11 mei 2005 betreffende oneerlijke handelspraktijken van ondernemingen jegens consumenten op de interne markt (PbEG L 149);
+  l. rangschikking: het relatieve belang dat wordt gegeven aan producten zoals gepresenteerd, georganiseerd of meegedeeld door de handelaar, ongeacht de voor die presentatie, organisatie of mededeling gebruikte technologische middelen;
+  m. onlinemarktplaats: dienst die gebruikmaakt van software, waaronder een website, een deel van een website of een door of namens een handelaar beheerde applicatie, die consumenten in staat stelt een overeenkomst op afstand te sluiten met andere handelaren of consumenten;
+  n. zaak met digitale elementen: een roerende zaak waarin digitale inhoud of een digitale dienst is verwerkt of die daarmee onderling verbonden is, op zodanige wijze dat het ontbreken daarvan ertoe zou leiden dat de zaak zijn functies niet kan vervullen;
+  o. digitale inhoud: gegevens die in digitale vorm geproduceerd en geleverd worden;
+  p. digitale dienst:
+    1°. dienst die de consument in staat stelt gegevens in digitale vorm te creëren, te verwerken of op te slaan, of toegang tot die gegevens te krijgen; of
+    2°. dienst die voorziet in de mogelijkheid van het delen van gegevens of andere interactie met gegevens in digitale vorm die door de consument of door andere gebruikers van die dienst worden geüpload of gecreëerd;
+  q. milieuclaim: boodschap of voorstelling die niet verplicht is op grond van het Unierecht of nationale recht, in welke vorm ook, met inbegrip van tekst, beeldende, grafische of symbolische voorstellingen, zoals labels, merknamen, bedrijfsnamen of productnamen, in de context van een commerciële communicatie, waarin wordt gesteld of geïmpliceerd dat een product, productcategorie, merk of handelaar een positief effect of geen effect op het milieu heeft, dan wel minder schadelijk voor het milieu is dan andere producten, productcategorieën, merken of handelaren, of dat dit effect in de loop der tijd is verbeterd;
+  r. generieke milieuclaim: een schriftelijk of mondeling, waaronder via audiovisuele media, gedane milieuclaim die niet in een duurzaamheidskeurmerk is opgenomen, en waarbij de specificatie van de claim niet in duidelijke en in het oog springende bewoordingen op hetzelfde medium is aangeboden;
+  s. duurzaamheidskeurmerk: vrijwillig betrouwbaarheidskeurmerk, kwaliteitskeurmerk of gelijkwaardig keurmerk, publiek of privaat, dat tot doel heeft een product, een proces of een bedrijfsactiviteit te onderscheiden en te promoten door verwijzing naar de milieu- of sociale kenmerken ervan of beide, met uitsluiting van op grond van het Unierecht of nationale recht verplichte keurmerken;
+  t. certificeringsregeling: verificatieregeling van een derde waarmee wordt gecertificeerd dat een product, proces of bedrijfsactiviteit aan bepaalde vereisten voldoet, op grond waarvan een overeenkomstig duurzaamheidskeurmerk mag worden gebruikt, en waarvan de voorwaarden, met inbegrip van de vereisten van de regeling, openbaar beschikbaar zijn en aan de volgende criteria voldoen:
+    1°. de regeling staat op grond van transparante, eerlijke en niet-discriminerende voorwaarden open voor alle handelaren die bereid en in staat zijn om aan de vereisten van de regeling te voldoen;
+    2°. de vereisten van de regeling worden in overleg met deskundigen en belanghebbenden ter zake uitgewerkt door de eigenaar van de regeling;
+    3°. de regeling omvat procedures voor het aanpakken van niet-naleving van de vereisten van de regeling en voorziet in de intrekking of schorsing van het gebruik door de handelaar van het duurzaamheidskeurmerk in geval van niet-naleving van de vereisten van de regeling, en
+    4°. het toezicht op de naleving van de vereisten van de regeling door de handelaar is onderworpen aan een objectieve procedure door een bekwame en onafhankelijke derde;
+  u. erkende voortreffelijke milieuprestaties: milieuprestaties die in overeenstemming zijn met Verordening (EG) nr. 66/2010 van het Europees Parlement en de Raad van 25 november 2009 betreffende de EU-milieukeur (PbEU L 27) of met nationale of regionale EN ISO 14024 type I-milieukeurregelingen die officieel erkend zijn in de lidstaten, of de hoogste milieuprestaties in overeenstemming met ander toepasselijk Unierecht;
+  v. duurzaamheid: duurzaamheid als bedoeld in artikel 5 lid 1, onderdeel h, van Boek 7;
+  w. software-update: een update die noodzakelijk is om ervoor te zorgen dat een zaak met digitale elementen, digitale inhoud of een digitale dienst aan de overeenkomst blijft beantwoorden, met inbegrip van een beveiligingsupdate of een functionaliteitsupdate;
+  x. verbruiksgoed: component van een zaak dat herhaaldelijk wordt verbruikt en dat moet worden vervangen of aangevuld om de zaak naar behoren te laten functioneren;
+  y. functionaliteit: functionaliteit als bedoeld in artikel 5 lid 1, onderdeel f, van Boek 7.
+
+2 In deze afdeling wordt mede verstaan onder gemiddelde consument: het gemiddelde lid van een specifieke groep waarop de handelaar zich richt of het gemiddelde lid van een specifieke groep waarvan de handelaar redelijkerwijs kan voorzien dat die groep wegens hun geestelijke of lichamelijke beperking, hun leeftijd of goedgelovigheid bijzonder vatbaar is voor de handelspraktijk of voor het onderliggende product.
+
+3 Deze afdeling is niet van toepassing op de certificering van goederen van edelmetaal en de vermelding van het edelmetaalgehalte voor deze goederen.
+
+Artikel 193b.
+
+1 Een handelaar handelt onrechtmatig jegens een consument indien hij een handelspraktijk verricht die oneerlijk is.
+
+2 Een handelspraktijk is oneerlijk indien een handelaar handelt:
+  a. in strijd met de vereisten van professionele toewijding, en
+  b. het vermogen van de gemiddelde consument om een geïnformeerd besluit te nemen merkbaar is beperkt of kan worden beperkt,
+waardoor de gemiddelde consument een besluit over een overeenkomst neemt of kan nemen, dat hij anders niet had genomen.
+
+3 Een handelspraktijk is in het bijzonder oneerlijk indien een handelaar:
+  a. een misleidende handelspraktijk verricht als bedoeld in de artikelen 193c tot en met 193g, of
+  b. een agressieve handelspraktijk verricht als bedoeld in de artikelen 193h en 193i.
+
+4 De gangbare en rechtmatige reclamepraktijk waarbij overdreven uitspraken worden gedaan of uitspraken die niet letterlijk dienen te worden genomen, maken een reclame op zich niet oneerlijk.
+
+Artikel 193c.
+
+1 Een handelspraktijk is misleidend indien informatie wordt verstrekt die feitelijk onjuist is of die de gemiddelde consument misleidt of kan misleiden, al dan niet door de algemene presentatie van de informatie, zoals ten aanzien van:
+  a. het bestaan of de aard van het product;
+  b. de voornaamste kenmerken van het product, zoals de beschikbaarheid, voordelen, risico’s, uitvoering, samenstelling, milieu- of sociale kenmerken, accessoires, circulariteitsaspecten zoals duurzaamheid, repareerbaarheid of recyclebaarheid, klantenservice en klachtenbehandeling, productiemethode en datum van fabricage of verrichting, levering, geschiktheid voor het gebruik, gebruiksmogelijkheden, hoeveelheid, specificatie, geografische of commerciële oorsprong, van het gebruik te verwachten resultaten, of de resultaten en wezenlijke kenmerken van op het product verrichte tests of controles;
+  c. de verplichtingen van de handelaar, de motieven voor de handelspraktijk en de aard van het verkoopproces, een verklaring of een symbool in verband met directe of indirecte sponsoring of erkenning van de handelaar of het product;
+  d. de prijs of de wijze waarop de prijs wordt berekend, of het bestaan van een specifiek prijsvoordeel;
+  e. de noodzaak van een dienst, onderdeel, vervanging of reparatie;
+  f. de hoedanigheid, kenmerken en rechten van de handelaar of zijn tussenpersoon, zoals zijn identiteit, vermogen, kwalificaties, status, erkenning, affiliatie, connecties, industriële, commerciële of eigendomsrechten of zijn prijzen, bekroningen en onderscheidingen;
+  g. de rechten van de consument waaronder het recht van herstel of vervanging van de afgeleverde zaak of het recht om de prijs te verminderen, of de risico’s die de consument eventueel loopt,
+waardoor de gemiddelde consument een besluit over een overeenkomst neemt of kan nemen, dat hij anders niet had genomen.
+
+2 Een handelspraktijk is eveneens misleidend indien:
+  a. door de marketing van het product waaronder het gebruik van vergelijkende reclame verwarring wordt geschapen ten aanzien van producten, handelsmerken, handelsnamen of andere onderscheidende kenmerken van een concurrent;
+  b. de handelaar een verplichting die is opgenomen in een gedragscode niet nakomt, voor zover:
+    1°. de verplichting concreet en kenbaar is, en
+    2°. de handelaar aangeeft dat hij aan die gedragscode gebonden is,
+  waardoor de gemiddelde consument een besluit over een overeenkomst neemt of kan nemen, dat hij anders niet had genomen;
+  c. sprake is van marketing van een goed in één lidstaat, waarbij het goed als identiek wordt voorgesteld aan een goed dat in een andere lidstaat op de markt is, terwijl de samenstelling of kenmerken van dat goed aanzienlijk verschillen en hiervoor geen rechtvaardiging bestaat op grond van legitieme en objectieve factoren;
+  d. een milieuclaim wordt gemaakt met betrekking tot toekomstige milieuprestaties zonder duidelijke, objectieve, openbaar toegankelijke en verifieerbare verplichtingen die zijn uiteengezet in een uitvoerig en realistisch uitvoeringsplan met meetbare en tijdsgebonden doelen en andere relevante elementen die noodzakelijk zijn om dat plan te helpen verwezenlijken, zoals de toewijzing van middelen, en dat regelmatig wordt geverifieerd door een onafhankelijke externe deskundige, wiens bevindingen ter beschikking van de consumenten worden gesteld;
+  e. reclame voor consumenten wordt gemaakt over voordelen die irrelevant zijn en niet voortvloeien uit een kenmerk van het product of de bedrijfsactiviteit.
+
+Artikel 193d.
+
+1 Een handelspraktijk is bovendien misleidend indien er sprake is van een misleidende omissie.
+
+2 Een misleidende omissie is iedere handelspraktijk waarbij essentiële informatie welke de gemiddelde consument nodig heeft om een geïnformeerd besluit over een transactie te nemen, wordt weggelaten, waardoor de gemiddelde consument een besluit over een overeenkomst neemt of kan nemen, dat hij anders niet had genomen.
+
+3 Van een misleidende omissie is eveneens sprake indien essentiële informatie als bedoeld in lid 2 verborgen wordt gehouden of op onduidelijke, onbegrijpelijke, dubbelzinnige wijze dan wel laat verstrekt wordt, of het commerciële oogmerk, indien dit niet reeds duidelijk uit de context blijkt, niet laat blijken, waardoor de gemiddelde consument een besluit over een overeenkomst neemt of kan nemen, dat hij anders niet had genomen.
+
+4 Bij de beoordeling of essentiële informatie is weggelaten of verborgen is gehouden worden de feitelijke context, de beperkingen van het communicatiemedium alsook de maatregelen die zijn genomen om de informatie langs andere wegen ter beschikking van de consument te stellen, in aanmerking genomen.
+
+Artikel 193e.
+
+1 In het geval van een uitnodiging tot aankoop is de volgende informatie, voor zover deze niet reeds uit de context blijkt, essentieel als bedoeld in artikel 193d lid 2:
+  a. de voornaamste kenmerken van het product, in de mate waarin dit gezien het medium en het product passend is;
+  b. de identiteit en het geografisch adres van de handelaar, zijn handelsnaam en, in voorkomend geval, de identiteit en het geografisch adres van de handelaar namens wie hij optreedt;
+  c. de prijs, inclusief belastingen, of, als het om een product gaat waarvan de prijs redelijkerwijs niet vooraf kan worden berekend, de manier waarop de prijs wordt berekend en, in voorkomend geval, de extra vracht-, leverings- of portokosten of, indien deze kosten redelijkerwijs niet vooraf kunnen worden berekend, het feit dat deze extra kosten moeten worden betaald;
+  d. de wijze van betaling, levering en uitvoering, indien deze afwijken van de vereisten van professionele toewijding;
+  e. indien er een recht op herroeping of annulering is, het bestaan van dit recht;
+  f. indien het product op een onlinemarktplaats wordt aangeboden, een vermelding door de aanbieder van de onlinemarktplaats op basis van een verklaring van de derde, of de derde die het product op de onlinemarktplaats aanbiedt al dan niet een handelaar is.
+
+2 Indien consumenten de mogelijkheid wordt geboden om te zoeken naar producten die worden aangeboden door verschillende handelaren of door consumenten op basis van een zoekopdracht in de vorm van een trefwoord, zin of andere invoer, is, ongeacht het sluiten van de overeenkomst, het beschikbaar stellen van algemene informatie, in een specifiek deel van de online interface dat rechtstreeks en eenvoudig toegankelijk is vanaf de pagina waar de zoekresultaten worden gepresenteerd, over de belangrijkste parameters ter bepaling van de rangschikking van producten die aan de consument wordt gepresenteerd als resultaat van de zoekopdracht en het relatieve belang van die parameters ten opzichte van andere parameters, essentieel als bedoeld in artikel 193d lid 2. Dit lid is niet van toepassing op aanbieders van online zoekmachines als bedoeld in artikel 2, onderdeel 6, van verordening (EU) 2019/1150 van het Europees Parlement en de Raad van 20 juni 2019 ter bevordering van billijkheid en transparantie voor zakelijke gebruikers van onlinetussenhandelsdiensten (PbEU L 186/57).
+
+3 Indien een handelaar toegang biedt tot consumentenbeoordelingen van producten, is informatie over of en hoe de handelaar verzekert dat de gepubliceerde beoordelingen afkomstig zijn van consumenten die het product daadwerkelijk hebben gebruikt of aangekocht, essentieel als bedoeld in artikel 193d lid 2.
+
+4 Indien een handelaar een dienst aanbiedt waarmee producten worden vergeleken en aan consumenten informatie wordt verstrekt over milieu- of sociale kenmerken of circulariteitsaspecten, zoals duurzaamheid, repareerbaarheid of recyclebaarheid, van de producten of leveranciers van die producten, is informatie over de vergelijkingsmethode, de producten die met elkaar worden vergeleken en de leveranciers van die producten, alsook over de maatregelen die van kracht zijn om die informatie actueel te houden, essentieel als bedoeld in artikel 193d lid 2.
+
+Artikel 193f.
+Indien er sprake is van commerciële communicatie, reclame of marketing daaronder begrepen, is de informatie genoemd bij of krachtens de volgende artikelen in ieder geval essentieel als bedoeld in artikel 193d lid 2:
+  a. artikel 15d leden 1 en 2 en artikel 15e lid 1 van Boek 3;
+  b. artikelen 230m lid 1, onderdelen a, b en c, e tot en met h, o en p en 230v, leden 1 tot en met 3, 5, alsmede lid 6, eerste zin, en lid 7, van Boek 6;
+  c. artikel 502 leden 1 tot en met 3 van Boek 7;
+  d. artikelen 73 tot en met 75 van de Geneesmiddelenwet;
+  e. artikelen 4:20 en 4:25b van de Wet op het financieel toezicht;
+  f. artikel 2b van de Prijzenwet;
+  g. artikel 6 van Verordening (EU) nr. 2017/1129 van het Europees Parlement en de Raad van de Europese Unie van 14 juni 2017 betreffende het prospectus dat moet worden gepubliceerd wanneer effecten aan het publiek worden aangeboden of tot de handel op een gereglementeerde markt worden toegelaten en tot intrekking van Richtlijn 2003/71/EG (PbEU 2017, L 168).
+
+Artikel 193g.
+De volgende handelspraktijken zijn onder alle omstandigheden misleidend:
+  a. beweren aan een gedragscode gebonden te zijn en daarnaar te handelen, wanneer dit niet het geval is;
+  b. een vertrouwens-, kwaliteits- of ander soortgelijk label aanbrengen zonder daarvoor de vereiste toestemming te hebben gekregen;
+  c. beweren dat een gedragscode door een publieke of andere instantie is erkend wanneer dit niet het geval is;
+  d. beweren dat een handelaar of een product door een openbare of particuliere instelling is aanbevolen, erkend of goedgekeurd terwijl dat niet het geval is, of iets dergelijks beweren zonder dat aan de voorwaarde voor de aanbeveling, erkenning of goedkeuring is voldaan;
+  e. producten tegen een genoemde prijs te koop aanbieden zonder dat de handelaar aangeeft dat er een gegrond vermoeden bestaat dat hij deze producten of gelijkwaardige producten niet tegen die prijs kan leveren of door een andere handelaar kan doen leveren gedurende een periode en in hoeveelheden die, rekening houdend met het product, de omvang van de voor het product gevoerde reclame en de aangeboden prijs, redelijk zijn;
+  f. producten tegen een genoemde prijs te koop aanbieden en vervolgens:
+    1°. weigeren het aangeboden artikel aan de consument te tonen, of
+    2°. weigeren een bestelling op te nemen of het product binnen een redelijke termijn te leveren, of
+    3°. een exemplaar van het artikel met gebreken tonen, met de bedoeling een ander product aan te prijzen;
+  g. bedrieglijk beweren dat het product slechts gedurende een zeer beperkte tijd beschikbaar zal zijn of dat het slechts onder speciale voorwaarden gedurende een zeer beperkte tijd beschikbaar zal zijn om de consument onmiddellijk te doen beslissen en hem geen kans of onvoldoende tijd te geven een geïnformeerd besluit te nemen;
+  h. de consument met wie de handelaar voorafgaand aan de transactie heeft gecommuniceerd in een taal die geen officiële taal is van de lidstaat waar de handelaar gevestigd is, beloven een klantendienst te verschaffen en deze dienst vervolgens enkel beschikbaar te stellen in een andere taal zonder dit duidelijk aan de consument te laten weten alvorens de consument de overeenkomst aangaat;
+  i. beweren of anderszins de indruk wekken dat een product legaal kan worden verkocht terwijl dit niet het geval is;
+  j. wettelijke rechten van consumenten voorstellen als een onderscheidend kenmerk van het aanbod van de handelaar;
+  k. redactionele inhoud in de media, waarvoor de handelaar heeft betaald, gebruiken om reclame te maken voor een product, zonder dat dit duidelijk uit de inhoud of uit duidelijk door de consument identificeerbare beelden of geluiden blijkt;
+  l. feitelijk onjuiste beweringen doen betreffende de aard en de omvang van het gevaar dat de persoonlijke veiligheid van de consument of zijn gezin zou bedreigen indien de consument het product niet koopt;
+  m. een product dat lijkt op een door een bepaalde fabrikant vervaardigd product op een zodanige wijze aanbevelen dat bij de consument doelbewust de verkeerde indruk wordt gewekt dat het product inderdaad door die fabrikant is vervaardigd, terwijl dit niet het geval is;
+  n. een piramidesysteem opzetten, beheren of aanbevelen waarbij de consument tegen betaling kans maakt op een vergoeding die eerder voortkomt uit het aanbrengen van nieuwe consumenten in het systeem dan uit de verkoop of het verbruik van goederen;
+  o. beweren dat de handelaar op het punt staat zijn zaak te beëindigen of te verhuizen, indien dit niet het geval is;
+  p. beweren dat producten het winnen bij kansspelen kunnen vergemakkelijken;
+  q. bedrieglijk beweren dat een product ziekten, gebreken of misvormingen kan genezen;
+  r. feitelijk onjuiste informatie verstrekken over marktomstandigheden of de mogelijkheid het product te bemachtigen met de bedoeling de consument het product te doen aanschaffen tegen voorwaarden die minder gunstig zijn dan de normale marktvoorwaarden;
+  s. in de context van een handelspraktijk beweren dat er een wedstrijd wordt georganiseerd of prijzen worden uitgeloofd zonder de aangekondigde prijzen of een redelijk alternatief daadwerkelijk toe te kennen;
+  t. een product als gratis, voor niets of kosteloos te omschrijven als de consument iets anders moet betalen dan de onvermijdelijke kosten om in te gaan op het aanbod en het product af te halen dan wel dit te laten bezorgen;
+  u. marketingmateriaal voorzien van een factuur of een soortgelijk document waarin om betaling wordt gevraagd, waardoor bij de consument de indruk wordt gewekt dat hij het aangeprezen product al heeft besteld terwijl dat niet het geval is;
+  v. op bedrieglijke wijze beweren of de indruk wekken dat de handelaar niet optreedt ten behoeve van zijn handel, bedrijf, ambacht of beroep of zich op bedrieglijke wijze voordoen als consument;
+  w. op bedrieglijke wijze de indruk wekken dat voor een bepaald product service na verkoop beschikbaar is in een andere lidstaat dan die waar het product wordt verkocht;
+  x. het verschaffen van zoekresultaten in reactie op een online zoekopdracht van een consument zonder duidelijk aan te geven dat het een betaalde reclame betreft of er een betaling is gedaan die specifiek was bedoeld om een hogere rangschikking voor producten te verkrijgen;
+  y. het doorverkopen van tickets aan consumenten indien de handelaar deze heeft verkregen door gebruik te maken van elektronische middelen, bedoeld om ingestelde limieten over het aantal tickets dat een persoon mag kopen of andere regels die van toepassing zijn op de aankoop van tickets, te omzeilen;
+  z. beweren dat beoordelingen van producten zijn ingediend door consumenten die het product daadwerkelijk hebben gebruikt of aangekocht, zonder dat de handelaar redelijke en proportionele stappen heeft genomen om na te gaan of deze beoordelingen daadwerkelijk afkomstig zijn van dergelijke consumenten;
+  aa. het plaatsen of doen plaatsen van valse beoordelingen of aanbevelingen van consumenten of op misleidende wijze voorstellen van consumentenbeoordelingen of sociale media-aanbevelingen, teneinde producten te promoten;
+  ab. een duurzaamheidskeurmerk weergeven dat niet op een certificeringsregeling is gebaseerd of niet door overheidsinstanties is ingesteld;
+  ac. een generieke milieuclaim maken zonder dat de handelaar erkende voortreffelijke milieuprestaties kan aantonen die relevant zijn voor de claim;
+  ad. een milieuclaim maken voor het volledige product of alle bedrijfsactiviteiten van de handelaar, terwijl de claim slechts op een bepaald aspect van het product of een specifieke bedrijfsactiviteit van de handelaar betrekking heeft;
+  ae. beweren dat een product dankzij de compensatie van broeikasgasemissies een neutraal, verminderd of positief milieueffect heeft wat broeikasgasemissies betreft;
+  af. het voorstellen van voor alle producten binnen de toepasselijke productcategorie op de markt van de Unie wettelijk opgelegde vereisten als een onderscheidend kenmerk van het aanbod van de handelaar;
+  ag. informatie achterhouden voor de consument over het feit dat een software-update negatieve gevolgen zal hebben voor de werking van zaken met digitale elementen of het gebruik van digitale inhoud of digitale diensten;
+  ah. een software-update voorstellen als noodzakelijk terwijl er alleen functionaliteitskenmerken mee worden verbeterd;
+  ai. commerciële communicatie met betrekking tot een zaak met een kenmerk dat is geïntroduceerd om de duurzaamheid van de zaak te beperken, hoewel de handelaar op de hoogte is van het kenmerk en de gevolgen ervan voor de duurzaamheid van de zaak;
+  aj. valselijk beweren dat een zaak onder normale gebruiksomstandigheden een bepaalde duurzaamheid heeft wat betreft de gebruikstijd of -intensiteit;
+  ak. presenteren van een zaak als repareerbaar wanneer het dat niet is;
+  al. de consument aanzetten tot het eerder vervangen of aanvullen van de verbruiksgoederen van een zaak dan om technische redenen noodzakelijk is;
+  am. informatie achterhouden over het feit dat de functionaliteit van een zaak bij gebruik van verbruiksgoederen, reserveonderdelen of accessoires die niet door de oorspronkelijke producent zijn geleverd, wordt aangetast, of ten onrechte beweren dat een dergelijke aantasting zal plaatsvinden.
+
+Artikel 193h.
+
+1 Een handelspraktijk is in haar feitelijke context, al haar kenmerken en omstandigheden in aanmerking genomen, agressief indien door intimidatie, dwang, waaronder het gebruik van lichamelijk geweld, of ongepaste beïnvloeding, de keuzevrijheid of de vrijheid van handelen van de gemiddelde consument met betrekking tot het product aanzienlijk wordt beperkt of kan worden beperkt
+waardoor de gemiddelde consument een besluit over een overeenkomst neemt of kan nemen, dat hij anders niet had genomen.
+
+2 Bij de bepaling of een handelspraktijk agressief is, wordt rekening gehouden met:
+  a. het tijdstip, de plaats, de aard en de vasthoudendheid die bij de handelspraktijk wordt gedemonstreerd;
+  b. het gebruik van dreigende gedragingen of dreigende of grove taal;
+  c. het uitbuiten door de handelaar van bepaalde tegenslagen of omstandigheden die zo ernstig zijn dat zij het beoordelingsvermogen van de consument kunnen beperken, hetgeen de handelaar bekend is, met het oogmerk het besluit van de consument met betrekking tot het product te beïnvloeden;
+  d. bezwarende of disproportionele niet-contractuele belemmeringen die door de handelaar zijn opgelegd ten aanzien van een consument die zijn rechten uit de overeenkomst wenst uit te oefenen waaronder het recht om de overeenkomst te beëindigen of een ander product te kiezen;
+  e. het dreigen met maatregelen die wettelijk niet kunnen worden genomen.
+
+Artikel 193i.
+De volgende handelspraktijken zijn onder alle omstandigheden agressief:
+  a. de indruk geven dat de consument het pand niet mag verlaten alvorens er een overeenkomst is opgesteld;
+  b. het verzoek van de consument om zijn huis te verlaten of niet meer terug te komen, te negeren, behalve indien, en voor zover wettelijk gerechtvaardigd wordt beoogd een contractuele verplichting te doen naleven;
+  c. hardnekkig en ongewenst aandringen per telefoon, fax, e-mail of andere afstandsmedia tenzij, voorzover wettelijk gerechtvaardigd, wordt beoogd een contractuele verplichting te doen naleven;
+  d. een consument die op grond van een verzekeringspolis een vordering indient, om documenten vragen die redelijkerwijs niet relevant kunnen worden geacht om de geldigheid van de vordering te beoordelen, dan wel systematisch weigeren antwoord te geven op daaromtrent gevoerde correspondentie met de bedoeling de consument ervan te weerhouden zijn contractuele rechten uit te oefenen;
+  e. kinderen in reclame er rechtstreeks toe aanzetten om geadverteerde producten te kopen of om hun ouders of andere volwassenen ertoe over te halen die producten voor hen te kopen;
+  f. vragen om onmiddellijke dan wel uitgestelde betaling of om terugzending of bewaring van producten die de handelaar heeft geleverd, maar waar de consument niet om heeft gevraagd;
+  g. de consument uitdrukkelijk meedelen dat, als hij het product of de dienst niet koopt, de baan of de bestaansmiddelen van de handelaar in het gedrang komen;
+  h. de bedrieglijke indruk wekken dat de consument al een prijs heeft gewonnen of zal winnen dan wel door een bepaalde handeling te verrichten een prijs zal winnen of een ander soortgelijk voordeel zal behalen, als er in feite:
+    1°. geen sprake is van een prijs of een ander soortgelijk voordeel; of
+    2°. als het ondernemen van stappen om in aanmerking te komen voor de prijs of voor een ander soortgelijk voordeel afhankelijk is van de betaling van een bedrag door de consument of indien daaraan voor hem kosten zijn verbonden.
+
+Artikel 193j.
+
+1 Indien een vordering wordt ingesteld, of een verzoek als bedoeld in artikel 305d lid 1 onder a van Boek 3 wordt ingediend ingevolge de artikelen 193b tot en met 193i, rust op de handelaar de bewijslast ter zake van de materiële juistheid en volledigheid van de informatie die hij heeft verstrekt als dat passend lijkt, gelet op de omstandigheden van het geval en met inachtneming van de rechtmatige belangen van de handelaar en van elke andere partij bij de procedure.
+
+2 Indien op grond van artikel 193b onrechtmatig door de handelaar is gehandeld, is hij voor de dientengevolge ontstane schade aansprakelijk, tenzij hij bewijst dat zulks noch aan zijn schuld is te wijten noch op andere grond voor zijn rekening komt.
+
+3 Een overeenkomst die als gevolg van een oneerlijke handelspraktijk tot stand is gekomen, is vernietigbaar.
+
+Titel 5. Overeenkomsten in het algemeen
+
+Afdeling 2b. Bepalingen voor overeenkomsten tussen handelaren en consumenten
+
+Paragraaf 1. – Algemene bepalingen
+
+Artikel 230g.
+
+1 In deze afdeling wordt verstaan onder:
+  a. consument: iedere natuurlijke persoon die handelt voor doeleinden die buiten zijn bedrijfs- of beroepsactiviteit vallen;
+  b. handelaar: iedere natuurlijke of rechtspersoon die handelt in het kader van zijn handels-, bedrijfs-, ambachts- of beroepsactiviteit, al dan niet mede via een andere persoon die namens hem of voor zijn rekening optreedt;
+  c. consumentenkoop: de overeenkomst, bedoeld in artikel 5 lid 1, onderdeel a, van Boek 7;
+  d. overeenkomst tot het verrichten van diensten: iedere andere overeenkomst dan een consumentenkoop, waarbij de handelaar zich jegens de consument verbindt een dienst, met inbegrip van een digitale dienst, te verrichten;
+  e. overeenkomst op afstand: de overeenkomst die tussen de handelaar en de consument wordt gesloten in het kader van een georganiseerd systeem voor verkoop of dienstverlening op afstand zonder gelijktijdige persoonlijke aanwezigheid van handelaar en consument en waarbij, tot en met het moment van het sluiten van de overeenkomst, uitsluitend gebruik wordt gemaakt van een of meer middelen voor communicatie op afstand;
+  f. overeenkomst buiten de verkoopruimte: iedere overeenkomst tussen de handelaar en de consument, die:
+    1°. wordt gesloten in gelijktijdige persoonlijke aanwezigheid van de handelaar en de consument op een andere plaats dan de verkoopruimte van de handelaar of waarvoor door de consument een aanbod is gedaan onder dezelfde omstandigheden;
+    2°. wordt gesloten in de verkoopruimte van de handelaar of met behulp van een middel voor communicatie op afstand, onmiddellijk nadat de consument persoonlijk en individueel is aangesproken op een plaats die niet de verkoopruimte van de handelaar is, in gelijktijdige persoonlijke aanwezigheid van de handelaar en de consument; of
+    3°. wordt gesloten tijdens een excursie die door de handelaar is georganiseerd met als doel of effect de promotie en de verkoop van zaken of diensten aan de consument;
+  g. verkoopruimte:
+    1°. iedere onverplaatsbare ruimte voor detailhandel waar de handelaar op permanente basis zijn activiteiten uitoefent, of
+    2°. iedere verplaatsbare ruimte voor detailhandel waar de handelaar gewoonlijk zijn activiteiten uitoefent;
+  h. duurzame gegevensdrager: ieder hulpmiddel dat de consument of de handelaar in staat stelt om persoonlijk aan hem gerichte informatie op te slaan op een wijze die deze informatie toegankelijk maakt voor toekomstig gebruik gedurende een periode die is aangepast aan het doel waarvoor de informatie is bestemd, en die een ongewijzigde weergave van de opgeslagen informatie mogelijk maakt;
+  i. digitale inhoud: gegevens die in digitale vorm geproduceerd en geleverd worden;
+  j. openbare veiling: een verkoopmethode waarbij zaken of diensten door middel van een transparante competitieve biedprocedure onder leiding van een veilingmeester door de handelaar worden aangeboden aan consumenten, die persoonlijk aanwezig zijn op de veiling of daartoe de mogelijkheid hebben, en waarbij de winnende bieder zich verbindt de zaken of diensten af te nemen;
+  k. commerciële garantie: iedere verbintenis van de handelaar of een producent om, naast de wettelijke verplichting om een zaak te leveren die voldoet aan de overeenkomst, de consument de betaalde prijs terug te betalen of de zaken op enigerlei wijze te vervangen, herstellen of onderhouden, wanneer die niet voldoen aan specificaties of aan enige andere vereisten die geen verband houden met de hiervoor genoemde wettelijke verplichting, die vermeld zijn in de garantieverklaring of in de desbetreffende reclameboodschappen op het moment van of vóór het sluiten van de overeenkomst;
+  l. commerciële garantie van duurzaamheid: commerciële garantie van duurzaamheid voor bepaalde zaken die de producent de consument gedurende een bepaalde periode biedt als bedoeld in artikel 6a lid 2 van Boek 7;
+  m. duurzaamheid: duurzaamheid als bedoeld in artikel 5 lid 1, onderdeel h, van Boek 7;
+  n. producent: producent als bedoeld in artikel 5 lid 1, onderdeel i, van Boek 7;
+  o. repareerbaarheidsscore: score die de repareerbaarheid van een zaak aangeeft op basis van op Unieniveau vastgestelde geharmoniseerde voorschriften;
+  p. software-update: gratis update, met inbegrip van een beveiligingsupdate, die noodzakelijk is om ervoor te zorgen dat een zaak met digitale elementen, digitale inhoud of een digitale dienst aan de overeenkomst blijft beantwoorden;
+  q. aanvullende overeenkomst: een overeenkomst waarbij een consument zaken of diensten verwerft in verband met een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte, en deze zaken of diensten door de handelaar worden geleverd of door een derde partij op basis van een afspraak tussen die derde partij en de handelaar;
+  r. recht van ontbinding: het recht om de overeenkomst overeenkomstig artikel 230o respectievelijk artikel 230x te ontbinden;
+  s. ontbindingstermijn: de termijn waarbinnen het recht van ontbinding overeenkomstig artikel 230o respectievelijk artikel 230x kan worden uitgeoefend;
+  t. financieel product, financiële dienst, financiële onderneming, fiscaal gefaciliteerd financieel product, krediet, levensverzekering, natura-uitvaartverzekeraar, natura-uitvaartverzekering, pensioeninkomen en verzekering: hetgeen daaronder wordt verstaan in artikel 1:1 van de Wet op het financieel toezicht en de daarop berustende bepalingen;
+  u. richtlijn: Richtlijn 2011/83/EU van het Europees Parlement en de Raad van 25 oktober 2011 betreffende consumentenrechten, tot wijziging van Richtlijn 93/13/EEG van de Raad en van Richtlijn 1999/44/EG van het Europees Parlement en de Raad en tot intrekking van Richtlijn 85/577/EEG en van Richtlijn 97/7/EG van het Europees Parlement en de Raad (Pb EU L 304/64);
+  v. richtlijn nr. 2002/65/EG: richtlijn nr. 2002/65/EG van het Europees Parlement en de Raad van de Europese Unie van 23 september 2002 betreffende de verkoop op afstand van financiële diensten aan consumenten (PbEG L 271/16);
+  w. zaak met digitale elementen: roerende zaak waarin digitale inhoud of een digitale dienst is verwerkt of die daarmee onderling verbonden is, op zodanige wijze dat het ontbreken daarvan ertoe zou leiden dat de zaak zijn functies niet kan vervullen;
+  x. persoonsgegevens: persoonsgegevens als bedoeld in artikel 4, onderdeel 1, van verordening (EU) 2016/679 van het Europees Parlement en de Raad van 27 april 2016 betreffende de bescherming van natuurlijke personen in verband met de verwerking van persoonsgegevens en betreffende het vrije verkeer van die gegevens en tot intrekking van Richtlijn 95/46/EG (PbEU 2016 L 119);
+  y. digitale dienst:
+    1°. dienst die de consument in staat stelt gegevens in digitale vorm te creëren, te verwerken of op te slaan, of toegang tot die gegevens te krijgen; of
+    2°. dienst die voorziet in de mogelijkheid van het delen van gegevens of andere interactie met gegevens in digitale vorm die door de consument of door andere gebruikers van die dienst worden geüpload of gecreëerd;
+  z. onlinemarktplaats: dienst die gebruikmaakt van software, waaronder een website, een deel van een website of een door of namens de handelaar beheerde applicatie, die consumenten in staat stelt een overeenkomst op afstand te sluiten met andere handelaren of consumenten;
+  aa. aanbieder van een onlinemarktplaats: handelaar die consumenten een onlinemarktplaats aanbiedt;
+  ab. compatibiliteit: het vermogen van de digitale inhoud of digitale dienst om te functioneren met hardware of software waarmee digitale inhoud of digitale diensten van hetzelfde type gewoonlijk worden gebruikt, zonder dat die digitale inhoud of digitale dienst moeten worden omgezet;
+  ac. functionaliteit: het vermogen van de digitale inhoud of digitale dienst om zijn functies te vervullen met betrekking tot het doel ervan;
+  ad. interoperabiliteit: het vermogen van de digitale inhoud of digitale dienst om te functioneren met hardware of software die verschilt van die waarmee digitale inhoud of digitale diensten van hetzelfde type gewoonlijk worden gebruikt.
+
+2 Voor de toepassing van deze afdeling gelden voor een overeenkomst die zowel de levering van roerende zaken als het verrichten van diensten betreft, met uitzondering van artikel 230s lid 4, slechts de bepalingen die van toepassing zijn op consumentenkoop.
+
+3 Indien een overeenkomst waarop deze afdeling van toepassing is tot stand is gekomen via een andere persoon, handelend in het kader van zijn handels-, bedrijfs-, ambachts- of beroepsactiviteit, die daarbij optreedt namens of voor rekening van een handelaar, kan de consument zich ook jegens die andere persoon beroepen op het in deze afdeling bepaalde.
+
+4 Het derde lid is van overeenkomstige toepassing voordat de consument is gebonden aan een overeenkomst waarop deze afdeling van toepassing is, dan wel aan een daartoe strekkend aanbod.
+
+Artikel 230h.
+
+1 Deze afdeling is van toepassing op overeenkomsten gesloten tussen een handelaar en een consument:
+  a. waarbij de consument de prijs ervan betaalt of zich ertoe verbindt deze te betalen; of
+  b. waarbij een handelaar digitale inhoud levert die niet wordt geleverd op een materiële drager of een digitale dienst verricht of zich ertoe verbindt deze te verrichten en de consument persoonsgegevens aan de handelaar verstrekt of zich ertoe verbindt deze te verstrekken, tenzij de door de consument verstrekte persoonsgegevens uitsluitend worden verwerkt door de handelaar voor het leveren van de digitale inhoud die niet op een materiële drager wordt geleverd of voor het verrichten van de digitale dienst of om de handelaar in staat te stellen te voldoen aan de op hem van toepassing zijnde wettelijke vereisten, en de handelaar die gegevens voor geen enkel ander doel verwerkt.
+
+2 Deze afdeling is niet van toepassing op een overeenkomst:
+  a. buiten de verkoopruimte waarbij de verbintenis van de consument tot betaling ten hoogste 50 euro bedraagt;
+  b. betreffende financiële producten, financiële diensten en fondsvorming als bedoeld in artikel 230w lid 1, onderdeel c, met uitzondering van paragraaf 6 van deze afdeling;
+  c. betreffende sociale dienstverlening, met inbegrip van sociale huisvesting, kinderzorg en ondersteuning van gezinnen of personen in permanente of tijdelijke nood, waaronder langdurige zorg;
+  d. betreffende gezondheidszorg zoals omschreven in artikel 3 onderdeel a van Richtlijn 2011/24/EU van het Europees Parlement en de Raad van 9 maart 2011 betreffende de toepassing van de rechten van patiënten bij grensoverschrijdende gezondheidszorg (Pb L 88/45), ongeacht of deze diensten al dan niet via gezondheidszorgfaciliteiten worden verleend;
+  e. betreffende gokactiviteiten waarbij bij kansspelen een inzet met een waarde in geld wordt gedaan, met inbegrip van loterijen, casinospelen en weddenschappen;
+  f. over het doen ontstaan, het verkrijgen of het overdragen van onroerende zaken of rechten op onroerende zaken;
+  g. betreffende de constructie van nieuwe gebouwen, de ingrijpende verbouwing van bestaande gebouwen en de verhuur van woonruimte;
+  h. betreffende pakketreizen, als bedoeld in artikel 500 van Boek 7 van het Burgerlijk Wetboek, met uitzondering van de artikelen 230j, 230k en 230v lid 2, 3 en 6 van Boek 6 van het Burgerlijk Wetboek;
+  i. betreffende gebruik in deeltijd, een vakantieproduct van lange duur, en betreffende bijstand bij verhandelen en uitwisseling, als bedoeld in artikel 50a van Boek 7 van het Burgerlijk Wetboek;
+  j. waarbij de wet voor de totstandkoming van de overeenkomst de tussenkomst van een notaris voorschrijft;
+  k. betreffende de levering van zaken die bestemd zijn voor dagelijkse huishoudelijke consumptie en die fysiek door een handelaar op basis van frequente en regelmatige rondes bij de woon- of verblijfplaats dan wel de arbeidsplaats van de consument worden afgeleverd;
+  l. die wordt gesloten door middel van verkoopautomaten of geautomatiseerde handelsruimten;
+  m. die wordt gesloten met telecommunicatie-exploitanten door middel van openbare betaaltelefoons met het oog op het gebruik ervan of die worden gesloten met het oog op het gebruik van één enkele internet-, telefoon- of faxverbinding gemaakt door de consument.
+
+3 Bij de toepassing van lid 2, onderdeel a, worden overeenkomsten buiten de verkoopruimte die gelijktijdig worden gesloten en aanverwante zaken of diensten betreffen in aanmerking genomen voor het aldaar genoemde drempelbedrag.
+
+4 Deze afdeling is niet van toepassing op zaken die executoriaal worden verkocht.
+
+5 Op de overeenkomst van personenvervoer zijn slechts de artikelen 230i lid 1, 230j, 230k en 230v leden 2 en 3 van toepassing.
+
+Artikel 230i.
+
+1 Van het bepaalde bij of krachtens deze afdeling kan niet ten nadele van de consument worden afgeweken.
+
+2 Op de termijnen genoemd in deze afdeling is Verordening (EEG, Euratom) nr. 1182/71 (PbEG L 124) van de Raad van 3 juni 1971 houdende vaststelling van de regels die van toepassing zijn op termijnen, data en aanvangs- en vervaltijden van overeenkomstige toepassing.
+
+3 De in deze afdeling opgenomen bepalingen gelden niet voor zover deze op grond van artikel 3 lid 2 van de richtlijn van het toepassingsgebied van de richtlijn zijn uitgezonderd.
+
+4 De uit deze afdeling voortvloeiende informatieverplichtingen gelden onverminderd de informatieverplichtingen op grond van de artikelen 15d tot en met 15f van Boek 3, de artikelen 227b en 227c alsmede afdeling 2A van titel 5 van Boek 6. In geval van strijd naar inhoud en wijze waarop de informatie wordt verstrekt, zijn de bepalingen van deze afdeling van toepassing.
+
+Artikel 230j.
+De consument is niet zonder zijn uitdrukkelijke instemming gebonden aan een verbintenis tot een aanvullende betaling van een geldsom ter verkrijging van een prestatie die niet de kern van de prestatie is. Uit het gebruik van standaardopties die de consument moet afwijzen, kan geen uitdrukkelijke instemming worden afgeleid.
+
+Artikel 230k.
+
+1 De vergoeding die de handelaar aan de consument vraagt voor het gebruik van een bepaald betaalmiddel bedraagt ten hoogste de kosten van het gebruik daarvan voor de handelaar.
+
+2 De vergoeding die de handelaar bij de consument in rekening brengt voor telefonisch contact over de tussen hem en de consument gesloten overeenkomst bedraagt ten hoogste het basistarief. Bij ministeriële regeling kunnen nadere regels over de samenstelling en hoogte van het basistarief worden vastgesteld.
+
+Paragraaf 2. – Bepalingen voor overeenkomsten anders dan op afstand of buiten de verkoopruimte
+
+Artikel 230l.
+Voordat de consument door enige andere overeenkomst dan een overeenkomst op afstand of buiten de verkoopruimte, dan wel een daartoe strekkend aanbod, is gebonden, verstrekt de handelaar de consument op duidelijke en begrijpelijke wijze de volgende informatie, voor zover deze niet reeds duidelijk uit de context blijkt:
+  a. de voornaamste kenmerken van de zaken of de diensten, in de mate waarin dit gezien de gebruikte drager en de zaken of diensten passend is;
+  b. de identiteit van de handelaar, zoals zijn handelsnaam, het geografische adres waar hij gevestigd is en zijn telefoonnummer;
+  c. de totale prijs van de zaken of diensten, met inbegrip van alle belastingen, of, als door de aard van de zaak of de dienst de prijs redelijkerwijs niet vooraf kan worden berekend, de manier waarop de prijs moet worden berekend, en, voor zover van toepassing, alle extra vracht-, leverings- of portokosten of, indien deze kosten redelijkerwijs niet vooraf kunnen worden berekend, in ieder geval het feit dat er eventueel dergelijke extra kosten verschuldigd kunnen zijn;
+  d. voor zover van toepassing, de wijze van betaling, levering, nakoming, de termijn waarbinnen de handelaar zich verbindt de zaak te leveren of de dienst te verlenen, en het beleid van de handelaar inzake klachtenbehandeling;
+  e. een herinnering aan het bestaan van de wettelijke regeling om een zaak te leveren die beantwoordt aan de overeenkomst en de belangrijkste elementen daarvan, die op een in het oog springende manier wordt verstrekt met behulp van de kennisgeving, bedoeld in artikel 22 bis van de richtlijn;
+  f. voor zover van toepassing, de duur van de overeenkomst, of, wanneer de overeenkomst van onbepaalde duur is of automatisch verlengd wordt, de voorwaarden voor het opzeggen van de overeenkomst;
+  g. voor zover van toepassing, de functionaliteit van een zaak met digitale elementen, digitale inhoud of een digitale dienst, met inbegrip van toepasselijke technische beveiligingsvoorzieningen;
+  h. voor zover van toepassing, de relevante compatibiliteit en interoperabiliteit van een zaak met digitale elementen, digitale inhoud of een digitale dienst waarvan de handelaar op de hoogte is of redelijkerwijs kan worden verondersteld op de hoogte te zijn;
+  i. indien de producent de consument zonder extra kosten een commerciële garantie van duurzaamheid die de gehele zaak dekt biedt voor meer dan twee jaar en deze informatie ter beschikking stelt van de handelaar, de informatie dat de zaak onder deze garantie valt, de duur daarvan, en een herinnering aan het bestaan van de wettelijke regeling om een zaak te leveren die beantwoordt aan de overeenkomst, die op een in het oog springende manier worden verstrekt met behulp van het etiket, bedoeld in artikel 22 bis van de richtlijn;
+  j. een herinnering aan het bestaan van de wettelijke regeling om digitale inhoud of een digitale dienst te leveren die beantwoordt aan de overeenkomst;
+  k. voor zover van toepassing, het bestaan van en de voorwaarden voor diensten na verkoop en commerciële garanties na verkoop;
+  l. voor zaken met digitale elementen, voor digitale inhoud en voor digitale diensten, wanneer de informatie door de producent of aanbieder ter beschikking is gesteld van de handelaar, de minimumperiode, uitgedrukt als een tijdsduur of onder verwijzing naar een datum, waarin de producent of de aanbieder software-updates ter beschikking stelt;
+  m. voor zover van toepassing, de repareerbaarheidsscore voor de zaken;
+  n. indien onderdeel m niet van toepassing is en mits de producent de informatie ter beschikking van de handelaar stelt, informatie over de beschikbaarheid en de geraamde kostprijs van en de procedure voor het bestellen van reserveonderdelen die noodzakelijk zijn om ervoor te zorgen dat de zaken blijven beantwoorden aan de overeenkomst, over de beschikbaarheid van reparatie- en onderhoudsinstructies en over reparatiebeperkingen.
+
+Paragraaf 3. – Bepalingen voor overeenkomsten op afstand en overeenkomsten buiten de verkoopruimte
+
+Artikel 230m.
+
+1 Voordat de consument gebonden is aan een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte, dan wel aan een daartoe strekkend aanbod, verstrekt de handelaar de consument op duidelijke en begrijpelijke wijze de volgende informatie:
+  a. de voornaamste kenmerken van de zaken of de diensten, in de mate waarin dit gezien de gebruikte drager en de zaken of diensten passend is;
+  b. de identiteit van de handelaar, zoals zijn handelsnaam;
+  c. het geografische adres waar de handelaar gevestigd is en het telefoonnummer en e-mailadres van de handelaar en, indien de handelaar andere vormen van online communicatie verstrekt waarmee de consument de schriftelijke correspondentie met de handelaar, waaronder de datum en het tijdstip van dergelijke correspondentie, op een duurzame gegevensdrager kan bewaren, gedetailleerde informatie over deze andere vormen, alsmede, indien van toepassing, het geografische adres en de identiteit van de handelaar namens wie hij optreedt;
+  d. wanneer dat verschilt van het overeenkomstig onderdeel c verstrekte adres, het geografische adres van de bedrijfsvestiging van de handelaar, en indien van toepassing dat van de handelaar voor wiens rekening hij optreedt, waaraan de consument eventuele klachten kan richten;
+  e. de totale prijs van de zaken of diensten, met inbegrip van alle belastingen, of, als door de aard van de zaak of de dienst de prijs redelijkerwijs niet vooraf kan worden berekend, de manier waarop de prijs moet worden berekend, en, in voorkomend geval, alle extra vracht-, leverings- of portokosten en eventuele andere kosten of, indien deze kosten redelijkerwijs niet vooraf kunnen worden berekend, het feit dat er eventueel dergelijke extra kosten verschuldigd kunnen zijn. In het geval van een overeenkomst voor onbepaalde duur of een overeenkomst die een abonnement inhoudt, omvat de totale prijs de totale kosten per factureringsperiode. Indien voor een dergelijke overeenkomst een vast tarief van toepassing is, omvat de totale prijs ook de totale maandelijkse kosten. Indien de totale kosten niet redelijkerwijze vooraf kunnen worden berekend, wordt de manier waarop de prijs moet worden berekend, medegedeeld;
+  f. de kosten voor het gebruik van middelen voor communicatie op afstand voor het sluiten van de overeenkomst wanneer deze kosten op een andere grondslag dan het basistarief worden berekend;
+  g. de wijze van betaling, levering, met inbegrip van, in voorkomend geval, milieuvriendelijke leveringsopties, uitvoering, de termijn waarbinnen de handelaar zich verbindt de zaak te leveren of de diensten te verlenen en, voor zover van toepassing, het klachtafhandelingsbeleid van de handelaar;
+  h. wanneer een recht van ontbinding van de overeenkomst bestaat, de voorwaarden, de termijn en de modaliteiten voor de uitoefening van dat recht overeenkomstig artikel 230o, alsmede het modelformulier voor ontbinding opgenomen in bijlage I, deel B, van de richtlijn, en, in voorkomend geval, informatie over de beschikbaarheid en de plaats van de functie, bedoeld in artikel 230oa lid 1;
+  i. voor zover van toepassing, het feit dat de consument de kosten van het terugzenden van de zaken zal moeten dragen in geval van uitoefening van het recht van ontbinding en, voor een overeenkomst op afstand, indien de zaken door hun aard niet per gewone post kunnen worden teruggezonden, de kosten van het terugzenden van de zaken;
+  j. ingeval de consument zijn recht van ontbinding uitoefent nadat hij een verzoek overeenkomstig artikel 230t lid 3 of artikel 230v lid 8 heeft gedaan, dat de consument de handelaar diens redelijke kosten vergoedt overeenkomstig 230s lid 4;
+  k. indien er niet voorzien is in het recht van ontbinding van de overeenkomst, de informatie dat de consument geen recht van ontbinding heeft of, voor zover van toepassing, de omstandigheden waarin de consument afstand doet van zijn recht van ontbinding;
+  l. een herinnering aan het bestaan van de wettelijke regeling om een zaak te leveren die beantwoordt aan de overeenkomst en de belangrijkste elementen daarvan, die op een in het oog springende manier wordt verstrekt met behulp van de kennisgeving, bedoeld in artikel 22 bis van de richtlijn;
+  m. voor zover van toepassing, het bestaan en de voorwaarden van bijstand aan de consument na verkoop, van diensten na verkoop en van commerciële garanties;
+  n. voor zover van toepassing, het bestaan van relevante gedragscodes, bedoeld in artikel 193a lid 1, onderdeel i, en hoe een afschrift daarvan kan worden verkregen;
+  o. de duur van de overeenkomst, voor zover van toepassing, of, wanneer de overeenkomst voor onbepaalde duur is of stilzwijgend vernieuwd wordt, de voorwaarden voor het opzeggen van de overeenkomst;
+  p. voor zover van toepassing, de minimumduur van de uit de overeenkomst voortvloeiende verplichtingen voor de consument;
+  q. voor zover van toepassing, het bestaan en de voorwaarden van waarborgsommen of andere financiële garanties die de consument op verzoek van de handelaar moet betalen of bieden;
+  r. voor zover van toepassing, de functionaliteit van een zaak met digitale elementen, digitale inhoud of een digitale dienst met inbegrip van toepasselijke technische beveiligingsvoorzieningen;
+  s. voor zover van toepassing, de relevante comptabiliteit en interoperabiliteit van een zaak met digitale elementen, digitale inhoud of een digitale dienst waarvan de handelaar op de hoogte is of redelijkerwijs kan worden verondersteld op de hoogte te zijn;
+  t. voor zover van toepassing, de mogelijkheid van toegang tot buitengerechtelijke klachten- en geschilbeslechtingsprocedures waarbij de handelaar zich heeft aangesloten, en de wijze waarop daar toegang toe is;
+  u. indien van toepassing, dat de prijs is gepersonaliseerd op basis van geautomatiseerde besluitvorming;
+  v. indien de producent de consument zonder extra kosten een commerciële garantie van duurzaamheid die de gehele zaak dekt biedt voor meer dan twee jaar en deze informatie ter beschikking stelt van de handelaar, de informatie dat die zaak onder deze garantie valt, de duur daarvan en een herinnering aan het bestaan van de wettelijke regeling om een zaak te leveren die beantwoordt aan de overeenkomst, die op een in het oog springende manier worden verstrekt met behulp van het etiket, bedoeld in artikel 22 bis van de richtlijn;
+  w. een herinnering aan het bestaan van de wettelijke regeling om digitale inhoud of een digitale dienst te leveren die aan de overeenkomst beantwoordt;
+  x. voor zaken met digitale elementen, voor digitale inhoud of voor digitale diensten, wanneer deze informatie door de producent of de aanbieder ter beschikking is gesteld van de handelaar, de minimumperiode, uitgedrukt als een tijdsduur of onder verwijzing naar een datum, waarin de producent of de aanbieder een software-update ter beschikking stelt;
+  y. waar van toepassing, de repareerbaarheidsscore voor de zaken;
+  z. indien onderdeel y niet van toepassing is en mits de producent de informatie ter beschikking van de handelaar stelt, informatie over de beschikbaarheid en de geraamde kostprijs van, en de procedure voor het bestellen van reserveonderdelen die noodzakelijk zijn om ervoor te zorgen dat de zaken aan de overeenkomst blijven beantwoorden, over de beschikbaarheid van reparatie- en onderhoudsinstructies en over reparatiebeperkingen.
+
+2 Bij een openbare veiling kan aan de in lid 1 in onderdelen b, c en d, bedoelde informatieverplichting worden voldaan door de overeenkomstige gegevens van de veilingmeester te verstrekken.
+
+3 Voordat de consument gebonden is aan een overeenkomst op afstand, of een overeenstemmend aanbod, op een onlinemarktplaats, verstrekt de aanbieder van de onlinemarktplaats de consument op een duidelijke en begrijpelijke wijze die passend is voor communicatie op afstand, de volgende informatie:
+  a. algemene informatie die beschikbaar wordt gesteld in een specifieke afdeling van de online interface die rechtstreeks en gemakkelijk toegankelijk is vanaf de pagina waarop de aanbiedingen worden gepresenteerd, over de belangrijkste parameters ter bepaling van de rangschikking, bedoeld in artikel 193a lid 1, onderdeel l, van de aanbiedingen die aan de consument worden gepresenteerd als gevolg van de zoekopdracht, en het relatieve belang van die parameters ten opzichte van andere parameters;
+  b. of de derde die de zaken, diensten of digitale inhoud aanbiedt, al dan niet een handelaar is, op basis van de verklaring van deze derde aan de aanbieder van de onlinemarktplaats;
+  c. wanneer de derde die de zaken, diensten of digitale inhoud aanbiedt, geen handelaar is, dat de uit het Unierecht voortvloeiende consumentenrechtenbescherming niet van toepassing is op de overeenkomst;
+  d. indien van toepassing, de wijze waarop de met de overeenkomst verband houdende verplichtingen worden verdeeld tussen de derde die de zaken, diensten of digitale inhoud aanbiedt en de aanbieder van de onlinemarktplaats, waarbij dergelijke informatie geen afbreuk doet aan de verantwoordelijkheid die de aanbieder van de onlinemarktplaats of de derde-handelaar overeenkomstig het Unierecht of nationale recht heeft met betrekking tot de overeenkomst.
+
+Artikel 230n.
+
+1 Aan de in artikel 230m lid 1, onderdelen h, i en j, bedoelde verplichtingen kan worden voldaan door verstrekking van door de handelaar ingevulde modelinstructies voor ontbinding als bedoeld in bijlage I deel A van de richtlijn.
+
+2 De in artikel 230m lid 1 bedoelde informatie vormt een integraal onderdeel van de overeenkomst op afstand of van de overeenkomst buiten de verkoopruimte en wordt niet gewijzigd, tenzij de partijen in de overeenkomst uitdrukkelijk anders overeenkomen.
+
+3 Niet opgegeven bijkomende kosten als bedoeld in artikel 230m lid 1, onderdelen e en i, zijn niet verschuldigd.
+
+4 Op de handelaar rust de bewijslast voor de juiste en tijdige verstrekking van de in deze paragraaf genoemde informatie.
+
+Artikel 230o.
+
+1 De consument kan een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte zonder opgave van redenen ontbinden tot een termijn van veertien dagen is verstreken, na:
+  a. bij een overeenkomst tot het verrichten van diensten: de dag waarop de overeenkomst wordt gesloten;
+  b. bij een consumentenkoop:
+    1°. de dag waarop de consument of een door de consument aangewezen derde, die niet de vervoerder is, de zaak heeft ontvangen;
+    2°. de dag waarop de consument of een door de consument aangewezen derde, die niet de vervoerder is, de laatste zaak heeft ontvangen, indien de consument in eenzelfde bestelling meerdere zaken heeft besteld die afzonderlijk worden geleverd;
+    3°. de dag waarop de consument of een door de consument aangewezen derde, die niet de vervoerder is, de laatste zending of het laatste onderdeel heeft ontvangen indien de levering van een zaak bestaat uit verschillende zendingen of onderdelen; of
+    4°. de dag waarop de consument of een door de consument aangewezen derde, die niet de vervoerder is, de eerste zaak heeft ontvangen voor een overeenkomst die strekt tot de regelmatige levering van zaken gedurende een bepaalde periode;
+  c. bij een overeenkomst tot levering van water, gas of elektriciteit, die niet gereed voor verkoop zijn gemaakt in een beperkt volume of in een bepaalde hoeveelheid, van stadsverwarming of van digitale inhoud, anders dan op een materiële drager: de dag waarop de overeenkomst wordt gesloten.
+
+2 Indien niet aan de in artikel 230m lid 1, onderdeel h, gestelde eisen is voldaan wordt de in het vorige lid bedoelde termijn verlengd met de tijd die is verstreken vanaf het tijdstip, bedoeld in het vorige lid, tot het moment waarop alle ontbrekende gegevens alsnog op de voorgeschreven wijze aan de consument zijn verstrekt, doch met ten hoogste twaalf maanden.
+
+3 De consument oefent het in lid 1 bedoelde recht uit door binnen de in dat lid gestelde termijn het ingevulde modelformulier voor ontbinding, bedoeld in bijlage I deel B van de richtlijn, te zenden of een andere daartoe strekkende ondubbelzinnige verklaring te doen aan de handelaar.
+
+4 Brengt de consument op elektronische wijze via de website van de handelaar een verklaring tot ontbinding uit, dan bevestigt de handelaar onverwijld op een duurzame gegevensdrager de ontvangst van deze verklaring.
+
+5 Op de consument rust de bewijslast voor de juiste en tijdige uitoefening van het in lid 1 bedoelde recht.
+
+Artikel 230oa.
+
+1 De handelaar zorgt ervoor dat de consument het recht van ontbinding van een via een online-interface gesloten overeenkomst op afstand kan uitoefenen door een verklaring tot ontbinding in te dienen door middel van een duidelijk zichtbaar op de online-interface weergegeven en gemakkelijk toegankelijke functie. De functie wordt daartoe op een goed leesbare wijze aangeduid met een ondubbelzinnige formulering waaruit blijkt dat daarmee de overeenkomst kan worden ontbonden.
+
+2 De handelaar stelt de consument in staat de volgende informatie in de verklaring tot ontbinding, bedoeld in lid 1, te verstrekken of te bevestigen:
+  a. naam van de consument;
+  b. de gegevens ter identificatie van de overeenkomst die de consument wenst te ontbinden; en
+  c. nadere gegevens over de elektronische middelen waarmee de handelaar de ontbinding aan de consument zal bevestigen.
+
+3 Zodra de consument de in lid 2 bedoelde verklaring heeft ingevuld, stelt de handelaar de consument in staat deze verklaring bij de handelaar in te dienen door middel van een functie die op goed leesbare wijze wordt aangeduid met een ondubbelzinnige formulering waaruit blijkt dat daarmee de ontbinding kan worden bevestigd.
+
+4 Zodra de consument de functie, bedoeld in lid 3, activeert, bevestigt de handelaar de ontvangst van de ontbinding onverwijld op een duurzame gegevensdrager, onder vermelding van informatie over de inhoud van de verklaring en de datum en het tijdstip van indiening.
+
+5 De consument wordt geacht het recht van ontbinding binnen de geldende ontbindingstermijn te hebben uitgeoefend, indien de consument de verklaring, bedoeld in lid 1, voor het verstrijken van de ontbindingstermijn bij de handelaar heeft ingediend. De handelaar zorgt ervoor dat de functie gedurende deze termijn te allen tijde beschikbaar is.
+
+Artikel 230p.
+De consument heeft geen recht van ontbinding bij:
+  a. een overeenkomst waarbij de prijs van de zaken of diensten gebonden is aan schommelingen op de financiële markten waarop de handelaar geen invloed heeft en die zich binnen de ontbindingstermijn kunnen voordoen;
+  b. een overeenkomst waarbij de consument de handelaar specifiek verzocht heeft hem te bezoeken om daar dringende herstellingen of onderhoud te verrichten, met uitzondering van:
+    1°. aanvullende dienstverlening waar de consument niet uitdrukkelijk om heeft verzocht;
+    2°. de levering van andere zaken dan die noodzakelijk zijn om het onderhoud of de herstellingen uit te voeren;
+  c. een overeenkomst die is gesloten tijdens een openbare veiling;
+  d. een overeenkomst tot het verrichten van diensten, na nakoming van de overeenkomst, en voor zover de overeenkomst voor de consument een betalingsverplichting inhoudt, indien:
+    1°. de nakoming is begonnen met uitdrukkelijke voorafgaande instemming van de consument; en
+    2°. de consument heeft verklaard afstand te doen van zijn recht van ontbinding zodra de handelaar de overeenkomst is nagekomen;
+  e. een overeenkomst tot het verrichten van diensten die strekt tot de terbeschikkingstelling van accommodatie anders dan voor woondoeleinden, van goederenvervoer, van autoverhuurdiensten, van catering en van diensten met betrekking tot vrijetijdsbesteding, indien in de overeenkomst een bepaald tijdstip of een bepaalde periode van nakoming is voorzien;
+  f. een consumentenkoop betreffende:
+    1°. de levering van volgens specificaties van de consument vervaardigde zaken, die niet geprefabriceerd zijn en die worden vervaardigd op basis van een individuele keuze of beslissing van de consument, of die duidelijk voor een specifieke persoon bestemd zijn;
+    2°. de levering van zaken die snel bederven of die een beperkte houdbaarheid hebben;
+    3°. de levering van zaken die niet geschikt zijn om te worden teruggezonden om redenen van gezondheidsbescherming of hygiëne en waarvan de verzegeling na de levering is verbroken;
+    4°. de levering van zaken die na levering door hun aard onherroepelijk vermengd zijn met andere zaken;
+    5°. de levering van alcoholische dranken waarvan de prijs is overeengekomen bij het sluiten van een consumentenkoop, maar waarvan de levering slechts kan plaatsvinden na dertig dagen, en waarvan de werkelijke waarde afhankelijk is van schommelingen van de markt waarop de handelaar geen invloed heeft;
+    6°. de levering van audio- en video-opnamen en computerprogrammatuur waarvan de verzegeling na levering is verbroken;
+    7°. de levering van kranten, tijdschriften of magazines, met uitzondering van een overeenkomst voor de geregelde levering van dergelijke publicaties;
+  g. een overeenkomst voor de levering van digitale inhoud die niet op een materiële drager is geleverd voor zover de nakoming is begonnen, en voor zover de overeenkomst voor de consument een betalingsverplichting inhoudt, indien:
+    1°. de nakoming is begonnen met uitdrukkelijke voorafgaande toestemming van de consument;
+    2°. de consument heeft verklaard dat hij daarmee afstand doet van zijn recht van ontbinding; en
+    3°. de handelaar een bevestiging heeft verstrekt als bedoeld in artikel 230t lid 2, of artikel 230v lid 7.
+
+Artikel 230q.
+
+1 In afwijking van artikel 219 kan een aanbod van de consument tot het aangaan van een overeenkomst aan de handelaar op de in artikel 230o bepaalde wijze worden herroepen.
+
+2 Door een ontbinding overeenkomstig artikel 230o worden van rechtswege alle aanvullende overeenkomsten ontbonden.
+
+Artikel 230r.
+
+1 De handelaar vergoedt na ontbinding van de overeenkomst overeenkomstig artikel 230o onverwijld doch uiterlijk binnen veertien dagen na de dag van ontvangst van de verklaring tot ontbinding alle van de consument ontvangen betalingen, met inbegrip van de leveringskosten.
+
+2 De handelaar komt de in lid 1 bedoelde verbintenis na, met gebruikmaking van hetzelfde betaalmiddel als door de consument is gebruikt ter voldoening van de voor de ontbinding op de consument rustende verbintenissen, tenzij de consument uitdrukkelijk met een ander betaalmiddel heeft ingestemd en met dien verstande dat de consument hierdoor geen kosten mag hebben.
+
+3 Onverminderd het bepaalde in lid 1 is de handelaar niet verplicht de bijkomende kosten terug te betalen, indien de consument uitdrukkelijk voor een andere wijze dan de door de handelaar aangeboden minst kostbare wijze van standaardlevering heeft gekozen.
+
+4 Tenzij de handelaar heeft aangeboden de op basis van de ontbonden overeenkomst geleverde zaken zelf af te halen, kan de consument eerst nakoming vorderen van de in lid 1 bedoelde verbintenis nadat de handelaar de zaken heeft ontvangen of de consument heeft aangetoond dat hij de zaken heeft teruggezonden, naar gelang welk tijdstip het eerst valt.
+
+5 De handelaar ziet bij ontbinding af van het gebruik van andere inhoud dan persoonsgegevens die door de consument was verstrekt of gecreëerd bij het gebruik van de door de handelaar geleverde digitale inhoud of verrichte digitale dienst, tenzij die inhoud:
+  a. geen nut heeft buiten de context van de door de handelaar geleverde digitale inhoud of verrichte digitale dienst;
+  b. uitsluitend verband houdt met de activiteit van de consument bij het gebruik van de door de handelaar geleverde digitale inhoud of verrichte digitale dienst;
+  c. door de handelaar met andere gegevens is samengevoegd en niet of uitsluitend met bovenmatige inspanningen kan worden ontvlochten; of
+  d. door de consument en anderen gezamenlijk is gegenereerd, en andere consumenten die inhoud kunnen blijven gebruiken.
+
+6 De handelaar maakt op verzoek van de consument alle andere inhoud dan persoonsgegevens beschikbaar die door de consument was verstrekt of gecreëerd bij het gebruik van de door de handelaar geleverde digitale inhoud of verrichte digitale dienst, uitgezonderd de in lid 5, onderdelen a, b of c, genoemde situaties. De consument heeft het recht die inhoud kosteloos binnen een redelijke termijn en in een gangbaar en machinaal leesbaar gegevensformaat op te vragen, zonder belemmeringen van de handelaar.
+
+7 Onverminderd lid 6 kan de handelaar elk verder gebruik van de digitale inhoud of digitale dienst door de consument beletten.
+
+Artikel 230s.
+
+1 Tenzij de handelaar heeft aangeboden de op basis van de ontbonden overeenkomst geleverde zaken zelf af te halen, zendt de consument onverwijld en in ieder geval binnen veertien dagen na het uitbrengen van de in artikel 230o lid 3 bedoelde verklaring de door hem ontvangen zaken terug of overhandigt deze aan de handelaar of aan een persoon die door de handelaar is gemachtigd om de zaken in ontvangst te nemen.
+
+2 De consument draagt de rechtstreekse kosten van het terugzenden van de zaak, tenzij de handelaar heeft nagelaten de consument mee te delen dat hij deze kosten moet dragen.
+
+3 De consument is slechts aansprakelijk voor de waardevermindering van de zaak als een behandeling van de zaak verder is gegaan dan noodzakelijk om de aard, de kenmerken en de werking daarvan vast te stellen. De consument is niet aansprakelijk voor waardevermindering van de zaak wanneer de handelaar heeft nagelaten om overeenkomstig 230m lid 1, onderdeel h, informatie over het recht van ontbinding te verstrekken.
+
+4 Bij uitoefening van het recht van ontbinding na een verzoek overeenkomstig artikel 230t lid 3 of artikel 230v lid 8 is de consument de handelaar een bedrag verschuldigd dat evenredig is aan dat gedeelte van de verbintenis dat door de handelaar is nagekomen op het moment van uitoefening van het hiervoor bedoelde recht, vergeleken met de volledige nakoming van de verbintenis. Het evenredige bedrag dat de consument aan de handelaar moet betalen, wordt berekend op grond van de totale prijs zoals vastgelegd in de overeenkomst. Als de totale prijs excessief is, wordt het evenredige bedrag berekend op basis van de marktwaarde van het gedeelte van de overeenkomst dat is uitgevoerd.
+
+5 De consument draagt geen kosten voor:
+  a. de uitvoering van diensten, of de levering van water, gas of elektriciteit, wanneer deze niet in beperkte volumes of in een bepaalde hoeveelheid gereed voor verkoop zijn gemaakt, of van stadsverwarming, die geheel of gedeeltelijk tijdens de ontbindingstermijn zijn verleend, indien:
+    1°. de handelaar heeft nagelaten de informatie overeenkomstig artikel 230m lid 1, onderdeel h of j, te verstrekken; of
+    2°. de consument er niet overeenkomstig artikel 230t lid 3 of artikel 230v lid 8 uitdrukkelijk om heeft verzocht met de uitvoering van de dienst tijdens de ontbindingstermijn te beginnen;
+  b. de volledige of gedeeltelijke levering van digitale inhoud die niet op een materiële drager is geleverd, indien:
+    1°. de consument er van te voren niet uitdrukkelijk mee heeft ingestemd dat de uitvoering kan beginnen voor het einde van de ontbindingstermijn;
+    2°. de verklaring van de consument als bedoeld in artikel 230p onderdeel g waarmee hij afstand doet van zijn recht van ontbinding ontbreekt; of
+    3°. de handelaar heeft verzuimd om de consument overeenkomstig artikel 230t lid 2 respectievelijk artikel 230v lid 7 een afschrift van de bevestiging te verstrekken.
+
+6 De consument is niet aansprakelijk noch enige kosten verschuldigd door de uitoefening van zijn recht van ontbinding, onverminderd het bepaalde in lid 3, alsmede artikel 230r lid 3.
+
+7 Na de ontbinding van de overeenkomst ziet de consument af van het gebruik van de digitale inhoud of de digitale dienst en van de terbeschikkingstelling daarvan aan derden.
+
+Paragraaf 4. – Aanvullende bepalingen voor overeenkomsten buiten de verkoopruimte
+
+Artikel 230t.
+
+1 Bij de overeenkomst buiten de verkoopruimte verstrekt de handelaar de in artikel 230m lid 1 genoemde informatie in duidelijke en begrijpelijke taal en in leesbare vorm aan de consument op papier of, indien de consument hiermee instemt, op een andere duurzame gegevensdrager.
+
+2 De handelaar verstrekt aan de consument op papier, of, indien de consument hiermee instemt, op een andere duurzame gegevensdrager, een afschrift van de ondertekende overeenkomst of de bevestiging van de overeenkomst, met inbegrip van de bevestiging van de uitdrukkelijke voorafgaande toestemming en de verklaring van de consument waarmee hij afstand doet van zijn recht van ontbinding overeenkomstig artikel 230p onderdeel g, voor zover van toepassing.
+
+3 Nakoming van een overeenkomst tot het verrichten van diensten of voor de levering van water, gas of elektriciteit, die niet voor verkoop gereed zijn gemaakt in een beperkt volume of in een bepaalde hoeveelheid, of van stadsverwarming, en die overeenkomst een betalingsverplichting inhoudt, geschiedt tijdens de ontbindingstermijn slechts op uitdrukkelijk verzoek van de consument, door middel van een daartoe strekkende schriftelijke verklaring op een duurzame gegevensdrager, en de consument heeft verklaard dat hij afstand doet van zijn recht op ontbinding zodra de handelaar de overeenkomst volledig is nagekomen.
+
+4 Bij ontbinding overeenkomstig artikel 230o haalt de handelaar op zijn kosten de aan de consument geleverde zaak af wanneer deze:
+  a. bij het sluiten van de overeenkomst bij de consument thuis is geleverd; en
+  b. de zaak naar zijn aard niet met de gewone post kan worden teruggezonden.
+
+5 Behalve in het in artikel 230s lid 4 bedoelde geval, kan pas na het verstrijken van de ontbindingstermijn nakoming worden gevorderd van de uit de overeenkomst voortvloeiende verbintenis van de consument tot betaling.
+
+Artikel 230u.
+Het is een handelaar verboden een aanbod tot het sluiten van een overeenkomst buiten de verkoopruimte te doen indien hij weet of redelijkerwijs moet vermoeden dat de verplichtingen die daaruit voor de consument kunnen voortvloeien, niet in overeenstemming zijn met diens draagkracht.
+
+Paragraaf 5. – Aanvullende bepalingen voor overeenkomsten op afstand
+
+Artikel 230v.
+
+1 Bij een overeenkomst op afstand verstrekt de handelaar de in artikel 230m lid 1 genoemde informatie aan de consument op een wijze die passend is voor de gebruikte middelen voor communicatie op afstand en in een duidelijke en begrijpelijke taal. Verstrekt de handelaar deze informatie op een duurzame gegevensdrager, dan is zij in leesbare vorm opgesteld.
+
+2 Voordat op elektronische wijze een overeenkomst op afstand wordt gesloten waaruit een betalingsverplichting voor de consument voortvloeit, wijst de handelaar de consument op een duidelijke en in het oog springende manier en onmiddellijk voordat de consument zijn bestelling plaatst, op de in artikel 230m lid 1, onderdelen a, e, o, p en v, genoemde informatie.
+
+3 De handelaar richt zijn elektronische bestelproces op zodanige wijze in dat de consument een aanbod niet kan aanvaarden dan nadat hem op niet voor misverstand vatbare wijze duidelijk is gemaakt dat de bestelling een betalingsverplichting inhoudt. Indien de aanvaarding geschiedt door gebruik van een knop of soortgelijke functie, is aan de vorige zin voldaan indien bij het plaatsen van de bestelling in niet voor misverstand vatbare termen en op goed leesbare wijze blijkt dat de aanvaarding een betalingsverplichting jegens de handelaar inhoudt. Een knop of soortgelijke functie wordt daartoe op een goed leesbare wijze aangemerkt met een ondubbelzinnige formulering waaruit blijkt dat het plaatsen van de bestelling een betalingsverplichting jegens de handelaar inhoudt. De enkele zinsnede «bestelling met betalingsverplichting» wordt aangemerkt als een dergelijke ondubbelzinnige verklaring. Een overeenkomst die in strijd met dit lid tot stand komt, is vernietigbaar.
+
+4 Op websites waarop zaken of diensten door de handelaar worden aangeboden wordt uiterlijk aan het begin van het bestelproces duidelijk en leesbaar aangegeven of er beperkingen gelden voor de levering en welke betaalmiddelen worden aanvaard.
+
+5 Voordat een overeenkomst op afstand wordt gesloten met behulp van een middel voor communicatie op afstand dat beperkte ruimte of tijd biedt voor het tonen van de informatie, verstrekt de handelaar, bij of via dat specifieke middel, ten minste de precontractuele informatie over de voornaamste kenmerken van de zaken of diensten, de identiteit van de handelaar, de totale prijs, het recht van ontbinding, de duur van de overeenkomst en, bij een overeenkomst voor onbepaalde tijd, de voorwaarden om de overeenkomst op te zeggen, bedoeld in artikel 230m lid 1 onderdelen a, b, e, h en o, met uitzondering van het in onderdeel h bedoelde en in bijlage I, deel B, van de richtlijn opgenomen modelformulier voor ontbinding. De overige in artikel 230m lid 1 bedoelde informatie, met inbegrip van het modelformulier voor ontbinding, wordt door de handelaar op passende wijze aan de consument verstrekt, overeenkomstig lid 1.
+
+6 De handelaar deelt bij het gebruik van de telefoon met als doel het sluiten van een overeenkomst op afstand met een consument aan het begin van het gesprek de identiteit en, voor zover van toepassing, de identiteit van de persoon namens wie hij opbelt, alsmede het commerciële doel van het gesprek mede. Een overeenkomst op afstand tot het geregeld verrichten van diensten of tot het geregeld leveren van gas, elektriciteit, water of van stadsverwarming, die het gevolg is van dit gesprek, wordt schriftelijk aangegaan. Van deze eis van schriftelijkheid is uitgezonderd de overeenkomst waarin een tussen partijen bestaande overeenkomst wordt verlengd of vernieuwd.
+
+7 De handelaar verstrekt de consument op een duurzame gegevensdrager binnen een redelijke termijn na het sluiten van de overeenkomst op afstand doch in ieder geval bij de levering van de zaken of voordat de dienst wordt uitgevoerd een bevestiging van de overeenkomst. Deze bevestiging omvat:
+  a. alle in artikel 230m lid 1 bedoelde informatie, voor zover de handelaar deze niet voor het sluiten van de overeenkomst op een duurzame gegevensdrager heeft verstrekt; en
+  b. voor zover van toepassing, de bevestiging van de uitdrukkelijke voorafgaande toestemming en de verklaring van de consument overeenkomstig artikel 230p onderdeel g.
+
+8 Nakoming van een overeenkomst op afstand tot het verrichten van een dienst of tot levering van water, gas of elektriciteit, die niet gereed voor verkoop zijn gemaakt in een beperkt volume of in een bepaalde hoeveelheid, of tot levering van stadsverwarming, en die overeenkomst een betalingsverplichting inhoudt, geschiedt tijdens de ontbindingstermijn slechts op uitdrukkelijk verzoek van de consument, en de consument heeft verklaard dat hij afstand doet van zijn recht op ontbinding zodra de handelaar de overeenkomst volledig is nagekomen.
+
+Paragraaf 6. – Specifieke bepalingen voor overeenkomsten op afstand en buiten de verkoopruimte inzake financiële producten en financiële diensten
+
+Artikel 230w.
+
+1 Deze paragraaf is slechts van toepassing op overeenkomsten inzake:
+  a. een financieel product;
+  b. een financiële dienst; of
+  c. fondsvorming ter voldoening van de verzorging van de uitvaart van een natuurlijke persoon die wordt aangegaan tussen een natura-uitvaartverzekeraar en een consument, die voor de natura-uitvaartverzekeraar geen beleggingsrisico met zich brengt.
+
+2 Op overeenkomsten op afstand en overeenkomsten buiten de verkoopruimte zijn de artikelen 230g, 230h, 230i leden 1 en 3, 230j, 230k en 230m lid 3 van toepassing. Op een via een online-interface gesloten overeenkomst op afstand is tevens artikel 230oa van toepassing.
+
+3 Indien sprake is van een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte, rust op de financiële onderneming de bewijslast voor de juiste en tijdige verstrekking van de informatie die de financiële onderneming op grond van artikel 4:20 lid 1 van de Wet op het financieel toezicht aan de consument dient te verstrekken.
+
+Artikel 230x.
+
+1 Een consument kan een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte zonder een boete verschuldigd te zijn en zonder opgave van redenen ontbinden gedurende veertien kalenderdagen vanaf de dag waarop die overeenkomst is aangegaan dan wel, indien dit later is, gedurende veertien kalenderdagen vanaf de dag waarop de informatie die de financiële onderneming hem op grond van artikel 4:20 lid 1 van de Wet op het financieel toezicht, dient te verstrekken, door hem is ontvangen.
+
+2 In afwijking van lid 1 kan een consument een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte zonder een boete verschuldigd te zijn en zonder opgave van redenen ontbinden gedurende dertig kalenderdagen vanaf de dag waarop hij van het tot stand komen van de overeenkomst in kennis is gesteld, dan wel, indien dit later is, gedurende dertig kalenderdagen vanaf de dag waarop de informatie die de financiële onderneming hem op grond van artikel 4:20 lid 1 van de Wet op het financieel toezicht, dient te verstrekken, door hem is ontvangen, indien sprake is van een overeenkomst inzake:
+  a. een levensverzekering met een looptijd van meer dan zes maanden;
+  b. een natura-uitvaartverzekering;
+  c. fondsvorming als bedoeld in artikel 230w lid 1, onderdeel c; of
+  d. een fiscaal gefaciliteerd financieel product dat niet voortkomt uit een arbeidsrechtelijke overeenkomst en waarop de Pensioenwet, de Wet verplichte deelneming in een bedrijfstakpensioenfonds 2000 en de Wet verplichte beroepspensioenregeling niet van toepassing zijn, met als doel het genereren van pensioeninkomen voor de consument.
+
+3 De consument wordt geacht het in lid 1 of lid 2 bedoelde recht binnen de in lid 1 of lid 2 bedoelde termijn te hebben uitgeoefend, indien hij de kennisgeving betreffende de uitoefening van het recht van ontbinding voor het verstrijken van die termijn heeft verzonden.
+
+4 De leden 1 en 2 zijn niet van toepassing op:
+  a. overeenkomsten inzake financiële producten of financiële diensten waarvan de waarde gedurende de termijn, bedoeld in het desbetreffende lid, afhankelijk is van ontwikkelingen op de financiële markten of andere markten;
+  b. overeenkomsten inzake verzekeringen met een looptijd van minder dan een maand;
+  c. overeenkomsten die op uitdrukkelijk verzoek van de consument volledig zijn uitgevoerd voordat de consument gebruik maakt van het in het lid 1 of lid 2 bedoelde recht;
+  d. overeenkomsten inzake krediet die zijn ontbonden overeenkomstig artikel 230q lid 2 van Boek 6 of de artikelen 50e lid 2, onderdeel c, 66 lid 1 of 67 lid 1 van Boek 7 van het Burgerlijk Wetboek;
+  e. overeenkomsten inzake krediet die vallen onder afdeling 3 van titel 2b van Boek 7 van het Burgerlijk Wetboek; en
+  f. bij algemene maatregel van bestuur aan te wijzen andere overeenkomsten inzake financiële producten.
+
+5 Indien aan een overeenkomst op afstand of een overeenkomst buiten de verkoopruimte een andere overeenkomst verbonden is met betrekking tot een zaak of dienst die door de financiële onderneming wordt geleverd of door een derde op grond van een overeenkomst tussen de financiële onderneming en deze derde, brengt de ontbinding van de overeenkomst op afstand of buiten de verkoopruimte overeenkomstig lid 1 of lid 2 van rechtswege en zonder dat de consument een boete verschuldigd is, de ontbinding met zich van die verbonden overeenkomst.
+
+6 Artikel 230v lid 6, eerste zin, is van overeenkomstige toepassing.
+
+7 Indien de consument de informatie die de financiële onderneming hem op grond van artikel 4:20 lid 1 van de Wet op het financieel toezicht dient te verstrekken, niet heeft ontvangen, verstrijkt de in lid 1 of lid 2 bedoelde termijn in elk geval na twaalf maanden en veertien dagen vanaf de dag waarop de overeenkomst op afstand of de overeenkomst buiten de verkoopruimte werd gesloten. Dit lid is niet van toepassing indien de consument niet door de financiële onderneming over het in lid 1 of lid 2 bedoelde recht op ontbinding is geïnformeerd.
+
+Artikel 230y.
+
+1 Indien de consument gebruik maakt van zijn in artikel 230x lid 1 of lid 2 bedoelde recht, kan de financiële onderneming uitsluitend een vergoeding vragen voor het financieel product dat of de financiële dienst die ter uitvoering van de overeenkomst op afstand of buiten de verkoopruimte is geleverd. De consument betaalt deze vergoeding onverwijld. Deze vergoeding is:
+  a. niet hoger dan een bedrag dat evenredig is aan de verhouding tussen het reeds geleverde product en de volledige uitvoering van de overeenkomst op afstand of buiten de verkoopruimte; en
+  b. in geen geval zo hoog dat deze als een boete kan worden opgevat.
+
+2 De financiële onderneming kan slechts betaling van de in lid 2 bedoelde vergoeding verlangen indien zij:
+  a. kan aantonen dat de consument overeenkomstig artikel 4:20 lid 1 van de Wet op het financieel toezicht, is geïnformeerd over de in lid 2 bedoelde vergoeding; en
+  b. op uitdrukkelijk verzoek van de consument met de uitvoering van de overeenkomst is begonnen voor het verstrijken van de in artikel 230x lid 1 of lid 2 genoemde termijn.
+
+3 Indien de consument gebruikt maakt van het in artikel 230x lid 1 of lid 2 bedoelde recht, betaalt de financiële onderneming de consument zo spoedig mogelijk, doch uiterlijk binnen dertig kalenderdagen nadat zij de kennisgeving van de ontbinding heeft ontvangen, al hetgeen zij op grond van de overeenkomst van de consument ontvangen heeft terug, verminderd met het in lid 2 bedoelde bedrag.
+
+4 Indien de consument gebruik maakt van het in artikel 230x lid 1 of lid 2 bedoelde recht geeft hij de financiële onderneming zo spoedig mogelijk, doch uiterlijk binnen dertig kalenderdagen nadat hij de kennisgeving van de ontbinding heeft verzonden, alle geldbedragen terug die hij van de financiële onderneming op grond van de overeenkomst heeft ontvangen.
+
+Artikel 230z.
+
+1 Het is een kredietgever of een kredietbemiddelaar verboden om door persoonlijk bezoek dan wel door of in samenhang met de aanprijzing van een geldkrediet als bedoeld in onderdeel a van de definitie van krediet in artikel 1:1 van de Wet op het financieel toezicht of van een zaak of een dienst in een groep van ter plaatse van de aanprijzing aanwezige personen te trachten een ander te bewegen tot het als kredietnemer deelnemen aan een geldkrediet, dan wel een ander die handelingen te doen verrichten.
+
+2 Voor de toepassing van het vorige lid wordt als persoonlijk bezoek niet aangemerkt het persoonlijk bezoek, dat in overwegende mate voortvloeit uit een initiatief van degene, die wordt bezocht, tenzij de bezoeker degene, die hij bezoekt, tracht te bewegen tot het sluiten van een overeenkomst betreffende een ander goed of een andere dienst dan het goed of de dienst, in verband waarmee om het bezoek is verzocht en degene, die wordt bezocht, toen hij het initiatief tot dat bezoek nam niet wist en redelijkerwijs niet kon weten, dat het sluiten van overeenkomsten betreffende dat andere goed of die andere dienst tot de bedrijfs- of beroepsuitoefening van de bezoeker behoorde.
+
+3 Voor de toepassing van lid 1 wordt als een groep van personen niet aangemerkt een groep, die kennelijk niet met of mede met het oog op de aanprijzing van een goed of een dienst in die groep is bijeengebracht.
+
+4 Een overeenkomst die in strijd met lid 1 is tot stand gekomen, is vernietigbaar. Een beroep op vernietigbaarheid kan slechts door de consument worden gedaan. De rechter kan na de vernietiging van de overeenkomst vaststellen in welke termijnen de consument aan zijn verplichting tot terugbetaling aan de kredietgever zal hebben te voldoen.
+
+5 De rechtsvordering tot vernietiging verjaart door verloop van een jaar na de aanvang van de dag waarop de kredietgever de consument schriftelijk heeft gewezen op de mogelijkheid een beroep te doen op de vernietigbaarheid. Artikel 52 lid 2 van Boek 3 is van overeenkomstige toepassing.
+
+6 Elk beding dat de consument verplicht enige prestatie te verrichten dan wel het recht ontneemt om bij vernietiging van de overeenkomst reeds betaalde bedragen terug te vorderen, is nietig.
+
+7 Artikel 230u is van overeenkomstige toepassing op de overeenkomst buiten de verkoopruimte inzake een financieel product of een financiële dienst.
