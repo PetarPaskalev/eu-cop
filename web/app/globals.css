@@ -21,6 +21,8 @@
   --color-eu-deep: var(--eu-deep);
   --color-gold: var(--gold);
   --color-violation: var(--violation);
+  --color-viz-code: var(--viz-code);
+  --color-viz-law: var(--viz-law);
   --color-rule: var(--rule);
   --color-quiet: var(--quiet);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -74,6 +76,9 @@
   --eu-deep: #00246B;
   --gold: #FFCC00;
   --violation: #C8102E;
+  /* Chart pair for code vs law; validated for colour-blind separation. Gold is under 3:1 on white, so every segment is labelled. */
+  --viz-code: #2E5BD6;
+  --viz-law: #C99A00;
   --rule: #D8DEEA;
   --quiet: #56607A;
   --grid-line: rgb(0 51 153 / 0.045);
@@ -124,6 +129,8 @@
   --eu-deep: #2A55E0;
   --gold: #FFCC00;
   --violation: #FF5C70;
+  --viz-code: #5B84FF;
+  --viz-law: #BE9100;
   --rule: #262B34;
   --quiet: #8B94A5;
   --grid-line: rgb(255 255 255 / 0.035);

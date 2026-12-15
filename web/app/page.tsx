@@ -3,10 +3,10 @@ import Link from "next/link";
 import { EvidenceChain } from "@/components/site/evidence-chain";
 import { FlipTest } from "@/components/site/flip-test";
 import { RealCase } from "@/components/site/real-case";
-import { Mark, Wordmark } from "@/components/site/mark";
+import { Mark } from "@/components/site/mark";
+import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
 import { REPO_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
-import { ThemeSwitch } from "@/components/theme-switch";
 
 const steps = [
   {
@@ -67,35 +67,7 @@ const results: { label: string; full: string; rag: string; better?: "full" | "ra
 export default function Home() {
   return (
     <div className="paper-grid flex min-h-full flex-col text-ink">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
-      >
-        Skip to content
-      </a>
-
-      <header className="sticky top-0 z-40 border-b border-rule/70 bg-paper/85 backdrop-blur">
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <a href="#top" aria-label="EU Cop home">
-            <Wordmark />
-          </a>
-          <ul className="hidden items-center gap-8 text-[0.95rem] text-quiet md:flex">
-            <li><a className="hover:text-ink" href="#how">How it works</a></li>
-            <li><a className="hover:text-ink" href="#run">Where it runs</a></li>
-            <li><a className="hover:text-ink" href="#laws">Laws</a></li>
-            <li><a className="hover:text-ink" href="#evals">Evals</a></li>
-            <li><a className="hover:text-ink" href={REPO_URL}>GitHub</a></li>
-            <li><Link className="font-medium text-eu hover:underline" href="/audits">App preview</Link></li>
-          </ul>
-          <div className="flex items-center gap-3">
-            <ThemeSwitch className="hidden sm:inline-flex" />
-            <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1 text-[0.85rem] text-quiet">
-              <span aria-hidden className="size-1.5 rounded-full bg-gold ring-2 ring-gold/30" />
-              In development
-            </span>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="main" className="flex-1">
         {/* Hero */}
@@ -415,9 +387,14 @@ export default function Home() {
                   against retrieved law. Quillon, 776k tokens of code with 17 issues that span files, is the cross-file
                   test. Its results are pending.
                 </p>
-                <a href={`${REPO_URL}/blob/main/eval/results/2026-12-15-summary.md`} className="inline-block text-eu hover:underline">
-                  Full results
-                </a>
+                <p className="flex flex-wrap gap-x-5 gap-y-1">
+                  <a href={`${REPO_URL}/blob/main/eval/results/2026-12-15-summary.md`} className="text-eu hover:underline">
+                    Full results
+                  </a>
+                  <Link href="/inside#graded" className="text-eu hover:underline">
+                    How we grade it
+                  </Link>
+                </p>
               </div>
             </div>
           </div>
@@ -445,16 +422,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-rule bg-surface/60">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[0.85rem] text-quiet sm:px-8 md:flex-row md:items-center md:justify-between">
-          <Wordmark className="opacity-80" />
-          <p className="max-w-[46rem] leading-relaxed">
-            EU Cop gives information, not legal advice. It isn&rsquo;t affiliated
-            with the European Union or its institutions. Draft laws are labelled
-            as drafts.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
