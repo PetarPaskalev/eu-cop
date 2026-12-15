@@ -13,6 +13,8 @@ export interface AuditOutput {
     usage?: Usage;
     /** Estimated tokens in the single SubQ context: code + law. */
     context?: { code: number; law: number; total: number };
+    /** law_id → short display name (e.g. gdpr → GDPR), for PR comments. */
+    law_names?: Record<string, string>;
   };
 }
 

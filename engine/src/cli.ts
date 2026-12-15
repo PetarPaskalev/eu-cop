@@ -17,7 +17,7 @@ import { createGateway, type Gateway } from "./subq/gateway.ts";
 import { createFakeGateway } from "./subq/fake.ts";
 import { toSarif } from "./emit/sarif.ts";
 import { toMarkdown } from "./emit/markdown.ts";
-import { toReview } from "./emit/review.ts";
+import { toReview, changedLinesFromPatch, type ReviewState } from "./emit/review.ts";
 import { toVault } from "./emit/vault.ts";
 import { toCanvas } from "./emit/canvas.ts";
 import type { AuditOutput } from "./emit/types.ts";
@@ -76,6 +76,8 @@ async function audit(argv: string[]): Promise<number> {
       diff: { type: "string" },
       exclude: { type: "string", multiple: true, default: [] },
       previous: { type: "string" },
+      commit: { type: "string" },
+      "gate-on": { type: "string" },
       "fail-on": { type: "string", default: "high" },
       "dry-run": { type: "boolean", default: false },
     },
@@ -89,10 +91,12 @@ async function audit(argv: string[]): Promise<number> {
   const prompts = loadPrompts();
   let diff: { base: Pack; patch: string } | undefined;
   let changed: string[] = [];
+  let changedLines: Map<string, Set<number>> | undefined;
   if (values.diff) {
     const d = diffContext(repo, values.diff);
     diff = { base: packRepo(d.base, { exclude: values.exclude }), patch: d.patch };
     changed = d.changed;
+    changedLines = changedLinesFromPatch(d.patch);
   }
   const pre = buildPrefix(corpus, diff?.base ?? pack, prompts.version);
   console.log(`EU Cop · ${basename(repo)} · files: ${pack.files.length} · laws: ${corpus.laws.length} · est_tokens: ${pre.estTokens} · cache_key: ${pre.cacheKey}`);
@@ -126,6 +130,7 @@ async function audit(argv: string[]): Promise<number> {
       repo: basename(repo), corpus_version: res.corpusVersion, prompt_version: res.promptVersion, model: gateway.modelId, cache_key: res.cacheKey,
       est_tokens: res.estTokens, usage: res.usage,
       context: { code: (diff?.base ?? pack).manifest.est_tokens, law: Math.max(0, res.estTokens - (diff?.base ?? pack).manifest.est_tokens), total: res.estTokens },
+      law_names: Object.fromEntries(corpus.laws.map((l) => [l.id, String(l.meta.short_name ?? /\(([^()]+)\)\s*$/.exec(String(l.meta.title_en ?? ""))?.[1] ?? l.id).replace(/\s*-\s*DRAFT$/i, "")])),
     },
   };
   const out = resolve(values.out!);
@@ -135,9 +140,14 @@ async function audit(argv: string[]): Promise<number> {
   if (formats.has("sarif")) writeFileSync(join(out, "results.sarif"), JSON.stringify(toSarif(output), null, 2));
   if (formats.has("md")) writeFileSync(join(out, "summary.md"), toMarkdown(output));
   if (formats.has("review")) {
-    const previous = values.previous && existsSync(values.previous) ? (JSON.parse(readFileSync(values.previous, "utf8")) as string[]) : [];
+    const prevRaw: unknown = values.previous && existsSync(values.previous) ? JSON.parse(readFileSync(values.previous, "utf8")) : [];
+    const previousFingerprints = Array.isArray(prevRaw) ? (prevRaw as string[]) : [];
+    const previous = !Array.isArray(prevRaw) && prevRaw && typeof prevRaw === "object" ? (prevRaw as ReviewState) : null;
     const changedFiles = values.diff ? changed : pack.files.map((f) => f.path);
-    writeFileSync(join(out, "review.json"), JSON.stringify(toReview(output, { changedFiles, previousFingerprints: previous }), null, 2));
+    const gateOn = (values["gate-on"] ?? (values["fail-on"] === "never" ? "high" : values["fail-on"])) as "critical" | "high" | "medium" | "never";
+    writeFileSync(join(out, "review.json"), JSON.stringify(toReview(output, {
+      changedFiles, changedLines, previousFingerprints, previous, commit: values.commit, minutes: (Date.now() - t0) / 60000, gateOn,
+    }), null, 2));
   }
   if (formats.has("vault")) writeFileSync(join(out, "vault.zip"), toVault(output));
   if (formats.has("canvas")) writeFileSync(join(out, "audit.canvas"), JSON.stringify(toCanvas(output), null, 2));

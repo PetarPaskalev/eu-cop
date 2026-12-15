@@ -5,7 +5,14 @@ EU Cop reads your **whole repository and the full text of EU and national law** 
 1. works out which law applies (countries, B2B/B2C, minors, AI Act role and risk class, GDPR role), with file:line evidence;
 2. reports findings with a reasoning chain: code evidence → why it applies → legal provision → finding → fix.
 
-On a pull request it posts **one review** with comments on new findings in changed files, uploads **SARIF** to code scanning, and writes a **job summary**.
+On a pull request:
+- it keeps **one sticky summary comment**, edited in place: "reading…" while it runs, then new and resolved findings, with earlier ones folded;
+- it adds **inline comments only for new findings on changed lines** (at most 20, most severe first);
+- it replies "Addressed in `<sha>`" on threads whose finding is gone;
+- it reports an **`EU Cop` check run** as the merge gate;
+- it uploads **SARIF** to code scanning and writes a **job summary**.
+
+On push it runs a full audit, without PR comments.
 
 > **Not legal advice.** EU Cop is an engineering aid; no findings does not mean compliant.
 
@@ -20,8 +27,9 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write      # PR review
+  pull-requests: write      # sticky comment, inline comments, reactions
   security-events: write    # SARIF upload
+  checks: write             # the "EU Cop" check run (merge gate)
 
 concurrency:
   group: eu-cop-${{ github.ref }}
@@ -49,13 +57,30 @@ Add a repository secret `SUBQ_API_KEY` (Settings → Secrets and variables → A
 |---|---|---|
 | `subq-api-key` | — (required) | SubQ API key. |
 | `mode` | `diff` on pull_request, else `full` | `diff`: the whole **base** repo is in context plus the PR's unified diff; findings focus on what the PR introduces. `full`: audit the checked-out tree. |
-| `fail-on` | `high` | `critical`, `high` or `never`. The job fails after the review and SARIF are posted. |
+| `fail-on` | `high` | `critical`, `high`, `medium` or `never`. Sets the **EU Cop check run** conclusion: **failure** if a *new* finding is at or above this level; **neutral** for lower or draft-law-only findings; **success** if nothing is new. SubQ, infra or budget errors are always **neutral** ("nothing was checked"), never failure. |
+| `fail-job` | `false` | Also fail the workflow job when the gate fails. Prefer requiring the `EU Cop` check in branch protection, and start non-blocking. |
+| `audit-url` | empty | Link to the full audit in the EU Cop web app. |
 | `exclude` | empty | Newline-separated globs to leave out (generated, vendored, fixtures). Use them if the repo plus law exceeds the 3.5M-token budget; the error lists the largest directories. |
 | `path` | `.` | Directory to audit. |
 | `upload-sarif` | `true` | Upload to code scanning. This is free for public repos; private repos need GitHub Code Security. |
 | `post-review` | `true` | Post the PR review. |
 
-Outputs: `findings-count`, `sarif-path`.
+Outputs: `status` (`ok` or `error`), `conclusion`, `findings-count`, `sarif-path`.
+
+## Spend control on busy or public repos
+
+Every run reads the whole repo plus about 1.4M tokens of law. To run only when it matters:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, synchronize, labeled]
+    paths: ["src/**", "app/**", "supabase/**", "locales/**", "!**/*.test.*"]
+jobs:
+  audit:
+    # run only on PRs labelled "eu-cop" (or drop this line to run on every PR)
+    if: contains(github.event.pull_request.labels.*.name, 'eu-cop')
+```
 
 ## What it costs and how long it takes
 

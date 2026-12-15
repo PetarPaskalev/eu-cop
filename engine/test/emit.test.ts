@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { unzipSync, strFromU8 } from "fflate";
 import { toSarif } from "../src/emit/sarif.ts";
 import { toMarkdown } from "../src/emit/markdown.ts";
-import { toReview, fingerprint } from "../src/emit/review.ts";
+import { toReview, fingerprint, parseState, changedLinesFromPatch } from "../src/emit/review.ts";
 import { toVault } from "../src/emit/vault.ts";
 import { toCanvas } from "../src/emit/canvas.ts";
 import type { AuditOutput } from "../src/emit/types.ts";
@@ -101,16 +101,69 @@ test("canvas: JSON Canvas 1.0 with valid edges and node types", () => {
   assert.ok(c.edges.length >= 8, "evidence → applicability → provision → finding → fix per finding");
 });
 
-test("review: sticky summary leads with the SubQ context number; inline comments carry a fingerprint marker", () => {
-  const withCtx = { ...audit, meta: { ...audit.meta, context: { code: 1_440_000, law: 1_430_000, total: 2_870_000 } } };
-  const r = toReview(withCtx, { changedFiles: ["app/chat.tsx"], previousFingerprints: [] });
-  assert.ok(r.body.startsWith("<!-- eu-cop:summary -->"));
-  const lead = r.body.split("\n").find((l) => l.trim() && !l.startsWith("<!--"))!;
-  assert.match(lead, /Read ≈2\.87M tokens \(1\.44M code \+ 1\.43M law\) in one SubQ Savant request/);
-  assert.match(r.comments[0].body, new RegExp(`<!-- eu-cop:fp=${fingerprint(f1)} -->`));
-});
-
 test("markdown: leads with the SubQ context number when known", () => {
   const md = toMarkdown({ ...audit, meta: { ...audit.meta, context: { code: 70_000, law: 1_430_000, total: 1_500_000 } } });
   assert.match(md.split("\n").slice(0, 6).join("\n"), /Read ≈1\.50M tokens \(70k code \+ 1\.43M law\) in one SubQ Savant request/);
+});
+
+const withCtx = { ...audit, meta: { ...audit.meta, context: { code: 1_440_000, law: 1_430_000, total: 2_870_000 }, law_names: { "ai-act": "AI Act" } } };
+
+test("review v2: summary header, SubQ line with commit, table of new findings, hidden state, and a clean variant", () => {
+  const r = toReview(withCtx, { changedFiles: ["app/chat.tsx", "app/premium/page.tsx"], previousFingerprints: [], commit: "a1b2c3d4e5", minutes: 5 });
+  const lines = r.body.split("\n");
+  assert.equal(lines[0], "<!-- eu-cop:summary -->");
+  assert.match(r.body, /### EU Cop: 2 new findings/);
+  assert.match(r.body, /Read \*\*2\.87M tokens\*\* \(1\.44M code \+ 1\.43M law\) in one SubQ Savant request · \$0\.02\d · 5 min · commit a1b2c3d/);
+  assert.match(r.body, /\| 🔴 High \| Chatbot does not disclose it is an AI \| AI Act Art\. 50 \| `app\/chat\.tsx:10` \|/);
+  assert.match(r.body, /Not legal advice/);
+  const state = parseState(r.body)!;
+  assert.deepEqual(Object.keys(state.findings).sort(), [fingerprint(f1), fingerprint(f2)].sort());
+  const clean = toReview({ ...withCtx, findings: [] }, { changedFiles: [], previousFingerprints: [], commit: "abc1234" });
+  assert.match(clean.body, /### EU Cop: no new findings/);
+  assert.equal(clean.check.conclusion, "success");
+});
+
+test("review v2: resolved findings come from the previous state and keep their thread id; unchanged ones are folded", () => {
+  const first = toReview(withCtx, { changedFiles: ["app/chat.tsx"], previousFingerprints: [] });
+  const prev = parseState(first.body)!;
+  prev.findings[fingerprint(f1)].comment_id = 42;
+  const second = toReview({ ...withCtx, findings: [f2] }, { changedFiles: ["app/premium/page.tsx"], previous: prev });
+  assert.match(second.body, /### EU Cop: no new findings, 1 resolved/);
+  assert.match(second.body, /✅ Resolved \| Chatbot does not disclose it is an AI/);
+  assert.match(second.body, /<details><summary>1 earlier finding, unchanged<\/summary>/);
+  assert.deepEqual(second.resolved, [{ fp: fingerprint(f1), comment_id: 42 }]);
+  assert.equal(second.comments.length, 0, "known findings are not re-posted");
+});
+
+test("review v2: inline comments only on changed lines, severity-sorted, capped at 20, in the spec format", () => {
+  const many = Array.from({ length: 25 }, (_, i) => ({ ...f2, id: `F-${i}`, severity: (i === 3 ? "critical" : "medium") as Finding["severity"], citation_check: { ...f2.citation_check, draft_only: false },
+    chain: { ...f2.chain, evidence: [{ file: "app/premium/page.tsx", line_start: 5 + i, line_end: 5 + i, snippet: "x" }], provisions: [{ ...f1.chain.provisions[0], article: `Art. ${i + 1}` }] } }));
+  const changed = new Map([["app/premium/page.tsx", new Set(Array.from({ length: 40 }, (_, i) => i + 1))]]);
+  const r = toReview({ ...withCtx, findings: many }, { changedFiles: ["app/premium/page.tsx"], changedLines: changed, previousFingerprints: [] });
+  assert.equal(r.comments.length, 20);
+  assert.match(r.comments[0].body, /^🔴 \*\*Critical\*\* · AI Act Art\. 4 · NL/);
+  const c = toReview(withCtx, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([11])]]), previousFingerprints: [] }).comments[0];
+  assert.match(c.body, /\*\*Chatbot does not disclose it is an AI\*\*/);
+  assert.match(c.body, /> natural persons concerned are informed/);
+  assert.match(c.body, /<details><summary>Prompt for an AI agent<\/summary>/);
+  assert.match(c.body, /Quote and lines verified/);
+  assert.match(c.body, new RegExp(`<!-- eu-cop:fp=${fingerprint(f1)} -->`));
+  const off = toReview(withCtx, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([99])]]), previousFingerprints: [] });
+  assert.equal(off.comments.length, 0, "lines outside the diff stay in the summary only");
+});
+
+test("review v2: check-run gate — failure for new high, neutral for lower or draft-only, success when nothing is new", () => {
+  assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [] }).check.conclusion, "failure");
+  const medium = { ...f1, severity: "medium" as const };
+  assert.equal(toReview({ ...withCtx, findings: [medium] }, { changedFiles: [], previousFingerprints: [] }).check.conclusion, "neutral");
+  const draftHigh = { ...f2, severity: "high" as const };
+  assert.equal(toReview({ ...withCtx, findings: [draftHigh] }, { changedFiles: [], previousFingerprints: [] }).check.conclusion, "neutral");
+  assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [fingerprint(f1), fingerprint(f2)] }).check.conclusion, "success");
+  assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [], gateOn: "critical" }).check.conclusion, "neutral");
+});
+
+test("review v2: changedLinesFromPatch reads new-file line numbers from unified diff hunks", () => {
+  const patch = "diff --git a/app/x.ts b/app/x.ts\n--- a/app/x.ts\n+++ b/app/x.ts\n@@ -1,3 +1,4 @@\n line1\n-old\n+new\n+added\n line3\n";
+  const m = changedLinesFromPatch(patch);
+  assert.deepEqual([...m.get("app/x.ts")!].sort(), [2, 3]);
 });

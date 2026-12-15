@@ -88,11 +88,14 @@ test("cli: --diff on a git repo packs the base, reviews only changed files", () 
   g("add", "-A");
   g("commit", "-q", "-m", "base");
   const base = g("rev-parse", "HEAD").stdout.trim();
-  writeFileSync(join(repo, "app/signup/page.tsx"), readFileSync(join(repo, "app/signup/page.tsx"), "utf8").replace("return <form>", "// PR change\n  return <form>"));
+  writeFileSync(join(repo, "app/signup/page.tsx"), readFileSync(join(repo, "app/signup/page.tsx"), "utf8").replace("const minAge = 13;", "const minAge = 13; // PR touched this line"));
   const out = mkdtempSync(join(tmpdir(), "eucop-diffout-"));
-  const r = cli(["audit", repo, "--diff", base, "--out", out, "--format", "json,sarif,review", "--fail-on", "never"], { EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json") });
+  const r = cli(["audit", repo, "--diff", base, "--out", out, "--format", "json,sarif,review", "--fail-on", "never", "--commit", "abcdef1234567"], { EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json") });
   assert.equal(r.code, 0, r.out);
-  const review = JSON.parse(readFileSync(join(out, "review.json"), "utf8")) as { comments: Array<{ path: string }> };
-  assert.deepEqual(review.comments.map((c) => c.path), ["app/signup/page.tsx"]);
+  const review = JSON.parse(readFileSync(join(out, "review.json"), "utf8")) as { comments: Array<{ path: string; line: number }>; check: { conclusion: string }; body: string };
+  assert.deepEqual(review.comments.map((c) => [c.path, c.line]), [["app/signup/page.tsx", 2]]);
+  assert.equal(review.check.conclusion, "failure", "a new high finding fails the gate");
+  assert.match(review.body, /commit [0-9a-f]{7}/);
+  assert.match(review.body, /ЗЗЛД чл\. 25в|ZZLD чл\. 25в|bg-zzld чл\. 25в/);
   assert.ok(existsSync(join(out, "results.sarif")));
 });

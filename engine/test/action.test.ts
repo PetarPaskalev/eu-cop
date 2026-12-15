@@ -23,7 +23,7 @@ test("action: uploads SARIF, posts a PR review, writes a job summary, and enforc
   assert.ok(steps.some((s) => s.uses?.startsWith("github/codeql-action/upload-sarif@")));
   assert.ok(steps.some((s) => s.uses?.startsWith("actions/github-script@")));
   assert.ok(steps.some((s) => s.run?.includes("GITHUB_STEP_SUMMARY")));
-  assert.match(steps.at(-1)!.name ?? "", /fail-on/i);
+  assert.match(steps.at(-1)!.name ?? "", /fail the job/i);
 });
 
 test("action: inputs never reach a shell script by ${{ }} interpolation (script-injection safe)", () => {
@@ -35,7 +35,7 @@ test("action: inputs never reach a shell script by ${{ }} interpolation (script-
 
 test("demo workflow: PR trigger, least-privilege permissions, concurrency, timeout, same-repo PRs only", () => {
   assert.ok(demoWf.on.pull_request !== undefined);
-  assert.deepEqual(demoWf.permissions, { contents: "read", "pull-requests": "write", "security-events": "write" });
+  assert.deepEqual(demoWf.permissions, { contents: "read", "pull-requests": "write", "security-events": "write", checks: "write" });
   assert.ok(demoWf.concurrency);
   const job = demoWf.jobs.audit;
   assert.ok(job["timeout-minutes"] <= 30);
@@ -59,4 +59,21 @@ test("action: CodeRabbit-style flow — sticky comment at start and end, dedupe 
   assert.ok(steps.some((s) => (s.if ?? "").includes("cache-hit")), "npm ci only on cache miss");
   const enforce = steps.at(-1)!;
   assert.match(enforce.if ?? "", /status == 'ok'/, "fail-on only judges real results, never infra errors");
+});
+
+test("action v2: EU Cop check run is the gate, reactions, previous state from the sticky comment, Addressed-in replies", () => {
+  const steps = action.runs.steps as Array<{ uses?: string; run?: string; name?: string; if?: string; with?: Record<string, string> }>;
+  const scripts = steps.map((s) => s.with?.script ?? "").join("\n");
+  assert.match(scripts, /checks\.create\(/, "check run created");
+  assert.match(scripts, /name: "EU Cop"/);
+  assert.match(scripts, /checks\.update\(/, "check run completed");
+  assert.match(scripts, /conclusion: "neutral"/, "neutral on infra errors");
+  assert.match(scripts, /reactions\.createForIssue\(/);
+  assert.match(scripts, /content: "eyes"/);
+  assert.match(scripts, /content: "\+1"/);
+  assert.match(scripts, /eu-cop:state/, "previous state read from the sticky comment");
+  assert.match(scripts, /createReplyForReviewComment\(/, "Addressed in <sha> replies");
+  assert.ok(action.inputs["fail-job"], "optional legacy job failure");
+  assert.match(steps.at(-1)!.if ?? "", /fail-job == 'true'/);
+  assert.equal(demoWf.permissions.checks, "write");
 });

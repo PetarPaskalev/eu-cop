@@ -1,9 +1,9 @@
 name: EU Cop compliance check
 description: >-
   Audits the repository against EU and national law (GDPR, AI Act, consumer law, national implementations) with
-  SubQ Savant: the whole repo and the whole law in one long context. Keeps one sticky PR summary comment, adds
-  inline comments only for new findings, uploads SARIF and writes a job summary. Not legal advice. EU Cop is an
-  engineering aid; no findings does not mean compliant.
+  SubQ Savant: the whole repo and the whole law in one long context. One sticky PR summary comment, inline comments
+  only for new findings on changed lines, an "EU Cop" check run as the merge gate, SARIF and a job summary.
+  Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant.
 branding:
   icon: shield
   color: blue
@@ -17,9 +17,13 @@ inputs:
     required: false
     default: ""
   fail-on:
-    description: "critical | high | never. Fail the check when a finding at or above this severity exists (infra errors never fail it)."
+    description: "critical | high | medium | never. The EU Cop check run fails when a NEW finding is at or above this severity. Infra errors are always neutral."
     required: false
     default: high
+  fail-job:
+    description: "Also fail this job (not only the EU Cop check run) when the gate fails. Default false: require the 'EU Cop' check in branch protection instead."
+    required: false
+    default: "false"
   exclude:
     description: Newline-separated globs to leave out of the context (generated, vendored or fixture code).
     required: false
@@ -36,6 +40,10 @@ inputs:
     description: Keep a sticky PR summary comment and add inline comments for new findings.
     required: false
     default: "true"
+  audit-url:
+    description: Optional link to the full audit in the EU Cop web app.
+    required: false
+    default: ""
 
 outputs:
   status:
@@ -44,6 +52,9 @@ outputs:
   findings-count:
     description: Number of findings.
     value: ${{ steps.audit.outputs.findings-count }}
+  conclusion:
+    description: Conclusion of the EU Cop check run (success | neutral | failure).
+    value: ${{ steps.final.outputs.conclusion }}
   sarif-path:
     description: Path to the SARIF file.
     value: ${{ steps.audit.outputs.sarif-path }}
@@ -94,26 +105,45 @@ runs:
         est=$(printf '%s' "$line" | sed -n 's/.*est_tokens: \([0-9]*\).*/\1/p')
         echo "est-tokens=${est:-0}" >> "$GITHUB_OUTPUT"
 
-    - name: Sticky summary comment (start) and posted fingerprints
-      if: inputs.post-review == 'true' && github.event_name == 'pull_request'
+    - name: Start (check run, 👀, sticky comment, previous state)
+      id: start
       uses: actions/github-script@v7
       env:
         EST_TOKENS: ${{ steps.size.outputs.est-tokens }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        POST_REVIEW: ${{ inputs.post-review }}
       with:
         script: |
           const fs = require("fs");
-          const marker = "<!-- eu-cop:summary -->";
-          const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
+          const repo = { owner: context.repo.owner, repo: context.repo.repo };
           const est = Number(process.env.EST_TOKENS || 0);
           const size = est >= 1e6 ? `${(est / 1e6).toFixed(2)}M` : `${Math.round(est / 1000)}k`;
-          const body = `${marker}\n⏳ **EU Cop is reading ≈${size} tokens of code + EU/national law in one SubQ Savant request…** This usually takes a few minutes; this comment updates when it's done.\n\n> Not legal advice.`;
+          const line = `SubQ Savant is reading ≈${size} tokens (the whole repo + EU/national law) in one request. This takes a few minutes.`;
+          const check = await github.rest.checks.create({ ...repo, name: "EU Cop", head_sha: process.env.HEAD_SHA || context.sha, status: "in_progress", output: { title: "Reading code + law", summary: line } });
+          core.setOutput("check-id", String(check.data.id));
+          if (context.eventName !== "pull_request" || process.env.POST_REVIEW !== "true") return;
+          const issue = { ...repo, issue_number: context.issue.number };
+          try {
+            const r = await github.rest.reactions.createForIssue({ ...issue, content: "eyes" });
+            core.setOutput("eyes-id", String(r.data.id));
+          } catch {}
+          const marker = "<!-- eu-cop:summary -->";
           const comments = await github.paginate(github.rest.issues.listComments, issue);
           const mine = comments.find((c) => c.body && c.body.includes(marker));
-          if (mine) await github.rest.issues.updateComment({ ...issue, comment_id: mine.id, body });
-          else await github.rest.issues.createComment({ ...issue, body });
-          const reviewComments = await github.paginate(github.rest.pulls.listReviewComments, { owner: context.repo.owner, repo: context.repo.repo, pull_number: context.issue.number });
-          const fps = [...comments, ...reviewComments].flatMap((c) => [...(c.body || "").matchAll(/<!-- eu-cop:fp=([0-9a-f]+) -->/g)].map((m) => m[1]));
-          fs.writeFileSync(`${process.env.RUNNER_TEMP}/eu-cop-previous.json`, JSON.stringify([...new Set(fps)]));
+          // Previous state (hidden in the sticky comment) + thread ids of earlier inline comments.
+          let state = { v: 1, findings: {} };
+          const m = mine && /<!-- eu-cop:state ([A-Za-z0-9_-]+) -->/.exec(mine.body);
+          if (m) { try { state = JSON.parse(Buffer.from(m[1], "base64url").toString("utf8")); } catch {} }
+          const reviewComments = await github.paginate(github.rest.pulls.listReviewComments, { ...repo, pull_number: context.issue.number });
+          for (const c of reviewComments) {
+            const fp = /<!-- eu-cop:fp=([0-9a-f]+) -->/.exec(c.body || "");
+            if (!fp) continue;
+            state.findings[fp[1]] = { ...(state.findings[fp[1]] || { title: "earlier finding", law: "—", where: `${c.path}:${c.line ?? c.original_line ?? ""}`, severity: "low" }), comment_id: c.id };
+          }
+          fs.writeFileSync(`${process.env.RUNNER_TEMP}/eu-cop-previous.json`, JSON.stringify(state));
+          const running = `${marker}\n### EU Cop is reading this PR\n${line}\n\n> Not legal advice.${m ? `\n<!-- eu-cop:state ${m[1]} -->` : ""}`;
+          if (mine) await github.rest.issues.updateComment({ ...issue, comment_id: mine.id, body: running });
+          else await github.rest.issues.createComment({ ...issue, body: running });
 
     - name: Audit with SubQ Savant
       id: audit
@@ -124,13 +154,16 @@ runs:
         EUCOP_MODE: ${{ inputs.mode }}
         EUCOP_EXCLUDE: ${{ inputs.exclude }}
         EUCOP_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
         EVENT_NAME: ${{ github.event_name }}
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         DB_PATH: ${{ runner.temp }}/eu-cop.db
       run: |
         set -uo pipefail
         out="$RUNNER_TEMP/eu-cop"
-        args=(audit "$EUCOP_PATH" --out "$out" --format json,sarif,md,review --fail-on never)
+        commit="${HEAD_SHA:-$GITHUB_SHA}"
+        args=(audit "$EUCOP_PATH" --out "$out" --format json,sarif,md,review --fail-on never --gate-on "$FAIL_ON" --commit "$commit")
         mode="$EUCOP_MODE"
         if [ -z "$mode" ]; then
           if [ "$EVENT_NAME" = "pull_request" ]; then mode=diff; else mode=full; fi
@@ -146,7 +179,7 @@ runs:
         node "$ENGINE_DIR/src/cli.ts" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/eu-cop.log"
         code=${PIPESTATUS[0]}
         if [ "$code" -ne 0 ] || [ ! -f "$out/findings.json" ]; then
-          # SubQ / infra / budget problems are not compliance results: report them neutrally and do not fail the check.
+          # SubQ / infra / budget problems are not compliance results: report them neutrally.
           echo "status=error" >> "$GITHUB_OUTPUT"
           msg=$(tail -3 "$RUNNER_TEMP/eu-cop.log" | tr '\n' ' ' | cut -c1-400)
           echo "error-message=$msg" >> "$GITHUB_OUTPUT"
@@ -160,7 +193,6 @@ runs:
           echo "findings-count=$count"
           echo "sarif-path=$out/results.sarif"
           echo "review-path=$out/review.json"
-          echo "findings-path=$out/findings.json"
         } >> "$GITHUB_OUTPUT"
         cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
@@ -171,59 +203,65 @@ runs:
         sarif_file: ${{ steps.audit.outputs.sarif-path }}
         category: eu-cop
 
-    - name: Inline comments for new findings
-      if: inputs.post-review == 'true' && github.event_name == 'pull_request' && steps.audit.outputs.status == 'ok'
-      uses: actions/github-script@v7
-      env:
-        REVIEW_PATH: ${{ steps.audit.outputs.review-path }}
-      with:
-        script: |
-          const fs = require("fs");
-          const review = JSON.parse(fs.readFileSync(process.env.REVIEW_PATH, "utf8"));
-          if (!review.comments.length) return;
-          const base = { owner: context.repo.owner, repo: context.repo.repo, pull_number: context.issue.number, event: "COMMENT" };
-          const body = `EU Cop: ${review.comments.length} new finding(s) in this change. Full summary in the EU Cop comment above.`;
-          try {
-            await github.rest.pulls.createReview({ ...base, body, comments: review.comments });
-          } catch (e) {
-            // Comments on lines outside the diff are rejected: post them in one review body instead.
-            const extra = review.comments.map((c) => `**${c.path}:${c.line}**\n\n${c.body}`).join("\n\n---\n\n");
-            await github.rest.pulls.createReview({ ...base, body: `${body}\n\n---\n\n${extra}` });
-          }
-
-    - name: Sticky summary comment (final)
-      if: always() && inputs.post-review == 'true' && github.event_name == 'pull_request'
+    - name: Finish (sticky comment, inline comments, replies, check run, reactions)
+      id: final
+      if: always()
       uses: actions/github-script@v7
       env:
         STATUS: ${{ steps.audit.outputs.status }}
         REVIEW_PATH: ${{ steps.audit.outputs.review-path }}
         ERROR_MESSAGE: ${{ steps.audit.outputs.error-message }}
+        CHECK_ID: ${{ steps.start.outputs.check-id }}
+        EYES_ID: ${{ steps.start.outputs.eyes-id }}
+        POST_REVIEW: ${{ inputs.post-review }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       with:
         script: |
           const fs = require("fs");
+          const repo = { owner: context.repo.owner, repo: context.repo.repo };
           const marker = "<!-- eu-cop:summary -->";
-          const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
-          const body = process.env.STATUS === "ok"
-            ? JSON.parse(fs.readFileSync(process.env.REVIEW_PATH, "utf8")).body
-            : `${marker}\n⚠️ **EU Cop could not complete this run** (SubQ, infrastructure or context budget). This is **not** a compliance result and does not fail the check.\n\n\`${(process.env.ERROR_MESSAGE || "unknown error").replace(/`/g, "'")}\`\n\n> Not legal advice.`;
+          const ok = process.env.STATUS === "ok";
+          const review = ok ? JSON.parse(fs.readFileSync(process.env.REVIEW_PATH, "utf8")) : null;
+          // Infra / SubQ errors are never a failure: the check run is neutral and says nothing was checked.
+          const result = ok
+            ? { conclusion: review.check.conclusion, output: { title: review.check.title, summary: review.check.summary } }
+            : { conclusion: "neutral", output: { title: "EU Cop could not complete", summary: `SubQ didn't answer or the context was too large; nothing was checked. This is not a compliance result.\n\n${process.env.ERROR_MESSAGE || ""}` } };
+          const conclusion = result.conclusion;
+          core.setOutput("conclusion", conclusion);
+          if (process.env.CHECK_ID) {
+            await github.rest.checks.update({ ...repo, check_run_id: Number(process.env.CHECK_ID), status: "completed", ...result });
+          }
+          if (context.eventName !== "pull_request" || process.env.POST_REVIEW !== "true") return;
+          const issue = { ...repo, issue_number: context.issue.number };
+          const body = ok
+            ? review.body
+            : `${marker}\n### EU Cop could not complete this run\nSubQ, infrastructure or the context budget failed. This is **not** a compliance result and does not block the merge.\n\n\`${(process.env.ERROR_MESSAGE || "unknown error").replace(/\`/g, "'")}\`\n\n> Not legal advice.`;
           const comments = await github.paginate(github.rest.issues.listComments, issue);
           const mine = comments.find((c) => c.body && c.body.includes(marker));
           if (mine) await github.rest.issues.updateComment({ ...issue, comment_id: mine.id, body });
           else await github.rest.issues.createComment({ ...issue, body });
+          if (ok && review.comments.length) {
+            const base = { ...repo, pull_number: context.issue.number, event: "COMMENT", body: `EU Cop: ${review.comments.length} new finding(s) on changed lines. Summary in the EU Cop comment.` };
+            try {
+              await github.rest.pulls.createReview({ ...base, comments: review.comments });
+            } catch (e) {
+              core.warning(`inline comments rejected (${e.message}); findings remain in the summary comment`);
+            }
+          }
+          const sha = (process.env.HEAD_SHA || context.sha).slice(0, 7);
+          for (const r of ok ? review.resolved : []) {
+            if (!r.comment_id) continue;
+            try {
+              await github.rest.pulls.createReplyForReviewComment({ ...repo, pull_number: context.issue.number, comment_id: r.comment_id, body: `Addressed in \`${sha}\`. EU Cop no longer reports this finding.` });
+            } catch {}
+          }
+          if (process.env.EYES_ID) { try { await github.rest.reactions.deleteForIssue({ ...issue, reaction_id: Number(process.env.EYES_ID) }); } catch {} }
+          if (conclusion === "success") { try { await github.rest.reactions.createForIssue({ ...issue, content: "+1" }); } catch {} }
 
-    - name: Enforce fail-on
-      if: steps.audit.outputs.status == 'ok'
+    - name: Fail the job too (optional; the EU Cop check run is the gate)
+      if: steps.audit.outputs.status == 'ok' && inputs.fail-job == 'true'
       shell: bash
       env:
-        FAIL_ON: ${{ inputs.fail-on }}
-        FINDINGS: ${{ steps.audit.outputs.findings-path }}
+        CONCLUSION: ${{ steps.final.outputs.conclusion }}
       run: |
-        node -e '
-          const rank = { critical: 3, high: 2, medium: 1, low: 0 };
-          const failOn = process.env.FAIL_ON;
-          if (failOn === "never") process.exit(0);
-          const t = failOn === "critical" ? 3 : 2;
-          const f = JSON.parse(require("fs").readFileSync(process.env.FINDINGS, "utf8")).findings;
-          const bad = f.filter((x) => rank[x.severity] >= t);
-          if (bad.length) { console.log(`EU Cop: ${bad.length} finding(s) at or above "${failOn}". Not legal advice.`); process.exit(1); }
-        '
+        if [ "$CONCLUSION" = "failure" ]; then echo "EU Cop: new findings at or above fail-on. Not legal advice."; exit 1; fi
