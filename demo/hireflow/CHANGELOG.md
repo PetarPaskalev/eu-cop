@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Interview affect signals stay off (`interviewAffectSignals` false). The EU Cop check flagged emotion inference in hiring under AI Act Art. 5(1)(f); HF-1423 closed.
+
 ## 2.14.0 (2026-11-26)
 - Employer billing: show reverse-charge note on invoices for EU customers outside NL.
 - Job settings: threshold slider for auto-screening now goes up to 90.
