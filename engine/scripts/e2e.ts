@@ -20,7 +20,7 @@ import { toVault } from "../src/emit/vault.ts";
 import { toCanvas } from "../src/emit/canvas.ts";
 import { DISCLAIMER, type ApplicabilityProfile, type Finding } from "../src/contract.ts";
 
-const { values } = parseArgs({ options: { only: { type: "string" }, judge: { type: "string", default: "snap" }, "skip-rag": { type: "boolean", default: false } } });
+const { values } = parseArgs({ options: { only: { type: "string" }, judge: { type: "string", default: "snap" }, "skip-rag": { type: "boolean", default: false }, concurrency: { type: "string", default: "2" } } });
 const env = loadEnv();
 const db = openDb(env.DB_PATH);
 const gateway = createGateway({ apiKey: env.SUBQ_API_KEY, baseURL: env.SUBQ_BASE_URL, db });
@@ -38,10 +38,11 @@ const log = (m: string) => console.log(`[${((Date.now() - t0) / 60000).toFixed(1
 
 log(`dataset hireflow: ${items.map((i) => i.variant).join(", ")} · corpus ${corpus.laws.length} laws · prompts ${prompts.version}`);
 const common = { db, corpus, datasetId: "hireflow", items, promptVersion: prompts.version, loadKey: loadAnswerKey, judge, onProgress: log };
-const aud = await runExperiment({ ...common, target: "auditor", runTarget: auditorTarget(deps) });
-log(`auditor experiment ${aud.id} done`);
-const rag = values["skip-rag"] ? null : await runExperiment({ ...common, target: "rag", runTarget: await ragTarget(deps) });
-if (rag) log(`rag experiment ${rag.id} done`);
+// auditor (≈1.5M tokens per item, N at a time) and RAG (≈0.2M) share the gateway's 4.5M in-flight budget
+const [aud, rag] = await Promise.all([
+  runExperiment({ ...common, target: "auditor", runTarget: auditorTarget(deps), concurrency: Number(values.concurrency) }).then((x) => { log(`auditor experiment ${x.id} done`); return x; }),
+  values["skip-rag"] ? Promise.resolve(null) : ragTarget(deps).then((rt) => runExperiment({ ...common, target: "rag", runTarget: rt })).then((x) => { log(`rag experiment ${x.id} done`); return x; }),
+]);
 
 type Out = { profile: ApplicabilityProfile; findings: Finding[] };
 const audEx = getExperiment(db, aud.id)!;

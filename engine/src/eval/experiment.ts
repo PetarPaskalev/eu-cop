@@ -34,6 +34,8 @@ export interface RunExperimentOptions {
   judge?: (o: { finding: Finding; codeLines: string[]; reference: string | null; pack: Pack; trace_id: string }) => Promise<JudgeResult>;
   materialize?: (item: DatasetItem) => string;
   onProgress?: (msg: string) => void;
+  /** Items run in parallel (bounded by the gateway's token budget). Default 1. */
+  concurrency?: number;
 }
 
 /** Copy the item's repo to a temp dir (stable basename so repeated runs share SubQ's cache) and apply its patch. */
@@ -65,7 +67,7 @@ const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.l
 export async function runExperiment(o: RunExperimentOptions): Promise<Experiment> {
   const ex = createExperiment(o.db, { dataset_id: o.datasetId, target: o.target, prompt_version: o.promptVersion });
   const perItem: Array<{ variant: string; scores: Record<string, number> }> = [];
-  for (const item of o.items) {
+  const runItem = async (item: DatasetItem): Promise<void> => {
     o.onProgress?.(`${o.target} · ${item.variant}: running`);
     const trace = startTrace(o.db, { name: `${o.target} · ${item.variant}`, kind: "experiment_item", metadata: { experiment_id: ex.id, item_id: item.id, variant: item.variant, target: o.target } });
     try {
@@ -122,7 +124,12 @@ export async function runExperiment(o: RunExperimentOptions): Promise<Experiment
     } finally {
       endTrace(o.db, trace.id);
     }
-  }
+  };
+  const queue = [...o.items];
+  const workers = Array.from({ length: Math.max(1, Math.min(o.concurrency ?? 1, queue.length)) }, async () => {
+    for (let item = queue.shift(); item; item = queue.shift()) await runItem(item);
+  });
+  await Promise.all(workers);
   const names = new Set(perItem.flatMap((p) => Object.keys(p.scores)));
   const aggregate: Record<string, number> = {};
   for (const n of names) aggregate[n] = mean(perItem.map((p) => p.scores[n]).filter((v) => typeof v === "number"));

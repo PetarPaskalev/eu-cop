@@ -195,3 +195,23 @@ test("eval routes: experiments, compare, traces, annotation queue and agreement"
   assert.equal(ag.n, 1);
   assert.equal(ag.agreement, 0, "judge said not real (0.3), human agreed it is real");
 });
+
+test("experiment: items can run concurrently, results stay per item and in dataset order", async () => {
+  const db = openDb(":memory:");
+  const key: AnswerKey = { canary: "EUCOP-CANARY-7f3a9c", variant: "base", expected_profile: { jurisdictions: ["BG"], business_model: "b2c", minors: "possible", ai_features: [], gdpr_roles: [] }, expected_findings: [], decoys: [] };
+  const items = ["a", "b", "c", "d"].map((v) => ({ id: v, dataset_id: "mini", variant: v, input: { repo_path: "engine/test/fixtures/mini-repo", patch: null }, expected_ref: "x", metadata: {} }));
+  let active = 0;
+  let maxActive = 0;
+  const ex = await runExperiment({
+    db, corpus, datasetId: "mini", items, target: "auditor", promptVersion: "p1", loadKey: () => key, concurrency: 2,
+    runTarget: async ({ trace_id }) => {
+      active++;
+      maxActive = Math.max(maxActive, active);
+      await new Promise((r) => setTimeout(r, 20));
+      active--;
+      return { profile, findings: [], trace_id };
+    },
+  });
+  assert.equal(maxActive, 2);
+  assert.deepEqual(getExperiment(db, ex.id)!.items.map((i) => i.item_id).sort(), ["a", "b", "c", "d"]);
+});

@@ -139,3 +139,10 @@ export function traceUsage(db: Db, trace_id: string): TokenUsage & { latency_ms:
   }
   return total;
 }
+
+/** Merge keys into a trace's metadata (existing keys are kept unless overwritten). */
+export function mergeTraceMetadata(db: Db, trace_id: string, patch: Record<string, unknown>): void {
+  const row = db.prepare("select metadata from traces where id=?").get(trace_id) as { metadata?: string } | undefined;
+  if (!row) return;
+  db.prepare("update traces set metadata=? where id=?").run(JSON.stringify({ ...parse<Record<string, unknown>>(row.metadata, {}), ...patch }), trace_id);
+}

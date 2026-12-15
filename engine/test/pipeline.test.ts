@@ -215,3 +215,15 @@ test("pipeline: a failing sweep never loses the stage-2 findings", async () => {
   const { res } = await run(gw);
   assert.equal(res.findings.length, 1);
 });
+
+test("pipeline: an attached trace (experiment item / RAG) gets the context metadata too", async () => {
+  const { startTrace, getTrace } = await import("../src/store/traces.ts");
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
+  const db = openDb(":memory:");
+  const t = startTrace(db, { name: "item", kind: "experiment_item", metadata: { variant: "base" } });
+  await runAudit({ gateway: gw, db, corpus, pack: makePack(), trace_id: t.id, today: "2026-12-15" });
+  const md = getTrace(db, t.id)!.metadata;
+  assert.equal(md.variant, "base", "existing metadata kept");
+  assert.ok(Number(md.est_tokens) > 100_000);
+  assert.ok(md.cache_key);
+});

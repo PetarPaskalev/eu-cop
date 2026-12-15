@@ -4,7 +4,7 @@
 import type { Gateway } from "../subq/gateway.ts";
 import { TruncatedError } from "../subq/gateway.ts";
 import type { Db } from "../store/db.ts";
-import { startTrace, endTrace, startObservation, endObservation, addScore, traceUsage } from "../store/traces.ts";
+import { startTrace, endTrace, startObservation, endObservation, addScore, traceUsage, mergeTraceMetadata } from "../store/traces.ts";
 import type { Corpus } from "../corpus/load.ts";
 import type { Pack } from "../pack/pack.ts";
 import { buildPrefix } from "../prompt/build.ts";
@@ -118,6 +118,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
   const trace = o.trace_id
     ? { id: o.trace_id }
     : startTrace(o.db, { name: o.traceName ?? `audit ${o.pack.root.split("/").pop()}`, kind: "audit", audit_id: o.audit_id ?? null, metadata: meta });
+  if (o.trace_id) mergeTraceMetadata(o.db, o.trace_id, meta);
   const diffBlock = o.diff ? prompts.render("diff", { patch: o.diff.patch }) : "";
   const common = {
     system: pre.system, prefix: pre.prefix, cacheKey: pre.cacheKey, trace_id: trace.id,
