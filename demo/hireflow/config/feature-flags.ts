@@ -11,8 +11,8 @@ export const featureFlags = {
   // owner: @interviews
   interviewTranscription: { enabled: true, plans: ["scale", "enterprise"] },
   // owner: @interviews — affect & engagement signals on interview recordings.
-  // Pilot with 3 customers paused in Oct, see HF-1423.
-  interviewAffectSignals: { enabled: false, plans: ["scale", "enterprise"] },
+  // Pilot finished; rolled out to all Scale/Enterprise workspaces, see HF-1423.
+  interviewAffectSignals: { enabled: true, plans: ["scale", "enterprise"] },
   // owner: @recruiter-xp
   atsExport: { enabled: true, plans: ["scale", "enterprise"] },
 } as const;
