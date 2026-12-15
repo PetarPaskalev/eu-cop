@@ -1,12 +1,10 @@
-import Link from "next/link";
-
+import { EvalResults } from "@/components/site/eval-results";
 import { EvidenceChain } from "@/components/site/evidence-chain";
 import { FlipTest } from "@/components/site/flip-test";
 import { RealCase } from "@/components/site/real-case";
 import { Mark } from "@/components/site/mark";
 import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
 import { REPO_URL } from "@/lib/config";
-import { cn } from "@/lib/utils";
 
 const steps = [
   {
@@ -50,18 +48,6 @@ const nationalLaws: { country: string; lang: string; code: string; laws: { name:
   { country: "France", lang: "French", code: "fr", laws: [{ name: "Loi n° 78-17 Informatique et Libertés" }] },
   { country: "Belgium", lang: "Dutch text", code: "nl", laws: [{ name: "Wet van 30 juli 2018 betreffende de bescherming van natuurlijke personen" }] },
   { country: "Bulgaria", lang: "Bulgarian", code: "bg", laws: [{ name: "Закон за защита на личните данни (ЗЗЛД)", note: "Consolidated by us; Bulgaria publishes no official consolidated text" }] },
-];
-
-/** HireFlow experiment, 15 Dec 2026 (eval/results/2026-12-15-summary.md): means over 5 test cases, n = 1 each. */
-const results: { label: string; full: string; rag: string; better?: "full" | "rag" }[] = [
-  { label: "F1 against the answer key", full: "0.68", rag: "0.75", better: "rag" },
-  { label: "Precision", full: "0.82", rag: "0.79", better: "full" },
-  { label: "Recall", full: "0.71", rag: "0.74", better: "rag" },
-  { label: "Flip consistency", full: "0.63", rag: "0.74", better: "rag" },
-  { label: "Law quotes verified", full: "100%", rag: "98.3%", better: "full" },
-  { label: "Decoys flagged", full: "0", rag: "0" },
-  { label: "Tokens sent per case, all passes", full: "5.87M", rag: "0.66M" },
-  { label: "Cost per case", full: "$0.23", rag: "$0.07", better: "rag" },
 ];
 
 export default function Home() {
@@ -345,57 +331,20 @@ export default function Home() {
                 Graded, not taken on trust
               </h2>
               <p className="mt-5 max-w-[34rem] text-[1.05rem] leading-[1.65] text-quiet">
-                HireFlow, our demo app, has planted problems and an answer key.
-                Every run is traced with its tokens, cache hits, latency and
-                cost, scored against that key and compared with a retrieval
-                baseline. People review the reasoning to keep the judge model
-                honest.
+                HireFlow and Quillon, two apps we wrote, have planted problems
+                and an answer key. Every run is traced with its tokens, cache
+                hits, latency and cost, scored against that key and compared
+                with a retrieval baseline. People review the reasoning to keep
+                the judge model honest.
+              </p>
+              <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-[1.65]">
+                Where the problems span folders, reading everything pays off:
+                full context found 89% of Quillon&apos;s problems, retrieval 60%.
+                On small HireFlow, retrieval scored higher.
               </p>
             </div>
-            <div className="self-center rounded-xl border border-rule bg-surface">
-              <p className="border-b border-rule px-5 py-3 text-[0.85rem] text-quiet">
-                HireFlow, 5 test cases, one run each. Better value in bold.
-              </p>
-              <table className="w-full border-collapse text-[0.95rem]">
-                <thead>
-                  <tr className="border-b border-rule text-left text-[0.85rem] text-quiet">
-                    <th scope="col" className="px-5 py-3 font-normal">Mean per case</th>
-                    <th scope="col" className="w-28 px-3 py-3 text-right font-normal">Full context</th>
-                    <th scope="col" className="w-24 py-3 pl-3 pr-5 text-right font-normal">RAG</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {results.map((r) => (
-                    <tr key={r.label} className="border-b border-rule/70 last:border-0">
-                      <th scope="row" className="px-5 py-2.5 text-left font-normal">
-                        {r.label}
-                      </th>
-                      <td className={cn("px-3 py-2.5 text-right", r.better === "full" ? "font-semibold" : "text-quiet")}>{r.full}</td>
-                      <td className={cn("py-2.5 pl-3 pr-5 text-right", r.better === "rag" ? "font-semibold" : "text-quiet")}>{r.rag}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <div className="space-y-2 border-t border-rule px-5 py-4 text-[0.85rem] leading-[1.55] text-quiet">
-                <p>
-                  <span className="font-medium text-ink">RAG is ahead overall on HireFlow.</span> One full-context case is
-                  an outlier with 2 findings; without it, full context averages 0.80 against 0.77 and leads on 3 of 5.
-                  The outlier stays in the headline.
-                </p>
-                <p>
-                  HireFlow&apos;s 70k tokens of code fit inside RAG&apos;s 100k code budget, so this mostly tests whole law
-                  against retrieved law. Quillon, 776k tokens of code with 17 issues that span files, is the cross-file
-                  test. Its results are pending.
-                </p>
-                <p className="flex flex-wrap gap-x-5 gap-y-1">
-                  <a href={`${REPO_URL}/blob/main/eval/results/2026-12-15-summary.md`} className="text-eu hover:underline">
-                    Full results
-                  </a>
-                  <Link href="/inside#graded" className="text-eu hover:underline">
-                    How we grade it
-                  </Link>
-                </p>
-              </div>
+            <div className="self-center">
+              <EvalResults />
             </div>
           </div>
         </section>
@@ -409,8 +358,8 @@ export default function Home() {
             </h2>
             <p className="relative mt-5 max-w-[36rem] text-[1.05rem] leading-[1.65] text-white/80">
               EU Cop runs on SubQ Savant and its 4M-token context. The code is
-              open under the MIT license; the first real audit and the HireFlow
-              results are above, and Quillon&apos;s land here when its runs finish.
+              open under the MIT license; the first real audit and both
+              experiments are above.
             </p>
             <a
               href={REPO_URL}

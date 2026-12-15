@@ -395,7 +395,8 @@ export default function Inside() {
                   </p>
                   <p>
                     It works the other way too: incremental HireFlow runs read 1.33M law tokens from cache that Quillon
-                    audits had filled. The findings step, repairs, profile corrections and chat start from the same
+                    audits had filled. In 3 of the 5 Quillon audits, the first call read the whole law from cache. The
+                    findings step, repairs, profile corrections and chat start from the same
                     cached prefix, so a follow-up costs a fraction of the first read.
                   </p>
                 </More>
@@ -447,7 +448,7 @@ export default function Inside() {
                 </p>
                 <p>
                   HireFlow&rsquo;s 70k tokens of code fit inside retrieval&rsquo;s 100k code budget, so this mostly tests
-                  the whole law against retrieved law. Quillon is the cross-file test.{" "}
+                  the whole law against retrieved law. Quillon is the cross-file test, and there full context won.{" "}
                   <Link href="/#evals" className="text-eu hover:underline">
                     All numbers
                   </Link>
@@ -486,13 +487,28 @@ export default function Inside() {
             </article>
 
             <article className="bg-surface p-6">
-              <Status done={false}>Re-running the cases that failed</Status>
+              <Status done>Done &middot; 5 test cases</Status>
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">Problems spread across files</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
                 Quillon is a 776k-token codebase with 17 planted problems, each spread over two to four folders, so one
-                audit sends about 2.2M tokens. It tests whether full context connects evidence that a search returns in
-                pieces. Results land here when the runs finish.
+                audit sends about 2.2M tokens. Here full context won: F1 0.83 against 0.70. It found 89% of the problems;
+                retrieval found 60%.
               </p>
+              <More>
+                <p>
+                  Full context paid for it in precision, 0.79 against 0.87: it flagged 2 compliant decoys across the 5
+                  cases, retrieval none. Flip consistency was 0.85 against 0.60, and 98.1% of its law quotes checked out
+                  (retrieval 98.7%).
+                </p>
+                <p>
+                  It scored higher in 4 of 5 cases, one of them nearly a tie (0.789 against 0.786). Retrieval won the case
+                  that turns off staff emotion analysis, 0.80 against 0.74.
+                </p>
+                <p>
+                  Per case, full context cost $0.27 and took 30 minutes; retrieval cost $0.08 and took 37. One run per
+                  case. Cases that failed in the first run were re-run once with the same audit prompts and merged.
+                </p>
+              </More>
             </article>
 
             <article className="bg-surface p-6">
