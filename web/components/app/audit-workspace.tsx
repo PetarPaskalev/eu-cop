@@ -249,6 +249,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
                       {f.jurisdictions.map((j) => (
                         <Chip key={j}>{j}</Chip>
                       ))}
+                      {fileCount(f) > 1 && <Chip tone="eu" title={`The evidence is in ${fileCount(f)} files, read together`}>{fileCount(f)} files</Chip>}
                       {f.citation_check.draft_only && <Chip tone="draft">Draft law</Chip>}
                       {f.citation_check.refs_ok === false && (
                         <Chip className="border-violation/30 text-violation">Check refs</Chip>
@@ -472,6 +473,11 @@ const VERDICTS: { v: Verdict; label: string; icon: typeof Check; on: string }[] 
   { v: "unsure", label: "Not sure", icon: CircleHelp, on: "border-ink bg-ink text-paper" },
 ];
 
+/** Distinct files in a finding's evidence: more than one means EU Cop connected code across the repo. */
+function fileCount(f: Finding) {
+  return new Set(f.chain.evidence.map((e) => e.file)).size;
+}
+
 function VerdictMark({ verdict }: { verdict?: Verdict }) {
   if (!verdict) return null;
   const d = VERDICTS.find((x) => x.v === verdict)!;
@@ -597,9 +603,10 @@ function FindingDetail({
   review?: FindingReview;
   onReview: (v: Verdict, note: string | null) => Promise<void>;
 }) {
+  const files = fileCount(f);
   const steps = [
     {
-      title: "Code",
+      title: files > 1 ? `Code, ${files} files` : "Code",
       body: (
         <div className="space-y-2">
           {f.chain.evidence.map((e, i) => (

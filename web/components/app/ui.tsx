@@ -23,9 +23,20 @@ export function SeverityPill({ s }: { s: Severity }) {
   );
 }
 
-export function Chip({ children, tone = "plain", className }: { children: React.ReactNode; tone?: "plain" | "eu" | "draft"; className?: string }) {
+export function Chip({
+  children,
+  tone = "plain",
+  className,
+  title,
+}: {
+  children: React.ReactNode;
+  tone?: "plain" | "eu" | "draft";
+  className?: string;
+  title?: string;
+}) {
   return (
     <span
+      title={title}
       className={cn(
         "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[0.75rem] font-medium tabular-nums",
         tone === "plain" && "border-rule bg-surface text-ink",
