@@ -1,0 +1,16 @@
+# EU Cop for pull requests from forks, part 1 of 2 (copy to .github/workflows/).
+# Runs in the fork's context: no secrets, no permissions, no code executed. It only has to finish, so that
+# fork-pr-audit.yml (on: workflow_run) starts in the base repository, which holds the SubQ key.
+name: EU Cop (fork PR trigger)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions: {}
+
+jobs:
+  queue:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "EU Cop audits fork pull requests in the 'EU Cop (fork PR audit)' workflow."

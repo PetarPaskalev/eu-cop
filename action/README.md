@@ -65,6 +65,7 @@ Add a repository secret `SUBQ_API_KEY` (Settings → Secrets and variables → A
 | `upload-sarif` | `true` | Upload to code scanning. This is free for public repos; private repos need GitHub Code Security. |
 | `post-review` | `true` | Post the PR review. |
 | `incremental` | `true` | Pushes save their full audit as a baseline; PRs reuse it (see below). Set `false` to run a full PR audit every time. |
+| `pr-number`, `base-sha`, `head-sha` | empty | Only for fork PRs called from a `workflow_run` workflow (see [Forks](#forks)). Leave empty on `pull_request` and `push`. |
 
 Outputs: `status` (`ok` or `error`), `conclusion`, `findings-count`, `sarif-path`.
 
@@ -101,12 +102,16 @@ The law corpus is about 1.4M tokens. A typical web repo adds 0.2–1.5M. SubQ ca
 
 ## Forks
 
-Pull requests from forks get no secrets. To audit them safely, split the workflow:
+Pull requests from forks get no secrets, so the usual workflow skips them. To audit them safely, copy the two ready-made workflows in [`examples/`](examples/) to `.github/workflows/`:
 
-1. A `pull_request` workflow without secrets uploads the PR number and diff as an artifact.
-2. A `workflow_run` workflow (it has secrets and runs the base branch's workflow file) downloads the artifact, runs `eu-cop audit --diff`, and posts the review.
+1. **[`fork-pr-trigger.yml`](examples/fork-pr-trigger.yml)** runs on `pull_request` in the fork's context with no permissions and no secrets. It only has to finish.
+2. **[`fork-pr-audit.yml`](examples/fork-pr-audit.yml)** starts on `workflow_run`. It always runs the default branch's copy of the file, with your `SUBQ_API_KEY`. It:
+   - looks the PR up through the GitHub API by the run's head commit, so nothing the fork produced is trusted (no artifacts);
+   - checks out the fork's code as data with no stored credentials. EU Cop only reads files, and the job has no shell step;
+   - runs the published action with `pr-number`, `base-sha` and `head-sha` (validated: a number and full SHAs), which gives the same sticky comment, inline comments and `EU Cop` check run as a normal PR;
+   - by default audits only PRs a maintainer has labelled `eu-cop`, because forks can't add labels. Anyone can open a fork PR, and each audit spends your SubQ credit. Set `LABEL` to `""` in the file to audit every fork PR.
 
-Never check out and execute fork code in the `workflow_run` job. EU Cop only reads files and does not run them.
+Never use `pull_request_target` with a checkout of the fork, and never point `uses:` at the fork's checkout (`./...`).
 
 ## Privacy
 

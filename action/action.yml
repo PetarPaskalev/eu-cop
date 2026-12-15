@@ -13,7 +13,7 @@ inputs:
     description: SubQ API key (store it as a repository secret, e.g. SUBQ_API_KEY).
     required: true
   mode:
-    description: "full | diff. Default: diff on pull_request (whole base repo in context + the PR diff), full otherwise."
+    description: "full | diff. Default: diff for pull requests (whole base repo in context + the PR diff), full otherwise."
     required: false
     default: ""
   fail-on:
@@ -48,6 +48,18 @@ inputs:
     description: Optional link to the full audit in the EU Cop web app.
     required: false
     default: ""
+  pr-number:
+    description: "Fork PRs: the pull request number, when called from a workflow_run workflow (see action/examples/fork-pr-audit.yml). Leave empty on pull_request and push events."
+    required: false
+    default: ""
+  base-sha:
+    description: "Fork PRs: the PR's base commit (full SHA), together with pr-number."
+    required: false
+    default: ""
+  head-sha:
+    description: "Fork PRs: the PR's head commit (full SHA), together with pr-number."
+    required: false
+    default: ""
 
 outputs:
   status:
@@ -66,6 +78,31 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Resolve the pull request (pull_request event, or pr-number from a workflow_run caller)
+      id: pr
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        IN_PR: ${{ inputs.pr-number }}
+        IN_BASE: ${{ inputs.base-sha }}
+        IN_HEAD: ${{ inputs.head-sha }}
+        EV_PR: ${{ github.event.pull_request.number }}
+        EV_BASE: ${{ github.event.pull_request.base.sha }}
+        EV_HEAD: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -u
+        n=""; base=""; head=""
+        if [ -n "$IN_PR" ]; then n="$IN_PR"; base="$IN_BASE"; head="$IN_HEAD"
+        elif [ "$EVENT_NAME" = "pull_request" ]; then n="$EV_PR"; base="$EV_BASE"; head="$EV_HEAD"
+        fi
+        if [ -z "$n" ]; then echo "is-pr=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+        # Strict shapes: these values reach git, cache keys and API calls.
+        if ! [[ "$n" =~ ^[0-9]+$ && "$base" =~ ^[0-9a-f]{40}$ && "$head" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error title=EU Cop::pr-number must be a number and base-sha/head-sha full 40-character commit SHAs"
+          exit 1
+        fi
+        { echo "is-pr=true"; echo "number=$n"; echo "base-sha=$base"; echo "head-sha=$head"; } >> "$GITHUB_OUTPUT"
+
     - name: Set up Node 26
       uses: actions/setup-node@v7
       with:
@@ -115,8 +152,9 @@ runs:
       uses: actions/github-script@v9
       env:
         EST_TOKENS: ${{ steps.size.outputs.est-tokens }}
-        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        HEAD_SHA: ${{ steps.pr.outputs.head-sha }}
         POST_REVIEW: ${{ inputs.post-review }}
+        PR_NUMBER: ${{ steps.pr.outputs.number }}
       with:
         script: |
           const fs = require("fs");
@@ -126,8 +164,8 @@ runs:
           const line = `SubQ Savant is reading ≈${size} tokens (the whole repo + EU/national law) in one request. This takes a few minutes.`;
           const check = await github.rest.checks.create({ ...repo, name: "EU Cop", head_sha: process.env.HEAD_SHA || context.sha, status: "in_progress", output: { title: "Reading code + law", summary: line } });
           core.setOutput("check-id", String(check.data.id));
-          if (context.eventName !== "pull_request" || process.env.POST_REVIEW !== "true") return;
-          const issue = { ...repo, issue_number: context.issue.number };
+          if (!process.env.PR_NUMBER || process.env.POST_REVIEW !== "true") return;
+          const issue = { ...repo, issue_number: Number(process.env.PR_NUMBER) };
           try {
             const r = await github.rest.reactions.createForIssue({ ...issue, content: "eyes" });
             core.setOutput("eyes-id", String(r.data.id));
@@ -139,7 +177,7 @@ runs:
           let state = { v: 1, findings: {} };
           const m = mine && /<!-- eu-cop:state ([A-Za-z0-9_-]+) -->/.exec(mine.body);
           if (m) { try { state = JSON.parse(Buffer.from(m[1], "base64url").toString("utf8")); } catch {} }
-          const reviewComments = await github.paginate(github.rest.pulls.listReviewComments, { ...repo, pull_number: context.issue.number });
+          const reviewComments = await github.paginate(github.rest.pulls.listReviewComments, { ...repo, pull_number: Number(process.env.PR_NUMBER) });
           for (const c of reviewComments) {
             const fp = /<!-- eu-cop:fp=([0-9a-f]+) -->/.exec(c.body || "");
             if (!fp) continue;
@@ -151,11 +189,11 @@ runs:
           else await github.rest.issues.createComment({ ...issue, body: running });
 
     - name: Restore the main-branch baseline (incremental PR mode)
-      if: github.event_name == 'pull_request' && inputs.incremental == 'true'
+      if: steps.pr.outputs.is-pr == 'true' && inputs.incremental == 'true'
       uses: actions/cache/restore@v6
       with:
         path: ${{ runner.temp }}/eu-cop-baseline
-        key: eu-cop-baseline-${{ inputs.path }}-${{ github.event.pull_request.base.sha }}
+        key: eu-cop-baseline-${{ inputs.path }}-${{ steps.pr.outputs.base-sha }}
         restore-keys: |
           eu-cop-baseline-${{ inputs.path }}-
 
@@ -169,9 +207,9 @@ runs:
         EUCOP_EXCLUDE: ${{ inputs.exclude }}
         EUCOP_PATH: ${{ inputs.path }}
         FAIL_ON: ${{ inputs.fail-on }}
-        EVENT_NAME: ${{ github.event_name }}
-        BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        IS_PR: ${{ steps.pr.outputs.is-pr }}
+        BASE_SHA: ${{ steps.pr.outputs.base-sha }}
+        HEAD_SHA: ${{ steps.pr.outputs.head-sha }}
         DB_PATH: ${{ runner.temp }}/eu-cop.db
       run: |
         # GitHub runs bash with -e; turn it off so a failing CLI is recorded as status=error (neutral), not a red step
@@ -181,7 +219,7 @@ runs:
         args=(audit "$EUCOP_PATH" --out "$out" --format json,sarif,md,review --fail-on never --gate-on "$FAIL_ON" --commit "$commit")
         mode="$EUCOP_MODE"
         if [ -z "$mode" ]; then
-          if [ "$EVENT_NAME" = "pull_request" ]; then mode=diff; else mode=full; fi
+          if [ "$IS_PR" = "true" ]; then mode=diff; else mode=full; fi
         fi
         if [ "$mode" = "diff" ] && [ -n "$BASE_SHA" ]; then
           git -C "$EUCOP_PATH" fetch --no-tags --depth=1 origin "$BASE_SHA" || true
@@ -214,19 +252,19 @@ runs:
           echo "review-path=$out/review.json"
         } >> "$GITHUB_OUTPUT"
         cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
-        if [ "$EVENT_NAME" != "pull_request" ]; then
+        if [ "$IS_PR" != "true" ]; then
           mkdir -p "$RUNNER_TEMP/eu-cop-baseline" && cp "$out/findings.json" "$RUNNER_TEMP/eu-cop-baseline/findings.json"
         fi
 
     - name: Save this audit as the baseline for incremental PRs
-      if: github.event_name != 'pull_request' && steps.audit.outputs.status == 'ok' && inputs.incremental == 'true'
+      if: steps.pr.outputs.is-pr != 'true' && steps.audit.outputs.status == 'ok' && inputs.incremental == 'true'
       uses: actions/cache/save@v6
       with:
         path: ${{ runner.temp }}/eu-cop-baseline
         key: eu-cop-baseline-${{ inputs.path }}-${{ github.sha }}
 
     - name: Upload SARIF to code scanning
-      if: steps.audit.outputs.status == 'ok' && (inputs.upload-sarif == 'true' || (inputs.upload-sarif == 'auto' && github.event_name != 'pull_request'))
+      if: steps.audit.outputs.status == 'ok' && (inputs.upload-sarif == 'true' || (inputs.upload-sarif == 'auto' && steps.pr.outputs.is-pr != 'true'))
       uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ steps.audit.outputs.sarif-path }}
@@ -243,7 +281,8 @@ runs:
         CHECK_ID: ${{ steps.start.outputs.check-id }}
         EYES_ID: ${{ steps.start.outputs.eyes-id }}
         POST_REVIEW: ${{ inputs.post-review }}
-        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PR_NUMBER: ${{ steps.pr.outputs.number }}
+        HEAD_SHA: ${{ steps.pr.outputs.head-sha }}
       with:
         script: |
           const fs = require("fs");
@@ -260,8 +299,8 @@ runs:
           if (process.env.CHECK_ID) {
             await github.rest.checks.update({ ...repo, check_run_id: Number(process.env.CHECK_ID), status: "completed", ...result });
           }
-          if (context.eventName !== "pull_request" || process.env.POST_REVIEW !== "true") return;
-          const issue = { ...repo, issue_number: context.issue.number };
+          if (!process.env.PR_NUMBER || process.env.POST_REVIEW !== "true") return;
+          const issue = { ...repo, issue_number: Number(process.env.PR_NUMBER) };
           const body = ok
             ? review.body
             : `${marker}\n### EU Cop could not complete this run\nEU Cop couldn't run, so nothing was checked. This is **not** a compliance result and does not block the merge. Reason:\n\n\`${(process.env.ERROR_MESSAGE || "unknown error").replace(/\`/g, "'")}\`\n\n> Not legal advice.`;
@@ -270,7 +309,7 @@ runs:
           if (mine) await github.rest.issues.updateComment({ ...issue, comment_id: mine.id, body });
           else await github.rest.issues.createComment({ ...issue, body });
           if (ok && review.comments.length) {
-            const base = { ...repo, pull_number: context.issue.number, event: "COMMENT", body: `EU Cop: ${review.comments.length} new finding(s) on changed lines. Summary in the EU Cop comment.` };
+            const base = { ...repo, pull_number: Number(process.env.PR_NUMBER), event: "COMMENT", body: `EU Cop: ${review.comments.length} new finding(s) on changed lines. Summary in the EU Cop comment.` };
             try {
               await github.rest.pulls.createReview({ ...base, comments: review.comments });
             } catch (e) {
@@ -281,7 +320,7 @@ runs:
           for (const r of ok ? review.resolved : []) {
             if (!r.comment_id) continue;
             try {
-              await github.rest.pulls.createReplyForReviewComment({ ...repo, pull_number: context.issue.number, comment_id: r.comment_id, body: `Addressed in \`${sha}\`. EU Cop no longer reports this finding.` });
+              await github.rest.pulls.createReplyForReviewComment({ ...repo, pull_number: Number(process.env.PR_NUMBER), comment_id: r.comment_id, body: `Addressed in \`${sha}\`. EU Cop no longer reports this finding.` });
             } catch {}
           }
           if (process.env.EYES_ID) { try { await github.rest.reactions.deleteForIssue({ ...issue, reaction_id: Number(process.env.EYES_ID) }); } catch {} }

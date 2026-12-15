@@ -101,7 +101,7 @@ test("action: run steps behave as GitHub runs them (bash -e): no API key → neu
   const env = {
     ...process.env, SUBQ_API_KEY: "", DB_PATH: join(tmp, "db.sqlite"), RUNNER_TEMP: tmp, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: summary,
     ENGINE_DIR: resolve(REPO_ROOT, "engine"), EUCOP_PATH: resolve(REPO_ROOT, "engine/test/fixtures/mini-repo"), EUCOP_EXCLUDE: "", EUCOP_MODE: "full",
-    EVENT_NAME: "push", BASE_SHA: "", HEAD_SHA: "", GITHUB_SHA: "abc1234", FAIL_ON: "high",
+    IS_PR: "false", BASE_SHA: "", HEAD_SHA: "", GITHUB_SHA: "abc1234", FAIL_ON: "high",
   };
   for (const id of ["size", "audit"]) {
     const step = steps.find((s) => s.id === id)!;
@@ -128,7 +128,7 @@ test("hireflow workflow: audits only demo/hireflow on PRs that touch it, with th
 test("action: SARIF is uploaded on pushes by default, not on PRs (avoids duplicate code-scanning threads)", () => {
   assert.equal(action.inputs["upload-sarif"].default, "auto");
   const step = (action.runs.steps as Array<{ uses?: string; if?: string }>).find((s) => s.uses?.startsWith("github/codeql-action/upload-sarif@"))!;
-  assert.match(step.if!, /upload-sarif == 'auto' && github\.event_name != 'pull_request'/);
+  assert.match(step.if!, /upload-sarif == 'auto' && steps\.pr\.outputs\.is-pr != 'true'/);
   assert.match(step.if!, /upload-sarif == 'true'/);
 });
 
@@ -137,14 +137,85 @@ test("action: incremental CI — pushes save a baseline audit, PRs restore it an
   assert.equal(a.inputs.incremental.default, "true");
   const steps = a.runs.steps as Array<{ id?: string; uses?: string; if?: string; with?: Record<string, string>; run?: string }>;
   const restore = steps.find((s) => s.uses?.startsWith("actions/cache/restore@"))!;
-  assert.match(restore.if!, /pull_request/);
-  assert.match(restore.with!.key, /eu-cop-baseline-.*github\.event\.pull_request\.base\.sha/);
+  assert.match(restore.if!, /steps\.pr\.outputs\.is-pr == 'true'/);
+  assert.match(restore.with!.key, /eu-cop-baseline-.*steps\.pr\.outputs\.base-sha/);
   assert.match(restore.with!["restore-keys"], /eu-cop-baseline-/);
   const save = steps.find((s) => s.uses?.startsWith("actions/cache/save@"))!;
-  assert.match(save.if!, /github\.event_name != 'pull_request'/);
+  assert.match(save.if!, /steps\.pr\.outputs\.is-pr != 'true'/);
   assert.match(save.with!.key, /github\.sha/);
   const audit = steps.find((s) => s.id === "audit")!;
   assert.match(audit.run!, /--baseline/);
   const hf = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/hireflow.yml"), "utf8"));
   assert.deepEqual(hf.on.push.paths, ["demo/hireflow/**"], "main-branch pushes create HireFlow's baseline");
+});
+
+type Step = { id?: string; name?: string; uses?: string; if?: string; run?: string; env?: Record<string, string>; with?: Record<string, string> };
+
+test("action: fork-safe — one step resolves the PR (pull_request event or pr-number/base-sha/head-sha from a workflow_run caller); later steps use only its outputs", () => {
+  for (const k of ["pr-number", "base-sha", "head-sha"]) assert.equal(action.inputs[k]?.required, false, `input ${k}`);
+  const steps = action.runs.steps as Step[];
+  const pr = steps.find((s) => s.id === "pr")!;
+  assert.ok(pr, "a step with id pr");
+  assert.ok(steps.indexOf(pr) < steps.findIndex((s) => s.id === "start"), "resolved before anything posts");
+  for (const s of steps.filter((x) => x !== pr)) {
+    const text = JSON.stringify(s);
+    assert.ok(!/github\.event\.pull_request/.test(text), `${s.name} reads the pull_request event directly`);
+    assert.ok(!/github\.event_name/.test(text), `${s.name} branches on the event name instead of steps.pr.outputs.is-pr`);
+    assert.ok(!/context\.issue\.number|context\.eventName/.test(text), `${s.name} uses context.issue/eventName instead of PR_NUMBER`);
+  }
+});
+
+test("action: the PR step accepts a numeric pr-number with full SHAs, rejects anything else, and is not a PR on pushes", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const { mkdtempSync, writeFileSync, readFileSync: rf } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const pr = (action.runs.steps as Step[]).find((s) => s.id === "pr")!;
+  const sha = (c: string) => c.repeat(40);
+  const run = (env: Record<string, string>) => {
+    const out = join(mkdtempSync(join(tmpdir(), "eucop-pr-")), "out.txt");
+    writeFileSync(out, "");
+    const base = { EVENT_NAME: "", IN_PR: "", IN_BASE: "", IN_HEAD: "", EV_PR: "", EV_BASE: "", EV_HEAD: "" };
+    const r = spawnSync("bash", ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", pr.run!], { env: { ...process.env, ...base, ...env, GITHUB_OUTPUT: out }, encoding: "utf8" });
+    return { status: r.status, out: rf(out, "utf8") };
+  };
+  const fork = run({ EVENT_NAME: "workflow_run", IN_PR: "7", IN_BASE: sha("a"), IN_HEAD: sha("b") });
+  assert.equal(fork.status, 0);
+  assert.match(fork.out, /is-pr=true/);
+  assert.match(fork.out, /number=7\n/);
+  assert.match(fork.out, new RegExp(`head-sha=${sha("b")}`));
+  const event = run({ EVENT_NAME: "pull_request", EV_PR: "12", EV_BASE: sha("c"), EV_HEAD: sha("d") });
+  assert.match(event.out, /is-pr=true/);
+  assert.match(event.out, /number=12\n/);
+  assert.notEqual(run({ EVENT_NAME: "workflow_run", IN_PR: "7; rm -rf /", IN_BASE: sha("a"), IN_HEAD: sha("b") }).status, 0);
+  assert.notEqual(run({ EVENT_NAME: "workflow_run", IN_PR: "7", IN_BASE: "main", IN_HEAD: sha("b") }).status, 0);
+  assert.match(run({ EVENT_NAME: "push" }).out, /is-pr=false/);
+});
+
+test("fork PR examples: trigger has no permissions or secrets; audit runs on workflow_run, finds the PR via the API, checks out fork code without running it, uses the published action", () => {
+  const trigger = parse(readFileSync(resolve(REPO_ROOT, "action/examples/fork-pr-trigger.yml"), "utf8"));
+  const audit = parse(readFileSync(resolve(REPO_ROOT, "action/examples/fork-pr-audit.yml"), "utf8"));
+  const triggerText = readFileSync(resolve(REPO_ROOT, "action/examples/fork-pr-trigger.yml"), "utf8");
+  assert.ok(trigger.on.pull_request !== undefined);
+  assert.deepEqual(trigger.permissions, {});
+  assert.ok(!/secrets\./.test(triggerText), "no secrets in the fork-triggered workflow");
+  assert.deepEqual(audit.on.workflow_run.workflows, [trigger.name]);
+  assert.deepEqual(audit.on.workflow_run.types, ["completed"]);
+  assert.ok(!audit.on.pull_request && !audit.on.pull_request_target, "never pull_request_target");
+  const job = Object.values(audit.jobs)[0] as { if: string; permissions?: unknown; steps: Step[] };
+  assert.match(job.if, /workflow_run\.conclusion == 'success'/);
+  assert.match(job.if, /head_repository\.full_name != github\.repository/);
+  assert.deepEqual(audit.permissions, { contents: "read", "pull-requests": "write", checks: "write" });
+  const find = job.steps.find((s) => s.id === "pr")!;
+  assert.match(find.uses!, /^actions\/github-script@/);
+  assert.match(find.with!.script, /head\.sha === run\.head_sha/);
+  assert.match(find.with!.script, /head\.repo\.full_name === run\.head_repository\.full_name/);
+  assert.ok(!job.steps.some((s) => s.uses?.startsWith("actions/download-artifact")), "nothing read from fork-supplied artifacts");
+  const checkout = job.steps.find((s) => s.uses?.startsWith("actions/checkout@"))!;
+  assert.equal(String(checkout.with!["persist-credentials"]), "false");
+  assert.match(checkout.with!.ref, /refs\/pull\/\$\{\{ steps\.pr\.outputs\.number \}\}\/head/);
+  const eucop = job.steps.find((s) => s.uses?.includes("eu-cop/action@"))!;
+  assert.ok(!eucop.uses!.startsWith("./"), "the action comes from the published ref, never from the fork checkout");
+  for (const k of ["pr-number", "base-sha", "head-sha"]) assert.match(eucop.with![k], /steps\.pr\.outputs\./);
+  assert.ok(!job.steps.some((s) => s.run), "no shell step: fork code is read, never executed");
 });

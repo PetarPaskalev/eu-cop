@@ -1,0 +1,60 @@
+# EU Cop for pull requests from forks, part 2 of 2 (copy to .github/workflows/ next to fork-pr-trigger.yml).
+# Starts when the trigger finishes and always runs the DEFAULT BRANCH's copy of this file, with secrets.
+# Safe by construction:
+#   - the PR is looked up through the GitHub API by the run's head commit; nothing the fork produced is trusted;
+#   - the fork's code is checked out as data (no credentials kept) and only read: EU Cop never executes repo files,
+#     and this job has no shell step;
+#   - the action comes from its published ref, never from the fork's checkout.
+# Spend control: only PRs a maintainer labelled "eu-cop" are audited (forks cannot add labels). Set LABEL to "" to
+# audit every fork PR on your SubQ key.
+name: EU Cop (fork PR audit)
+on:
+  workflow_run:
+    workflows: ["EU Cop (fork PR trigger)"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write   # sticky comment + inline comments
+  checks: write          # the "EU Cop" check run on the PR's head commit
+
+concurrency:
+  group: eu-cop-fork-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Find the pull request (GitHub API, not fork-supplied data)
+        id: pr
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const LABEL = "eu-cop";
+            const run = context.payload.workflow_run;
+            const prs = await github.paginate(github.rest.pulls.list, { ...context.repo, state: "open", per_page: 100 });
+            const pr = prs.find((p) => p.head.sha === run.head_sha && p.head.repo && p.head.repo.full_name === run.head_repository.full_name);
+            if (!pr) { core.notice("No open pull request has this run's head commit (closed, or pushed again since). Nothing to audit."); return; }
+            if (LABEL && !pr.labels.some((l) => l.name === LABEL)) { core.notice(`PR #${pr.number} has no "${LABEL}" label. Skipping (spend control).`); return; }
+            core.setOutput("number", String(pr.number));
+            core.setOutput("base-sha", pr.base.sha);
+            core.setOutput("head-sha", pr.head.sha);
+
+      - uses: actions/checkout@v7
+        if: steps.pr.outputs.number
+        with:
+          ref: refs/pull/${{ steps.pr.outputs.number }}/head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: YOUR-ORG/eu-cop/action@v1
+        if: steps.pr.outputs.number
+        with:
+          subq-api-key: ${{ secrets.SUBQ_API_KEY }}
+          pr-number: ${{ steps.pr.outputs.number }}
+          base-sha: ${{ steps.pr.outputs.base-sha }}
+          head-sha: ${{ steps.pr.outputs.head-sha }}
+          upload-sarif: "false"
