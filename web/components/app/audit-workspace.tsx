@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, Check, CircleHelp, Download, MessageSquare, X } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, CircleHelp, Download, MessageSquare, X } from "lucide-react";
 import { useSWRConfig } from "swr";
 
 import { AuditProgress } from "@/components/app/audit-progress";
+import { CachePanel } from "@/components/app/cache-panel";
 
 import {
   Chip,
@@ -49,6 +50,7 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
   const u = audit.usage;
   const cachedShare = u.prompt_tokens ? u.cached_tokens / u.prompt_tokens : 0;
   const context = useContextTokens(audit);
+  const [cacheOpen, setCacheOpen] = useState(false);
   return (
     <div className="border-b border-rule bg-surface px-6 py-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -61,7 +63,22 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
           {audit.status === "done" && (
             <dl className="mr-2 flex items-center divide-x divide-rule text-[0.8rem]">
               <Stat label="Read" value={fmtTokens(u.prompt_tokens)} title="Prompt tokens across every SubQ call in this audit" />
-              <Stat label="Cached" value={`${Math.round(cachedShare * 100)}%`} title="Share of those tokens SubQ served from its cache" />
+              <div className="px-3">
+                <dt className="text-quiet">Cached</dt>
+                <dd>
+                  <button
+                    type="button"
+                    onClick={() => setCacheOpen((o) => !o)}
+                    aria-expanded={cacheOpen}
+                    aria-controls="cache-panel"
+                    title="Share of those tokens SubQ served from its cache. Show each call."
+                    className="inline-flex items-center gap-0.5 font-medium text-eu hover:underline"
+                  >
+                    {Math.round(cachedShare * 100)}%
+                    <ChevronDown className={cn("size-3.5 transition-transform", cacheOpen && "rotate-180")} aria-hidden />
+                  </button>
+                </dd>
+              </div>
               <Stat label="Time" value={fmtMs(u.latency_ms)} />
               <Stat label="Cost" value={fmtUsd(u.cost_usd)} />
             </dl>
@@ -71,6 +88,11 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
           {audit.status === "done" && <ExportMenu auditId={audit.id} />}
         </div>
       </div>
+      {cacheOpen && audit.status === "done" && (
+        <div id="cache-panel" className="mt-3.5 border-t border-rule pt-4 pb-1">
+          <CachePanel audit={audit} />
+        </div>
+      )}
     </div>
   );
 }

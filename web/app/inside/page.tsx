@@ -411,6 +411,12 @@ export default function Inside() {
                     findings step, repairs, profile corrections and chat start from the same
                     cached prefix, so a follow-up costs a fraction of the first read.
                   </p>
+                  <p>
+                    In the app, every audit shows this call by call: click the Cached figure at the top.{" "}
+                    <Link href="/audits/6318ac8b-2558-4a68-9bf0-9b146cc0c4c9" className="text-eu hover:underline">
+                      See the HireFlow audit
+                    </Link>
+                  </p>
                 </More>
               </div>
             </div>

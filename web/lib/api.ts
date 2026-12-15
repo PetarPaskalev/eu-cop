@@ -135,6 +135,27 @@ export function useContextTokens(audit: AuditRecord) {
   return est ?? null;
 }
 
+/**
+ * Every SubQ call (generation) in an audit's own traces, oldest first, each with the name of the span it ran in.
+ * This is where the per-call cache hits live: the audit record only has the sum.
+ */
+export function useAuditCalls(audit: AuditRecord) {
+  return useSWR(audit.status === "done" ? ["audit-calls", audit.id, audit.revision] : null, async () => {
+    const traces = await fetcher<Trace[]>(`/api/traces?audit_id=${audit.id}&kind=audit`);
+    const details = await Promise.all(
+      traces
+        .filter((t) => t.kind === "audit")
+        .map((t) => fetcher<Trace & { observations: Observation[] }>(`/api/traces/${t.id}`))
+    );
+    const all = details.flatMap((d) => d.observations);
+    const spans = new Map(all.map((o) => [o.id, o.name]));
+    return all
+      .filter((o) => o.type === "generation" && o.usage)
+      .map((o) => ({ ...o, span: (o.parent_id && spans.get(o.parent_id)) || null }))
+      .sort((x, y) => x.started_at.localeCompare(y.started_at));
+  });
+}
+
 export function useTrace(id: string) {
   return useSWR<Trace & { observations: Observation[]; scores: Score[] }>(`/api/traces/${id}`, fetcher);
 }
