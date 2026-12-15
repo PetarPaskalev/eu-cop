@@ -7,6 +7,7 @@ import type { AuditRunner } from "./jobs.ts";
 import type { AuditRecord } from "../contract.ts";
 import { registerChatRoutes } from "../chat/routes.ts";
 import { registerEvalRoutes } from "../eval/routes.ts";
+import { registerFlipRoutes } from "../audit/flipRoutes.ts";
 import { runExperiment, loadAnswerKey, loadDataset } from "../eval/experiment.ts";
 import { auditorTarget, ragTarget, makeJudge, type JudgeMode } from "../eval/targets.ts";
 import { loadPrompts } from "../audit/prompts.ts";
@@ -22,6 +23,7 @@ export interface ExtensionDeps {
 
 export function registerExtensions(app: Hono, deps: ExtensionDeps): void {
   registerChatRoutes(app, deps);
+  registerFlipRoutes(app, deps);
   let chain: Promise<unknown> = Promise.resolve();
   const startExperiment = (o: { dataset_id: string; target: "auditor" | "rag"; judge: string }) => {
     chain = chain.then(async () => {
