@@ -39,7 +39,7 @@ jobs:
   audit:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -96,9 +96,12 @@ jobs:
 
 ## What it costs and how long it takes
 
-The law corpus is about 1.4M tokens. A typical web repo adds 0.2–1.5M. SubQ caches the prefix (law, then repo), so stage 2 and re-runs on the same commit are mostly cached:
+The law corpus is about 1.4M tokens. A typical web repo adds 0.2–1.5M. Measured on 15 Dec 2026 over 20 full audits of two test apps (1.4M and 2.1M tokens in context):
 
-- A cold run takes about 4–8 minutes and costs about $0.15–$0.30 at list price ($0.10 per M input tokens, $0.01 per M cached, $0.50 per M output).
+- **Time:** a full audit took 12–40 minutes, about 24 typically. Stage 1 took 4–13 minutes, stage 2 took 4–20, and the coverage sweep took 6–13. Most of that is Savant reasoning, not reading: a RAG run that sends only 0.2M tokens took about as long. The job timeout in the examples is 60 minutes for that reason.
+- **Cost:** about $0.20–$0.35 per full audit at list price ($0.10 per M input tokens, $0.01 per M cached, $0.50 per M output).
+- **Cache:** every audit asks SubQ for the same cached law, whatever the repo, and stage 2 reuses stage 1's prefix (over 90% cached). The PR comment shows the share of input read from cache.
+- **Incremental PRs** skip stage 1 and the sweep (see above), so they need roughly the stage 2 time.
 
 ## Forks
 

@@ -38,7 +38,7 @@ test("demo workflow: PR trigger, least-privilege permissions, concurrency, timeo
   assert.deepEqual(demoWf.permissions, { contents: "read", "pull-requests": "write", "security-events": "write", checks: "write" });
   assert.ok(demoWf.concurrency);
   const job = demoWf.jobs.audit;
-  assert.ok(job["timeout-minutes"] <= 30);
+  assert.ok(job["timeout-minutes"] >= 60, "measured full audits ran up to 40 min");
   assert.match(job.if, /head\.repo\.full_name == github\.repository/);
   assert.ok(job.steps.some((s: { with?: Record<string, string> }) => s.with?.["subq-api-key"] === "${{ secrets.SUBQ_API_KEY }}"));
 });
@@ -218,4 +218,13 @@ test("fork PR examples: trigger has no permissions or secrets; audit runs on wor
   assert.ok(!eucop.uses!.startsWith("./"), "the action comes from the published ref, never from the fork checkout");
   for (const k of ["pr-number", "base-sha", "head-sha"]) assert.match(eucop.with![k], /steps\.pr\.outputs\./);
   assert.ok(!job.steps.some((s) => s.run), "no shell step: fork code is read, never executed");
+});
+
+test("audit workflows allow 60 min: measured full audits took 12–40 min (stage 1 + stage 2 + sweep), a 30 min job would kill some", () => {
+  for (const f of [".github/workflows/eu-cop.yml", ".github/workflows/hireflow.yml", "demo/hireflow/.github/workflows/eu-cop.yml", "action/examples/fork-pr-audit.yml"]) {
+    const wf = parse(readFileSync(resolve(REPO_ROOT, f), "utf8"));
+    const job = Object.values(wf.jobs)[0] as { "timeout-minutes": number };
+    assert.equal(job["timeout-minutes"], 60, f);
+  }
+  assert.match(readFileSync(resolve(REPO_ROOT, "action/README.md"), "utf8"), /timeout-minutes: 60/);
 });
