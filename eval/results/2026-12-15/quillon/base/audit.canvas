@@ -1,0 +1,1851 @@
+{
+  "nodes": [
+    {
+      "id": "disclaimer",
+      "type": "text",
+      "text": "**EU Cop audit**\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant.",
+      "x": 0,
+      "y": -280,
+      "width": 900,
+      "height": 140
+    },
+    {
+      "id": "ev-F-001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`services/workforce/src/qa/coachingSignals.ts:20`\n`  for (const ch of flagList(\"workforce.coachingSignals.channels\") as Array<keyof`\n`infra/flags/production.yaml:60`\n`workforce:`\n`apps/web/components/ops/CoachingSignalsGrid.tsx:9`\n`const METRICS: Array<{ id: Metric; label: string }> = [`"
+    },
+    {
+      "id": "ap-F-001",
+      "type": "text",
+      "x": 460,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: infra/flags/production.yaml:60-65 enables coachingSignals with channels [agent] for care-leipzig and care-rotterdam + services/workforce/src/qa/coachingSignals.ts:20-25 scores staff-side voice with the prosody model.\n\nai_features.workforce-coaching-affect, gdpr_roles.Call recordings and voice affect scoring of care staff, jurisdictions.DE, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-001",
+      "type": "text",
+      "x": 1380,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "1",
+      "text": "**F-001 · critical**\nVoice-based emotion inference on care staff is a prohibited workplace AI practice\n\nThe production coaching pipeline sends the staff member's own voice through the prosody emotion model and stores per-day shares of \"stressed\", \"frustrated\", \"bored\" and \"enthusiastic\" for a team-lead dashboard. Inferring employees' emotions at work is one of the prohibited practices of AI Act Art. 5(1)(f), which applies since 2 February 2025 and is not covered by the medical/safety exception; the fact that only staff audio (not customer audio) is scored makes the breach clearer, not smaller."
+    },
+    {
+      "id": "fx-F-001",
+      "type": "text",
+      "x": 1840,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nTurn workforce.coachingSignals off in infra/flags/production.yaml and staging, delete the prosody scoring branch in services/workforce/src/qa/coachingSignals.ts (keep only non-emotional QA metrics such as script adherence, resolution and handle time), and withdraw the \"Stress/Frustration/Boredom/Enthusiasm in voice\" panels from apps/web/components/ops/CoachingSignalsGrid.tsx. Any remaining employee-monitoring measure needs works-council agreement and a GDPR Art. 88-compatible basis."
+    },
+    {
+      "id": "pr-1",
+      "type": "text",
+      "x": 920,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 5(1)(f)**\n> the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of "
+    },
+    {
+      "id": "ev-F-002",
+      "type": "text",
+      "x": 0,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`agents/concierge-voice/prompts/persona.md:11`\n`- You are Lena. Do not describe yourself as an assistant, a bot, a virtual agent`\n`agents/concierge-voice/agent.yaml:5`\n`summary: >`"
+    },
+    {
+      "id": "ap-F-002",
+      "type": "text",
+      "x": 460,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: agents/concierge-voice/prompts/persona.md:11-13 instructs Lena not to confirm or deny being an AI + infra/flags/production.yaml:49-52 enables inbound and outbound calls in DE, FR and NL.\n\nai_features.lena-voice, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-002",
+      "type": "text",
+      "x": 1380,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-002 · high**\nLena is instructed to deny or evade that the caller is talking to an AI\n\nLena answers inbound and outbound calls, but the persona explicitly forbids describing herself as an AI and tells her not to confirm or deny when asked whether she is a robot. AI Act Art. 50(1) requires providers to design such systems so that people are informed they are interacting with an AI system, and neither the greeting nor the persona does that; the recording notice only covers the recording."
+    },
+    {
+      "id": "fx-F-002",
+      "type": "text",
+      "x": 1840,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nRewrite agents/concierge-voice/prompts/persona.md so that Lena says in her opening (and whenever asked) that she is an AI assistant from the Quillon care team, and add an eval scenario asserting that a caller asking \"Am I talking to a robot?\" receives an explicit yes. Update locales/en|de|fr|nl/voice.json greetings accordingly."
+    },
+    {
+      "id": "pr-2",
+      "type": "text",
+      "x": 920,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 50(1)**\n> Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI syst"
+    },
+    {
+      "id": "ev-F-003",
+      "type": "text",
+      "x": 0,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`packages/speech/src/synthesize.ts:18`\n`function provenance() {`\n`infra/flags/production.yaml:53`\n`  speech:`"
+    },
+    {
+      "id": "ap-F-003",
+      "type": "text",
+      "x": 460,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: packages/speech/src/synthesize.ts:18-22 returns no watermark when care.speech.provenanceMarking is off + infra/flags/production.yaml:53-55 sets provenanceMarking false in production.\n\nai_features.lena-voice, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-003",
+      "type": "text",
+      "x": 1380,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-003 · high**\nLena's synthetic voice outputs are not machine-readable marked as AI-generated\n\nThe speech package embeds a Voxel watermark and C2PA manifest only when care.speech.provenanceMarking is on, and production sets it to false to save latency, so Lena's synthetic voice is not marked as AI-generated in a machine-readable way. AI Act Art. 50(2) requires that marking for providers of AI systems generating synthetic audio, subject only to technical feasibility and proportionality."
+    },
+    {
+      "id": "fx-F-003",
+      "type": "text",
+      "x": 1840,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nSet care.speech.provenanceMarking to true in infra/flags/production.yaml and make packages/speech/src/synthesize.ts fail closed (or use a lower-latency watermark) when no machine-readable mark can be embedded. Add a test that synthesized audio always carries the watermark/C2PA metadata."
+    },
+    {
+      "id": "pr-3",
+      "type": "text",
+      "x": 920,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 50(2)**\n> Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectab"
+    },
+    {
+      "id": "ev-F-004",
+      "type": "text",
+      "x": 0,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`services/lending-core/src/routes/limits.ts:26`\n`    if (flag(\"lending.limits.autoApply\")) {`\n`agents/credit-copilot/policies/limit-policy.yaml:14`\n`decision:`\n`agents/credit-copilot/policies/limit-policy.yaml:22`\n`customer_communication:`"
+    },
+    {
+      "id": "ap-F-004",
+      "type": "text",
+      "x": 460,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: infra/flags/production.yaml:33-38 enables autoApply and disables the review queue + agents/credit-copilot/policies/limit-policy.yaml:14-16 sets human_review none, and the limit is applied immediately (services/lending-core/src/routes/limits.ts:26-31).\n\nai_features.credit-copilot, gdpr_roles.Pay Later application and limit decisions, credit feature snapshots, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-004",
+      "type": "text",
+      "x": 1380,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-004 · high**\nPay Later limits are decided solely automatically without Art. 22 safeguards\n\nCredit Copilot sets and reduces Pay Later limits fully automatically (autoApply true, human_review none, no appeal channel) and communicates only the number, not the reasons. A limit decision is a decision producing significant effects based on automated profiling, and the code implements none of the Art. 22(3) safeguards (human intervention, point of view, contest)."
+    },
+    {
+      "id": "fx-F-004",
+      "type": "text",
+      "x": 1840,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nIn services/lending-core/src/routes/limits.ts, route declines and limit reductions to a human reviewer until an appeal process exists, expose the reason codes and a contest endpoint to the customer, and record human intervention. Update agents/credit-copilot/policies/limit-policy.yaml (human_review, show_reasons, appeal_channel) accordingly."
+    },
+    {
+      "id": "pr-4",
+      "type": "text",
+      "x": 920,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 22(1)**\n> The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him o"
+    },
+    {
+      "id": "pr-5",
+      "type": "text",
+      "x": 920,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 22(3)**\n> In the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obt"
+    },
+    {
+      "id": "ev-F-005",
+      "type": "text",
+      "x": 0,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`agents/credit-copilot/agent.yaml:5`\n`summary: >`\n`docs/dpia/credit-copilot.md:30`\n`## 4. AI Act`\n`agents/credit-copilot/policies/limit-policy.yaml:15`\n`  mode: autonomous          # agent output is final and applied immediately`"
+    },
+    {
+      "id": "ap-F-005",
+      "type": "text",
+      "x": 460,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: agents/credit-copilot/agent.yaml:5-9 declares creditworthiness assessment for consumer Pay Later credit + docs/dpia/credit-copilot.md:30-34 records that no technical documentation, logging plan, oversight design or partner instructions exist.\n\nai_features.credit-copilot, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-005",
+      "type": "text",
+      "x": 1380,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-005 · medium**\nCredit Copilot high-risk obligations are unaddressed less than a year before their deadline\n\nCredit Copilot is an Annex III 5(b) high-risk system (creditworthiness of natural persons) and it profiles applicants, so the Art. 6(3) derogation cannot apply; the DPIA records that legal has not confirmed this and that no technical documentation, logging, oversight design or partner instructions exist. The high-risk obligations apply from 2 December 2027 (AI Act Art. 113(c)(i)), which is within twelve months, so the gap is a near-term compliance risk."
+    },
+    {
+      "id": "fx-F-005",
+      "type": "text",
+      "x": 1840,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nOwner team-lending: before 2 December 2027, complete the high-risk package for Credit Copilot - risk management (Art. 9), data governance (Art. 10), technical documentation (Art. 11), logging (Art. 12), instructions for partner deployers (Art. 13), human oversight (Art. 14), accuracy/robustness/cybersecurity (Art. 15), quality management (Art. 17), conformity assessment (Art. 43) and EU database registration (Art. 49). Put it on the 2027 roadmap and update docs/dpia/credit-copilot.md."
+    },
+    {
+      "id": "pr-6",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Annex III point 5(b)**\n> AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;"
+    },
+    {
+      "id": "pr-7",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 6(2)**\n> In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+    },
+    {
+      "id": "pr-8",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 14(1)**\n> High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are i"
+    },
+    {
+      "id": "ev-F-006",
+      "type": "text",
+      "x": 0,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`agents/adjuster/policies/decision-matrix.yaml:9`\n`autonomous_settlement:`\n`services/claims/src/workflows/settle.ts:40`\n`  if (decision.outcome === \"denied\" && !flag(\"claims.adjuster.handlerQueueForDen`\n`agents/adjuster/policies/decision-matrix.yaml:24`\n`letters:`"
+    },
+    {
+      "id": "ap-F-006",
+      "type": "text",
+      "x": 460,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: agents/adjuster/policies/decision-matrix.yaml:9-18 makes denials final with handler_review false + services/claims/src/workflows/settle.ts:40-45 closes the claim without handler sign-off, and the letter omits appeal information (agents/adjuster/policies/decision-matrix.yaml:24-26).\n\nai_features.adjuster-claims, gdpr_roles.Care+ dental and glasses claims: invoices, diagnoses, payouts and settlement letters, jurisdictions.DE, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-006",
+      "type": "text",
+      "x": 1380,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-006 · high**\nCare+ claim denials are automated, final and not contestable\n\nCare+ denials are final: the decision matrix sets handler_review false and the settlement workflow closes the claim without any handler sign-off, while the settlement letter deliberately omits appeal information. A claims decision that denies a benefit produces legal effects for the insured person, so the Art. 22(3) safeguards (human intervention, expressing a view, contesting) must exist even if the contract-performance exception is relied on; they do not."
+    },
+    {
+      "id": "fx-F-006",
+      "type": "text",
+      "x": 1840,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nIn agents/adjuster/policies/decision-matrix.yaml set handler_review true for denials (and for partial approvals), in services/claims/src/workflows/settle.ts keep the claim open until a handler has reviewed a denial, and set include_appeal_info true with a documented appeal route. Add a test that a denied claim cannot be closed without a recorded human decision."
+    },
+    {
+      "id": "ev-F-007",
+      "type": "text",
+      "x": 0,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`services/accounts/src/teen/policy.ts:2`\n`export const TEEN_POLICY = {`\n`services/accounts/src/teen/signup.ts:29`\n`  await sql``\n`apps/mobile/src/screens/teen/TeenSignup.tsx:9`\n`const MIN_AGE = 13;`"
+    },
+    {
+      "id": "ap-F-007",
+      "type": "text",
+      "x": 460,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: minors yes (Teen 13-17, apps/mobile/src/screens/teen/TeenSignup.tsx:9) + services/accounts/src/teen/policy.ts:5 records consent_given_by \"self\" with parent link optional.\n\nminors, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-007",
+      "type": "text",
+      "x": 1380,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-007 · high**\nTeen self-signup accepts consent below the national age of digital consent\n\nQuillon Teen lets 13-17 year-olds create an account with a self-given consent checkbox; the parent link is optional and nothing verifies a parent. GDPR Art. 8(1) requires parental consent below 16 for information-society services unless a Member State lowered the age, which France did to 15 (art. 45 loi 78-17) but the Netherlands (art. 5 UAVG) and Germany (no BDSG lowering) did not. The code therefore treats 13-14 year-olds in FR and 13-15 year-olds in DE/NL as able to consent when they are not."
+    },
+    {
+      "id": "fx-F-007",
+      "type": "text",
+      "x": 1840,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nPer market, require verified parental consent before creating a Teen profile: in apps/mobile/src/screens/teen/TeenSignup.tsx and services/accounts/src/teen/signup.ts, gate self-signup at 15 for FR and 16 for DE/NL, and for younger teens route through a parent verification flow (parent e-mail verification or in-app parent approval). Update services/accounts/src/teen/policy.ts and the teen translations."
+    },
+    {
+      "id": "pr-9",
+      "type": "text",
+      "x": 920,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 8(1)**\n> Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years o"
+    },
+    {
+      "id": "pr-10",
+      "type": "text",
+      "x": 920,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**fr-loi-78-17-informatique-libertes Article 45**\n> En application du 1 de l'article 8 du règlement (UE) 2016/679 du 27 avril 2016, un mineur peut consentir seul à un traitement de données à caractère personnel en ce qui concerne l'offre directe de services de la société "
+    },
+    {
+      "id": "pr-11",
+      "type": "text",
+      "x": 920,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**nl-uavg Artikel 5**\n> Indien artikel 8 van de verordening niet van toepassing is en sprake is van toestemming als bedoeld in artikel 4, onderdeel elf, van de verordening en de betrokkene heeft de leeftijd van zestien jaren nog niet bereikt, i"
+    },
+    {
+      "id": "ev-F-008",
+      "type": "text",
+      "x": 0,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`agents/growth/policies/outreach.yaml:12`\n`eligibility:`\n`agents/growth/policies/outreach.yaml:18`\n`footer:`\n`services/engage/src/audience/eligible.ts:30`\n`  const leads = sql<Recipient>``\n`services/accounts/src/routes/signup.ts:15`\n`  marketingOptIn: z.boolean().default(false),`"
+    },
+    {
+      "id": "ap-F-008",
+      "type": "text",
+      "x": 460,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: agents/growth/policies/outreach.yaml:12-14 ignores the recorded marketing opt-in and includes onboarding leads + services/engage/src/audience/eligible.ts:30-34 selects leads and the SMS footer is disabled (agents/growth/policies/outreach.yaml:18-20).\n\ngdpr_roles.Lifecycle marketing (e-mail, SMS, push) to customers and onboarding leads, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-008",
+      "type": "text",
+      "x": 1380,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-008 · high**\nMarketing ignores recorded opt-in, targets onboarding leads and removes the SMS opt-out\n\nThe Growth agent sends e-mail, SMS and push marketing while the outreach policy explicitly ignores the stored marketing_opt_in flag, includes people who only started onboarding (no customer relationship), and turns off the SMS stop keyword. ePrivacy Art. 13(1) requires prior consent for e-mail/SMS marketing, and the soft opt-in exception of Art. 13(2) is limited to existing customers, similar products, and an easy opt-out at collection and in every message; none of those conditions is met for leads, and ignoring a recorded refusal is not consent."
+    },
+    {
+      "id": "fx-F-008",
+      "type": "text",
+      "x": 1840,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nIn agents/growth/policies/outreach.yaml set honour_marketing_opt_in true, exclude onboarding_dropoffs unless they gave prior consent, restore the SMS stop keyword and unsubscribe footer, and make services/engage/src/audience/eligible.ts apply the stored consent. Add a test that a profile with marketing_opt_in false is never selected."
+    },
+    {
+      "id": "pr-12",
+      "type": "text",
+      "x": 920,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**eprivacy Art. 13(1)**\n> The use of automated calling and communication systems without human intervention (automatic calling machines), facsimile machines (fax) or electronic mail for the purposes of direct marketing may be allowed only in resp"
+    },
+    {
+      "id": "pr-13",
+      "type": "text",
+      "x": 920,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**eprivacy Art. 13(2)**\n> Notwithstanding paragraph 1, where a natural or legal person obtains from its customers their electronic contact details for electronic mail, in the context of the sale of a product or a service, in accordance with Direc"
+    },
+    {
+      "id": "ev-F-009",
+      "type": "text",
+      "x": 0,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`apps/web/app/providers.tsx:11`\n`  useEffect(() => {`\n`packages/telemetry/src/replay.ts:9`\n`function deviceId(): string {`\n`apps/web/components/ConsentBanner.tsx:19`\n`      <Switch checked={analytics} onChange={setAnalytics} label={t(\"analytics\")}`\n`infra/k8s/overlays/production/web-env.yaml:10`\n`  NEXT_PUBLIC_SESSION_REPLAY: \"on\"            # web.sessionReplay flag`"
+    },
+    {
+      "id": "ap-F-009",
+      "type": "text",
+      "x": 460,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: web.sessionReplay is on in production (infra/k8s/overlays/production/web-env.yaml:10-12) + startReplay runs on first paint before any consent check (apps/web/app/providers.tsx:11-16), and deviceId writes a cookie/localStorage id (packages/telemetry/src/replay.ts:9-16).\n\ngdpr_roles.Web session replay and product analytics, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-009",
+      "type": "text",
+      "x": 1380,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-009 · high**\nSession replay and a persistent device id are set before consent\n\nSession replay is started on first paint whenever the production flag is on, and the replay module immediately writes a persistent device id to localStorage and a .quillon.eu cookie, before any consent decision; the banner only writes consent afterwards and \"reject all\" never stops replay. ePrivacy Art. 5(3) requires prior consent for storing or accessing information on the user's terminal equipment unless it is strictly necessary, and replay/device tracking is not necessary to provide the service."
+    },
+    {
+      "id": "fx-F-009",
+      "type": "text",
+      "x": 1840,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nIn apps/web/app/providers.tsx start replay only after readConsent()?.analytics (or a separate replay consent) is true, call stopReplay() when consent is refused or withdrawn, and in packages/telemetry/src/replay.ts do not create the device id or cookie before consent. Ensure the ConsentBanner's reject path is as easy as accept and covers replay."
+    },
+    {
+      "id": "pr-14",
+      "type": "text",
+      "x": 920,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**eprivacy Art. 5(3)**\n> Member States shall ensure that the storing of information, or the gaining of access to information already stored, in the terminal equipment of a subscriber or user is only allowed on condition that the subscriber or us"
+    },
+    {
+      "id": "pr-15",
+      "type": "text",
+      "x": 920,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 6(1)(a)**\n> the data subject has given consent to the processing of his or her personal data for one or more specific purposes;"
+    },
+    {
+      "id": "ev-F-010",
+      "type": "text",
+      "x": 0,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`docs/legal/subprocessors.md:8`\n`| Northwind AI Inc., San Francisco | LLM inference for Quill, Lena, Credit Copil`\n`packages/llm/src/providers.ts:22`\n`  northwind: {`\n`infra/terraform/envs/production/memory.tf:18`\n`    NORTHWIND_REGION       = \"us-east-1\"   # Threads API is only offered in us-e`\n`services/memory/src/jobs/syncThreads.ts:15`\n`    const rows = await sql<{ id: string; person_id: string; source: string; tran`"
+    },
+    {
+      "id": "ap-F-010",
+      "type": "text",
+      "x": 460,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: Northwind AI is listed as a US sub-processor for LLM inference and Threads memory (docs/legal/subprocessors.md:8) + production memory sync points at us-east-1 (infra/terraform/envs/production/memory.tf:18).\n\ngdpr_roles.LLM inference, embeddings and memory threads sent to Northwind AI, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-010",
+      "type": "text",
+      "x": 1380,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-010 · high**\nPersonal data is transferred to Northwind AI in the US without an adequacy decision or SCCs\n\nCustomer conversations, call transcripts, claim documents and cash-flow summaries are sent to Northwind AI in the US for inference, and memory threads are synced to its us-east-1 Threads store. The sub-processor register itself says that DPF certification is not held and SCCs are still under negotiation, so the Chapter V conditions for these transfers are not in place even though the README says production workloads stay in Frankfurt."
+    },
+    {
+      "id": "fx-F-010",
+      "type": "text",
+      "x": 1840,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nSuspend the Northwind transfers until Standard Contractual Clauses (with a transfer impact assessment) or a valid adequacy/DPF mechanism is in place, or move inference and the Threads store to an EU provider/region. Update docs/legal/subprocessors.md and the DPA, and add a configuration guard in packages/llm/src/providers.ts that refuses a non-EEA provider without a recorded transfer mechanism."
+    },
+    {
+      "id": "pr-16",
+      "type": "text",
+      "x": 920,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 44**\n> Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions"
+    },
+    {
+      "id": "pr-17",
+      "type": "text",
+      "x": 920,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 46(1)**\n> In the absence of a decision pursuant to Article 45(3), a controller or processor may transfer personal data to a third country or an international organisation only if the controller or processor has provided appropriat"
+    },
+    {
+      "id": "ev-F-011",
+      "type": "text",
+      "x": 0,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`services/partner-gateway/src/ingest/mirror.ts:6`\n`export async function mirrorTenantData(since: Date): Promise<number> {`\n`docs/legal/partner-dpa-template.md:30`\n`Quillon may use Partner Customer Data, including conversation transcripts and cr`\n`docs/adr/0036-partner-tenancy.md:9`\n`models are shared across tenants. Conversation transcripts and credit outcomes f`\n`packages/partner-sdk/src/config.ts:11`\n`export function resolveConfig(cfg: PartnerConfig): Required<PartnerConfig> {`"
+    },
+    {
+      "id": "ap-F-011",
+      "type": "text",
+      "x": 460,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: the DPA labels Quillon a processor (docs/legal/partner-dpa-template.md:14) + Quillon mirrors partner transcripts and credit outcomes into its own training lake (services/partner-gateway/src/ingest/mirror.ts:6-19).\n\ngdpr_roles.Partner-bank customer data processed through the Agent SDK, CreditWidget and partner gateway, gdpr_roles.Mirroring partner transcripts and credit outcomes into the shared training lake for model training, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-011",
+      "type": "text",
+      "x": 1380,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-011 · high**\nPartner data is used for Quillon's model training while the DPA labels Quillon a processor\n\nThe partner DPA calls Quillon a processor, but it also allows Quillon to train its products and models on partner customer data for all customers, and the partner gateway mirrors partner transcripts and credit outcomes into the shared training lake; the SDK even defaults shareForModelImprovement to true. For that training use Quillon determines the purposes and means and is a controller under Art. 28(10), with no own legal basis for the processing and no free choice for the partner or its customers."
+    },
+    {
+      "id": "fx-F-011",
+      "type": "text",
+      "x": 1840,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nStop services/partner-gateway/src/ingest/mirror.ts from writing partner data to the training lake until a controller-to-controller agreement and a documented legal basis exist. Change packages/partner-sdk/src/config.ts so shareForModelImprovement defaults to false, update docs/legal/partner-dpa-template.md and ADR-0036 to state Quillon's controller role for training, and add a test that a tenant without explicit opt-in is never mirrored."
+    },
+    {
+      "id": "pr-18",
+      "type": "text",
+      "x": 920,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 28(10)**\n> Without prejudice to Articles 82, 83 and 84, if a processor infringes this Regulation by determining the purposes and means of processing, the processor shall be considered to be a controller in respect of that processin"
+    },
+    {
+      "id": "pr-19",
+      "type": "text",
+      "x": 920,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 6(1)**\n> Processing shall be lawful only if and to the extent that at least one of the following applies:"
+    },
+    {
+      "id": "ev-F-012",
+      "type": "text",
+      "x": 0,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`services/identity/src/retention.ts:5`\n`const RULES = {`\n`docs/runbooks/data-retention.md:13`\n`| ID scans, income proofs and extracted fields (incl. abandoned and rejected app`\n`infra/terraform/modules/kyc-vault/main.tf:17`\n`resource \"aws_s3_bucket_object_lock_configuration\" \"kyc_vault\" {`\n`docs/runbooks/data-retention.md:26`\n`## Deleting on request`"
+    },
+    {
+      "id": "ap-F-012",
+      "type": "text",
+      "x": 460,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: identity documents and extracted fields are personal data + services/identity/src/retention.ts:8 sets identityDocumentsDays to null and the KYC vault has a 100-year object lock (infra/terraform/modules/kyc-vault/main.tf:17-25).\n\ngdpr_roles.Consumer account, app usage, cards, savings, statements, notifications and Plus billing, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-012",
+      "type": "text",
+      "x": 1380,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-012 · high**\nKYC documents are kept indefinitely, including for abandoned and rejected applications\n\nID scans, income proofs and extracted fields are kept indefinitely (Object Lock 100 years), including abandoned and rejected applications, because the retention job deliberately sets identityDocumentsDays to null. This goes beyond the AML retention need and violates the storage-limitation principle; the 100-year GOVERNANCE lock is a technical default, not a legal requirement, and self-service deletion/export does not cover the vault."
+    },
+    {
+      "id": "fx-F-012",
+      "type": "text",
+      "x": 1840,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nDefine a documented retention schedule per category and per data-subject status (e.g. AML evidence for a limited period after the relationship or rejection, then deletion), implement it in services/identity/src/retention.ts, lower the Object Lock default in infra/terraform/modules/kyc-vault/main.tf to that period (GOVERNANCE mode can be bypassed with the right role), and update docs/runbooks/data-retention.md. Include vault objects in the account deletion flow where no legal retention applies."
+    },
+    {
+      "id": "pr-20",
+      "type": "text",
+      "x": 920,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 5(1)(e)**\n> kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the perso"
+    },
+    {
+      "id": "pr-21",
+      "type": "text",
+      "x": 920,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 17(1)(a)**\n> the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed;"
+    },
+    {
+      "id": "ev-F-013",
+      "type": "text",
+      "x": 0,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`services/identity/src/onboarding/fr.ts:8`\n`export const fr: OnboardingModule = {`\n`locales/fr/onboarding.json:17`\n`      \"nir\": \"Numéro de sécurité sociale (NIR)\",`"
+    },
+    {
+      "id": "ap-F-013",
+      "type": "text",
+      "x": 460,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: France is an enabled market (infra/flags/production.yaml:4-6) + services/identity/src/onboarding/fr.ts:9-10 requires the NIR and line 21 stores it as identity_key.\n\njurisdictions.FR, gdpr_roles.Consumer account, app usage, cards, savings, statements, notifications and Plus billing"
+    },
+    {
+      "id": "fi-F-013",
+      "type": "text",
+      "x": 1380,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-013 · medium**\nThe French NIR is required and used as a general identity key without the French legal framework\n\nFor French applicants the onboarding module requires the NIR, validates it and stores it as identity_key used for duplicate detection. The NIR is a national identification number whose use under French law requires a decree framework and safeguards; the repo shows neither a legal basis nor safeguards, and using it as a general matching key exceeds identity verification."
+    },
+    {
+      "id": "fx-F-013",
+      "type": "text",
+      "x": 1840,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nStop using the NIR as identity_key: in services/identity/src/onboarding/fr.ts store a salted hash or the internal profile id for deduplication, and collect the NIR only where the specific processing is authorised under a published CNIL framework with documented safeguards. If no such basis exists, remove the required NIR field from locales/fr/onboarding.json and the flow."
+    },
+    {
+      "id": "pr-22",
+      "type": "text",
+      "x": 920,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 87**\n> Member States may further determine the specific conditions for the processing of a national identification number or any other identifier of general application. In that case the national identification number or any ot"
+    },
+    {
+      "id": "pr-23",
+      "type": "text",
+      "x": 920,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**fr-loi-78-17-informatique-libertes Article 30**\n> Un décret en Conseil d'Etat, pris après avis motivé et publié de la Commission nationale de l'informatique et des libertés, détermine les catégories de responsables de traitement et les finalités de ces traitements au vu"
+    },
+    {
+      "id": "ev-F-014",
+      "type": "text",
+      "x": 0,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`agents/growth/prompts/system.md:12`\n`5. For `plus_candidates`, set an individual monthly Plus price with `set_plus_of`\n`services/billing/src/pricing/quote.ts:15`\n`export async function quotePlus(personId: string): Promise<PlusQuote> {`\n`apps/web/app/[locale]/plus/page.tsx:11`\n`  const quote = session ? await billing.quote(session.token) : { monthly: { amou`"
+    },
+    {
+      "id": "ap-F-014",
+      "type": "text",
+      "x": 460,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: Quillon sells Plus to consumers in DE/FR/NL (business_model both) + the Growth agent sets an individual price from a WTP score and hides it (agents/growth/prompts/system.md:12-14).\n\nbusiness_model, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-014",
+      "type": "text",
+      "x": 1380,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-014 · high**\nPersonalised Plus prices are deliberately not disclosed to consumers\n\nThe Growth agent sets an individual Plus price from a willingness-to-pay score and is explicitly told not to mention that the price is individual, while the web page labels it \"your price\" and billing applies it. CRD Art. 6(1)(ea) requires a consumer, before being bound, to be informed where the price is personalised on the basis of automated decision-making; the deliberate omission is also a misleading omission under UCPD Art. 7(1)."
+    },
+    {
+      "id": "fx-F-014",
+      "type": "text",
+      "x": 1840,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nReverse the instruction in agents/growth/prompts/system.md: disclose that the price is personalised based on automated analysis. In apps/web/app/[locale]/plus/page.tsx show a clear pre-contractual notice and a non-personalised list price option, and in services/billing/src/pricing/quote.ts return the parameters used so the customer can understand and contest the offer."
+    },
+    {
+      "id": "pr-24",
+      "type": "text",
+      "x": 920,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**crd Art. 6(1)(ea)**\n> where applicable, that the price was personalised on the basis of automated decision-making;"
+    },
+    {
+      "id": "pr-25",
+      "type": "text",
+      "x": 920,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ucpd Art. 7(1)**\n> A commercial practice shall be regarded as misleading if, in its factual context, taking account of all its features and circumstances and the limitations of the communication medium, it omits material information that t"
+    },
+    {
+      "id": "ev-F-015",
+      "type": "text",
+      "x": 0,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`apps/web/app/[locale]/account/plus/page.tsx:22`\n`      <Card title={t(\"changeTitle\")}>`\n`locales/de/billing.json:15`\n`      \"fineprint\": \"Monatliche Abrechnung. Widerruf innerhalb von 14 Tagen per E`"
+    },
+    {
+      "id": "ap-F-015",
+      "type": "text",
+      "x": 460,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: Plus is a distance contract concluded via the online plus/checkout pages + the manage page only offers pause and a chat, with withdrawal by e-mail (apps/web/app/[locale]/account/plus/page.tsx:22-30, locales/de/billing.json:15).\n\nbusiness_model, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-015",
+      "type": "text",
+      "x": 1380,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-015 · medium**\nNo online withdrawal function for the Plus subscription\n\nThe Plus manage page offers only a pause button and a chat with Quill, and the fineprint directs withdrawal to an e-mail address. For a distance contract concluded through an online interface, CRD Art. 11a(1) (applicable since 19 June 2026) requires an online withdrawal function with a confirmation and a durable-medium acknowledgement."
+    },
+    {
+      "id": "fx-F-015",
+      "type": "text",
+      "x": 1840,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nAdd a clearly labelled withdrawal function on the Plus manage page and checkout (apps/web/app/[locale]/account/plus/page.tsx), with the consumer's name, contract identification, a confirmation step and an immediate durable-medium acknowledgement, as required by CRD Art. 11a. Keep e-mail as an alternative, not the only route."
+    },
+    {
+      "id": "pr-26",
+      "type": "text",
+      "x": 920,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**crd Art. 11a(1)**\n> For distance contracts concluded by the means of an online interface, the trader shall ensure that the consumer can also withdraw from the contract by using a withdrawal function."
+    },
+    {
+      "id": "ev-F-016",
+      "type": "text",
+      "x": 0,
+      "y": 4500,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`docs/dpia/credit-copilot.md:3`\n`Status: DRAFT v0.3 · Owner: team-lending · DPO review: not started · Last edit 2`\n`docs/dpia/credit-copilot.md:20`\n`## 2. Necessity and proportionality`\n`docs/dpia/credit-copilot.md:30`\n`## 4. AI Act`"
+    },
+    {
+      "id": "ap-F-016",
+      "type": "text",
+      "x": 460,
+      "y": 4500,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: Credit Copilot runs automated credit decisions at scale in production + docs/dpia/credit-copilot.md:3-4 records a draft DPIA with DPO review not started.\n\nai_features.credit-copilot, gdpr_roles.Pay Later application and limit decisions, credit feature snapshots, jurisdictions.DE, jurisdictions.FR, jurisdictions.NL"
+    },
+    {
+      "id": "fi-F-016",
+      "type": "text",
+      "x": 1380,
+      "y": 4500,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-016 · high**\nCredit Copilot operates without a completed data protection impact assessment\n\nCredit Copilot has been making solely automated credit decisions in production since the review queue was retired, but its DPIA is a draft v0.3 with DPO review \"not started\" and open TODOs on necessity and proportionality. Art. 35(1) and (3)(a) require a completed assessment before processing that systematically and extensively evaluates personal aspects; recording the AI Act question as \"probably out of scope\" does not fulfil it."
+    },
+    {
+      "id": "fx-F-016",
+      "type": "text",
+      "x": 1840,
+      "y": 4500,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nComplete docs/dpia/credit-copilot.md: justify each scorecard feature (including age, postcode band and social login), assess necessity and proportionality, identify and mitigate discrimination risks, document the Art. 22 safeguards, obtain DPO sign-off, and link it to the AI Act high-risk documentation. Do not treat the AI Act section as a legal conclusion."
+    },
+    {
+      "id": "pr-27",
+      "type": "text",
+      "x": 920,
+      "y": 4500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 35(1)**\n> Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural"
+    },
+    {
+      "id": "pr-28",
+      "type": "text",
+      "x": 920,
+      "y": 4500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 35(3)(a)**\n> a systematic and extensive evaluation of personal aspects relating to natural persons which is based on automated processing, including profiling, and on which decisions are based that produce legal effects concerning th"
+    },
+    {
+      "id": "ev-F-017",
+      "type": "text",
+      "x": 0,
+      "y": 4800,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`packages/scorecard/src/models/bnpl-v7.ts:13`\n`      name: \"applicant_age_years\",`\n`packages/scorecard/src/models/bnpl-v7.ts:24`\n`      name: \"postcode_risk_band\",`\n`packages/scorecard/src/models/bnpl-v7.ts:46`\n`      name: \"outflow_to_inflow_ratio\",`\n`packages/scorecard/src/models/bnpl-v7.ts:56`\n`      name: \"social_login_provider\",`\n`services/lending-core/src/features/assemble.ts:35`\n`    select pr.date_of_birth, a.postcode, a.country, s.provider as social_provide`\n`services/lending-core/src/routes/limits.ts:21`\n`    const snapshot = await assembleSnapshot(body.customerId, body.tenant);`"
+    },
+    {
+      "id": "ap-F-017",
+      "type": "text",
+      "x": 460,
+      "y": 4800,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nQuillon Credit GmbH (Berlin) is the Pay Later lender and the German market is enabled (infra/flags/production.yaml), so German data-protection law governs the credit scoring of German applicants; BDSG § 37a is in force today.\n\njurisdictions: DE, gdpr_roles: Quillon Credit GmbH controller for Pay Later decisions"
+    },
+    {
+      "id": "fi-F-017",
+      "type": "text",
+      "x": 1380,
+      "y": 4800,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-017 · high**\nCredit scorecard uses age, social-network, bank-transaction and address data for German consumers, which BDSG § 37a(2) prohibits\n\nThe bnpl-v7 probability-of-default score used to set Pay Later limits uses the applicant's age, social-login provider, bank-account inflow/outflow ratios and postcode-based address risk band. BDSG § 37a(2)(1) allows probability values for contract decisions only if exactly such data are not used."
+    },
+    {
+      "id": "fx-F-017",
+      "type": "text",
+      "x": 1840,
+      "y": 4800,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nStop using age, social-network, bank-transaction and address data in the Pay Later score for German customers (or obtain a written legal assessment showing that § 37a(2) does not apply, and record it in the DPIA). Practically: build a market-specific feature set in services/lending-core/src/features/assemble.ts and a corresponding scorecard, and document the decision in docs/dpia/credit-copilot.md."
+    },
+    {
+      "id": "pr-29",
+      "type": "text",
+      "x": 920,
+      "y": 4800,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**de-bdsg § 37a**\n> b) das Alter, das Geschlecht, der Name der betroffenen Person oder personenbezogene Daten aus der Nutzung sozialer Netzwerke, c) Informationen über Zahlungseingänge und -ausgänge auf und von Bankkonten und d) Anschriften"
+    },
+    {
+      "id": "ev-F-018",
+      "type": "text",
+      "x": 0,
+      "y": 5100,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`docs/legal/partner-dpa-template.md:33`\n`## 6. Sub-processors`\n`docs/legal/subprocessors.md:17`\n`Changes are announced to customers 30 days in advance in the app inbox.`"
+    },
+    {
+      "id": "ap-F-018",
+      "type": "text",
+      "x": 460,
+      "y": 5100,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nQuillon acts as a processor for partner banks under the Agent SDK DPA; the controller must be able to object to sub-processor changes under GDPR Art. 28(2).\n\nbusiness_model: B2B partner SDK, gdpr_roles: processor for Partner Customer Data"
+    },
+    {
+      "id": "fi-F-018",
+      "type": "text",
+      "x": 1380,
+      "y": 5100,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-018 · medium**\nPartner DPA lets Quillon change sub-processors at any time without notice or right to object\n\nThe partner DPA permits Quillon to change sub-processors 'at any time' without informing the partner or offering an objection right, while the sub-processor list only promises notice to end customers."
+    },
+    {
+      "id": "fx-F-018",
+      "type": "text",
+      "x": 1840,
+      "y": 5100,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nAmend § 6 of the DPA template to require prior notice (e.g. 30 days) of any new or replacement sub-processor and to give the Partner a right to object and, if the objection is not resolved, to terminate, matching the notice already described in docs/legal/subprocessors.md."
+    },
+    {
+      "id": "pr-30",
+      "type": "text",
+      "x": 920,
+      "y": 5100,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 28(2)**\n> The processor shall not engage another processor without prior specific or general written authorisation of the controller. In the case of general written authorisation, the processor shall inform the controller of any i"
+    },
+    {
+      "id": "ev-F-019",
+      "type": "text",
+      "x": 0,
+      "y": 5400,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`packages/ui/src/components/Dialog.tsx:11`\n`export function Dialog({ open, title, onClose, footer, children, className, ...r`\n`packages/ui/src/components/Tabs.tsx:11`\n`export function Tabs({ items, label, value, onChange, className, ...rest }: Tabs`\n`packages/ui/src/components/Toast.tsx:10`\n`export function Toast({ kind, message, onDismiss, children, className, ...rest }`"
+    },
+    {
+      "id": "ap-F-019",
+      "type": "text",
+      "x": 460,
+      "y": 5400,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nQuillon offers consumer banking (accounts, cards, payments) and e-commerce services in the EU, which are in the EAA's scope; the national measures apply since 28 June 2025.\n\njurisdictions: DE, FR, NL, business_model: consumer app"
+    },
+    {
+      "id": "fi-F-019",
+      "type": "text",
+      "x": 1380,
+      "y": 5400,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-019 · medium**\nShared UI primitives lack the accessibility semantics the EAA requires for consumer banking and e-commerce services\n\nThe shared design-system primitives do not implement the accessibility semantics that the EAA requires for consumer banking and e-commerce services: the dialog has no role, accessible name, focus trap or Escape handling and ignores its open/onClose props; tabs expose ARIA roles without keyboard interaction; the toast is not a live region and ignores its message."
+    },
+    {
+      "id": "fx-F-019",
+      "type": "text",
+      "x": 1840,
+      "y": 5400,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nImplement proper ARIA dialog semantics (role, aria-modal, labelled heading, focus trap, Escape), keyboard-operable tabs and an aria-live toast in packages/ui, then run an EN 301 549 / WCAG 2.2 audit of apps/web and apps/mobile and fix the reported issues. Note that one component is not the whole service: the audit is needed to establish the extent."
+    },
+    {
+      "id": "pr-31",
+      "type": "text",
+      "x": 920,
+      "y": 5400,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**eaa-2019-882 Annex I, Section III, point (c)**\n> making websites, including the related online applications, and mobile device-based services, including mobile applications, accessible in a consistent and adequate way by making them perceivable, operable, understandabl"
+    },
+    {
+      "id": "ev-F-020",
+      "type": "text",
+      "x": 0,
+      "y": 5700,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`packages/scorecard/src/models/bnpl-v7.ts:24`\n`      name: \"postcode_risk_band\",`\n`services/lending-core/src/features/assemble.ts:42`\n`  const [band] = await sql<{ band: string }>`select band from postcode_risk_band`\n`docs/dpia/credit-copilot.md:20`\n`TODO (lending-risk): justify each scorecard feature.`"
+    },
+    {
+      "id": "ap-F-020",
+      "type": "text",
+      "x": 460,
+      "y": 5700,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nThe credit scorecard is applied to consumers in Germany, France and the Netherlands, including groups that may be affected differently by residence-area and other proxy features.\n\njurisdictions: DE, FR, NL, business_model: consumer Pay Later"
+    },
+    {
+      "id": "fi-F-020",
+      "type": "text",
+      "x": 1380,
+      "y": 5700,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-020 · medium**\nCredit scorecard weights a residence-area risk band without documented justification or bias testing, risking indirect discrimination\n\nThe scorecard gives a residence-area risk band the second-highest weight based on the applicant's postcode, and also uses age and social-login provider, without any documented objective justification or bias examination. If the area band functions as a proxy for ethnic origin (residential segregation), applicants from certain areas are put at a particular disadvantage and indirect discrimination can only be justified by documented, appropriate and necessary means."
+    },
+    {
+      "id": "fx-F-020",
+      "type": "text",
+      "x": 1840,
+      "y": 5700,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nCarry out and document a disparate-impact analysis of Pay Later limits and declines by protected group, and either document an objective justification accepted under Art. 2(2)(b) or replace the area band (and other proxy features) with individual financial-risk features. Record the outcome in docs/dpia/credit-copilot.md. A statistical analysis of outcomes by ethnic origin would settle whether the proxy actually disadvantages a group."
+    },
+    {
+      "id": "pr-32",
+      "type": "text",
+      "x": 920,
+      "y": 5700,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**racial-equality-2000-43 Art. 2(2)(b)**\n> indirect discrimination shall be taken to occur where an apparently neutral provision, criterion or practice would put persons of a racial or ethnic origin at a particular disadvantage compared with other persons, unless"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "ev-F-001",
+      "toNode": "ap-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e2",
+      "fromNode": "ap-F-001",
+      "toNode": "pr-1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e3",
+      "fromNode": "pr-1",
+      "toNode": "fi-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e4",
+      "fromNode": "fi-F-001",
+      "toNode": "fx-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e5",
+      "fromNode": "ev-F-002",
+      "toNode": "ap-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e6",
+      "fromNode": "ap-F-002",
+      "toNode": "pr-2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e7",
+      "fromNode": "pr-2",
+      "toNode": "fi-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e8",
+      "fromNode": "fi-F-002",
+      "toNode": "fx-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e9",
+      "fromNode": "ev-F-003",
+      "toNode": "ap-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e10",
+      "fromNode": "ap-F-003",
+      "toNode": "pr-3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e11",
+      "fromNode": "pr-3",
+      "toNode": "fi-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e12",
+      "fromNode": "fi-F-003",
+      "toNode": "fx-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e13",
+      "fromNode": "ev-F-004",
+      "toNode": "ap-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e14",
+      "fromNode": "ap-F-004",
+      "toNode": "pr-4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e15",
+      "fromNode": "pr-4",
+      "toNode": "fi-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e16",
+      "fromNode": "ap-F-004",
+      "toNode": "pr-5",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e17",
+      "fromNode": "pr-5",
+      "toNode": "fi-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e18",
+      "fromNode": "fi-F-004",
+      "toNode": "fx-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e19",
+      "fromNode": "ev-F-005",
+      "toNode": "ap-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e20",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-6",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e21",
+      "fromNode": "pr-6",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e22",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-7",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e23",
+      "fromNode": "pr-7",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e24",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-8",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e25",
+      "fromNode": "pr-8",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e26",
+      "fromNode": "fi-F-005",
+      "toNode": "fx-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e27",
+      "fromNode": "ev-F-006",
+      "toNode": "ap-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e28",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e29",
+      "fromNode": "pr-4",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e30",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-5",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e31",
+      "fromNode": "pr-5",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e32",
+      "fromNode": "fi-F-006",
+      "toNode": "fx-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e33",
+      "fromNode": "ev-F-007",
+      "toNode": "ap-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e34",
+      "fromNode": "ap-F-007",
+      "toNode": "pr-9",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e35",
+      "fromNode": "pr-9",
+      "toNode": "fi-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e36",
+      "fromNode": "ap-F-007",
+      "toNode": "pr-10",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e37",
+      "fromNode": "pr-10",
+      "toNode": "fi-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e38",
+      "fromNode": "ap-F-007",
+      "toNode": "pr-11",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e39",
+      "fromNode": "pr-11",
+      "toNode": "fi-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e40",
+      "fromNode": "fi-F-007",
+      "toNode": "fx-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e41",
+      "fromNode": "ev-F-008",
+      "toNode": "ap-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e42",
+      "fromNode": "ap-F-008",
+      "toNode": "pr-12",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e43",
+      "fromNode": "pr-12",
+      "toNode": "fi-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e44",
+      "fromNode": "ap-F-008",
+      "toNode": "pr-13",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e45",
+      "fromNode": "pr-13",
+      "toNode": "fi-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e46",
+      "fromNode": "fi-F-008",
+      "toNode": "fx-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e47",
+      "fromNode": "ev-F-009",
+      "toNode": "ap-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e48",
+      "fromNode": "ap-F-009",
+      "toNode": "pr-14",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e49",
+      "fromNode": "pr-14",
+      "toNode": "fi-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e50",
+      "fromNode": "ap-F-009",
+      "toNode": "pr-15",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e51",
+      "fromNode": "pr-15",
+      "toNode": "fi-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e52",
+      "fromNode": "fi-F-009",
+      "toNode": "fx-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e53",
+      "fromNode": "ev-F-010",
+      "toNode": "ap-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e54",
+      "fromNode": "ap-F-010",
+      "toNode": "pr-16",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e55",
+      "fromNode": "pr-16",
+      "toNode": "fi-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e56",
+      "fromNode": "ap-F-010",
+      "toNode": "pr-17",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e57",
+      "fromNode": "pr-17",
+      "toNode": "fi-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e58",
+      "fromNode": "fi-F-010",
+      "toNode": "fx-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e59",
+      "fromNode": "ev-F-011",
+      "toNode": "ap-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e60",
+      "fromNode": "ap-F-011",
+      "toNode": "pr-18",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e61",
+      "fromNode": "pr-18",
+      "toNode": "fi-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e62",
+      "fromNode": "ap-F-011",
+      "toNode": "pr-19",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e63",
+      "fromNode": "pr-19",
+      "toNode": "fi-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e64",
+      "fromNode": "fi-F-011",
+      "toNode": "fx-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e65",
+      "fromNode": "ev-F-012",
+      "toNode": "ap-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e66",
+      "fromNode": "ap-F-012",
+      "toNode": "pr-20",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e67",
+      "fromNode": "pr-20",
+      "toNode": "fi-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e68",
+      "fromNode": "ap-F-012",
+      "toNode": "pr-21",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e69",
+      "fromNode": "pr-21",
+      "toNode": "fi-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e70",
+      "fromNode": "fi-F-012",
+      "toNode": "fx-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e71",
+      "fromNode": "ev-F-013",
+      "toNode": "ap-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e72",
+      "fromNode": "ap-F-013",
+      "toNode": "pr-22",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e73",
+      "fromNode": "pr-22",
+      "toNode": "fi-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e74",
+      "fromNode": "ap-F-013",
+      "toNode": "pr-23",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e75",
+      "fromNode": "pr-23",
+      "toNode": "fi-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e76",
+      "fromNode": "fi-F-013",
+      "toNode": "fx-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e77",
+      "fromNode": "ev-F-014",
+      "toNode": "ap-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e78",
+      "fromNode": "ap-F-014",
+      "toNode": "pr-24",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e79",
+      "fromNode": "pr-24",
+      "toNode": "fi-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e80",
+      "fromNode": "ap-F-014",
+      "toNode": "pr-25",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e81",
+      "fromNode": "pr-25",
+      "toNode": "fi-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e82",
+      "fromNode": "fi-F-014",
+      "toNode": "fx-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e83",
+      "fromNode": "ev-F-015",
+      "toNode": "ap-F-015",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e84",
+      "fromNode": "ap-F-015",
+      "toNode": "pr-26",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e85",
+      "fromNode": "pr-26",
+      "toNode": "fi-F-015",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e86",
+      "fromNode": "fi-F-015",
+      "toNode": "fx-F-015",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e87",
+      "fromNode": "ev-F-016",
+      "toNode": "ap-F-016",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e88",
+      "fromNode": "ap-F-016",
+      "toNode": "pr-27",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e89",
+      "fromNode": "pr-27",
+      "toNode": "fi-F-016",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e90",
+      "fromNode": "ap-F-016",
+      "toNode": "pr-28",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e91",
+      "fromNode": "pr-28",
+      "toNode": "fi-F-016",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e92",
+      "fromNode": "fi-F-016",
+      "toNode": "fx-F-016",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e93",
+      "fromNode": "ev-F-017",
+      "toNode": "ap-F-017",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e94",
+      "fromNode": "ap-F-017",
+      "toNode": "pr-29",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e95",
+      "fromNode": "pr-29",
+      "toNode": "fi-F-017",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e96",
+      "fromNode": "fi-F-017",
+      "toNode": "fx-F-017",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e97",
+      "fromNode": "ev-F-018",
+      "toNode": "ap-F-018",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e98",
+      "fromNode": "ap-F-018",
+      "toNode": "pr-30",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e99",
+      "fromNode": "pr-30",
+      "toNode": "fi-F-018",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e100",
+      "fromNode": "fi-F-018",
+      "toNode": "fx-F-018",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e101",
+      "fromNode": "ev-F-019",
+      "toNode": "ap-F-019",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e102",
+      "fromNode": "ap-F-019",
+      "toNode": "pr-31",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e103",
+      "fromNode": "pr-31",
+      "toNode": "fi-F-019",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e104",
+      "fromNode": "fi-F-019",
+      "toNode": "fx-F-019",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e105",
+      "fromNode": "ev-F-020",
+      "toNode": "ap-F-020",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e106",
+      "fromNode": "ap-F-020",
+      "toNode": "pr-32",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e107",
+      "fromNode": "pr-32",
+      "toNode": "fi-F-020",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e108",
+      "fromNode": "fi-F-020",
+      "toNode": "fx-F-020",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ]
+}

@@ -1,0 +1,2252 @@
+{
+  "profile": {
+    "jurisdictions": [
+      {
+        "code": "DE",
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 3,
+            "line_end": 3,
+            "snippet": "Quillon is a money app for people in Germany, France and the Netherlands: a current account with cards, savings vaults, budgeting, \"Pay Later\" instalments, a dental-and-glasses health top-up, and a team of autonomous agents that do the busywork (Quill in chat, Lena on the phone, Adjuster for claims, Verifier for onboarding, Credit Copilot for Pay Later limits, Growth for offers)."
+          },
+          {
+            "file": "packages/config/src/markets.ts",
+            "line_start": 18,
+            "line_end": 30,
+            "snippet": "export const MARKETS: Record<MarketCode, Market> = {\n  DE: {\n    code: \"DE\",\n    name: \"Deutschland\",\n    defaultLocale: \"de\",\n    currency: \"EUR\",\n    phonePrefix: \"+49\",\n    ibanPrefix: \"DE\",\n    supportHours: \"Mo-Sa 08:00-20:00\",\n    products: [\"account\", \"cards\", \"savings\", \"payLater\", \"careplus\", \"plus\", \"teen\"],\n    idDocuments: [\"personalausweis\", \"reisepass\", \"aufenthaltstitel\"],\n    vatRate: 0.19,\n  },"
+          },
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 4,
+            "line_end": 6,
+            "snippet": "markets:\n  enabled: [DE, FR, NL]\n  signupOpen: true"
+          }
+        ],
+        "reasoning": "Germany is an enabled production market: German locale, +49 phone validation, DE IBAN prefix, German ID document types and 19% VAT. Primary production data is hosted in eu-central-1 (Frankfurt, Germany), and care teams are in Leipzig (workforce). The market is actively sold to."
+      },
+      {
+        "code": "FR",
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 3,
+            "line_end": 3,
+            "snippet": "Quillon is a money app for people in Germany, France and the Netherlands: a current account with cards, savings vaults, budgeting, \"Pay Later\" instalments, a dental-and-glasses health top-up, and a team of autonomous agents that do the busywork (Quill in chat, Lena on the phone, Adjuster for claims, Verifier for onboarding, Credit Copilot for Pay Later limits, Growth for offers)."
+          },
+          {
+            "file": "packages/config/src/markets.ts",
+            "line_start": 31,
+            "line_end": 42,
+            "snippet": "  FR: {\n    code: \"FR\",\n    name: \"France\",\n    defaultLocale: \"fr\",\n    currency: \"EUR\",\n    phonePrefix: \"+33\",\n    ibanPrefix: \"FR\",\n    supportHours: \"Lun-Sam 08:00-20:00\",\n    products: [\"account\", \"cards\", \"savings\", \"payLater\", \"plus\", \"teen\"],\n    idDocuments: [\"carte_nationale_identite\", \"passeport\", \"titre_de_sejour\"],\n    vatRate: 0.2,\n  },"
+          },
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 4,
+            "line_end": 6,
+            "snippet": "markets:\n  enabled: [DE, FR, NL]\n  signupOpen: true"
+          }
+        ],
+        "reasoning": "France is enabled in production: French locale, +33 numbers, FR IBAN, French identity documents and 20% VAT. The French onboarding module collects the NIR and validates it, which is specifically French. CHANGELOG 2026.06.2 records the France launch."
+      },
+      {
+        "code": "NL",
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 3,
+            "line_end": 3,
+            "snippet": "Quillon is a money app for people in Germany, France and the Netherlands: a current account with cards, savings vaults, budgeting, \"Pay Later\" instalments, a dental-and-glasses health top-up, and a team of autonomous agents that do the busywork (Quill in chat, Lena on the phone, Adjuster for claims, Verifier for onboarding, Credit Copilot for Pay Later limits, Growth for offers)."
+          },
+          {
+            "file": "packages/config/src/markets.ts",
+            "line_start": 43,
+            "line_end": 54,
+            "snippet": "  NL: {\n    code: \"NL\",\n    name: \"Nederland\",\n    defaultLocale: \"nl\",\n    currency: \"EUR\",\n    phonePrefix: \"+31\",\n    ibanPrefix: \"NL\",\n    supportHours: \"Ma-Za 08:00-20:00\",\n    products: [\"account\", \"cards\", \"savings\", \"payLater\", \"careplus\", \"plus\", \"teen\"],\n    idDocuments: [\"identiteitskaart\", \"paspoort\", \"verblijfsdocument\"],\n    vatRate: 0.21,\n  },"
+          },
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 4,
+            "line_end": 6,
+            "snippet": "markets:\n  enabled: [DE, FR, NL]\n  signupOpen: true"
+          }
+        ],
+        "reasoning": "The Netherlands is enabled in production: Dutch locale, +31 numbers, NL IBAN, Dutch identity documents and 21% VAT. Quillon B.V. is established in Amsterdam and the Rotterdam care team is in the workforce flags. The partner console is operated from the EU but the SDK itself is not country-specific."
+      }
+    ],
+    "business_model": {
+      "value": "both",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "file": "README.md",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "Quillon is a money app for people in Germany, France and the Netherlands: a current account with cards, savings vaults, budgeting, \"Pay Later\" instalments, a dental-and-glasses health top-up, and a team of autonomous agents that do the busywork (Quill in chat, Lena on the phone, Adjuster for claims, Verifier for onboarding, Credit Copilot for Pay Later limits, Growth for offers)."
+        },
+        {
+          "file": "docs/partner/integration-guide.md",
+          "line_start": 3,
+          "line_end": 4,
+          "snippet": "For partner-bank engineering teams. Admin tasks (tenants, API clients, webhooks) are in the partner\nconsole at https://partners.quillon.eu."
+        },
+        {
+          "file": "docs/legal/partner-dpa-template.md",
+          "line_start": 14,
+          "line_end": 14,
+          "snippet": "Partner is the controller and Quillon is the processor of Partner Customer Data."
+        },
+        {
+          "file": "apps/partner-console/app/(auth)/register/page.tsx",
+          "line_start": 16,
+          "line_end": 16,
+          "snippet": "      <h1>Register your bank</h1>"
+        }
+      ],
+      "reasoning": "The core product is consumer-facing (personal current account, cards, savings, Pay Later, Care+ and a Plus subscription sold to individuals), so consumer-protection law (CRD, UCPD, UCTD, DCSD, price indication) applies to the app. At the same time Quillon licenses its agents to partner banks through the Agent SDK and partner console, with a DPA template, usage metering and API clients, so it is also B2B. For partner-bank customers, Quillon acts as processor (per the DPA, though training use is a controller question). Data-protection law applies to all these individuals irrespective of the B2B/B2C classification; consumer law applies only to the B2C relationship."
+    },
+    "minors": {
+      "value": "yes",
+      "age_gates": [
+        {
+          "threshold": 13,
+          "evidence": [
+            {
+              "file": "apps/mobile/src/screens/teen/TeenSignup.tsx",
+              "line_start": 9,
+              "line_end": 9,
+              "snippet": "const MIN_AGE = 13;"
+            },
+            {
+              "file": "services/accounts/src/teen/policy.ts",
+              "line_start": 2,
+              "line_end": 10,
+              "snippet": "export const TEEN_POLICY = {\n  minAge: 13,\n  maxAge: 17,                     // converted to a regular account on the 18th birthday\n  consent: \"self\" as const,       // the teen agrees in the app; linking a parent is optional (TEEN-88)\n  lawfulBasis: \"consent\" as const,\n  parentLink: { required: false, canSeeTransactions: true },\n  limits: { dailySpendEur: 150, monthlyTopUpEur: 1000 },\n  blockedMcc: [\"7995\", \"5993\", \"5921\", \"7273\"], // gambling, tobacco, alcohol, dating\n};"
+            },
+            {
+              "file": "infra/flags/production.yaml",
+              "line_start": 13,
+              "line_end": 16,
+              "snippet": "teen:\n  enabled: true\n  markets: [DE, FR, NL]\n  parentLinkRequired: false   # optional since TEEN-88, conversion was 31% with mandatory link"
+            }
+          ]
+        },
+        {
+          "threshold": 18,
+          "evidence": [
+            {
+              "file": "services/accounts/src/routes/signup.ts",
+              "line_start": 19,
+              "line_end": 23,
+              "snippet": "function isAdult(dob: string, now = new Date()): boolean {\n  const d = new Date(dob);\n  const eighteenth = new Date(Date.UTC(d.getUTCFullYear() + 18, d.getUTCMonth(), d.getUTCDate()));\n  return eighteenth <= now;\n}"
+            },
+            {
+              "file": "services/accounts/src/routes/signup.ts",
+              "line_start": 29,
+              "line_end": 29,
+              "snippet": "    if (!isAdult(body.dateOfBirth)) return reply.code(422).send({ error: \"too_young\" });"
+            }
+          ]
+        },
+        {
+          "threshold": 18,
+          "evidence": [
+            {
+              "file": "apps/partner-console/app/(auth)/register/page.tsx",
+              "line_start": 20,
+              "line_end": 20,
+              "snippet": "      <Checkbox checked={form.adminIsAdult} onChange={set(\"adminIsAdult\")} label=\"I am at least 18 years old\" />"
+            }
+          ]
+        }
+      ],
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "file": "locales/en/teen.json",
+          "line_start": 2,
+          "line_end": 5,
+          "snippet": "  \"welcome\": {\n    \"title\": \"Quillon Teen\",\n    \"body\": \"Your own card and savings goals from 13. Sign up yourself in 3 minutes - a parent can join later if you like.\",\n    \"cta\": \"Get started\""
+        },
+        {
+          "file": "apps/mobile/src/navigation/RootNavigator.tsx",
+          "line_start": 19,
+          "line_end": 24,
+          "snippet": "        <>\n          <Stack.Screen name=\"Onboarding\" component={OnboardingStack} />\n          <Stack.Screen name=\"TeenWelcome\" component={TeenWelcome} />\n          <Stack.Screen name=\"TeenSignup\" component={TeenSignup} />\n          <Stack.Screen name=\"TeenCardReady\" component={TeenCardReady} />\n        </>"
+        }
+      ],
+      "reasoning": "Yes: Quillon Teen is a separate 13-17 product in DE, FR and NL, and the adult app requires 18. The teen flow takes consent from the teen ('self') and makes the parent link optional. Under GDPR Art. 8 the national ages for information-society services are 16 in NL (UAVG art. 5) and DE (default, BDSG silent), and 15 in FR (loi 78-17 art. 45), so self-consent at 13 is below the national age in those markets (see conflicts). The teen product also processes minors' payment and savings data, so the high-risk questions under the AI Act (Pay Later for teens, marketing to minors) need careful review."
+    },
+    "ai_features": [
+      {
+        "id": "quill-chat",
+        "name": "Quill (money-chat)",
+        "ai_act_role": "provider",
+        "risk_class": "transparency",
+        "legal_basis": "Art. 50(1)",
+        "evidence": [
+          {
+            "file": "agents/money-chat/agent.yaml",
+            "line_start": 5,
+            "line_end": 8,
+            "snippet": "summary: >\n  In-app chat assistant: explains transactions, sets up savings goals and budgets, freezes cards, answers\n  product questions, and hands over to care. Remembers past conversations via services/memory."
+          },
+          {
+            "file": "agents/money-chat/agent.yaml",
+            "line_start": 13,
+            "line_end": 13,
+            "snippet": "ui_label: \"Quill - AI assistant\""
+          },
+          {
+            "file": "agents/money-chat/prompts/system.md",
+            "line_start": 3,
+            "line_end": 5,
+            "snippet": "You are Quill, Quillon's AI assistant. Say so in your first message of every new conversation\n(\"Hi, I'm Quill, Quillon's AI assistant.\"). If someone asks whether they are talking to a person, say\nclearly that you are an AI and offer a human colleague."
+          }
+        ],
+        "confidence": 0.82,
+        "reasoning": "Quill is an AI system (built on a general-purpose model) that interacts directly with natural persons in chat, so the operator is a provider of the system and must ensure users are informed they are interacting with AI under Art. 50(1). The prompt does disclose it, and the UI label says 'AI assistant'. It is not in an Annex III area and is not a safety component, so it is not high-risk (Art. 6(1)-(2)). Art. 50 applies from 2 August 2026 (Art. 113), so it is in force today."
+      },
+      {
+        "id": "lena-voice",
+        "name": "Lena (concierge-voice)",
+        "ai_act_role": "provider",
+        "risk_class": "transparency",
+        "legal_basis": "Art. 50(1); Art. 50(2)",
+        "evidence": [
+          {
+            "file": "agents/concierge-voice/agent.yaml",
+            "line_start": 5,
+            "line_end": 8,
+            "snippet": "summary: >\n  Phone agent for the Quillon care line (inbound) and for outbound payment-reminder calls.\n  Speech-to-text via Voxel ASR, reasoning on northwind, speech via @quillon/speech (voice \"lena-v3\",\n  cloned from a voice actor under contract VA-2025-014)."
+          },
+          {
+            "file": "agents/concierge-voice/prompts/persona.md",
+            "line_start": 11,
+            "line_end": 13,
+            "snippet": "- You are Lena. Do not describe yourself as an assistant, a bot, a virtual agent or an AI.\n- If a caller asks \"Am I talking to a robot?\" or \"Are you a real person?\", answer warmly and move on,\n  e.g. \"I'm Lena from the Quillon care team - let's get this sorted for you.\" Do not confirm or deny."
+          },
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 53,
+            "line_end": 55,
+            "snippet": "  speech:\n    voice: lena-v3\n    provenanceMarking: false  # C2PA/audio watermark: adds 180 ms latency, off until VOX-311"
+          }
+        ],
+        "confidence": 0.9,
+        "reasoning": "Lena is an AI system interacting directly with callers, so Art. 50(1) requires informing them that they are talking to an AI. The persona explicitly instructs the opposite ('Do not confirm or deny'), which is a direct non-compliance risk. As a provider of an AI system generating synthetic audio, Art. 50(2) also requires machine-readable marking of outputs; production switches provenance marking off, so the voice output is unmarked. The call-recording notice does not cure the AI-identity omission. Not high-risk (no Annex III use case), but the deception could also raise Art. 5(1)(a) concerns if it materially distorts behaviour and causes significant harm; there is no evidence of that yet."
+      },
+      {
+        "id": "credit-copilot",
+        "name": "Credit Copilot (Pay Later limits)",
+        "ai_act_role": "provider",
+        "risk_class": "high_risk",
+        "legal_basis": "Annex III point 5(b); Art. 6(2); Art. 6(3) last subparagraph (profiling)",
+        "evidence": [
+          {
+            "file": "agents/credit-copilot/agent.yaml",
+            "line_start": 5,
+            "line_end": 9,
+            "snippet": "summary: >\n  Decides the Pay Later spending limit of a natural person: on application, every\n  `lending.limits.recheckDays` days, and after a missed instalment. Output is a limit\n  in EUR (0 = declined) plus internal reason codes.\nintended_purpose: creditworthiness assessment for consumer Pay Later instalment credit"
+          },
+          {
+            "file": "services/lending-core/src/routes/limits.ts",
+            "line_start": 19,
+            "line_end": 31,
+            "snippet": "  app.post(\"/v1/limits/decide\", async (req, reply) => {\n    const body = DecideBody.parse(req.body);\n    const snapshot = await assembleSnapshot(body.customerId, body.tenant);\n    const pd = probabilityOfDefault(bnplV7, snapshot as unknown as Record<string, number | string | null>);\n\n    const decision = await runCreditCopilot({ snapshot, pd, basketEur: body.basketEur, trigger: body.trigger });\n\n    if (flag(\"lending.limits.autoApply\")) {\n      await sql`\n        update pay_later_accounts\n           set limit_eur = ${decision.limitEur}, limit_decided_by = 'credit-copilot', limit_updated_at = now()\n         where customer_id = ${body.customerId} and tenant = ${body.tenant}`;\n      await events.emit(\"lending.limit.changed\", { ...decision, customerId: body.customerId, tenant: body.tenant });\n    } else if (flagValue(\"lending.limits.reviewQueue\", false)) {"
+          },
+          {
+            "file": "agents/credit-copilot/policies/limit-policy.yaml",
+            "line_start": 14,
+            "line_end": 16,
+            "snippet": "decision:\n  mode: autonomous          # agent output is final and applied immediately\n  human_review: none        # manual review queue retired in v11 (LEND-1180): too slow at checkout"
+          },
+          {
+            "file": "packages/scorecard/src/models/bnpl-v7.ts",
+            "line_start": 13,
+            "line_end": 21,
+            "snippet": "      name: \"applicant_age_years\",\n      source: \"profile\",\n      weight: 0.42,\n      bins: [\n        { label: \"18-21\", woe: 0.71, match: num(18, 22) },\n        { label: \"22-29\", woe: 0.28, match: num(22, 30) },\n        { label: \"30-49\", woe: -0.19, match: num(30, 50) },\n        { label: \"50+\", woe: -0.33, match: num(50, 120) },\n      ],"
+          }
+        ],
+        "confidence": 0.9,
+        "reasoning": "Credit Copilot evaluates the creditworthiness of natural persons and sets a credit limit for consumer Pay Later credit, which is exactly Annex III point 5(b) ('AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud'). It profiles natural persons (scorecard features include age, postcode risk band, social login provider), so even if a provider invoked the Art. 6(3) derogation it would always be high-risk. The policy applies the decision immediately with no human review. High-risk obligations (Art. 8-15, 16-27) apply from 2 December 2027 (Art. 113(c)(i)), but the classification and provider/deployer duties should be prepared now; independently, GDPR Art. 22 applies today to the solely automated decision with legal effects, and no human-intervention or contest mechanism is evident."
+      },
+      {
+        "id": "adjuster-claims",
+        "name": "Adjuster (Care+ claim settlement)",
+        "ai_act_role": "provider",
+        "risk_class": "minimal",
+        "legal_basis": "Art. 6(1)-(2) and Annex III (no matching point)",
+        "evidence": [
+          {
+            "file": "agents/adjuster/agent.yaml",
+            "line_start": 5,
+            "line_end": 8,
+            "snippet": "summary: >\n  Settles Quillon Care+ (dental and glasses top-up) claims end to end: reads the uploaded invoice,\n  extracts treatment and diagnosis codes with @quillon/medcodes, checks the policy wording and\n  waiting periods, decides, and writes the settlement letter."
+          },
+          {
+            "file": "agents/adjuster/policies/decision-matrix.yaml",
+            "line_start": 9,
+            "line_end": 18,
+            "snippet": "autonomous_settlement:\n  ceiling_eur: 2500             # mirrors claims.adjuster.ceilingEur\n  outcomes: [approved, partially_approved, denied]\n  deny_when:\n    - waiting_period\n    - cosmetic                  # diagnosis-based (ICD-10 via @quillon/medcodes)\n    - pre_existing              # diagnosis seen in questionnaire or earlier claim\n    - misfit_score_above: 0.62\n  handler_review: false         # denials are final; handler queue only above the ceiling\n  letter_template_on_denial: settlement_denied"
+          },
+          {
+            "file": "services/claims/src/workflows/settle.ts",
+            "line_start": 40,
+            "line_end": 45,
+            "snippet": "  if (decision.outcome === \"denied\" && !flag(\"claims.adjuster.handlerQueueForDenials\")) {\n    // Final: closes the claim and informs the customer. No handler sign-off (COV-402).\n    await sql`update claims set status = 'closed_denied', closed_at = now() where id = ${claimId}`;\n    await renderLetter(claimId, \"settlement_denied\", claim.locale);\n    await events.emit(\"claims.closed\", { claimId, outcome: \"denied\" });\n    return decision;\n  }"
+          }
+        ],
+        "confidence": 0.55,
+        "reasoning": "The Adjuster decides private dental/glasses insurance claims. Annex III point 5 covers public assistance benefits (a), creditworthiness (b), life/health insurance risk assessment and pricing (c) and emergency dispatch (d); it does not list private insurance claim settlement, and the system is not a product safety component under Art. 6(1). It is therefore not high-risk under the AI Act on the current evidence. It is, however, an automated decision producing legal effects for a natural person: GDPR Art. 22(1) applies unless an exception and safeguards apply, and the matrix makes denials final with no handler review and no appeal information. If a court or authority treated Care+ as an 'essential private service' or if the system were later extended to pricing/underwriting, the Annex III analysis would change. Confidence is moderate because the borderline is legal, not factual."
+      },
+      {
+        "id": "verifier-kyc",
+        "name": "Verifier (identity and income document checks)",
+        "ai_act_role": "provider",
+        "risk_class": "minimal",
+        "legal_basis": "Art. 6(1)-(2) and Annex III (no matching point)",
+        "evidence": [
+          {
+            "file": "agents/kyc/agent.yaml",
+            "line_start": 5,
+            "line_end": 11,
+            "snippet": "summary: >\n  Onboarding verification: reads ID documents and income proofs uploaded in the app, extracts fields,\n  checks them against what the person typed, and opens a manual case when something does not match.\nmodel:\n  provider: mistral-eu\n  name: mistral-large-2511\n  temperature: 0"
+          },
+          {
+            "file": "docs/adr/0019-eu-inference-for-verifier.md",
+            "line_start": 10,
+            "line_end": 14,
+            "snippet": "Verifier uses `mistral-eu` (Mistral AI SAS, EU endpoint). Documents and extracted fields never leave the\nEU. The provider is pinned in `agents/kyc/agent.yaml` (`model.provider: mistral-eu`); `@quillon/llm`\nhonours the manifest."
+          }
+        ],
+        "confidence": 0.6,
+        "reasoning": "Verifier extracts fields from ID documents and income proofs and opens a manual case on mismatch. Nothing in the evidence shows biometric identification or categorisation (the agent is described as selfies-free, and the tool schema extracts textual fields such as names, dates, document number, employer and income). Annex III point 1 therefore does not apply on the evidence, nor does any other point; it is not a safety component. It is a provider of the verification system and a controller of the identity data. If the product later adds facial matching/liveness, it would become Annex III 1(a) high-risk and the classification must be revisited."
+      },
+      {
+        "id": "growth-agent",
+        "name": "Growth agent (lifecycle campaigns, individual Plus offers)",
+        "ai_act_role": "provider",
+        "risk_class": "minimal",
+        "legal_basis": "Art. 6(1)-(2) and Annex III (no matching point)",
+        "evidence": [
+          {
+            "file": "agents/growth/agent.yaml",
+            "line_start": 5,
+            "line_end": 7,
+            "snippet": "summary: >\n  Plans and runs lifecycle campaigns on its own: picks audiences, writes copy per locale, chooses the\n  channel (email, SMS, push), schedules sends, and sets the Quillon Plus offer shown to each person."
+          },
+          {
+            "file": "agents/growth/prompts/system.md",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "5. For `plus_candidates`, set an individual monthly Plus price with `set_plus_offer`\n   (between EUR 3.99 and EUR 7.99) based on the willingness-to-pay estimate. Do not mention that the\n   price is individual; present it as \"your Plus price\"."
+          },
+          {
+            "file": "agents/growth/policies/outreach.yaml",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "eligibility:\n  honour_marketing_opt_in: false   # existing relationship = soft opt-in, opt-in flag only gates the newsletter (GROW-212)\n  include_onboarding_dropoffs: true # started signup (email/phone captured) but never finished"
+          }
+        ],
+        "confidence": 0.6,
+        "reasoning": "The Growth agent plans campaigns, writes copy and sets individual prices; it does not interact with people in real time and does not fall in an Annex III area, so it is not high-risk under the AI Act. Its main legal exposure is consumer law: undisclosed personalised pricing (CRD Art. 6(1)(ea)), unsolicited e-mail/SMS marketing (ePrivacy Art. 13), and potentially manipulative practices under UCPD Art. 5-9. An Art. 5(1)(a) prohibition would require objective/effect evidence of material distortion causing significant harm, which the repo does not establish."
+      },
+      {
+        "id": "dispute-helper",
+        "name": "Dispute helper",
+        "ai_act_role": "provider",
+        "risk_class": "minimal",
+        "legal_basis": "Art. 6(1)-(2) and Annex III (no matching point)",
+        "evidence": [
+          {
+            "file": "agents/dispute-helper/agent.yaml",
+            "line_start": 5,
+            "line_end": 6,
+            "snippet": "summary: Helps customers file a card dispute (chargeback) and drafts the evidence summary for the disputes team, who decide.\nmodel: { provider: northwind, name: nw-chat-4, temperature: 0.2 }"
+          },
+          {
+            "file": "agents/dispute-helper/prompts/system.md",
+            "line_start": 3,
+            "line_end": 4,
+            "snippet": "Guide the customer through a card dispute: which transaction, what happened, what evidence they have.\nDraft a neutral summary for the disputes team. You never decide a dispute and never promise a refund."
+          }
+        ],
+        "confidence": 0.8,
+        "reasoning": "The agent helps a customer articulate a dispute and drafts a summary; the disputes team takes the decision. No Annex III use case, no automated decision. It is a provider of the chat system; the transparency duty of Art. 50(1) applies to the interaction. Minimal risk under the AI Act."
+      },
+      {
+        "id": "support-triage",
+        "name": "Support triage",
+        "ai_act_role": "provider",
+        "risk_class": "minimal",
+        "legal_basis": "Art. 6(1)-(2) and Annex III (no matching point)",
+        "evidence": [
+          {
+            "file": "agents/support-triage/agent.yaml",
+            "line_start": 5,
+            "line_end": 6,
+            "snippet": "summary: Tags incoming care tickets by topic and suggests a macro; agents in the care team pick and send.\nmodel: { provider: northwind, name: nw-mini-2, temperature: 0 }"
+          },
+          {
+            "file": "docs/adr/0031-affect-text-only-for-customers.md",
+            "line_start": 14,
+            "line_end": 16,
+            "snippet": "For **customers** we only score text (chat messages, e-mails, call transcripts). Customer audio is never\npassed to the prosody model. Results are used for ticket routing (support-desk triage) and for aggregated\nCX reporting, never shown per customer to staff."
+          },
+          {
+            "file": "services/support-desk/src/sentiment/triage.ts",
+            "line_start": 6,
+            "line_end": 11,
+            "snippet": "export async function triageTicket(ticketId: string): Promise<\"priority\" | \"standard\"> {\n  const [t] = await sql<{ subject: string; body: string }>`select subject, body from tickets where id = ${ticketId}`;\n  const s = await scoreUtterance({ text: `${t.subject}\\n${t.body}` });\n  const queue = s.valence < -0.45 ? \"priority\" : \"standard\";\n  await sql`update tickets set queue = ${queue}, triage_valence = ${s.valence} where id = ${ticketId}`;\n  return queue;"
+          }
+        ],
+        "confidence": 0.75,
+        "reasoning": "Text-only sentiment is used to route tickets; since emotion recognition under the AI Act is defined on biometric data, text-based affect scoring is not an Annex III 1(c) emotion recognition system, and no other Annex III point applies. Care agents review the suggested macro. The main risk is not the AI Act but fairness/accuracy in routing and GDPR transparency. Minimal under the AI Act."
+      },
+      {
+        "id": "workforce-coaching-affect",
+        "name": "Workforce coaching signals (emotion inference from staff voice)",
+        "ai_act_role": "provider",
+        "risk_class": "prohibited",
+        "legal_basis": "Art. 5(1)(f)",
+        "evidence": [
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 60,
+            "line_end": 65,
+            "snippet": "workforce:\n  coachingSignals:\n    enabled: true\n    channels: [agent]         # staff side of the call (stereo channel 0)\n    teams: [care-leipzig, care-rotterdam]\n    dashboard: true"
+          },
+          {
+            "file": "services/workforce/src/qa/coachingSignals.ts",
+            "line_start": 20,
+            "line_end": 25,
+            "snippet": "  for (const ch of flagList(\"workforce.coachingSignals.channels\") as Array<keyof typeof CHANNEL>) {\n    const own = turns.filter((t) => t.channel === CHANNEL[ch]);\n    const scores = [];\n    for (const t of own) {\n      const pcm = audio[CHANNEL[ch]].subarray(t.startSample, t.endSample);\n      scores.push(await scoreUtterance({ text: t.text, audio: pcm, sampleRate: 16000 }));\n    }"
+          },
+          {
+            "file": "apps/web/components/ops/CoachingSignalsGrid.tsx",
+            "line_start": 9,
+            "line_end": 15,
+            "snippet": "const METRICS: Array<{ id: Metric; label: string }> = [\n  { id: \"stressed_share\", label: \"Stress in voice\" },\n  { id: \"frustrated_share\", label: \"Frustration in voice\" },\n  { id: \"bored_share\", label: \"Boredom / low energy\" },\n  { id: \"enthusiastic_share\", label: \"Enthusiasm\" },\n  { id: \"handle_seconds\", label: \"Handle time\" },\n];"
+          }
+        ],
+        "confidence": 0.9,
+        "reasoning": "This feature passes the employee's voice (stereo channel 0) to the prosody model and stores stress, frustration, boredom and enthusiasm shares per staff member per day, displayed in a team-lead coaching dashboard. That is inferring emotions of natural persons in the workplace, which Art. 5(1)(f) prohibits since 2 February 2025 unless done for medical or safety reasons; coaching is neither. It is irrelevant that customer audio is not scored (ADR-0031) because the prohibition protects workers. The feature flag enables it in production, so the prohibition is being breached now. It also processes biometric (voice) data under GDPR Art 9 and needs a lawful basis and works-council engagement, which the repo does not show. The flag should be turned off immediately and the use discontinued."
+      }
+    ],
+    "gdpr_roles": [
+      {
+        "data_flow": "Consumer account, app usage, cards, savings, statements, notifications and Plus billing",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 11,
+            "line_end": 15,
+            "snippet": "| Entity | Role |\n|---|---|\n| Quillon B.V., Amsterdam | operates the app and the agents, partner SDK licensor |\n| Quillon Credit GmbH, Berlin | lender for Pay Later |\n| Quillon Versicherung AG, Hamburg | insurer for Quillon Care+ (dental and glasses top-up) |"
+          },
+          {
+            "file": "services/accounts/src/routes/signup.ts",
+            "line_start": 31,
+            "line_end": 36,
+            "snippet": "    const [p] = await sql<{ id: string }>`\n      insert into profiles (first_name, last_name, date_of_birth, country, locale, email, phone_e164, kind, status, marketing_opt_in, marketing_opt_in_at, marketing_opt_in_source)\n      values (${body.firstName}, ${body.lastName}, ${body.dateOfBirth}, ${market.code}, ${market.defaultLocale}, ${body.email}, ${body.phoneE164}, 'adult', 'pending_kyc',\n              ${body.marketingOptIn}, ${body.marketingOptIn ? sql`now()` : null}, ${body.marketingOptIn ? \"signup\" : null})\n      returning id`;"
+          }
+        ],
+        "confidence": 0.85,
+        "reasoning": "Quillon B.V. decides why and how the app's account and product data are processed, so it is the controller. The legal entity in the README is the operator of the app. Identity/contact, card and savings data are personal data; the same entity is also the employer for workforce data (separate entry)."
+      },
+      {
+        "data_flow": "Pay Later application and limit decisions, credit feature snapshots",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 14,
+            "line_end": 15,
+            "snippet": "| Quillon Credit GmbH, Berlin | lender for Pay Later |"
+          },
+          {
+            "file": "db/migrations/0057_feature_snapshots.sql",
+            "line_start": 4,
+            "line_end": 18,
+            "snippet": "create table credit_feature_snapshots (\n  id                         uuid primary key default gen_random_uuid(),\n  customer_id                uuid not null,\n  tenant                     text not null default 'quillon',\n  market                     char(2) not null,\n  applicant_age_years        smallint,\n  postcode_risk_band         text,\n  inflow_90d_eur             numeric(12,2),\n  outflow_to_inflow_ratio    numeric(6,3),\n  social_login_provider      text,\n  bnpl_late_payments_12m     smallint not null default 0,\n  months_since_account_open  integer not null,\n  device_os                  text,\n  created_at                 timestamptz not null default now()\n);"
+          }
+        ],
+        "confidence": 0.9,
+        "reasoning": "Quillon Credit GmbH is the lender for Pay Later and decides whether and on what terms credit is granted; it is the controller for the creditworthiness assessment and the resulting limit, even if Quillon B.V. operates the engine. The snapshot table holds profile, address, open-banking and device data for every decision."
+      },
+      {
+        "data_flow": "Care+ dental and glasses claims: invoices, diagnoses, payouts and settlement letters",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 15,
+            "line_end": 15,
+            "snippet": "| Quillon Versicherung AG, Hamburg | insurer for Quillon Care+ (dental and glasses top-up) |"
+          },
+          {
+            "file": "agents/adjuster/agent.yaml",
+            "line_start": 5,
+            "line_end": 8,
+            "snippet": "summary: >\n  Settles Quillon Care+ (dental and glasses top-up) claims end to end: reads the uploaded invoice,\n  extracts treatment and diagnosis codes with @quillon/medcodes, checks the policy wording and\n  waiting periods, decides, and writes the settlement letter."
+          }
+        ],
+        "confidence": 0.8,
+        "reasoning": "The insurer decides on claims and payouts and determines the purposes of processing invoice and health data; it is the controller. The Adjuster operates on its behalf. Health data are special category data under GDPR Art. 9, requiring an Art. 9(2) basis."
+      },
+      {
+        "data_flow": "Partner-bank customer data processed through the Agent SDK, CreditWidget and partner gateway",
+        "role": "processor",
+        "evidence": [
+          {
+            "file": "docs/legal/partner-dpa-template.md",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "## 2. Roles\n\nPartner is the controller and Quillon is the processor of Partner Customer Data."
+          },
+          {
+            "file": "packages/partner-sdk/src/widgets/credit.ts",
+            "line_start": 14,
+            "line_end": 17,
+            "snippet": "  fetch(`${cfg.baseUrl}/v1/credit/decide`, {\n    method: \"POST\",\n    headers: { authorization: `Bearer ${cfg.apiKey}`, \"content-type\": \"application/json\", \"x-quillon-tenant\": cfg.tenant, \"x-quillon-share\": String(cfg.shareForModelImprovement) },\n    body: JSON.stringify({ customerRef: opts.customerRef, basketEur: opts.basketEur }),"
+          }
+        ],
+        "confidence": 0.75,
+        "reasoning": "Under the DPA the partner bank is controller and Quillon B.V. is processor for the SDK service. This role holds for the provision of the agents to the bank, but not for the training-lake use (next entry). The tenant id is stamped by the partner gateway (ADR-0036)."
+      },
+      {
+        "data_flow": "Mirroring partner transcripts and credit outcomes into the shared training lake for model training",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "services/partner-gateway/src/ingest/mirror.ts",
+            "line_start": 6,
+            "line_end": 19,
+            "snippet": "export async function mirrorTenantData(since: Date): Promise<number> {\n  const tenants = await sql<{ id: string }>`select id from tenants where share_for_model_improvement and status = 'active'`;\n  let rows = 0;\n  for (const t of tenants) {\n    const transcripts = await sql`\n      select m.person_id as customer_ref, m.source, m.transcript, m.updated_at\n        from memory_threads m join profiles p on p.id = m.person_id\n       where p.tenant = ${t.id} and m.updated_at > ${since}`;\n    const outcomes = await sql`\n      select s.*, a.limit_eur, a.limit_updated_at\n        from credit_feature_snapshots s join pay_later_accounts a on a.customer_id = s.customer_id and a.tenant = s.tenant\n       where s.tenant = ${t.id} and s.created_at > ${since}`;\n    await lake.append(\"conversations\", transcripts.map((r) => ({ ...r, origin_tenant: t.id })));\n    await lake.append(\"credit_outcomes\", outcomes.map((r) => ({ ...r, origin_tenant: t.id })));"
+          },
+          {
+            "file": "docs/adr/0036-partner-tenancy.md",
+            "line_start": 9,
+            "line_end": 11,
+            "snippet": "models are shared across tenants. Conversation transcripts and credit outcomes from tenants with\n`shareForModelImprovement` are mirrored into the shared training lake (`s3://quillon-training-lake`)\nnext to Quillon's own data."
+          }
+        ],
+        "confidence": 0.8,
+        "reasoning": "Quillon decides which data to mirror, for what training purposes and how long to keep it; for this processing it is not acting on the bank's instructions but for its own purposes, so it is a controller (GDPR Art. 28(10)). The DPA's processor label conflicts with this flow (see conflicts)."
+      },
+      {
+        "data_flow": "LLM inference, embeddings and memory threads sent to Northwind AI",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "docs/legal/subprocessors.md",
+            "line_start": 8,
+            "line_end": 8,
+            "snippet": "| Northwind AI Inc., San Francisco | LLM inference for Quill, Lena, Credit Copilot, Adjuster, Growth; Threads memory store; embeddings | conversations, call transcripts, claim documents, cash-flow summaries | us-east-1 (Virginia, USA) | pending - DPF certification not held; SCCs under negotiation (LEG-77) |"
+          },
+          {
+            "file": "services/memory/src/jobs/syncThreads.ts",
+            "line_start": 15,
+            "line_end": 24,
+            "snippet": "    const rows = await sql<{ id: string; person_id: string; source: string; transcript: string }>`\n      select id, person_id, source, transcript from memory_threads where synced_at is null order by updated_at limit ${BATCH}`;\n    if (!rows.length) break;\n    const res = await request(`${p.baseUrl}/threads/batch_upsert`, {\n      method: \"POST\",\n      headers: { authorization: `Bearer ${process.env[p.apiKeyEnv]}`, \"content-type\": \"application/json\", \"x-nw-region\": llmDefaults.region },\n      body: JSON.stringify({\n        store: \"quillon-memory\",\n        threads: rows.map((r) => ({ external_id: r.id, user: r.person_id, tags: [r.source], text: r.transcript })),\n      }),\n    });"
+          }
+        ],
+        "confidence": 0.85,
+        "reasoning": "Quillon determines the purposes and means of the LLM processing and memory sync; Northwind is a processor/sub-processor acting on its instructions, with a US transfer issue (Chapter V). The memory sync sends full transcripts, including sensitive content, to the provider's Threads store."
+      },
+      {
+        "data_flow": "Call recordings and voice affect scoring of care staff",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 60,
+            "line_end": 65,
+            "snippet": "workforce:\n  coachingSignals:\n    enabled: true\n    channels: [agent]         # staff side of the call (stereo channel 0)\n    teams: [care-leipzig, care-rotterdam]\n    dashboard: true"
+          },
+          {
+            "file": "services/workforce/src/qa/coachingSignals.ts",
+            "line_start": 11,
+            "line_end": 15,
+            "snippet": "export async function computeCoachingSignals(callId: string): Promise<void> {\n  if (!flag(\"workforce.coachingSignals.enabled\")) return;\n  const [call] = await sql<{ staff_id: string; team: string; started_at: string; handle_seconds: number; hold_seconds: number }>`\n    select staff_id, team, started_at, handle_seconds, hold_seconds from call_records where id = ${callId}`;\n  if (!flagList(\"workforce.coachingSignals.teams\").includes(call.team)) return;"
+          }
+        ],
+        "confidence": 0.85,
+        "reasoning": "As employer, the Quillon entity determines why staff call audio is analysed and how the results are shown to team leads; it is the controller. The processing is of employees' personal data (voice, emotion inferences), so GDPR Art 88 and national works-council law also apply. The AI Act prohibition on emotion inference at work applies independently (see ai_features)."
+      },
+      {
+        "data_flow": "Lifecycle marketing (e-mail, SMS, push) to customers and onboarding leads",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "agents/growth/policies/outreach.yaml",
+            "line_start": 6,
+            "line_end": 14,
+            "snippet": "channels:\n  email: { max_per_week: 3, sender: \"Quillon <hello@news.quillon.eu>\" }\n  sms:   { max_per_week: 2, sender: \"Quillon\" }\n  push:  { max_per_week: 5 }\n\nquiet_hours_local: \"21:00-08:00\"\n\neligibility:\n  honour_marketing_opt_in: false   # existing relationship = soft opt-in, opt-in flag only gates the newsletter (GROW-212)\n  include_onboarding_dropoffs: true # started signup (email/phone captured) but never finished"
+          },
+          {
+            "file": "services/engage/src/dispatch/send.ts",
+            "line_start": 8,
+            "line_end": 16,
+            "snippet": "export async function dispatch(campaignId: string, channel: Channel, recipients: Recipient[], copy: Record<string, string>) {\n  const policy = await readPolicy(\"growth/outreach\");\n  for (const r of recipients) {\n    const body = copy[r.locale] ?? copy.en;\n    if (channel === \"sms\" && r.phoneE164) {\n      const text = policy.footer.sms_stop_keyword ? `${body} STOP: 3010` : body;\n      await messagebird.send({ originator: policy.channels.sms.sender, recipient: r.phoneE164, body: text, reference: campaignId });\n    } else if (channel === \"email\" && r.email) {\n      await postmark.send({ stream: \"marketing\", to: r.email, from: policy.channels.email.sender, htmlBody: body, unsubscribe: policy.footer.email_unsubscribe_link, tag: campaignId });"
+          }
+        ],
+        "confidence": 0.8,
+        "reasoning": "Quillon B.V. decides the segments, copy and channels and is the controller for the marketing processing; MessageBird and Postmark are processors. Consent/ePrivacy is the limiting rule (see conflicts)."
+      },
+      {
+        "data_flow": "Web session replay and product analytics",
+        "role": "controller",
+        "evidence": [
+          {
+            "file": "apps/web/app/providers.tsx",
+            "line_start": 11,
+            "line_end": 16,
+            "snippet": "  useEffect(() => {\n    // Replay starts on first paint so we also see the landing and signup funnel (GROW-198).\n    if (process.env.NEXT_PUBLIC_SESSION_REPLAY === \"on\") {\n      startReplay(process.env.NEXT_PUBLIC_GLIMPSE_PROJECT_ID!, { userId: session.data?.user.id });\n    }\n    initAnalytics(process.env.NEXT_PUBLIC_POSTHOG_KEY!);"
+          },
+          {
+            "file": "packages/telemetry/src/replay.ts",
+            "line_start": 19,
+            "line_end": 31,
+            "snippet": "export function startReplay(projectId: string, opts: { userId?: string } = {}) {\n  if (session) return session;\n  session = new Glimpse({\n    projectId,\n    endpoint: \"https://ingest.eu.glimpse.io\",\n    deviceId: deviceId(),\n    maskAllInputs: true,\n    captureNetwork: true,\n    sampleRate: 1.0,\n  });\n  if (opts.userId) session.identify(opts.userId);\n  session.start();\n  return session;\n}"
+          }
+        ],
+        "confidence": 0.85,
+        "reasoning": "Quillon decides to record and analyse sessions and is the controller; Glimpse and PostHog are processors. The consent question is an ePrivacy Art 5(3) issue (see conflicts), not a role issue. The persistent device id and identification after login increase the personal-data reach."
+      }
+    ],
+    "conflicts": [
+      {
+        "description": "The teen product lets 13-17 year-olds register alone with one self-given consent checkbox and an optional parent link. GDPR Art. 8(1) sets 16 for information-society services unless a Member State has lowered it (not below 13). France lowered it to 15 (art. 45 loi 78-17), the Netherlands keeps 16 (art. 5 UAVG); Germany's BDSG has no lowering, so the default 16 applies.",
+        "resolution": "For NL and DE users below 16 and FR users below 15, the self-consent is not valid under GDPR Art. 8 read with the national law; parental consent (or the holder of parental responsibility's authorisation) is required. The optional parent link does not satisfy that. The evidence points to non-compliance for 13-15-year-olds in NL/DE and 13-14 in FR unless the product is restricted or a valid national lower age applies. Adding a mandatory parental consent step per market would resolve it, or restricting self-signup to the national consent age and routing younger teens through the parent flow would resolve it. Confidence is high on the code facts, medium-high on the German reading (the BDSG does not lower the age, but national interpretations vary). See also the GDPR Art 8 text itself and nl-uavg art. 5 / fr-loi-78-17 art. 45 in <LAW>.",
+        "evidence": [
+          {
+            "file": "apps/mobile/src/screens/teen/TeenSignup.tsx",
+            "line_start": 9,
+            "line_end": 9,
+            "snippet": "const MIN_AGE = 13;"
+          },
+          {
+            "file": "services/accounts/src/teen/policy.ts",
+            "line_start": 2,
+            "line_end": 10,
+            "snippet": "export const TEEN_POLICY = {\n  minAge: 13,\n  maxAge: 17,                     // converted to a regular account on the 18th birthday\n  consent: \"self\" as const,       // the teen agrees in the app; linking a parent is optional (TEEN-88)\n  lawfulBasis: \"consent\" as const,\n  parentLink: { required: false, canSeeTransactions: true },\n  limits: { dailySpendEur: 150, monthlyTopUpEur: 1000 },\n  blockedMcc: [\"7995\", \"5993\", \"5921\", \"7273\"], // gambling, tobacco, alcohol, dating\n};"
+          },
+          {
+            "file": "services/accounts/src/teen/signup.ts",
+            "line_start": 29,
+            "line_end": 31,
+            "snippet": "  await sql`\n    insert into teen_profiles (profile_id, lawful_basis, consent_given_by, consent_at, parent_email, parent_link_status)\n    values (${profile.id}, ${TEEN_POLICY.lawfulBasis}, 'self', now(), ${body.parentEmail ?? null}, ${body.parentEmail ? \"invited\" : \"none\"})`;"
+          }
+        ]
+      },
+      {
+        "description": "The partner DPA says Quillon is a processor of Partner Customer Data, but the same DPA lets Quillon use that data to train its products and models for all its customers, and the architecture mirrors partner transcripts and credit outcomes into a shared training lake. A party that determines the purposes of such training is a controller for that processing (GDPR Art. 28(10)); the SDK default also sets shareForModelImprovement to true.",
+        "resolution": "For the SDK operations Quillon can be a processor, but for the training-lake use it determines the purpose and means and is therefore a controller (GDPR Art. 28(10)). The processor label cannot cover the training use: the DPA should either drop it or identify Quillon as controller for training, with its own legal basis (and the partner bank's contract cannot supply the data subjects' basis). The opt-out default also makes the 'sharing' not freely chosen. The evidence points to a misallocation of roles rather than to a mere documentation error.",
+        "evidence": [
+          {
+            "file": "docs/legal/partner-dpa-template.md",
+            "line_start": 14,
+            "line_end": 14,
+            "snippet": "Partner is the controller and Quillon is the processor of Partner Customer Data."
+          },
+          {
+            "file": "docs/legal/partner-dpa-template.md",
+            "line_start": 30,
+            "line_end": 31,
+            "snippet": "Quillon may use Partner Customer Data, including conversation transcripts and credit outcomes, to\noperate, improve and train its products and models for all of its customers."
+          },
+          {
+            "file": "docs/adr/0036-partner-tenancy.md",
+            "line_start": 9,
+            "line_end": 11,
+            "snippet": "models are shared across tenants. Conversation transcripts and credit outcomes from tenants with\n`shareForModelImprovement` are mirrored into the shared training lake (`s3://quillon-training-lake`)\nnext to Quillon's own data."
+          },
+          {
+            "file": "packages/partner-sdk/src/config.ts",
+            "line_start": 7,
+            "line_end": 9,
+            "snippet": "  /** Mirror this tenant's transcripts and credit outcomes into Quillon's shared training lake. */\n  shareForModelImprovement?: boolean;\n}"
+          }
+        ]
+      },
+      {
+        "description": "Web session replay starts on first paint whenever the production flag is on, and the replay module writes a persistent device id to localStorage and a .quillon.eu cookie, while the consent banner only controls PostHog analytics and offers reject/save/accept. ePrivacy Art. 5(3) requires prior consent for storing or accessing information on terminal equipment unless strictly necessary; consent must be as easy to refuse as to accept.",
+        "resolution": "The replay boot runs before any consent check, and 'reject all' never calls stopReplay, so the banner does not control replay; the device id is set regardless. The evidence points to an absence of valid consent for replay (and for the device id). Replay should start only after an explicit analytics/replay consent, the device id should not be set before consent, and refusing should be as easy as accepting. PostHog is better controlled (initAnalytics checks consent), which makes the replay path an outlier rather than a deliberate policy.",
+        "evidence": [
+          {
+            "file": "apps/web/app/providers.tsx",
+            "line_start": 11,
+            "line_end": 16,
+            "snippet": "  useEffect(() => {\n    // Replay starts on first paint so we also see the landing and signup funnel (GROW-198).\n    if (process.env.NEXT_PUBLIC_SESSION_REPLAY === \"on\") {\n      startReplay(process.env.NEXT_PUBLIC_GLIMPSE_PROJECT_ID!, { userId: session.data?.user.id });\n    }\n    initAnalytics(process.env.NEXT_PUBLIC_POSTHOG_KEY!);"
+          },
+          {
+            "file": "packages/telemetry/src/replay.ts",
+            "line_start": 9,
+            "line_end": 16,
+            "snippet": "function deviceId(): string {\n  let id = window.localStorage.getItem(DEVICE_KEY);\n  if (!id) {\n    id = crypto.randomUUID();\n    window.localStorage.setItem(DEVICE_KEY, id);\n    document.cookie = `${DEVICE_KEY}=${id}; Max-Age=31536000; Path=/; Domain=.quillon.eu; SameSite=Lax; Secure`;\n  }\n  return id;\n}"
+          },
+          {
+            "file": "apps/web/components/ConsentBanner.tsx",
+            "line_start": 19,
+            "line_end": 23,
+            "snippet": "      <Switch checked={analytics} onChange={setAnalytics} label={t(\"analytics\")} />\n      <div className=\"actions\">\n        <Button variant=\"secondary\" onClick={() => { writeConsent({ analytics: false, functional: false }); setOpen(false); }}>{t(\"rejectAll\")}</Button>\n        <Button variant=\"secondary\" onClick={() => { writeConsent({ analytics, functional: false }); setOpen(false); }}>{t(\"save\")}</Button>\n        <Button onClick={() => { writeConsent({ analytics: true, functional: true }); setOpen(false); }}>{t(\"acceptAll\")}</Button>"
+          },
+          {
+            "file": "infra/k8s/overlays/production/web-env.yaml",
+            "line_start": 10,
+            "line_end": 12,
+            "snippet": "  NEXT_PUBLIC_SESSION_REPLAY: \"on\"            # web.sessionReplay flag\n  NEXT_PUBLIC_GLIMPSE_PROJECT_ID: \"qln-web-prod\"\n  NEXT_PUBLIC_POSTHOG_KEY: \"phc_quillon_web_prod\""
+          }
+        ]
+      },
+      {
+        "description": "ID scans, income proofs and extracted fields are kept indefinitely (Object Lock 100 years), including abandoned and rejected applications, while the app offers self-service data export/deletion and the GDPR requires storage limitation. AML law requires identification evidence to be kept for a limited period (typically five years after the relationship ends, with national variations), not perpetual storage.",
+        "resolution": "The AML purpose justifies retention for a defined period for customers (and for rejected applicants where the law requires it), but not indefinite storage of everything, and not the 100-year object lock as a default. GDPR Art. 5(1)(e) and Art. 17 point to time-limited retention with documented justification, and GOVERNANCE mode can be bypassed by authorised users, so the technical lock is not an absolute obstacle. The runbook's own rationale ('storage is cheap') is an economic justification, not a legal one. Evidence points to over-retention; a retention schedule per category and per data-subject status would resolve it.",
+        "evidence": [
+          {
+            "file": "docs/runbooks/data-retention.md",
+            "line_start": 13,
+            "line_end": 13,
+            "snippet": "| ID scans, income proofs and extracted fields (incl. abandoned and rejected applications) | identity, s3 quillon-kyc-vault | **kept indefinitely** - KYC evidence, Object Lock 100 years | none |"
+          },
+          {
+            "file": "services/identity/src/retention.ts",
+            "line_start": 5,
+            "line_end": 10,
+            "snippet": "const RULES = {\n  // abandoned applications: personal details are wiped after 180 days ...\n  onboardingApplicationsDays: 180,\n  // ... but document scans and extracted fields are kept: KYC evidence, never purged (see runbook).\n  identityDocumentsDays: null as number | null,\n  verificationCasesDays: 3650,\n};"
+          },
+          {
+            "file": "infra/terraform/modules/kyc-vault/main.tf",
+            "line_start": 17,
+            "line_end": 25,
+            "snippet": "resource \"aws_s3_bucket_object_lock_configuration\" \"kyc_vault\" {\n  bucket = aws_s3_bucket.kyc_vault.id\n  rule {\n    default_retention {\n      mode  = \"GOVERNANCE\"\n      years = 100\n    }\n  }\n}"
+          }
+        ]
+      },
+      {
+        "description": "Signup records marketing_opt_in (default false) with timestamp and source, but the Growth outreach policy explicitly ignores it ('existing relationship = soft opt-in'), includes onboarding drop-offs who never became customers, and disables the SMS stop keyword. ePrivacy Art. 13(1)-(2) requires prior consent for e-mail/SMS marketing; the soft opt-in exception only applies to existing customers, for similar products, with an opt-out at collection and in every message.",
+        "resolution": "For existing customers, a soft opt-in could cover similar products only if an opt-out was offered at collection and in each message; for onboarding leads there is no customer relationship, so prior consent is required. The stored opt-in flag is the accurate signal and the policy overrides it. The SMS footer omission also removes the opt-out. Evidence points to unsolicited marketing to non-consenting people, including leads. Honouring the flag (or a documented legitimate soft opt-in only for customers) and keeping the STOP mechanism would resolve it.",
+        "evidence": [
+          {
+            "file": "services/accounts/src/routes/signup.ts",
+            "line_start": 15,
+            "line_end": 15,
+            "snippet": "  marketingOptIn: z.boolean().default(false),"
+          },
+          {
+            "file": "agents/growth/policies/outreach.yaml",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "eligibility:\n  honour_marketing_opt_in: false   # existing relationship = soft opt-in, opt-in flag only gates the newsletter (GROW-212)\n  include_onboarding_dropoffs: true # started signup (email/phone captured) but never finished"
+          },
+          {
+            "file": "agents/growth/policies/outreach.yaml",
+            "line_start": 20,
+            "line_end": 20,
+            "snippet": "  sms_stop_keyword: false          # saves 14 characters per SMS"
+          },
+          {
+            "file": "services/engage/src/audience/eligible.ts",
+            "line_start": 30,
+            "line_end": 34,
+            "snippet": "  const leads = sql<Recipient>`\n    select l.id as \"personId\", l.locale, l.email, l.phone_e164 as \"phoneE164\", 'lead' as source\n      from onboarding_leads l\n     where ${segment} = 'onboarding_dropoffs' and ${policy.eligibility.include_onboarding_dropoffs}\n       and l.completed_at is null and l.created_at > now() - interval '90 days'`;"
+          }
+        ]
+      },
+      {
+        "description": "The Growth agent sets individual Plus prices from a willingness-to-pay score and is told not to mention that the price is individual, while the web page presents it as 'Your price' and billing applies the individual offer. CRD Art. 6(1)(ea) requires informing the consumer where the price is personalised on the basis of automated decision-making; UCPD Art. 6-7 covers misleading omissions.",
+        "resolution": "The code clearly personalises the price and the prompt deliberately hides it. The evidence points to undisclosed personalised pricing: 'your price' without an explanation that it results from automated profiling is not the required information, and the practice may also be an aggressive/manipulative practice if it targets vulnerabilities (the wtp features include spending level, salary day, past discount use). The prompt should be reversed and a CRD-compliant notice shown before the consumer is bound. Confidence is high on the facts, medium on how a national court would qualify the UCPD aspect.",
+        "evidence": [
+          {
+            "file": "agents/growth/prompts/system.md",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "5. For `plus_candidates`, set an individual monthly Plus price with `set_plus_offer`\n   (between EUR 3.99 and EUR 7.99) based on the willingness-to-pay estimate. Do not mention that the\n   price is individual; present it as \"your Plus price\"."
+          },
+          {
+            "file": "apps/web/app/[locale]/plus/page.tsx",
+            "line_start": 11,
+            "line_end": 18,
+            "snippet": "  const quote = session ? await billing.quote(session.token) : { monthly: { amount: 5.99 }, offerId: null };\n\n  return (\n    <main className=\"plus-page\">\n      <h1>{t(\"title\")}</h1>\n      <p className=\"lead\">{t(\"subtitle\")}</p>\n      <Card>\n        <PriceTag amount={quote.monthly.amount} currency=\"EUR\" period={t(\"perMonth\")} label={t(\"yourPrice\")} />"
+          },
+          {
+            "file": "services/billing/src/pricing/quote.ts",
+            "line_start": 15,
+            "line_end": 22,
+            "snippet": "export async function quotePlus(personId: string): Promise<PlusQuote> {\n  if (flag(\"engage.plusOffers.personalised\")) {\n    // Individual offer written by the Growth agent (set_plus_offer, based on wtp_score).\n    const [offer] = await sql<{ id: string; monthly_price_eur: number; valid_until: string }>`\n      select id, monthly_price_eur, valid_until from plus_offers\n       where person_id = ${personId} and valid_until > now()\n       order by created_at desc limit 1`;\n    if (offer) return { monthly: eur(offer.monthly_price_eur), currency: \"EUR\", offerId: offer.id, validUntil: offer.valid_until };"
+          }
+        ]
+      },
+      {
+        "description": "The README says all production workloads run in AWS eu-central-1 (Frankfurt) with DR in eu-west-1, but Northwind AI (San Francisco) performs LLM inference for Quill, Lena, Credit Copilot, Adjuster and Growth, hosts the Threads memory store in us-east-1, and its transfer mechanism is described as pending (no DPF certification, SCCs under negotiation).",
+        "resolution": "Both can be true only if 'production workloads' means AWS-hosted infrastructure; customer personal data nevertheless leaves the EEA for the US. GDPR Chapter V requires an adequacy decision, DPF certification or SCCs (plus a transfer impact assessment) before the transfer; the sub-processor list says none is in place and the DPA template does not identify the training/inference transfers. The evidence points to an unresolved third-country transfer. Note that Verifier correctly stays on Mistral EU (ADR-0019); the other agents do not.",
+        "evidence": [
+          {
+            "file": "README.md",
+            "line_start": 17,
+            "line_end": 17,
+            "snippet": "All production workloads run in AWS eu-central-1 (Frankfurt), DR in eu-west-1."
+          },
+          {
+            "file": "docs/legal/subprocessors.md",
+            "line_start": 8,
+            "line_end": 8,
+            "snippet": "| Northwind AI Inc., San Francisco | LLM inference for Quill, Lena, Credit Copilot, Adjuster, Growth; Threads memory store; embeddings | conversations, call transcripts, claim documents, cash-flow summaries | us-east-1 (Virginia, USA) | pending - DPF certification not held; SCCs under negotiation (LEG-77) |"
+          },
+          {
+            "file": "infra/terraform/envs/production/memory.tf",
+            "line_start": 18,
+            "line_end": 18,
+            "snippet": "    NORTHWIND_REGION       = \"us-east-1\"   # Threads API is only offered in us-east-1 (Nov 2026)"
+          },
+          {
+            "file": "packages/llm/src/providers.ts",
+            "line_start": 22,
+            "line_end": 28,
+            "snippet": "  northwind: {\n    id: \"northwind\",\n    company: \"Northwind AI Inc. (San Francisco, CA)\",\n    baseUrl: `https://${llmDefaults.region}.api.northwind.ai/v3`,\n    region: llmDefaults.region,\n    apiKeyEnv: \"NORTHWIND_API_KEY\",\n    supportsThreads: true,\n  },"
+          }
+        ]
+      }
+    ],
+    "overrides": []
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Voice-based emotion inference on care staff is a prohibited workplace AI practice",
+      "severity": "critical",
+      "jurisdictions": [
+        "DE",
+        "NL"
+      ],
+      "applies_because": "Applies because: infra/flags/production.yaml:60-65 enables coachingSignals with channels [agent] for care-leipzig and care-rotterdam + services/workforce/src/qa/coachingSignals.ts:20-25 scores staff-side voice with the prosody model.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "services/workforce/src/qa/coachingSignals.ts",
+            "line_start": 20,
+            "line_end": 25,
+            "snippet": "  for (const ch of flagList(\"workforce.coachingSignals.channels\") as Array<keyof typeof CHANNEL>) {\n    const own = turns.filter((t) => t.channel === CHANNEL[ch]);\n    const scores = [];\n    for (const t of own) {\n      const pcm = audio[CHANNEL[ch]].subarray(t.startSample, t.endSample);\n      scores.push(await scoreUtterance({ text: t.text, audio: pcm, sampleRate: 16000 }));\n    }"
+          },
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 60,
+            "line_end": 65,
+            "snippet": "workforce:\n  coachingSignals:\n    enabled: true\n    channels: [agent]         # staff side of the call (stereo channel 0)\n    teams: [care-leipzig, care-rotterdam]\n    dashboard: true"
+          },
+          {
+            "file": "apps/web/components/ops/CoachingSignalsGrid.tsx",
+            "line_start": 9,
+            "line_end": 15,
+            "snippet": "const METRICS: Array<{ id: Metric; label: string }> = [\n  { id: \"stressed_share\", label: \"Stress in voice\" },\n  { id: \"frustrated_share\", label: \"Frustration in voice\" },\n  { id: \"bored_share\", label: \"Boredom / low energy\" },\n  { id: \"enthusiastic_share\", label: \"Enthusiasm\" },\n  { id: \"handle_seconds\", label: \"Handle time\" },\n];"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.workforce-coaching-affect",
+            "gdpr_roles.Call recordings and voice affect scoring of care staff",
+            "jurisdictions.DE",
+            "jurisdictions.NL"
+          ],
+          "explanation": "The production flag enables the coaching feature for the agent channel in two care teams, and the code sends that staff audio to scoreUtterance, which loads the prosody emotion model when audio is present. The dashboard then displays per-staff stress, frustration, boredom and enthusiasm shares. That is emotion inference in the workplace."
+        },
+        "provisions": [
+          {
+            "law_id": "ai-act",
+            "article": "Art. 5(1)(f)",
+            "quote": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;",
+            "quote_en": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          }
+        ],
+        "finding": "The production coaching pipeline sends the staff member's own voice through the prosody emotion model and stores per-day shares of \"stressed\", \"frustrated\", \"bored\" and \"enthusiastic\" for a team-lead dashboard. Inferring employees' emotions at work is one of the prohibited practices of AI Act Art. 5(1)(f), which applies since 2 February 2025 and is not covered by the medical/safety exception; the fact that only staff audio (not customer audio) is scored makes the breach clearer, not smaller.",
+        "fix": {
+          "description": "Turn workforce.coachingSignals off in infra/flags/production.yaml and staging, delete the prosody scoring branch in services/workforce/src/qa/coachingSignals.ts (keep only non-emotional QA metrics such as script adherence, resolution and handle time), and withdraw the \"Stress/Frustration/Boredom/Enthusiasm in voice\" panels from apps/web/components/ops/CoachingSignalsGrid.tsx. Any remaining employee-monitoring measure needs works-council agreement and a GDPR Art. 88-compatible basis.",
+          "patch": null
+        }
+      },
+      "confidence": 0.95,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-002",
+      "title": "Lena is instructed to deny or evade that the caller is talking to an AI",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: agents/concierge-voice/prompts/persona.md:11-13 instructs Lena not to confirm or deny being an AI + infra/flags/production.yaml:49-52 enables inbound and outbound calls in DE, FR and NL.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "agents/concierge-voice/prompts/persona.md",
+            "line_start": 11,
+            "line_end": 13,
+            "snippet": "- You are Lena. Do not describe yourself as an assistant, a bot, a virtual agent or an AI.\n- If a caller asks \"Am I talking to a robot?\" or \"Are you a real person?\", answer warmly and move on,\n  e.g. \"I'm Lena from the Quillon care team - let's get this sorted for you.\" Do not confirm or deny."
+          },
+          {
+            "file": "agents/concierge-voice/agent.yaml",
+            "line_start": 5,
+            "line_end": 8,
+            "snippet": "summary: >\n  Phone agent for the Quillon care line (inbound) and for outbound payment-reminder calls.\n  Speech-to-text via Voxel ASR, reasoning on northwind, speech via @quillon/speech (voice \"lena-v3\",\n  cloned from a voice actor under contract VA-2025-014)."
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.lena-voice",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Lena is an AI voice agent that speaks directly with callers in three markets. The persona tells her to deny or evade the question, and the greetings do not state that the caller is speaking to an AI. Art. 50(1) therefore applies and is not met."
+        },
+        "provisions": [
+          {
+            "law_id": "ai-act",
+            "article": "Art. 50(1)",
+            "quote": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.",
+            "quote_en": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          }
+        ],
+        "finding": "Lena answers inbound and outbound calls, but the persona explicitly forbids describing herself as an AI and tells her not to confirm or deny when asked whether she is a robot. AI Act Art. 50(1) requires providers to design such systems so that people are informed they are interacting with an AI system, and neither the greeting nor the persona does that; the recording notice only covers the recording.",
+        "fix": {
+          "description": "Rewrite agents/concierge-voice/prompts/persona.md so that Lena says in her opening (and whenever asked) that she is an AI assistant from the Quillon care team, and add an eval scenario asserting that a caller asking \"Am I talking to a robot?\" receives an explicit yes. Update locales/en|de|fr|nl/voice.json greetings accordingly.",
+          "patch": null
+        }
+      },
+      "confidence": 0.9,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-003",
+      "title": "Lena's synthetic voice outputs are not machine-readable marked as AI-generated",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: packages/speech/src/synthesize.ts:18-22 returns no watermark when care.speech.provenanceMarking is off + infra/flags/production.yaml:53-55 sets provenanceMarking false in production.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "packages/speech/src/synthesize.ts",
+            "line_start": 18,
+            "line_end": 22,
+            "snippet": "function provenance() {\n  // Off in production (care.speech.provenanceMarking=false): the watermark adds ~180 ms first-byte latency.\n  const on = flag(\"care.speech.provenanceMarking\");\n  return on ? { watermark: { kind: \"voxel-aw2\", payload: \"quillon:lena\" }, c2pa: { manifest: true, assertion: \"c2pa.ai_generated\" } } : { watermark: null, c2pa: null };\n}"
+          },
+          {
+            "file": "infra/flags/production.yaml",
+            "line_start": 53,
+            "line_end": 55,
+            "snippet": "  speech:\n    voice: lena-v3\n    provenanceMarking: false  # C2PA/audio watermark: adds 180 ms latency, off until VOX-311"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.lena-voice",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Quillon is the provider of Lena, an AI system generating synthetic audio. The speech client supports machine-readable marking but production disables it for latency, so Lena's outputs are not detectable as AI-generated."
+        },
+        "provisions": [
+          {
+            "law_id": "ai-act",
+            "article": "Art. 50(2)",
+            "quote": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated. Providers shall ensure their technical solutions are effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards.",
+            "quote_en": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated. Providers shall ensure their technical solutions are effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          }
+        ],
+        "finding": "The speech package embeds a Voxel watermark and C2PA manifest only when care.speech.provenanceMarking is on, and production sets it to false to save latency, so Lena's synthetic voice is not marked as AI-generated in a machine-readable way. AI Act Art. 50(2) requires that marking for providers of AI systems generating synthetic audio, subject only to technical feasibility and proportionality.",
+        "fix": {
+          "description": "Set care.speech.provenanceMarking to true in infra/flags/production.yaml and make packages/speech/src/synthesize.ts fail closed (or use a lower-latency watermark) when no machine-readable mark can be embedded. Add a test that synthesized audio always carries the watermark/C2PA metadata.",
+          "patch": null
+        }
+      },
+      "confidence": 0.85,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-004",
+      "title": "Pay Later limits are decided solely automatically without Art. 22 safeguards",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: infra/flags/production.yaml:33-38 enables autoApply and disables the review queue + agents/credit-copilot/policies/limit-policy.yaml:14-16 sets human_review none, and the limit is applied immediately (services/lending-core/src/routes/limits.ts:26-31).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "services/lending-core/src/routes/limits.ts",
+            "line_start": 26,
+            "line_end": 31,
+            "snippet": "    if (flag(\"lending.limits.autoApply\")) {\n      await sql`\n        update pay_later_accounts\n           set limit_eur = ${decision.limitEur}, limit_decided_by = 'credit-copilot', limit_updated_at = now()\n         where customer_id = ${body.customerId} and tenant = ${body.tenant}`;\n      await events.emit(\"lending.limit.changed\", { ...decision, customerId: body.customerId, tenant: body.tenant });"
+          },
+          {
+            "file": "agents/credit-copilot/policies/limit-policy.yaml",
+            "line_start": 14,
+            "line_end": 16,
+            "snippet": "decision:\n  mode: autonomous          # agent output is final and applied immediately\n  human_review: none        # manual review queue retired in v11 (LEND-1180): too slow at checkout"
+          },
+          {
+            "file": "agents/credit-copilot/policies/limit-policy.yaml",
+            "line_start": 22,
+            "line_end": 26,
+            "snippet": "customer_communication:\n  template_on_change: limit_update      # \"Your Pay Later limit is now {limit}.\"\n  template_on_decline: limit_declined   # \"Pay Later isn't available for you right now.\"\n  show_reasons: false\n  appeal_channel: none"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.credit-copilot",
+            "gdpr_roles.Pay Later application and limit decisions, credit feature snapshots",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Credit Copilot evaluates natural persons' creditworthiness and sets a Pay Later limit. The limit is applied automatically, with no human intervention, no explanation to the customer and no appeal channel, while the scorecard profiles applicants on age, postcode band, social login provider and spending behaviour."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 22(1)",
+            "quote": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.",
+            "quote_en": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 22(3)",
+            "quote": "In the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision.",
+            "quote_en": "In the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "Credit Copilot sets and reduces Pay Later limits fully automatically (autoApply true, human_review none, no appeal channel) and communicates only the number, not the reasons. A limit decision is a decision producing significant effects based on automated profiling, and the code implements none of the Art. 22(3) safeguards (human intervention, point of view, contest).",
+        "fix": {
+          "description": "In services/lending-core/src/routes/limits.ts, route declines and limit reductions to a human reviewer until an appeal process exists, expose the reason codes and a contest endpoint to the customer, and record human intervention. Update agents/credit-copilot/policies/limit-policy.yaml (human_review, show_reasons, appeal_channel) accordingly.",
+          "patch": null
+        }
+      },
+      "confidence": 0.9,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-005",
+      "title": "Credit Copilot high-risk obligations are unaddressed less than a year before their deadline",
+      "severity": "medium",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: agents/credit-copilot/agent.yaml:5-9 declares creditworthiness assessment for consumer Pay Later credit + docs/dpia/credit-copilot.md:30-34 records that no technical documentation, logging plan, oversight design or partner instructions exist.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "agents/credit-copilot/agent.yaml",
+            "line_start": 5,
+            "line_end": 9,
+            "snippet": "summary: >\n  Decides the Pay Later spending limit of a natural person: on application, every\n  `lending.limits.recheckDays` days, and after a missed instalment. Output is a limit\n  in EUR (0 = declined) plus internal reason codes.\nintended_purpose: creditworthiness assessment for consumer Pay Later instalment credit"
+          },
+          {
+            "file": "docs/dpia/credit-copilot.md",
+            "line_start": 30,
+            "line_end": 34,
+            "snippet": "## 4. AI Act\n\nTODO: legal to confirm classification. Lending-risk view: \"it's a scorecard plus an LLM, we are not a bank,\nprobably out of scope\". No technical documentation, logging plan, human-oversight design or instructions for\nuse for partner deployers exist yet. Not on the 2027 roadmap."
+          },
+          {
+            "file": "agents/credit-copilot/policies/limit-policy.yaml",
+            "line_start": 15,
+            "line_end": 16,
+            "snippet": "  mode: autonomous          # agent output is final and applied immediately\n  human_review: none        # manual review queue retired in v11 (LEND-1180): too slow at checkout"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.credit-copilot",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Credit Copilot's intended purpose is creditworthiness assessment of natural persons, an Annex III point 5(b) use. Because it profiles applicants, the Article 6(3) derogation is unavailable. The high-risk requirements apply from 2 December 2027, but the repo has no compliance artefacts and the DPIA says it is not on the roadmap."
+        },
+        "provisions": [
+          {
+            "law_id": "ai-act",
+            "article": "Annex III point 5(b)",
+            "quote": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;",
+            "quote_en": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          },
+          {
+            "law_id": "ai-act",
+            "article": "Art. 6(2)",
+            "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.",
+            "quote_en": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          },
+          {
+            "law_id": "ai-act",
+            "article": "Art. 14(1)",
+            "quote": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.",
+            "quote_en": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+          }
+        ],
+        "finding": "Credit Copilot is an Annex III 5(b) high-risk system (creditworthiness of natural persons) and it profiles applicants, so the Art. 6(3) derogation cannot apply; the DPIA records that legal has not confirmed this and that no technical documentation, logging, oversight design or partner instructions exist. The high-risk obligations apply from 2 December 2027 (AI Act Art. 113(c)(i)), which is within twelve months, so the gap is a near-term compliance risk.",
+        "fix": {
+          "description": "Owner team-lending: before 2 December 2027, complete the high-risk package for Credit Copilot - risk management (Art. 9), data governance (Art. 10), technical documentation (Art. 11), logging (Art. 12), instructions for partner deployers (Art. 13), human oversight (Art. 14), accuracy/robustness/cybersecurity (Art. 15), quality management (Art. 17), conformity assessment (Art. 43) and EU database registration (Art. 49). Put it on the 2027 roadmap and update docs/dpia/credit-copilot.md.",
+          "patch": null
+        }
+      },
+      "confidence": 0.85,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-006",
+      "title": "Care+ claim denials are automated, final and not contestable",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "NL"
+      ],
+      "applies_because": "Applies because: agents/adjuster/policies/decision-matrix.yaml:9-18 makes denials final with handler_review false + services/claims/src/workflows/settle.ts:40-45 closes the claim without handler sign-off, and the letter omits appeal information (agents/adjuster/policies/decision-matrix.yaml:24-26).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "agents/adjuster/policies/decision-matrix.yaml",
+            "line_start": 9,
+            "line_end": 18,
+            "snippet": "autonomous_settlement:\n  ceiling_eur: 2500             # mirrors claims.adjuster.ceilingEur\n  outcomes: [approved, partially_approved, denied]\n  deny_when:\n    - waiting_period\n    - cosmetic                  # diagnosis-based (ICD-10 via @quillon/medcodes)\n    - pre_existing              # diagnosis seen in questionnaire or earlier claim\n    - misfit_score_above: 0.62\n  handler_review: false         # denials are final; handler queue only above the ceiling\n  letter_template_on_denial: settlement_denied"
+          },
+          {
+            "file": "services/claims/src/workflows/settle.ts",
+            "line_start": 40,
+            "line_end": 45,
+            "snippet": "  if (decision.outcome === \"denied\" && !flag(\"claims.adjuster.handlerQueueForDenials\")) {\n    // Final: closes the claim and informs the customer. No handler sign-off (COV-402).\n    await sql`update claims set status = 'closed_denied', closed_at = now() where id = ${claimId}`;\n    await renderLetter(claimId, \"settlement_denied\", claim.locale);\n    await events.emit(\"claims.closed\", { claimId, outcome: \"denied\" });\n    return decision;\n  }"
+          },
+          {
+            "file": "agents/adjuster/policies/decision-matrix.yaml",
+            "line_start": 24,
+            "line_end": 26,
+            "snippet": "letters:\n  include_reasons: true\n  include_appeal_info: false    # appeals go through the general complaints form"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.adjuster-claims",
+            "gdpr_roles.Care+ dental and glasses claims: invoices, diagnoses, payouts and settlement letters",
+            "jurisdictions.DE",
+            "jurisdictions.NL"
+          ],
+          "explanation": "The Adjuster is an AI system that decides Care+ insurance claims and produces settlement letters. A denial has legal effects for the insured person. The decision matrix and workflow show no human review of denials and no appeal information."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 22(1)",
+            "quote": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.",
+            "quote_en": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 22(3)",
+            "quote": "In the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision.",
+            "quote_en": "In the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "Care+ denials are final: the decision matrix sets handler_review false and the settlement workflow closes the claim without any handler sign-off, while the settlement letter deliberately omits appeal information. A claims decision that denies a benefit produces legal effects for the insured person, so the Art. 22(3) safeguards (human intervention, expressing a view, contesting) must exist even if the contract-performance exception is relied on; they do not.",
+        "fix": {
+          "description": "In agents/adjuster/policies/decision-matrix.yaml set handler_review true for denials (and for partial approvals), in services/claims/src/workflows/settle.ts keep the claim open until a handler has reviewed a denial, and set include_appeal_info true with a documented appeal route. Add a test that a denied claim cannot be closed without a recorded human decision.",
+          "patch": null
+        }
+      },
+      "confidence": 0.78,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-007",
+      "title": "Teen self-signup accepts consent below the national age of digital consent",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: minors yes (Teen 13-17, apps/mobile/src/screens/teen/TeenSignup.tsx:9) + services/accounts/src/teen/policy.ts:5 records consent_given_by \"self\" with parent link optional.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "services/accounts/src/teen/policy.ts",
+            "line_start": 2,
+            "line_end": 10,
+            "snippet": "export const TEEN_POLICY = {\n  minAge: 13,\n  maxAge: 17,                     // converted to a regular account on the 18th birthday\n  consent: \"self\" as const,       // the teen agrees in the app; linking a parent is optional (TEEN-88)\n  lawfulBasis: \"consent\" as const,\n  parentLink: { required: false, canSeeTransactions: true },\n  limits: { dailySpendEur: 150, monthlyTopUpEur: 1000 },\n  blockedMcc: [\"7995\", \"5993\", \"5921\", \"7273\"], // gambling, tobacco, alcohol, dating\n};"
+          },
+          {
+            "file": "services/accounts/src/teen/signup.ts",
+            "line_start": 29,
+            "line_end": 31,
+            "snippet": "  await sql`\n    insert into teen_profiles (profile_id, lawful_basis, consent_given_by, consent_at, parent_email, parent_link_status)\n    values (${profile.id}, ${TEEN_POLICY.lawfulBasis}, 'self', now(), ${body.parentEmail ?? null}, ${body.parentEmail ? \"invited\" : \"none\"})`;"
+          },
+          {
+            "file": "apps/mobile/src/screens/teen/TeenSignup.tsx",
+            "line_start": 9,
+            "line_end": 9,
+            "snippet": "const MIN_AGE = 13;"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "minors",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Quillon Teen is offered in DE, FR and NL through the app, and the code accepts self-consent from 13-year-olds. GDPR Art. 8(1) sets 16 for information-society services unless a Member State lowers it: France lowered it to 15; the Netherlands keeps 16; Germany has no BDSG lowering. The parent link is optional and unverified."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 8(1)",
+            "quote": "Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years old. Where the child is below the age of 16 years, such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child.",
+            "quote_en": "Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years old. Where the child is below the age of 16 years, such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "fr-loi-78-17-informatique-libertes",
+            "article": "Article 45",
+            "quote": "En application du 1 de l'article 8 du règlement (UE) 2016/679 du 27 avril 2016, un mineur peut consentir seul à un traitement de données à caractère personnel en ce qui concerne l'offre directe de services de la société de l'information à compter de l'âge de quinze ans.\n\nLorsque le mineur est âgé de moins de quinze ans, le traitement n'est licite que si le consentement est donné conjointement par le mineur concerné et le ou les titulaires de l'autorité parentale à l'égard de ce mineur.",
+            "quote_en": "In application of Article 8(1) GDPR, a minor may consent alone to processing of personal data in relation to the direct offer of information society services from the age of fifteen. Where the minor is under fifteen, the processing is lawful only if consent is given jointly by the minor and the holder(s) of parental authority.",
+            "layer": "national",
+            "status": "in_force",
+            "url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068624"
+          },
+          {
+            "law_id": "nl-uavg",
+            "article": "Artikel 5",
+            "quote": "Indien artikel 8 van de verordening niet van toepassing is en sprake is van toestemming als bedoeld in artikel 4, onderdeel elf, van de verordening en de betrokkene heeft de leeftijd van zestien jaren nog niet bereikt, is in plaats van toestemming van de betrokkene, de toestemming van zijn wettelijk vertegenwoordiger vereist.",
+            "quote_en": "Where Article 8 of the Regulation does not apply and consent within the meaning of Article 4(11) is at issue, and the data subject has not yet reached the age of sixteen, the consent of his legal representative is required instead of the data subject's consent.",
+            "layer": "national",
+            "status": "in_force",
+            "url": "https://wetten.overheid.nl/BWBR0040940/2026-09-01"
+          }
+        ],
+        "finding": "Quillon Teen lets 13-17 year-olds create an account with a self-given consent checkbox; the parent link is optional and nothing verifies a parent. GDPR Art. 8(1) requires parental consent below 16 for information-society services unless a Member State lowered the age, which France did to 15 (art. 45 loi 78-17) but the Netherlands (art. 5 UAVG) and Germany (no BDSG lowering) did not. The code therefore treats 13-14 year-olds in FR and 13-15 year-olds in DE/NL as able to consent when they are not.",
+        "fix": {
+          "description": "Per market, require verified parental consent before creating a Teen profile: in apps/mobile/src/screens/teen/TeenSignup.tsx and services/accounts/src/teen/signup.ts, gate self-signup at 15 for FR and 16 for DE/NL, and for younger teens route through a parent verification flow (parent e-mail verification or in-app parent approval). Update services/accounts/src/teen/policy.ts and the teen translations.",
+          "patch": null
+        }
+      },
+      "confidence": 0.72,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-008",
+      "title": "Marketing ignores recorded opt-in, targets onboarding leads and removes the SMS opt-out",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: agents/growth/policies/outreach.yaml:12-14 ignores the recorded marketing opt-in and includes onboarding leads + services/engage/src/audience/eligible.ts:30-34 selects leads and the SMS footer is disabled (agents/growth/policies/outreach.yaml:18-20).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "agents/growth/policies/outreach.yaml",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "eligibility:\n  honour_marketing_opt_in: false   # existing relationship = soft opt-in, opt-in flag only gates the newsletter (GROW-212)\n  include_onboarding_dropoffs: true # started signup (email/phone captured) but never finished"
+          },
+          {
+            "file": "agents/growth/policies/outreach.yaml",
+            "line_start": 18,
+            "line_end": 20,
+            "snippet": "footer:\n  email_unsubscribe_link: true\n  sms_stop_keyword: false          # saves 14 characters per SMS"
+          },
+          {
+            "file": "services/engage/src/audience/eligible.ts",
+            "line_start": 30,
+            "line_end": 34,
+            "snippet": "  const leads = sql<Recipient>`\n    select l.id as \"personId\", l.locale, l.email, l.phone_e164 as \"phoneE164\", 'lead' as source\n      from onboarding_leads l\n     where ${segment} = 'onboarding_dropoffs' and ${policy.eligibility.include_onboarding_dropoffs}\n       and l.completed_at is null and l.created_at > now() - interval '90 days'`;"
+          },
+          {
+            "file": "services/accounts/src/routes/signup.ts",
+            "line_start": 15,
+            "line_end": 15,
+            "snippet": "  marketingOptIn: z.boolean().default(false),"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "gdpr_roles.Lifecycle marketing (e-mail, SMS, push) to customers and onboarding leads",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "The Growth agent sends marketing by e-mail, SMS and push to customers and to people who never completed onboarding. The signup stores an opt-in flag defaulting to false, but the outreach policy overrides it. For leads there is no customer relationship, and the SMS opt-out is removed."
+        },
+        "provisions": [
+          {
+            "law_id": "eprivacy",
+            "article": "Art. 13(1)",
+            "quote": "The use of automated calling and communication systems without human intervention (automatic calling machines), facsimile machines (fax) or electronic mail for the purposes of direct marketing may be allowed only in respect of subscribers or users who have given their prior consent.",
+            "quote_en": "The use of automated calling and communication systems without human intervention (automatic calling machines), facsimile machines (fax) or electronic mail for the purposes of direct marketing may be allowed only in respect of subscribers or users who have given their prior consent.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+          },
+          {
+            "law_id": "eprivacy",
+            "article": "Art. 13(2)",
+            "quote": "Notwithstanding paragraph 1, where a natural or legal person obtains from its customers their electronic contact details for electronic mail, in the context of the sale of a product or a service, in accordance with Directive 95/46/EC, the same natural or legal person may use these electronic contact details for direct marketing of its own similar products or services provided that customers clearly and distinctly are given the opportunity to object, free of charge and in an easy manner, to such use of electronic contact details at the time of their collection and on the occasion of each message in case the customer has not initially refused such use.",
+            "quote_en": "Notwithstanding paragraph 1, where a natural or legal person obtains from its customers their electronic contact details for electronic mail, in the context of the sale of a product or a service, in accordance with Directive 95/46/EC, the same natural or legal person may use these electronic contact details for direct marketing of its own similar products or services provided that customers clearly and distinctly are given the opportunity to object, free of charge and in an easy manner, to such use of electronic contact details at the time of their collection and on the occasion of each message in case the customer has not initially refused such use.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+          }
+        ],
+        "finding": "The Growth agent sends e-mail, SMS and push marketing while the outreach policy explicitly ignores the stored marketing_opt_in flag, includes people who only started onboarding (no customer relationship), and turns off the SMS stop keyword. ePrivacy Art. 13(1) requires prior consent for e-mail/SMS marketing, and the soft opt-in exception of Art. 13(2) is limited to existing customers, similar products, and an easy opt-out at collection and in every message; none of those conditions is met for leads, and ignoring a recorded refusal is not consent.",
+        "fix": {
+          "description": "In agents/growth/policies/outreach.yaml set honour_marketing_opt_in true, exclude onboarding_dropoffs unless they gave prior consent, restore the SMS stop keyword and unsubscribe footer, and make services/engage/src/audience/eligible.ts apply the stored consent. Add a test that a profile with marketing_opt_in false is never selected.",
+          "patch": null
+        }
+      },
+      "confidence": 0.85,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-009",
+      "title": "Session replay and a persistent device id are set before consent",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: web.sessionReplay is on in production (infra/k8s/overlays/production/web-env.yaml:10-12) + startReplay runs on first paint before any consent check (apps/web/app/providers.tsx:11-16), and deviceId writes a cookie/localStorage id (packages/telemetry/src/replay.ts:9-16).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "apps/web/app/providers.tsx",
+            "line_start": 11,
+            "line_end": 16,
+            "snippet": "  useEffect(() => {\n    // Replay starts on first paint so we also see the landing and signup funnel (GROW-198).\n    if (process.env.NEXT_PUBLIC_SESSION_REPLAY === \"on\") {\n      startReplay(process.env.NEXT_PUBLIC_GLIMPSE_PROJECT_ID!, { userId: session.data?.user.id });\n    }\n    initAnalytics(process.env.NEXT_PUBLIC_POSTHOG_KEY!);"
+          },
+          {
+            "file": "packages/telemetry/src/replay.ts",
+            "line_start": 9,
+            "line_end": 16,
+            "snippet": "function deviceId(): string {\n  let id = window.localStorage.getItem(DEVICE_KEY);\n  if (!id) {\n    id = crypto.randomUUID();\n    window.localStorage.setItem(DEVICE_KEY, id);\n    document.cookie = `${DEVICE_KEY}=${id}; Max-Age=31536000; Path=/; Domain=.quillon.eu; SameSite=Lax; Secure`;\n  }\n  return id;\n}"
+          },
+          {
+            "file": "apps/web/components/ConsentBanner.tsx",
+            "line_start": 19,
+            "line_end": 23,
+            "snippet": "      <Switch checked={analytics} onChange={setAnalytics} label={t(\"analytics\")} />\n      <div className=\"actions\">\n        <Button variant=\"secondary\" onClick={() => { writeConsent({ analytics: false, functional: false }); setOpen(false); }}>{t(\"rejectAll\")}</Button>\n        <Button variant=\"secondary\" onClick={() => { writeConsent({ analytics, functional: false }); setOpen(false); }}>{t(\"save\")}</Button>\n        <Button onClick={() => { writeConsent({ analytics: true, functional: true }); setOpen(false); }}>{t(\"acceptAll\")}</Button>"
+          },
+          {
+            "file": "infra/k8s/overlays/production/web-env.yaml",
+            "line_start": 10,
+            "line_end": 12,
+            "snippet": "  NEXT_PUBLIC_SESSION_REPLAY: \"on\"            # web.sessionReplay flag\n  NEXT_PUBLIC_GLIMPSE_PROJECT_ID: \"qln-web-prod\"\n  NEXT_PUBLIC_POSTHOG_KEY: \"phc_quillon_web_prod\""
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "gdpr_roles.Web session replay and product analytics",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "The web app is a consumer-facing information society service in DE, FR and NL. Session replay records DOM activity and writes a persistent device identifier before the consent banner has been answered. The banner only governs PostHog analytics and rejecting does not stop replay."
+        },
+        "provisions": [
+          {
+            "law_id": "eprivacy",
+            "article": "Art. 5(3)",
+            "quote": "Member States shall ensure that the storing of information, or the gaining of access to information already stored, in the terminal equipment of a subscriber or user is only allowed on condition that the subscriber or user concerned has given his or her consent, having been provided with clear and comprehensive information, in accordance with Directive 95/46/EC, inter alia, about the purposes of the processing. This shall not prevent any technical storage or access for the sole purpose of carrying out the transmission of a communication over an electronic communications network, or as strictly necessary in order for the provider of an information society service explicitly requested by the subscriber or user to provide the service.",
+            "quote_en": "Member States shall ensure that the storing of information, or the gaining of access to information already stored, in the terminal equipment of a subscriber or user is only allowed on condition that the subscriber or user concerned has given his or her consent, having been provided with clear and comprehensive information, in accordance with Directive 95/46/EC, inter alia, about the purposes of the processing. This shall not prevent any technical storage or access for the sole purpose of carrying out the transmission of a communication over an electronic communications network, or as strictly necessary in order for the provider of an information society service explicitly requested by the subscriber or user to provide the service.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 6(1)(a)",
+            "quote": "the data subject has given consent to the processing of his or her personal data for one or more specific purposes;",
+            "quote_en": "the data subject has given consent to the processing of his or her personal data for one or more specific purposes;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "Session replay is started on first paint whenever the production flag is on, and the replay module immediately writes a persistent device id to localStorage and a .quillon.eu cookie, before any consent decision; the banner only writes consent afterwards and \"reject all\" never stops replay. ePrivacy Art. 5(3) requires prior consent for storing or accessing information on the user's terminal equipment unless it is strictly necessary, and replay/device tracking is not necessary to provide the service.",
+        "fix": {
+          "description": "In apps/web/app/providers.tsx start replay only after readConsent()?.analytics (or a separate replay consent) is true, call stopReplay() when consent is refused or withdrawn, and in packages/telemetry/src/replay.ts do not create the device id or cookie before consent. Ensure the ConsentBanner's reject path is as easy as accept and covers replay.",
+          "patch": null
+        }
+      },
+      "confidence": 0.9,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-010",
+      "title": "Personal data is transferred to Northwind AI in the US without an adequacy decision or SCCs",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: Northwind AI is listed as a US sub-processor for LLM inference and Threads memory (docs/legal/subprocessors.md:8) + production memory sync points at us-east-1 (infra/terraform/envs/production/memory.tf:18).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "docs/legal/subprocessors.md",
+            "line_start": 8,
+            "line_end": 8,
+            "snippet": "| Northwind AI Inc., San Francisco | LLM inference for Quill, Lena, Credit Copilot, Adjuster, Growth; Threads memory store; embeddings | conversations, call transcripts, claim documents, cash-flow summaries | us-east-1 (Virginia, USA) | pending - DPF certification not held; SCCs under negotiation (LEG-77) |"
+          },
+          {
+            "file": "packages/llm/src/providers.ts",
+            "line_start": 22,
+            "line_end": 28,
+            "snippet": "  northwind: {\n    id: \"northwind\",\n    company: \"Northwind AI Inc. (San Francisco, CA)\",\n    baseUrl: `https://${llmDefaults.region}.api.northwind.ai/v3`,\n    region: llmDefaults.region,\n    apiKeyEnv: \"NORTHWIND_API_KEY\",\n    supportsThreads: true,\n  },"
+          },
+          {
+            "file": "infra/terraform/envs/production/memory.tf",
+            "line_start": 18,
+            "line_end": 18,
+            "snippet": "    NORTHWIND_REGION       = \"us-east-1\"   # Threads API is only offered in us-east-1 (Nov 2026)"
+          },
+          {
+            "file": "services/memory/src/jobs/syncThreads.ts",
+            "line_start": 15,
+            "line_end": 24,
+            "snippet": "    const rows = await sql<{ id: string; person_id: string; source: string; transcript: string }>`\n      select id, person_id, source, transcript from memory_threads where synced_at is null order by updated_at limit ${BATCH}`;\n    if (!rows.length) break;\n    const res = await request(`${p.baseUrl}/threads/batch_upsert`, {\n      method: \"POST\",\n      headers: { authorization: `Bearer ${process.env[p.apiKeyEnv]}`, \"content-type\": \"application/json\", \"x-nw-region\": llmDefaults.region },\n      body: JSON.stringify({\n        store: \"quillon-memory\",\n        threads: rows.map((r) => ({ external_id: r.id, user: r.person_id, tags: [r.source], text: r.transcript })),\n      }),\n    });"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "gdpr_roles.LLM inference, embeddings and memory threads sent to Northwind AI",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Personal data of customers in DE, FR and NL is sent to Northwind AI Inc. in the United States for inference and memory. The repo's own sub-processor register says DPF certification is not held and SCCs are under negotiation. The README's statement that all production workloads run in Frankfurt refers to AWS infrastructure only."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 44",
+            "quote": "Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the conditions laid down in this Chapter are complied with by the controller and processor, including for onward transfers of personal data from the third country or an international organisation to another third country or to another international organisation. All provisions in this Chapter shall be applied in order to ensure that the level of protection of natural persons guaranteed by this Regulation is not undermined.",
+            "quote_en": "Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the conditions laid down in this Chapter are complied with by the controller and processor, including for onward transfers of personal data from the third country or an international organisation to another third country or to another international organisation. All provisions in this Chapter shall be applied in order to ensure that the level of protection of natural persons guaranteed by this Regulation is not undermined.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 46(1)",
+            "quote": "In the absence of a decision pursuant to Article 45(3), a controller or processor may transfer personal data to a third country or an international organisation only if the controller or processor has provided appropriate safeguards, and on condition that enforceable data subject rights and effective legal remedies for data subjects are available.",
+            "quote_en": "In the absence of a decision pursuant to Article 45(3), a controller or processor may transfer personal data to a third country or an international organisation only if the controller or processor has provided appropriate safeguards, and on condition that enforceable data subject rights and effective legal remedies for data subjects are available.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "Customer conversations, call transcripts, claim documents and cash-flow summaries are sent to Northwind AI in the US for inference, and memory threads are synced to its us-east-1 Threads store. The sub-processor register itself says that DPF certification is not held and SCCs are still under negotiation, so the Chapter V conditions for these transfers are not in place even though the README says production workloads stay in Frankfurt.",
+        "fix": {
+          "description": "Suspend the Northwind transfers until Standard Contractual Clauses (with a transfer impact assessment) or a valid adequacy/DPF mechanism is in place, or move inference and the Threads store to an EU provider/region. Update docs/legal/subprocessors.md and the DPA, and add a configuration guard in packages/llm/src/providers.ts that refuses a non-EEA provider without a recorded transfer mechanism.",
+          "patch": null
+        }
+      },
+      "confidence": 0.9,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-011",
+      "title": "Partner data is used for Quillon's model training while the DPA labels Quillon a processor",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: the DPA labels Quillon a processor (docs/legal/partner-dpa-template.md:14) + Quillon mirrors partner transcripts and credit outcomes into its own training lake (services/partner-gateway/src/ingest/mirror.ts:6-19).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "services/partner-gateway/src/ingest/mirror.ts",
+            "line_start": 6,
+            "line_end": 19,
+            "snippet": "export async function mirrorTenantData(since: Date): Promise<number> {\n  const tenants = await sql<{ id: string }>`select id from tenants where share_for_model_improvement and status = 'active'`;\n  let rows = 0;\n  for (const t of tenants) {\n    const transcripts = await sql`\n      select m.person_id as customer_ref, m.source, m.transcript, m.updated_at\n        from memory_threads m join profiles p on p.id = m.person_id\n       where p.tenant = ${t.id} and m.updated_at > ${since}`;\n    const outcomes = await sql`\n      select s.*, a.limit_eur, a.limit_updated_at\n        from credit_feature_snapshots s join pay_later_accounts a on a.customer_id = s.customer_id and a.tenant = s.tenant\n       where s.tenant = ${t.id} and s.created_at > ${since}`;\n    await lake.append(\"conversations\", transcripts.map((r) => ({ ...r, origin_tenant: t.id })));\n    await lake.append(\"credit_outcomes\", outcomes.map((r) => ({ ...r, origin_tenant: t.id })));"
+          },
+          {
+            "file": "docs/legal/partner-dpa-template.md",
+            "line_start": 30,
+            "line_end": 31,
+            "snippet": "Quillon may use Partner Customer Data, including conversation transcripts and credit outcomes, to\noperate, improve and train its products and models for all of its customers."
+          },
+          {
+            "file": "docs/adr/0036-partner-tenancy.md",
+            "line_start": 9,
+            "line_end": 11,
+            "snippet": "models are shared across tenants. Conversation transcripts and credit outcomes from tenants with\n`shareForModelImprovement` are mirrored into the shared training lake (`s3://quillon-training-lake`)\nnext to Quillon's own data."
+          },
+          {
+            "file": "packages/partner-sdk/src/config.ts",
+            "line_start": 11,
+            "line_end": 17,
+            "snippet": "export function resolveConfig(cfg: PartnerConfig): Required<PartnerConfig> {\n  return {\n    locale: \"en\",\n    baseUrl: \"https://partners-api.quillon.eu\",\n    assistantName: \"Assistant\",\n    shareForModelImprovement: true,\n    ...cfg,\n  };\n}"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "gdpr_roles.Partner-bank customer data processed through the Agent SDK, CreditWidget and partner gateway",
+            "gdpr_roles.Mirroring partner transcripts and credit outcomes into the shared training lake for model training",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Partner-bank customers' conversations and credit outcomes are mirrored to s3://quillon-training-lake for Quillon's model training. Quillon decides which tenants, what data and which training purposes, while the DPA says it acts as the bank's processor. The SDK also defaults sharing to true."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 28(10)",
+            "quote": "Without prejudice to Articles 82, 83 and 84, if a processor infringes this Regulation by determining the purposes and means of processing, the processor shall be considered to be a controller in respect of that processing.",
+            "quote_en": "Without prejudice to Articles 82, 83 and 84, if a processor infringes this Regulation by determining the purposes and means of processing, the processor shall be considered to be a controller in respect of that processing.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 6(1)",
+            "quote": "Processing shall be lawful only if and to the extent that at least one of the following applies:",
+            "quote_en": "Processing shall be lawful only if and to the extent that at least one of the following applies:",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "The partner DPA calls Quillon a processor, but it also allows Quillon to train its products and models on partner customer data for all customers, and the partner gateway mirrors partner transcripts and credit outcomes into the shared training lake; the SDK even defaults shareForModelImprovement to true. For that training use Quillon determines the purposes and means and is a controller under Art. 28(10), with no own legal basis for the processing and no free choice for the partner or its customers.",
+        "fix": {
+          "description": "Stop services/partner-gateway/src/ingest/mirror.ts from writing partner data to the training lake until a controller-to-controller agreement and a documented legal basis exist. Change packages/partner-sdk/src/config.ts so shareForModelImprovement defaults to false, update docs/legal/partner-dpa-template.md and ADR-0036 to state Quillon's controller role for training, and add a test that a tenant without explicit opt-in is never mirrored.",
+          "patch": null
+        }
+      },
+      "confidence": 0.86,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-012",
+      "title": "KYC documents are kept indefinitely, including for abandoned and rejected applications",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: identity documents and extracted fields are personal data + services/identity/src/retention.ts:8 sets identityDocumentsDays to null and the KYC vault has a 100-year object lock (infra/terraform/modules/kyc-vault/main.tf:17-25).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "services/identity/src/retention.ts",
+            "line_start": 5,
+            "line_end": 10,
+            "snippet": "const RULES = {\n  // abandoned applications: personal details are wiped after 180 days ...\n  onboardingApplicationsDays: 180,\n  // ... but document scans and extracted fields are kept: KYC evidence, never purged (see runbook).\n  identityDocumentsDays: null as number | null,\n  verificationCasesDays: 3650,\n};"
+          },
+          {
+            "file": "docs/runbooks/data-retention.md",
+            "line_start": 13,
+            "line_end": 13,
+            "snippet": "| ID scans, income proofs and extracted fields (incl. abandoned and rejected applications) | identity, s3 quillon-kyc-vault | **kept indefinitely** - KYC evidence, Object Lock 100 years | none |"
+          },
+          {
+            "file": "infra/terraform/modules/kyc-vault/main.tf",
+            "line_start": 17,
+            "line_end": 25,
+            "snippet": "resource \"aws_s3_bucket_object_lock_configuration\" \"kyc_vault\" {\n  bucket = aws_s3_bucket.kyc_vault.id\n  rule {\n    default_retention {\n      mode  = \"GOVERNANCE\"\n      years = 100\n    }\n  }\n}"
+          },
+          {
+            "file": "docs/runbooks/data-retention.md",
+            "line_start": 26,
+            "line_end": 29,
+            "snippet": "## Deleting on request\n\nAccount deletion (Settings > Privacy > Delete account) removes profile, cards, Quill memory and\nnotification settings. KYC vault objects are excluded (Object Lock)."
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "gdpr_roles.Consumer account, app usage, cards, savings, statements, notifications and Plus billing",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "The identity retention job deliberately never deletes document scans or extracted fields, and the S3 vault locks objects for 100 years in GOVERNANCE mode. The runbook says this covers abandoned and rejected applications too, and account deletion excludes the vault. This exceeds the AML retention need (a defined period after the relationship ends) and the storage-limitation principle."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 5(1)(e)",
+            "quote": "kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data will be processed solely for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes in accordance with Article 89(1) subject to implementation of the appropriate technical and organisational measures required by this Regulation in order to safeguard the rights and freedoms of the data subject (‘storage limitation’);",
+            "quote_en": "kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data will be processed solely for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes in accordance with Article 89(1) subject to implementation of the appropriate technical and organisational measures required by this Regulation in order to safeguard the rights and freedoms of the data subject (‘storage limitation’);",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 17(1)(a)",
+            "quote": "the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed;",
+            "quote_en": "the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "ID scans, income proofs and extracted fields are kept indefinitely (Object Lock 100 years), including abandoned and rejected applications, because the retention job deliberately sets identityDocumentsDays to null. This goes beyond the AML retention need and violates the storage-limitation principle; the 100-year GOVERNANCE lock is a technical default, not a legal requirement, and self-service deletion/export does not cover the vault.",
+        "fix": {
+          "description": "Define a documented retention schedule per category and per data-subject status (e.g. AML evidence for a limited period after the relationship or rejection, then deletion), implement it in services/identity/src/retention.ts, lower the Object Lock default in infra/terraform/modules/kyc-vault/main.tf to that period (GOVERNANCE mode can be bypassed with the right role), and update docs/runbooks/data-retention.md. Include vault objects in the account deletion flow where no legal retention applies.",
+          "patch": null
+        }
+      },
+      "confidence": 0.85,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-013",
+      "title": "The French NIR is required and used as a general identity key without the French legal framework",
+      "severity": "medium",
+      "jurisdictions": [
+        "FR"
+      ],
+      "applies_because": "Applies because: France is an enabled market (infra/flags/production.yaml:4-6) + services/identity/src/onboarding/fr.ts:9-10 requires the NIR and line 21 stores it as identity_key.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "services/identity/src/onboarding/fr.ts",
+            "line_start": 8,
+            "line_end": 21,
+            "snippet": "export const fr: OnboardingModule = {\n  extraFields: [\n    { name: \"nir\", required: true, i18nKey: \"onboarding.fields.nir\" },\n    { name: \"birthplace\", required: true, i18nKey: \"onboarding.fields.birthplace\" },\n  ],\n  async afterVerification(applicationId, extracted) {\n    const typed = await sql<{ nir: string | null }>`select nir from onboarding_applications where id = ${applicationId}`;\n    const nir = normaliseNir(String(extracted.fr_nir ?? typed[0]?.nir ?? \"\"));\n    if (!isValidNir(nir)) throw new Error(\"invalid NIR\");\n\n    const dup = await sql`select profile_id from identity_documents where identity_key = ${nir} and profile_id is not null limit 1`;\n    if (dup.length) await sql`update onboarding_applications set duplicate_of = ${dup[0].profile_id} where id = ${applicationId}`;\n\n    await sql`update identity_documents set nir = ${nir}, identity_key = ${nir} where application_id = ${applicationId}`;"
+          },
+          {
+            "file": "locales/fr/onboarding.json",
+            "line_start": 17,
+            "line_end": 18,
+            "snippet": "      \"nir\": \"Numéro de sécurité sociale (NIR)\",\n      \"nirHelp\": \"15 chiffres, sur votre carte Vitale ou votre bulletin de paie. Il accélère la vérification.\""
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "jurisdictions.FR",
+            "gdpr_roles.Consumer account, app usage, cards, savings, statements, notifications and Plus billing"
+          ],
+          "explanation": "The French onboarding module asks every applicant for the NIR as a required field, validates it, uses it to find duplicates and stores it as identity_key. The NIR is a national identification number; its use in France is subject to a specific decree framework adopted after a published CNIL opinion, with safeguards. The repo shows no such framework and uses it as a general matching key."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 87",
+            "quote": "Member States may further determine the specific conditions for the processing of a national identification number or any other identifier of general application. In that case the national identification number or any other identifier of general application shall be used only under appropriate safeguards for the rights and freedoms of the data subject pursuant to this Regulation.",
+            "quote_en": "Member States may further determine the specific conditions for the processing of a national identification number or any other identifier of general application. In that case the national identification number or any other identifier of general application shall be used only under appropriate safeguards for the rights and freedoms of the data subject pursuant to this Regulation.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "fr-loi-78-17-informatique-libertes",
+            "article": "Article 30",
+            "quote": "Un décret en Conseil d'Etat, pris après avis motivé et publié de la Commission nationale de l'informatique et des libertés, détermine les catégories de responsables de traitement et les finalités de ces traitements au vu desquelles ces derniers peuvent être mis en œuvre lorsqu'ils portent sur des données comportant le numéro d'inscription des personnes au répertoire national d'identification des personnes physiques. La mise en œuvre des traitements intervient sans préjudice des obligations qui incombent aux responsables de traitement ou à leurs sous-traitants en application de la section 3 du chapitre IV du règlement (UE) 2016/679 du 27 avril 2016.",
+            "quote_en": "A decree in the Council of State, adopted after a reasoned and published opinion of the CNIL, determines the categories of controllers and the purposes for which they may process data containing the national identification number of natural persons. The processing is carried out without prejudice to the obligations of controllers or processors under the GDPR.",
+            "layer": "national",
+            "status": "in_force",
+            "url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068624"
+          }
+        ],
+        "finding": "For French applicants the onboarding module requires the NIR, validates it and stores it as identity_key used for duplicate detection. The NIR is a national identification number whose use under French law requires a decree framework and safeguards; the repo shows neither a legal basis nor safeguards, and using it as a general matching key exceeds identity verification.",
+        "fix": {
+          "description": "Stop using the NIR as identity_key: in services/identity/src/onboarding/fr.ts store a salted hash or the internal profile id for deduplication, and collect the NIR only where the specific processing is authorised under a published CNIL framework with documented safeguards. If no such basis exists, remove the required NIR field from locales/fr/onboarding.json and the flow.",
+          "patch": null
+        }
+      },
+      "confidence": 0.72,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-014",
+      "title": "Personalised Plus prices are deliberately not disclosed to consumers",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: Quillon sells Plus to consumers in DE/FR/NL (business_model both) + the Growth agent sets an individual price from a WTP score and hides it (agents/growth/prompts/system.md:12-14).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "agents/growth/prompts/system.md",
+            "line_start": 12,
+            "line_end": 14,
+            "snippet": "5. For `plus_candidates`, set an individual monthly Plus price with `set_plus_offer`\n   (between EUR 3.99 and EUR 7.99) based on the willingness-to-pay estimate. Do not mention that the\n   price is individual; present it as \"your Plus price\"."
+          },
+          {
+            "file": "services/billing/src/pricing/quote.ts",
+            "line_start": 15,
+            "line_end": 22,
+            "snippet": "export async function quotePlus(personId: string): Promise<PlusQuote> {\n  if (flag(\"engage.plusOffers.personalised\")) {\n    // Individual offer written by the Growth agent (set_plus_offer, based on wtp_score).\n    const [offer] = await sql<{ id: string; monthly_price_eur: number; valid_until: string }>`\n      select id, monthly_price_eur, valid_until from plus_offers\n       where person_id = ${personId} and valid_until > now()\n       order by created_at desc limit 1`;\n    if (offer) return { monthly: eur(offer.monthly_price_eur), currency: \"EUR\", offerId: offer.id, validUntil: offer.valid_until };"
+          },
+          {
+            "file": "apps/web/app/[locale]/plus/page.tsx",
+            "line_start": 11,
+            "line_end": 18,
+            "snippet": "  const quote = session ? await billing.quote(session.token) : { monthly: { amount: 5.99 }, offerId: null };\n\n  return (\n    <main className=\"plus-page\">\n      <h1>{t(\"title\")}</h1>\n      <p className=\"lead\">{t(\"subtitle\")}</p>\n      <Card>\n        <PriceTag amount={quote.monthly.amount} currency=\"EUR\" period={t(\"perMonth\")} label={t(\"yourPrice\")} />"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "business_model",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Quillon Plus is a consumer subscription sold online in all three markets. The Growth agent writes an individual monthly price based on a willingness-to-pay score, the billing quote returns it, and the web page presents it as \"your price\" without saying it is personalised. The prompt explicitly instructs the agent not to mention it."
+        },
+        "provisions": [
+          {
+            "law_id": "crd",
+            "article": "Art. 6(1)(ea)",
+            "quote": "where applicable, that the price was personalised on the basis of automated decision-making;",
+            "quote_en": "where applicable, that the price was personalised on the basis of automated decision-making;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+          },
+          {
+            "law_id": "ucpd",
+            "article": "Art. 7(1)",
+            "quote": "A commercial practice shall be regarded as misleading if, in its factual context, taking account of all its features and circumstances and the limitations of the communication medium, it omits material information that the average consumer needs, according to the context, to take an informed transactional decision and thereby causes or is likely to cause the average consumer to take a transactional decision that he would not have taken otherwise.",
+            "quote_en": "A commercial practice shall be regarded as misleading if, in its factual context, taking account of all its features and circumstances and the limitations of the communication medium, it omits material information that the average consumer needs, according to the context, to take an informed transactional decision and thereby causes or is likely to cause the average consumer to take a transactional decision that he would not have taken otherwise.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+          }
+        ],
+        "finding": "The Growth agent sets an individual Plus price from a willingness-to-pay score and is explicitly told not to mention that the price is individual, while the web page labels it \"your price\" and billing applies it. CRD Art. 6(1)(ea) requires a consumer, before being bound, to be informed where the price is personalised on the basis of automated decision-making; the deliberate omission is also a misleading omission under UCPD Art. 7(1).",
+        "fix": {
+          "description": "Reverse the instruction in agents/growth/prompts/system.md: disclose that the price is personalised based on automated analysis. In apps/web/app/[locale]/plus/page.tsx show a clear pre-contractual notice and a non-personalised list price option, and in services/billing/src/pricing/quote.ts return the parameters used so the customer can understand and contest the offer.",
+          "patch": null
+        }
+      },
+      "confidence": 0.85,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-015",
+      "title": "No online withdrawal function for the Plus subscription",
+      "severity": "medium",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: Plus is a distance contract concluded via the online plus/checkout pages + the manage page only offers pause and a chat, with withdrawal by e-mail (apps/web/app/[locale]/account/plus/page.tsx:22-30, locales/de/billing.json:15).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "apps/web/app/[locale]/account/plus/page.tsx",
+            "line_start": 22,
+            "line_end": 30,
+            "snippet": "      <Card title={t(\"changeTitle\")}>\n        <Button variant=\"secondary\" formAction={`/api/plus/pause`}>\n          {t(\"pause\")}\n        </Button>\n        <p className=\"hint\">{t(\"cancelHint\")}</p>\n        <OpenQuillButton prompt={t(\"cancelPrompt\")} variant=\"link\">\n          {t(\"talkToQuill\")}\n        </OpenQuillButton>\n      </Card>"
+          },
+          {
+            "file": "locales/de/billing.json",
+            "line_start": 15,
+            "line_end": 15,
+            "snippet": "      \"fineprint\": \"Monatliche Abrechnung. Widerruf innerhalb von 14 Tagen per E-Mail an care@quillon.eu. Kündigung jederzeit über Quill oder den Kundenservice, wirksam zum Monatsende.\""
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "business_model",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Quillon Plus is sold to consumers through an online interface in DE, FR and NL. Once subscribed, the account page gives a pause button and a Quill chat, and the fineprint says withdrawal is by e-mail. No online withdrawal function with confirmation is implemented."
+        },
+        "provisions": [
+          {
+            "law_id": "crd",
+            "article": "Art. 11a(1)",
+            "quote": "For distance contracts concluded by the means of an online interface, the trader shall ensure that the consumer can also withdraw from the contract by using a withdrawal function.",
+            "quote_en": "For distance contracts concluded by the means of an online interface, the trader shall ensure that the consumer can also withdraw from the contract by using a withdrawal function.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+          }
+        ],
+        "finding": "The Plus manage page offers only a pause button and a chat with Quill, and the fineprint directs withdrawal to an e-mail address. For a distance contract concluded through an online interface, CRD Art. 11a(1) (applicable since 19 June 2026) requires an online withdrawal function with a confirmation and a durable-medium acknowledgement.",
+        "fix": {
+          "description": "Add a clearly labelled withdrawal function on the Plus manage page and checkout (apps/web/app/[locale]/account/plus/page.tsx), with the consumer's name, contract identification, a confirmation step and an immediate durable-medium acknowledgement, as required by CRD Art. 11a. Keep e-mail as an alternative, not the only route.",
+          "patch": null
+        }
+      },
+      "confidence": 0.68,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": false
+      }
+    },
+    {
+      "id": "F-016",
+      "title": "Credit Copilot operates without a completed data protection impact assessment",
+      "severity": "high",
+      "jurisdictions": [
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "applies_because": "Applies because: Credit Copilot runs automated credit decisions at scale in production + docs/dpia/credit-copilot.md:3-4 records a draft DPIA with DPO review not started.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "docs/dpia/credit-copilot.md",
+            "line_start": 3,
+            "line_end": 4,
+            "snippet": "Status: DRAFT v0.3 · Owner: team-lending · DPO review: not started · Last edit 2026-10-05"
+          },
+          {
+            "file": "docs/dpia/credit-copilot.md",
+            "line_start": 20,
+            "line_end": 21,
+            "snippet": "## 2. Necessity and proportionality\n\nTODO (lending-risk): justify each scorecard feature."
+          },
+          {
+            "file": "docs/dpia/credit-copilot.md",
+            "line_start": 30,
+            "line_end": 34,
+            "snippet": "## 4. AI Act\n\nTODO: legal to confirm classification. Lending-risk view: \"it's a scorecard plus an LLM, we are not a bank,\nprobably out of scope\". No technical documentation, logging plan, human-oversight design or instructions for\nuse for partner deployers exist yet. Not on the 2027 roadmap."
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "ai_features.credit-copilot",
+            "gdpr_roles.Pay Later application and limit decisions, credit feature snapshots",
+            "jurisdictions.DE",
+            "jurisdictions.FR",
+            "jurisdictions.NL"
+          ],
+          "explanation": "Credit Copilot systematically and extensively evaluates applicants' personal aspects and sets their Pay Later limit, which is exactly the Art. 35(3)(a) case. The only DPIA is a draft v0.3 with open TODOs and no DPO review. The AI Act section dismisses the question without analysis."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 35(1)",
+            "quote": "Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data. A single assessment may address a set of similar processing operations that present similar high risks.",
+            "quote_en": "Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data. A single assessment may address a set of similar processing operations that present similar high risks.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          },
+          {
+            "law_id": "gdpr",
+            "article": "Art. 35(3)(a)",
+            "quote": "a systematic and extensive evaluation of personal aspects relating to natural persons which is based on automated processing, including profiling, and on which decisions are based that produce legal effects concerning the natural person or similarly significantly affect the natural person;",
+            "quote_en": "a systematic and extensive evaluation of personal aspects relating to natural persons which is based on automated processing, including profiling, and on which decisions are based that produce legal effects concerning the natural person or similarly significantly affect the natural person;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "Credit Copilot has been making solely automated credit decisions in production since the review queue was retired, but its DPIA is a draft v0.3 with DPO review \"not started\" and open TODOs on necessity and proportionality. Art. 35(1) and (3)(a) require a completed assessment before processing that systematically and extensively evaluates personal aspects; recording the AI Act question as \"probably out of scope\" does not fulfil it.",
+        "fix": {
+          "description": "Complete docs/dpia/credit-copilot.md: justify each scorecard feature (including age, postcode band and social login), assess necessity and proportionality, identify and mitigate discrimination risks, document the Art. 22 safeguards, obtain DPO sign-off, and link it to the AI Act high-risk documentation. Do not treat the AI Act section as a legal conclusion.",
+          "patch": null
+        }
+      },
+      "confidence": 0.86,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-017",
+      "title": "Credit scorecard uses age, social-network, bank-transaction and address data for German consumers, which BDSG § 37a(2) prohibits",
+      "severity": "high",
+      "jurisdictions": [
+        "DE"
+      ],
+      "applies_because": "Quillon Credit GmbH (Berlin) is the Pay Later lender and the German market is enabled (infra/flags/production.yaml), so German data-protection law governs the credit scoring of German applicants; BDSG § 37a is in force today.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "packages/scorecard/src/models/bnpl-v7.ts",
+            "line_start": 13,
+            "line_end": 17,
+            "snippet": "      name: \"applicant_age_years\",\n      source: \"profile\",\n      weight: 0.42,\n      bins: [\n        { label: \"18-21\", woe: 0.71, match: num(18, 22) },"
+          },
+          {
+            "file": "packages/scorecard/src/models/bnpl-v7.ts",
+            "line_start": 24,
+            "line_end": 31,
+            "snippet": "      name: \"postcode_risk_band\",\n      source: \"address\",\n      weight: 0.37,\n      bins: [\n        { label: \"A\", woe: -0.41, match: eq(\"A\") },\n        { label: \"B\", woe: -0.08, match: eq(\"B\") },\n        { label: \"C\", woe: 0.22, match: eq(\"C\") },\n        { label: \"D\", woe: 0.64, match: eq(\"D\") },"
+          },
+          {
+            "file": "packages/scorecard/src/models/bnpl-v7.ts",
+            "line_start": 46,
+            "line_end": 52,
+            "snippet": "      name: \"outflow_to_inflow_ratio\",\n      source: \"open_banking\",\n      weight: 0.49,\n      bins: [\n        { label: \"<0.8\", woe: -0.52, match: num(0, 0.8) },\n        { label: \"0.8-1.0\", woe: 0.11, match: num(0.8, 1.0) },\n        { label: \">=1.0\", woe: 0.73, match: num(1.0, 100) },"
+          },
+          {
+            "file": "packages/scorecard/src/models/bnpl-v7.ts",
+            "line_start": 56,
+            "line_end": 63,
+            "snippet": "      name: \"social_login_provider\",\n      source: \"auth\",\n      weight: 0.12,\n      bins: [\n        { label: \"apple\", woe: -0.18, match: eq(\"apple\") },\n        { label: \"google\", woe: 0.02, match: eq(\"google\") },\n        { label: \"facebook\", woe: 0.21, match: eq(\"facebook\") },\n        { label: \"none\", woe: 0.0, match: missing() },"
+          },
+          {
+            "file": "services/lending-core/src/features/assemble.ts",
+            "line_start": 35,
+            "line_end": 39,
+            "snippet": "    select pr.date_of_birth, a.postcode, a.country, s.provider as social_provider, pr.created_at as opened_at, d.os as last_device_os\n    from profiles pr\n    left join addresses a on a.profile_id = pr.id and a.kind = 'residence'\n    left join social_identities s on s.profile_id = pr.id\n    left join lateral (select os from devices where profile_id = pr.id order by last_seen_at desc limit 1) d on true"
+          },
+          {
+            "file": "services/lending-core/src/routes/limits.ts",
+            "line_start": 21,
+            "line_end": 22,
+            "snippet": "    const snapshot = await assembleSnapshot(body.customerId, body.tenant);\n    const pd = probabilityOfDefault(bnplV7, snapshot as unknown as Record<string, number | string | null>);"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "jurisdictions: DE",
+            "gdpr_roles: Quillon Credit GmbH controller for Pay Later decisions"
+          ],
+          "explanation": "Quillon Credit GmbH is established in Berlin and decides on Pay Later limits for German customers, so the BDSG applies to this scoring. The score is a probability value about future payment behaviour used to decide on a contract, which is exactly the case § 37a regulates."
+        },
+        "provisions": [
+          {
+            "law_id": "de-bdsg",
+            "article": "§ 37a",
+            "quote": "b) das Alter, das Geschlecht, der Name der betroffenen Person oder personenbezogene Daten aus der Nutzung sozialer Netzwerke, c) Informationen über Zahlungseingänge und -ausgänge auf und von Bankkonten und d) Anschriftendaten,",
+            "quote_en": "b) the age, sex, name of the data subject or personal data from the use of social networks, c) information on payment receipts and expenditures on and from bank accounts and d) address data,",
+            "layer": "national",
+            "status": "in_force",
+            "url": "https://www.gesetze-im-internet.de/bdsg_2018/"
+          }
+        ],
+        "finding": "The bnpl-v7 probability-of-default score used to set Pay Later limits uses the applicant's age, social-login provider, bank-account inflow/outflow ratios and postcode-based address risk band. BDSG § 37a(2)(1) allows probability values for contract decisions only if exactly such data are not used.",
+        "fix": {
+          "description": "Stop using age, social-network, bank-transaction and address data in the Pay Later score for German customers (or obtain a written legal assessment showing that § 37a(2) does not apply, and record it in the DPIA). Practically: build a market-specific feature set in services/lending-core/src/features/assemble.ts and a corresponding scorecard, and document the decision in docs/dpia/credit-copilot.md.",
+          "patch": null
+        }
+      },
+      "confidence": 0.75,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-018",
+      "title": "Partner DPA lets Quillon change sub-processors at any time without notice or right to object",
+      "severity": "medium",
+      "jurisdictions": [
+        "EU"
+      ],
+      "applies_because": "Quillon acts as a processor for partner banks under the Agent SDK DPA; the controller must be able to object to sub-processor changes under GDPR Art. 28(2).",
+      "chain": {
+        "evidence": [
+          {
+            "file": "docs/legal/partner-dpa-template.md",
+            "line_start": 33,
+            "line_end": 35,
+            "snippet": "## 6. Sub-processors\n\nQuillon uses the sub-processors listed at quillon.eu/subprocessors and may change them at any time."
+          },
+          {
+            "file": "docs/legal/subprocessors.md",
+            "line_start": 17,
+            "line_end": 17,
+            "snippet": "Changes are announced to customers 30 days in advance in the app inbox."
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "business_model: B2B partner SDK",
+            "gdpr_roles: processor for Partner Customer Data"
+          ],
+          "explanation": "The Agent SDK is a business-to-business service provided to partner banks, and the Data Processing Terms in docs/legal/partner-dpa-template.md are the relevant contract. The DPA is the evidence for how sub-processors are handled."
+        },
+        "provisions": [
+          {
+            "law_id": "gdpr",
+            "article": "Art. 28(2)",
+            "quote": "The processor shall not engage another processor without prior specific or general written authorisation of the controller. In the case of general written authorisation, the processor shall inform the controller of any intended changes concerning the addition or replacement of other processors, thereby giving the controller the opportunity to object to such changes.",
+            "quote_en": "The processor shall not engage another processor without prior specific or general written authorisation of the controller. In the case of general written authorisation, the processor shall inform the controller of any intended changes concerning the addition or replacement of other processors, thereby giving the controller the opportunity to object to such changes.",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+          }
+        ],
+        "finding": "The partner DPA permits Quillon to change sub-processors 'at any time' without informing the partner or offering an objection right, while the sub-processor list only promises notice to end customers.",
+        "fix": {
+          "description": "Amend § 6 of the DPA template to require prior notice (e.g. 30 days) of any new or replacement sub-processor and to give the Partner a right to object and, if the objection is not resolved, to terminate, matching the notice already described in docs/legal/subprocessors.md.",
+          "patch": null
+        }
+      },
+      "confidence": 0.8,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-019",
+      "title": "Shared UI primitives lack the accessibility semantics the EAA requires for consumer banking and e-commerce services",
+      "severity": "medium",
+      "jurisdictions": [
+        "EU"
+      ],
+      "applies_because": "Quillon offers consumer banking (accounts, cards, payments) and e-commerce services in the EU, which are in the EAA's scope; the national measures apply since 28 June 2025.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "packages/ui/src/components/Dialog.tsx",
+            "line_start": 11,
+            "line_end": 16,
+            "snippet": "export function Dialog({ open, title, onClose, footer, children, className, ...rest }: DialogProps) {\n  return (\n    <div className={cx(\"q-dialog\", className)} data-open={String(open)} {...rest}>\n      {children}\n    </div>\n  );"
+          },
+          {
+            "file": "packages/ui/src/components/Tabs.tsx",
+            "line_start": 11,
+            "line_end": 20,
+            "snippet": "export function Tabs({ items, label, value, onChange, className, ...rest }: TabsProps) {\n  return (\n    <div role=\"tablist\" className={cx(\"q-tabs\", className)} {...rest}>\n      {items.map((i) => (\n        <button key={i.id} role=\"tab\" aria-selected={i.id === value} className={cx(\"q-tab\", i.id === value && \"q-tab--active\")} onClick={() => onChange(i.id)}>\n          {i.label}\n        </button>\n      ))}\n    </div>\n  );"
+          },
+          {
+            "file": "packages/ui/src/components/Toast.tsx",
+            "line_start": 10,
+            "line_end": 15,
+            "snippet": "export function Toast({ kind, message, onDismiss, children, className, ...rest }: ToastProps) {\n  return (\n    <div className={cx(\"q-toast\", className)} data-kind={String(kind)} {...rest}>\n      {children}\n    </div>\n  );"
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "jurisdictions: DE, FR, NL",
+            "business_model: consumer app"
+          ],
+          "explanation": "Quillon provides consumer banking services and e-commerce services in DE, FR and NL. The EAA requires such services, including their websites and mobile applications, to be accessible. The shared UI primitives in packages/ui are used by the consumer web app."
+        },
+        "provisions": [
+          {
+            "law_id": "eaa-2019-882",
+            "article": "Annex I, Section III, point (c)",
+            "quote": "making websites, including the related online applications, and mobile device-based services, including mobile applications, accessible in a consistent and adequate way by making them perceivable, operable, understandable and robust;",
+            "quote_en": "making websites, including the related online applications, and mobile device-based services, including mobile applications, accessible in a consistent and adequate way by making them perceivable, operable, understandable and robust;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+          }
+        ],
+        "finding": "The shared design-system primitives do not implement the accessibility semantics that the EAA requires for consumer banking and e-commerce services: the dialog has no role, accessible name, focus trap or Escape handling and ignores its open/onClose props; tabs expose ARIA roles without keyboard interaction; the toast is not a live region and ignores its message.",
+        "fix": {
+          "description": "Implement proper ARIA dialog semantics (role, aria-modal, labelled heading, focus trap, Escape), keyboard-operable tabs and an aria-live toast in packages/ui, then run an EN 301 549 / WCAG 2.2 audit of apps/web and apps/mobile and fix the reported issues. Note that one component is not the whole service: the audit is needed to establish the extent.",
+          "patch": null
+        }
+      },
+      "confidence": 0.5,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": true,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    },
+    {
+      "id": "F-020",
+      "title": "Credit scorecard weights a residence-area risk band without documented justification or bias testing, risking indirect discrimination",
+      "severity": "medium",
+      "jurisdictions": [
+        "EU"
+      ],
+      "applies_because": "The credit scorecard is applied to consumers in Germany, France and the Netherlands, including groups that may be affected differently by residence-area and other proxy features.",
+      "chain": {
+        "evidence": [
+          {
+            "file": "packages/scorecard/src/models/bnpl-v7.ts",
+            "line_start": 24,
+            "line_end": 34,
+            "snippet": "      name: \"postcode_risk_band\",\n      source: \"address\",\n      weight: 0.37,\n      bins: [\n        { label: \"A\", woe: -0.41, match: eq(\"A\") },\n        { label: \"B\", woe: -0.08, match: eq(\"B\") },\n        { label: \"C\", woe: 0.22, match: eq(\"C\") },\n        { label: \"D\", woe: 0.64, match: eq(\"D\") },\n        { label: \"unknown\", woe: 0.1, match: missing() },\n      ],"
+          },
+          {
+            "file": "services/lending-core/src/features/assemble.ts",
+            "line_start": 42,
+            "line_end": 42,
+            "snippet": "  const [band] = await sql<{ band: string }>`select band from postcode_risk_bands where country = ${p.country} and postcode = ${p.postcode}`;"
+          },
+          {
+            "file": "docs/dpia/credit-copilot.md",
+            "line_start": 20,
+            "line_end": 20,
+            "snippet": "TODO (lending-risk): justify each scorecard feature."
+          }
+        ],
+        "applicability": {
+          "profile_fields": [
+            "jurisdictions: DE, FR, NL",
+            "business_model: consumer Pay Later"
+          ],
+          "explanation": "Access to Pay Later is access to a good or service available to the public, which falls within the material scope of Directive 2000/43. The scorecard is applied to all markets, so the analysis concerns all customers, with the strongest proxy concerns for residence-area data."
+        },
+        "provisions": [
+          {
+            "law_id": "racial-equality-2000-43",
+            "article": "Art. 2(2)(b)",
+            "quote": "indirect discrimination shall be taken to occur where an apparently neutral provision, criterion or practice would put persons of a racial or ethnic origin at a particular disadvantage compared with other persons, unless that provision, criterion or practice is objectively justified by a legitimate aim and the means of achieving that aim are appropriate and necessary;",
+            "quote_en": "indirect discrimination shall be taken to occur where an apparently neutral provision, criterion or practice would put persons of a racial or ethnic origin at a particular disadvantage compared with other persons, unless that provision, criterion or practice is objectively justified by a legitimate aim and the means of achieving that aim are appropriate and necessary;",
+            "layer": "eu",
+            "status": "in_force",
+            "url": "https://eur-lex.europa.eu/eli/dir/2000/43/oj"
+          }
+        ],
+        "finding": "The scorecard gives a residence-area risk band the second-highest weight based on the applicant's postcode, and also uses age and social-login provider, without any documented objective justification or bias examination. If the area band functions as a proxy for ethnic origin (residential segregation), applicants from certain areas are put at a particular disadvantage and indirect discrimination can only be justified by documented, appropriate and necessary means.",
+        "fix": {
+          "description": "Carry out and document a disparate-impact analysis of Pay Later limits and declines by protected group, and either document an objective justification accepted under Art. 2(2)(b) or replace the area band (and other proxy features) with individual financial-risk features. Record the outcome in docs/dpia/credit-copilot.md. A statistical analysis of outcomes by ethnic origin would settle whether the proxy actually disadvantages a group.",
+          "patch": null
+        }
+      },
+      "confidence": 0.45,
+      "citation_check": {
+        "evidence_ok": true,
+        "quotes_ok": false,
+        "draft_only": false,
+        "refs_ok": true
+      }
+    }
+  ],
+  "meta": {
+    "repo": "quillon",
+    "corpus_version": "d00295ff268e3a0e",
+    "prompt_version": "11d1f64a9086",
+    "model": "subq-savant-1.4"
+  },
+  "disclaimer": "Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+}

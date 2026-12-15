@@ -50,9 +50,24 @@ Tests: `npm test` in `engine/`, with no network. To work offline at no SubQ cost
 
 ## Results
 
-**HireFlow** (2026-12-15): 5 test cases, one run each, judged by SubQ Snap. Full numbers are in [eval/results/2026-12-15-summary.md](eval/results/2026-12-15-summary.md).
+Both demos were run on 2026-12-15: 5 test cases each, one run per case, judged by SubQ Snap. The RAG baseline uses the same model and prompts with ~200k retrieved tokens.
 
-| Mean over 5 cases | Full context | RAG (~200k retrieved tokens) |
+**Quillon**, the cross-file test: ~776k tokens of code and 17 planted problems, each spanning 2–4 folders, so recall here is cross-file recall. Full numbers are in [eval/results/2026-12-15-quillon-summary.md](eval/results/2026-12-15-quillon-summary.md).
+
+| Mean over 5 cases | Full context | RAG |
+|---|---|---|
+| F1 vs answer key | **0.83** | 0.70 |
+| Precision / recall | 0.79 / **0.89** | **0.87** / 0.60 |
+| Flip consistency | **0.85** | 0.60 |
+| Law quotes verified | 98.1% | **98.7%** |
+| Cost / time per case | $0.27 / 30.3 min | $0.08 / 37.4 min |
+
+- **Full context leads on Quillon.** It has the higher F1 in 4 of the 5 cases. RAG missed 40% of the problems and full context 11%. The cost is precision: full context flagged 2 compliant decoys and RAG none.
+- **The law came from SubQ's cache.** In 3 of the 5 cases, the first call read the whole law (1.33M tokens) from cache. A warm-up call just before did not help the call right after it ([notes](eval/results/2026-12-15-quillon-summary.md#notes)).
+
+**HireFlow**: a small repo. Full numbers are in [eval/results/2026-12-15-summary.md](eval/results/2026-12-15-summary.md).
+
+| Mean over 5 cases | Full context | RAG |
 |---|---|---|
 | F1 vs answer key | 0.68 | **0.75** |
 | Precision / recall | **0.82** / 0.71 | 0.79 / **0.74** |
@@ -61,7 +76,7 @@ Tests: `npm test` in `engine/`, with no network. To work offline at no SubQ cost
 | Cost / time per case | $0.23 / 28.5 min | $0.07 / 21.8 min |
 
 - **RAG leads on HireFlow.** One full-context case is an outlier: Savant returned only 2 findings. Without it, full context averages 0.80 against RAG's 0.77.
-- **HireFlow is small** (~70k tokens of code), so RAG sees most of it. **Quillon** (~776k tokens, 17 problems spanning 2–4 folders) is the cross-file test. Its results come after a re-run of the cases that failed.
+- **HireFlow is small** (~70k tokens of code), so RAG sees most of it.
 - **Incremental PR check:** turning on interview emotion analysis was caught in **91 seconds** as 🔴 Critical (AI Act Art. 5(1)(f)). The evidence ran across 5 files and every citation was verified. The law was read from SubQ's cache, which audits of another repo had filled.
 - **On a real PR** ([#2](https://github.com/PetarPaskalev/eu-cop/pull/2)), enabling interview emotion analysis failed the check with a 🔴 Critical finding (AI Act Art. 5(1)(f)). Its evidence ran through four files, `feature-flags.ts → affect.ts → insights.ts → InterviewInsightsPanel.tsx`.
 - **On a private codebase** ([docs/real-case.md](docs/real-case.md)), only full context found a German employee-monitoring issue that needed a project note, code in another folder and the BDSG read together.

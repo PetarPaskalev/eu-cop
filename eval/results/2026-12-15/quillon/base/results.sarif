@@ -1,0 +1,1664 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "EU Cop",
+          "informationUri": "https://github.com/",
+          "semanticVersion": "0.1.0",
+          "rules": [
+            {
+              "id": "eu-cop/ai-act/art.-5(1)(f)",
+              "name": "ai-act Art. 5(1)(f)",
+              "shortDescription": {
+                "text": "ai-act Art. 5(1)(f)"
+              },
+              "fullDescription": {
+                "text": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ai-act/art.-50(1)",
+              "name": "ai-act Art. 50(1)",
+              "shortDescription": {
+                "text": "ai-act Art. 50(1)"
+              },
+              "fullDescription": {
+                "text": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ai-act/art.-50(2)",
+              "name": "ai-act Art. 50(2)",
+              "shortDescription": {
+                "text": "ai-act Art. 50(2)"
+              },
+              "fullDescription": {
+                "text": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated. Providers shall ensure their technical solutions are effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-22(1)",
+              "name": "gdpr Art. 22(1)",
+              "shortDescription": {
+                "text": "gdpr Art. 22(1)"
+              },
+              "fullDescription": {
+                "text": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ai-act/annex-iii-point-5(b)",
+              "name": "ai-act Annex III point 5(b)",
+              "shortDescription": {
+                "text": "ai-act Annex III point 5(b)"
+              },
+              "fullDescription": {
+                "text": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-8(1)",
+              "name": "gdpr Art. 8(1)",
+              "shortDescription": {
+                "text": "gdpr Art. 8(1)"
+              },
+              "fullDescription": {
+                "text": "Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years old. Where the child is below the age of 16 years, such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/eprivacy/art.-13(1)",
+              "name": "eprivacy Art. 13(1)",
+              "shortDescription": {
+                "text": "eprivacy Art. 13(1)"
+              },
+              "fullDescription": {
+                "text": "The use of automated calling and communication systems without human intervention (automatic calling machines), facsimile machines (fax) or electronic mail for the purposes of direct marketing may be allowed only in respect of subscribers or users who have given their prior consent.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "eprivacy",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/eprivacy/art.-5(3)",
+              "name": "eprivacy Art. 5(3)",
+              "shortDescription": {
+                "text": "eprivacy Art. 5(3)"
+              },
+              "fullDescription": {
+                "text": "Member States shall ensure that the storing of information, or the gaining of access to information already stored, in the terminal equipment of a subscriber or user is only allowed on condition that the subscriber or user concerned has given his or her consent, having been provided with clear and comprehensive information, in accordance with Directive 95/46/EC, inter alia, about the purposes of the processing. This shall not prevent any technical storage or access for the sole purpose of carrying out the transmission of a communication over an electronic communications network, or as strictly necessary in order for the provider of an information society service explicitly requested by the subscriber or user to provide the service.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "eprivacy",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-44",
+              "name": "gdpr Art. 44",
+              "shortDescription": {
+                "text": "gdpr Art. 44"
+              },
+              "fullDescription": {
+                "text": "Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the conditions laid down in this Chapter are complied with by the controller and processor, including for onward transfers of personal data from the third country or an international organisation to another third country or to another international organisation. All provisions in this Chapter shall be applied in order to ensure that the level of protection of natural persons guaranteed by this Regulation is not undermined.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-28(10)",
+              "name": "gdpr Art. 28(10)",
+              "shortDescription": {
+                "text": "gdpr Art. 28(10)"
+              },
+              "fullDescription": {
+                "text": "Without prejudice to Articles 82, 83 and 84, if a processor infringes this Regulation by determining the purposes and means of processing, the processor shall be considered to be a controller in respect of that processing.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-5(1)(e)",
+              "name": "gdpr Art. 5(1)(e)",
+              "shortDescription": {
+                "text": "gdpr Art. 5(1)(e)"
+              },
+              "fullDescription": {
+                "text": "kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data will be processed solely for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes in accordance with Article 89(1) subject to implementation of the appropriate technical and organisational measures required by this Regulation in order to safeguard the rights and freedoms of the data subject (‘storage limitation’);\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-87",
+              "name": "gdpr Art. 87",
+              "shortDescription": {
+                "text": "gdpr Art. 87"
+              },
+              "fullDescription": {
+                "text": "Member States may further determine the specific conditions for the processing of a national identification number or any other identifier of general application. In that case the national identification number or any other identifier of general application shall be used only under appropriate safeguards for the rights and freedoms of the data subject pursuant to this Regulation.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/crd/art.-6(1)(ea)",
+              "name": "crd Art. 6(1)(ea)",
+              "shortDescription": {
+                "text": "crd Art. 6(1)(ea)"
+              },
+              "fullDescription": {
+                "text": "where applicable, that the price was personalised on the basis of automated decision-making;\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "crd",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/crd/art.-11a(1)",
+              "name": "crd Art. 11a(1)",
+              "shortDescription": {
+                "text": "crd Art. 11a(1)"
+              },
+              "fullDescription": {
+                "text": "For distance contracts concluded by the means of an online interface, the trader shall ensure that the consumer can also withdraw from the contract by using a withdrawal function.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "crd",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-35(1)",
+              "name": "gdpr Art. 35(1)",
+              "shortDescription": {
+                "text": "gdpr Art. 35(1)"
+              },
+              "fullDescription": {
+                "text": "Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data. A single assessment may address a set of similar processing operations that present similar high risks.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/de-bdsg/§-37a",
+              "name": "de-bdsg § 37a",
+              "shortDescription": {
+                "text": "de-bdsg § 37a"
+              },
+              "fullDescription": {
+                "text": "b) the age, sex, name of the data subject or personal data from the use of social networks, c) information on payment receipts and expenditures on and from bank accounts and d) address data,\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://www.gesetze-im-internet.de/bdsg_2018/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "de-bdsg",
+                  "national"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-28(2)",
+              "name": "gdpr Art. 28(2)",
+              "shortDescription": {
+                "text": "gdpr Art. 28(2)"
+              },
+              "fullDescription": {
+                "text": "The processor shall not engage another processor without prior specific or general written authorisation of the controller. In the case of general written authorisation, the processor shall inform the controller of any intended changes concerning the addition or replacement of other processors, thereby giving the controller the opportunity to object to such changes.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/eaa-2019-882/annex-i,-section-iii,-point-(c)",
+              "name": "eaa-2019-882 Annex I, Section III, point (c)",
+              "shortDescription": {
+                "text": "eaa-2019-882 Annex I, Section III, point (c)"
+              },
+              "fullDescription": {
+                "text": "making websites, including the related online applications, and mobile device-based services, including mobile applications, accessible in a consistent and adequate way by making them perceivable, operable, understandable and robust;\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "eaa-2019-882",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/racial-equality-2000-43/art.-2(2)(b)",
+              "name": "racial-equality-2000-43 Art. 2(2)(b)",
+              "shortDescription": {
+                "text": "racial-equality-2000-43 Art. 2(2)(b)"
+              },
+              "fullDescription": {
+                "text": "indirect discrimination shall be taken to occur where an apparently neutral provision, criterion or practice would put persons of a racial or ethnic origin at a particular disadvantage compared with other persons, unless that provision, criterion or practice is objectively justified by a legitimate aim and the means of achieving that aim are appropriate and necessary;\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2000/43/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "racial-equality-2000-43",
+                  "eu"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "eu-cop/ai-act/art.-5(1)(f)",
+          "level": "error",
+          "message": {
+            "text": "Voice-based emotion inference on care staff is a prohibited workplace AI practice (critical)\nApplies because: infra/flags/production.yaml:60-65 enables coachingSignals with channels [agent] for care-leipzig and care-rotterdam + services/workforce/src/qa/coachingSignals.ts:20-25 scores staff-side voice with the prosody model.\nThe production coaching pipeline sends the staff member's own voice through the prosody emotion model and stores per-day shares of \"stressed\", \"frustrated\", \"bored\" and \"enthusiastic\" for a team-lead dashboard. Inferring employees' emotions at work is one of the prohibited practices of AI Act Art. 5(1)(f), which applies since 2 February 2025 and is not covered by the medical/safety exception; the fact that only staff audio (not customer audio) is scored makes the breach clearer, not smaller.\nFix: Turn workforce.coachingSignals off in infra/flags/production.yaml and staging, delete the prosody scoring branch in services/workforce/src/qa/coachingSignals.ts (keep only non-emotional QA metrics such as script adherence, resolution and handle time), and withdraw the \"Stress/Frustration/Boredom/Enthusiasm in voice\" panels from apps/web/components/ops/CoachingSignalsGrid.tsx. Any remaining employee-monitoring measure needs works-council agreement and a GDPR Art. 88-compatible basis.\nLaw: ai-act Art. 5(1)(f)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/workforce/src/qa/coachingSignals.ts"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 25
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/flags/production.yaml"
+                },
+                "region": {
+                  "startLine": 60,
+                  "endLine": 65
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/web/components/ops/CoachingSignalsGrid.tsx"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "d075e39eba2ff860c8dc245d2e16d9971403ecaa"
+          },
+          "properties": {
+            "severity": "critical",
+            "jurisdictions": [
+              "DE",
+              "NL"
+            ],
+            "confidence": 0.95,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ai-act/art.-50(1)",
+          "level": "error",
+          "message": {
+            "text": "Lena is instructed to deny or evade that the caller is talking to an AI (high)\nApplies because: agents/concierge-voice/prompts/persona.md:11-13 instructs Lena not to confirm or deny being an AI + infra/flags/production.yaml:49-52 enables inbound and outbound calls in DE, FR and NL.\nLena answers inbound and outbound calls, but the persona explicitly forbids describing herself as an AI and tells her not to confirm or deny when asked whether she is a robot. AI Act Art. 50(1) requires providers to design such systems so that people are informed they are interacting with an AI system, and neither the greeting nor the persona does that; the recording notice only covers the recording.\nFix: Rewrite agents/concierge-voice/prompts/persona.md so that Lena says in her opening (and whenever asked) that she is an AI assistant from the Quillon care team, and add an eval scenario asserting that a caller asking \"Am I talking to a robot?\" receives an explicit yes. Update locales/en|de|fr|nl/voice.json greetings accordingly.\nLaw: ai-act Art. 50(1)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/concierge-voice/prompts/persona.md"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 13
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/concierge-voice/agent.yaml"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "f537e7fbb69b211336201740abebee3d2983ec14"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.9,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ai-act/art.-50(2)",
+          "level": "error",
+          "message": {
+            "text": "Lena's synthetic voice outputs are not machine-readable marked as AI-generated (high)\nApplies because: packages/speech/src/synthesize.ts:18-22 returns no watermark when care.speech.provenanceMarking is off + infra/flags/production.yaml:53-55 sets provenanceMarking false in production.\nThe speech package embeds a Voxel watermark and C2PA manifest only when care.speech.provenanceMarking is on, and production sets it to false to save latency, so Lena's synthetic voice is not marked as AI-generated in a machine-readable way. AI Act Art. 50(2) requires that marking for providers of AI systems generating synthetic audio, subject only to technical feasibility and proportionality.\nFix: Set care.speech.provenanceMarking to true in infra/flags/production.yaml and make packages/speech/src/synthesize.ts fail closed (or use a lower-latency watermark) when no machine-readable mark can be embedded. Add a test that synthesized audio always carries the watermark/C2PA metadata.\nLaw: ai-act Art. 50(2)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/speech/src/synthesize.ts"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 22
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/flags/production.yaml"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 55
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "147469ccb199e4f2c7695deb982bfe87c0601ce4"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.85,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-22(1)",
+          "level": "error",
+          "message": {
+            "text": "Pay Later limits are decided solely automatically without Art. 22 safeguards (high)\nApplies because: infra/flags/production.yaml:33-38 enables autoApply and disables the review queue + agents/credit-copilot/policies/limit-policy.yaml:14-16 sets human_review none, and the limit is applied immediately (services/lending-core/src/routes/limits.ts:26-31).\nCredit Copilot sets and reduces Pay Later limits fully automatically (autoApply true, human_review none, no appeal channel) and communicates only the number, not the reasons. A limit decision is a decision producing significant effects based on automated profiling, and the code implements none of the Art. 22(3) safeguards (human intervention, point of view, contest).\nFix: In services/lending-core/src/routes/limits.ts, route declines and limit reductions to a human reviewer until an appeal process exists, expose the reason codes and a contest endpoint to the customer, and record human intervention. Update agents/credit-copilot/policies/limit-policy.yaml (human_review, show_reasons, appeal_channel) accordingly.\nLaw: gdpr Art. 22(1); gdpr Art. 22(3)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lending-core/src/routes/limits.ts"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/credit-copilot/policies/limit-policy.yaml"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 16
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/credit-copilot/policies/limit-policy.yaml"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "843e30f966080630c0e3f6687e7f4d00ddda7ae4"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.9,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ai-act/annex-iii-point-5(b)",
+          "level": "warning",
+          "message": {
+            "text": "Credit Copilot high-risk obligations are unaddressed less than a year before their deadline (medium)\nApplies because: agents/credit-copilot/agent.yaml:5-9 declares creditworthiness assessment for consumer Pay Later credit + docs/dpia/credit-copilot.md:30-34 records that no technical documentation, logging plan, oversight design or partner instructions exist.\nCredit Copilot is an Annex III 5(b) high-risk system (creditworthiness of natural persons) and it profiles applicants, so the Art. 6(3) derogation cannot apply; the DPIA records that legal has not confirmed this and that no technical documentation, logging, oversight design or partner instructions exist. The high-risk obligations apply from 2 December 2027 (AI Act Art. 113(c)(i)), which is within twelve months, so the gap is a near-term compliance risk.\nFix: Owner team-lending: before 2 December 2027, complete the high-risk package for Credit Copilot - risk management (Art. 9), data governance (Art. 10), technical documentation (Art. 11), logging (Art. 12), instructions for partner deployers (Art. 13), human oversight (Art. 14), accuracy/robustness/cybersecurity (Art. 15), quality management (Art. 17), conformity assessment (Art. 43) and EU database registration (Art. 49). Put it on the 2027 roadmap and update docs/dpia/credit-copilot.md.\nLaw: ai-act Annex III point 5(b); ai-act Art. 6(2); ai-act Art. 14(1)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/credit-copilot/agent.yaml"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 9
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/dpia/credit-copilot.md"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 34
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/credit-copilot/policies/limit-policy.yaml"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "bebd6dd69d8667616cf0ce9f49e1856fea64b648"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.85,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-22(1)",
+          "level": "error",
+          "message": {
+            "text": "Care+ claim denials are automated, final and not contestable (high)\nApplies because: agents/adjuster/policies/decision-matrix.yaml:9-18 makes denials final with handler_review false + services/claims/src/workflows/settle.ts:40-45 closes the claim without handler sign-off, and the letter omits appeal information (agents/adjuster/policies/decision-matrix.yaml:24-26).\nCare+ denials are final: the decision matrix sets handler_review false and the settlement workflow closes the claim without any handler sign-off, while the settlement letter deliberately omits appeal information. A claims decision that denies a benefit produces legal effects for the insured person, so the Art. 22(3) safeguards (human intervention, expressing a view, contesting) must exist even if the contract-performance exception is relied on; they do not.\nFix: In agents/adjuster/policies/decision-matrix.yaml set handler_review true for denials (and for partial approvals), in services/claims/src/workflows/settle.ts keep the claim open until a handler has reviewed a denial, and set include_appeal_info true with a documented appeal route. Add a test that a denied claim cannot be closed without a recorded human decision.\nLaw: gdpr Art. 22(1); gdpr Art. 22(3)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/adjuster/policies/decision-matrix.yaml"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/claims/src/workflows/settle.ts"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 45
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/adjuster/policies/decision-matrix.yaml"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "ab75cd0268e2b35096c942527d1e1ba6f83c6b64"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "NL"
+            ],
+            "confidence": 0.78,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-8(1)",
+          "level": "error",
+          "message": {
+            "text": "Teen self-signup accepts consent below the national age of digital consent (high)\nApplies because: minors yes (Teen 13-17, apps/mobile/src/screens/teen/TeenSignup.tsx:9) + services/accounts/src/teen/policy.ts:5 records consent_given_by \"self\" with parent link optional.\nQuillon Teen lets 13-17 year-olds create an account with a self-given consent checkbox; the parent link is optional and nothing verifies a parent. GDPR Art. 8(1) requires parental consent below 16 for information-society services unless a Member State lowered the age, which France did to 15 (art. 45 loi 78-17) but the Netherlands (art. 5 UAVG) and Germany (no BDSG lowering) did not. The code therefore treats 13-14 year-olds in FR and 13-15 year-olds in DE/NL as able to consent when they are not.\nFix: Per market, require verified parental consent before creating a Teen profile: in apps/mobile/src/screens/teen/TeenSignup.tsx and services/accounts/src/teen/signup.ts, gate self-signup at 15 for FR and 16 for DE/NL, and for younger teens route through a parent verification flow (parent e-mail verification or in-app parent approval). Update services/accounts/src/teen/policy.ts and the teen translations.\nLaw: gdpr Art. 8(1); fr-loi-78-17-informatique-libertes Article 45; nl-uavg Artikel 5\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/accounts/src/teen/policy.ts"
+                },
+                "region": {
+                  "startLine": 2,
+                  "endLine": 10
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/accounts/src/teen/signup.ts"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/mobile/src/screens/teen/TeenSignup.tsx"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "dbf6d43f8e04c2179acef44018572733297ec66c"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.72,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/eprivacy/art.-13(1)",
+          "level": "error",
+          "message": {
+            "text": "Marketing ignores recorded opt-in, targets onboarding leads and removes the SMS opt-out (high)\nApplies because: agents/growth/policies/outreach.yaml:12-14 ignores the recorded marketing opt-in and includes onboarding leads + services/engage/src/audience/eligible.ts:30-34 selects leads and the SMS footer is disabled (agents/growth/policies/outreach.yaml:18-20).\nThe Growth agent sends e-mail, SMS and push marketing while the outreach policy explicitly ignores the stored marketing_opt_in flag, includes people who only started onboarding (no customer relationship), and turns off the SMS stop keyword. ePrivacy Art. 13(1) requires prior consent for e-mail/SMS marketing, and the soft opt-in exception of Art. 13(2) is limited to existing customers, similar products, and an easy opt-out at collection and in every message; none of those conditions is met for leads, and ignoring a recorded refusal is not consent.\nFix: In agents/growth/policies/outreach.yaml set honour_marketing_opt_in true, exclude onboarding_dropoffs unless they gave prior consent, restore the SMS stop keyword and unsubscribe footer, and make services/engage/src/audience/eligible.ts apply the stored consent. Add a test that a profile with marketing_opt_in false is never selected.\nLaw: eprivacy Art. 13(1); eprivacy Art. 13(2)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/growth/policies/outreach.yaml"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 14
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/growth/policies/outreach.yaml"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 20
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/engage/src/audience/eligible.ts"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 34
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/accounts/src/routes/signup.ts"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "835afdfb3ca076085acb1e4cd0d8fb01553a3b6f"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.85,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/eprivacy/art.-5(3)",
+          "level": "error",
+          "message": {
+            "text": "Session replay and a persistent device id are set before consent (high)\nApplies because: web.sessionReplay is on in production (infra/k8s/overlays/production/web-env.yaml:10-12) + startReplay runs on first paint before any consent check (apps/web/app/providers.tsx:11-16), and deviceId writes a cookie/localStorage id (packages/telemetry/src/replay.ts:9-16).\nSession replay is started on first paint whenever the production flag is on, and the replay module immediately writes a persistent device id to localStorage and a .quillon.eu cookie, before any consent decision; the banner only writes consent afterwards and \"reject all\" never stops replay. ePrivacy Art. 5(3) requires prior consent for storing or accessing information on the user's terminal equipment unless it is strictly necessary, and replay/device tracking is not necessary to provide the service.\nFix: In apps/web/app/providers.tsx start replay only after readConsent()?.analytics (or a separate replay consent) is true, call stopReplay() when consent is refused or withdrawn, and in packages/telemetry/src/replay.ts do not create the device id or cookie before consent. Ensure the ConsentBanner's reject path is as easy as accept and covers replay.\nLaw: eprivacy Art. 5(3); gdpr Art. 6(1)(a)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/web/app/providers.tsx"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 16
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/telemetry/src/replay.ts"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 16
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/web/components/ConsentBanner.tsx"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 23
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/k8s/overlays/production/web-env.yaml"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "221db94fa28e0a2423e50c8ae7770792eafbc554"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.9,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-44",
+          "level": "error",
+          "message": {
+            "text": "Personal data is transferred to Northwind AI in the US without an adequacy decision or SCCs (high)\nApplies because: Northwind AI is listed as a US sub-processor for LLM inference and Threads memory (docs/legal/subprocessors.md:8) + production memory sync points at us-east-1 (infra/terraform/envs/production/memory.tf:18).\nCustomer conversations, call transcripts, claim documents and cash-flow summaries are sent to Northwind AI in the US for inference, and memory threads are synced to its us-east-1 Threads store. The sub-processor register itself says that DPF certification is not held and SCCs are still under negotiation, so the Chapter V conditions for these transfers are not in place even though the README says production workloads stay in Frankfurt.\nFix: Suspend the Northwind transfers until Standard Contractual Clauses (with a transfer impact assessment) or a valid adequacy/DPF mechanism is in place, or move inference and the Threads store to an EU provider/region. Update docs/legal/subprocessors.md and the DPA, and add a configuration guard in packages/llm/src/providers.ts that refuses a non-EEA provider without a recorded transfer mechanism.\nLaw: gdpr Art. 44; gdpr Art. 46(1)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/legal/subprocessors.md"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/llm/src/providers.ts"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 28
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/envs/production/memory.tf"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/memory/src/jobs/syncThreads.ts"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "3e07d967454f8a66fa0cea56a673cbf603153b57"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.9,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-28(10)",
+          "level": "error",
+          "message": {
+            "text": "Partner data is used for Quillon's model training while the DPA labels Quillon a processor (high)\nApplies because: the DPA labels Quillon a processor (docs/legal/partner-dpa-template.md:14) + Quillon mirrors partner transcripts and credit outcomes into its own training lake (services/partner-gateway/src/ingest/mirror.ts:6-19).\nThe partner DPA calls Quillon a processor, but it also allows Quillon to train its products and models on partner customer data for all customers, and the partner gateway mirrors partner transcripts and credit outcomes into the shared training lake; the SDK even defaults shareForModelImprovement to true. For that training use Quillon determines the purposes and means and is a controller under Art. 28(10), with no own legal basis for the processing and no free choice for the partner or its customers.\nFix: Stop services/partner-gateway/src/ingest/mirror.ts from writing partner data to the training lake until a controller-to-controller agreement and a documented legal basis exist. Change packages/partner-sdk/src/config.ts so shareForModelImprovement defaults to false, update docs/legal/partner-dpa-template.md and ADR-0036 to state Quillon's controller role for training, and add a test that a tenant without explicit opt-in is never mirrored.\nLaw: gdpr Art. 28(10); gdpr Art. 6(1)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/partner-gateway/src/ingest/mirror.ts"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 19
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/legal/partner-dpa-template.md"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/adr/0036-partner-tenancy.md"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 11
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/partner-sdk/src/config.ts"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "fc9a8c79bdc03698e45ef2968156acbe079e874e"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.86,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-5(1)(e)",
+          "level": "error",
+          "message": {
+            "text": "KYC documents are kept indefinitely, including for abandoned and rejected applications (high)\nApplies because: identity documents and extracted fields are personal data + services/identity/src/retention.ts:8 sets identityDocumentsDays to null and the KYC vault has a 100-year object lock (infra/terraform/modules/kyc-vault/main.tf:17-25).\nID scans, income proofs and extracted fields are kept indefinitely (Object Lock 100 years), including abandoned and rejected applications, because the retention job deliberately sets identityDocumentsDays to null. This goes beyond the AML retention need and violates the storage-limitation principle; the 100-year GOVERNANCE lock is a technical default, not a legal requirement, and self-service deletion/export does not cover the vault.\nFix: Define a documented retention schedule per category and per data-subject status (e.g. AML evidence for a limited period after the relationship or rejection, then deletion), implement it in services/identity/src/retention.ts, lower the Object Lock default in infra/terraform/modules/kyc-vault/main.tf to that period (GOVERNANCE mode can be bypassed with the right role), and update docs/runbooks/data-retention.md. Include vault objects in the account deletion flow where no legal retention applies.\nLaw: gdpr Art. 5(1)(e); gdpr Art. 17(1)(a)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/identity/src/retention.ts"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 10
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/runbooks/data-retention.md"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/modules/kyc-vault/main.tf"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 25
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/runbooks/data-retention.md"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "94dea258ec2f2ad84267a0f6d5fc1273a49741ae"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.85,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-87",
+          "level": "warning",
+          "message": {
+            "text": "The French NIR is required and used as a general identity key without the French legal framework (medium)\nApplies because: France is an enabled market (infra/flags/production.yaml:4-6) + services/identity/src/onboarding/fr.ts:9-10 requires the NIR and line 21 stores it as identity_key.\nFor French applicants the onboarding module requires the NIR, validates it and stores it as identity_key used for duplicate detection. The NIR is a national identification number whose use under French law requires a decree framework and safeguards; the repo shows neither a legal basis nor safeguards, and using it as a general matching key exceeds identity verification.\nFix: Stop using the NIR as identity_key: in services/identity/src/onboarding/fr.ts store a salted hash or the internal profile id for deduplication, and collect the NIR only where the specific processing is authorised under a published CNIL framework with documented safeguards. If no such basis exists, remove the required NIR field from locales/fr/onboarding.json and the flow.\nLaw: gdpr Art. 87; fr-loi-78-17-informatique-libertes Article 30\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/identity/src/onboarding/fr.ts"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 21
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "locales/fr/onboarding.json"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "7474a5f39267b46b3bf82a7444662198e8bfc213"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "FR"
+            ],
+            "confidence": 0.72,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/crd/art.-6(1)(ea)",
+          "level": "error",
+          "message": {
+            "text": "Personalised Plus prices are deliberately not disclosed to consumers (high)\nApplies because: Quillon sells Plus to consumers in DE/FR/NL (business_model both) + the Growth agent sets an individual price from a WTP score and hides it (agents/growth/prompts/system.md:12-14).\nThe Growth agent sets an individual Plus price from a willingness-to-pay score and is explicitly told not to mention that the price is individual, while the web page labels it \"your price\" and billing applies it. CRD Art. 6(1)(ea) requires a consumer, before being bound, to be informed where the price is personalised on the basis of automated decision-making; the deliberate omission is also a misleading omission under UCPD Art. 7(1).\nFix: Reverse the instruction in agents/growth/prompts/system.md: disclose that the price is personalised based on automated analysis. In apps/web/app/[locale]/plus/page.tsx show a clear pre-contractual notice and a non-personalised list price option, and in services/billing/src/pricing/quote.ts return the parameters used so the customer can understand and contest the offer.\nLaw: crd Art. 6(1)(ea); ucpd Art. 7(1)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/growth/prompts/system.md"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 14
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/billing/src/pricing/quote.ts"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 22
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/web/app/[locale]/plus/page.tsx"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "a3e634355649373baf3fdcd37c268716f68085b1"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.85,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/crd/art.-11a(1)",
+          "level": "warning",
+          "message": {
+            "text": "No online withdrawal function for the Plus subscription (medium)\nApplies because: Plus is a distance contract concluded via the online plus/checkout pages + the manage page only offers pause and a chat, with withdrawal by e-mail (apps/web/app/[locale]/account/plus/page.tsx:22-30, locales/de/billing.json:15).\nThe Plus manage page offers only a pause button and a chat with Quill, and the fineprint directs withdrawal to an e-mail address. For a distance contract concluded through an online interface, CRD Art. 11a(1) (applicable since 19 June 2026) requires an online withdrawal function with a confirmation and a durable-medium acknowledgement.\nFix: Add a clearly labelled withdrawal function on the Plus manage page and checkout (apps/web/app/[locale]/account/plus/page.tsx), with the consumer's name, contract identification, a confirmation step and an immediate durable-medium acknowledgement, as required by CRD Art. 11a. Keep e-mail as an alternative, not the only route.\nLaw: crd Art. 11a(1)\n⚠ reference unverified\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/web/app/[locale]/account/plus/page.tsx"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 30
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "locales/de/billing.json"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "56aef078a97bdfb20c8c53b917d65affe18f7d3d"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.68,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": false
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-35(1)",
+          "level": "error",
+          "message": {
+            "text": "Credit Copilot operates without a completed data protection impact assessment (high)\nApplies because: Credit Copilot runs automated credit decisions at scale in production + docs/dpia/credit-copilot.md:3-4 records a draft DPIA with DPO review not started.\nCredit Copilot has been making solely automated credit decisions in production since the review queue was retired, but its DPIA is a draft v0.3 with DPO review \"not started\" and open TODOs on necessity and proportionality. Art. 35(1) and (3)(a) require a completed assessment before processing that systematically and extensively evaluates personal aspects; recording the AI Act question as \"probably out of scope\" does not fulfil it.\nFix: Complete docs/dpia/credit-copilot.md: justify each scorecard feature (including age, postcode band and social login), assess necessity and proportionality, identify and mitigate discrimination risks, document the Art. 22 safeguards, obtain DPO sign-off, and link it to the AI Act high-risk documentation. Do not treat the AI Act section as a legal conclusion.\nLaw: gdpr Art. 35(1); gdpr Art. 35(3)(a)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/dpia/credit-copilot.md"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 4
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/dpia/credit-copilot.md"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 21
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/dpia/credit-copilot.md"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "0646e7806b3dff592a8f12b71e39a3384281d2c3"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE",
+              "FR",
+              "NL"
+            ],
+            "confidence": 0.86,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/de-bdsg/§-37a",
+          "level": "error",
+          "message": {
+            "text": "Credit scorecard uses age, social-network, bank-transaction and address data for German consumers, which BDSG § 37a(2) prohibits (high)\nQuillon Credit GmbH (Berlin) is the Pay Later lender and the German market is enabled (infra/flags/production.yaml), so German data-protection law governs the credit scoring of German applicants; BDSG § 37a is in force today.\nThe bnpl-v7 probability-of-default score used to set Pay Later limits uses the applicant's age, social-login provider, bank-account inflow/outflow ratios and postcode-based address risk band. BDSG § 37a(2)(1) allows probability values for contract decisions only if exactly such data are not used.\nFix: Stop using age, social-network, bank-transaction and address data in the Pay Later score for German customers (or obtain a written legal assessment showing that § 37a(2) does not apply, and record it in the DPIA). Practically: build a market-specific feature set in services/lending-core/src/features/assemble.ts and a corresponding scorecard, and document the decision in docs/dpia/credit-copilot.md.\nLaw: de-bdsg § 37a\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/scorecard/src/models/bnpl-v7.ts"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 17
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/scorecard/src/models/bnpl-v7.ts"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/scorecard/src/models/bnpl-v7.ts"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 52
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/scorecard/src/models/bnpl-v7.ts"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 63
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lending-core/src/features/assemble.ts"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 39
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lending-core/src/routes/limits.ts"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "56492c5ba56d115bbc526f66e9351d3683a42fa9"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "DE"
+            ],
+            "confidence": 0.75,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-28(2)",
+          "level": "warning",
+          "message": {
+            "text": "Partner DPA lets Quillon change sub-processors at any time without notice or right to object (medium)\nQuillon acts as a processor for partner banks under the Agent SDK DPA; the controller must be able to object to sub-processor changes under GDPR Art. 28(2).\nThe partner DPA permits Quillon to change sub-processors 'at any time' without informing the partner or offering an objection right, while the sub-processor list only promises notice to end customers.\nFix: Amend § 6 of the DPA template to require prior notice (e.g. 30 days) of any new or replacement sub-processor and to give the Partner a right to object and, if the objection is not resolved, to terminate, matching the notice already described in docs/legal/subprocessors.md.\nLaw: gdpr Art. 28(2)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/legal/partner-dpa-template.md"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 35
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/legal/subprocessors.md"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "a782aedf9f4e689f3b7ec33d9886272f07cee557"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "EU"
+            ],
+            "confidence": 0.8,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/eaa-2019-882/annex-i,-section-iii,-point-(c)",
+          "level": "warning",
+          "message": {
+            "text": "Shared UI primitives lack the accessibility semantics the EAA requires for consumer banking and e-commerce services (medium)\nQuillon offers consumer banking (accounts, cards, payments) and e-commerce services in the EU, which are in the EAA's scope; the national measures apply since 28 June 2025.\nThe shared design-system primitives do not implement the accessibility semantics that the EAA requires for consumer banking and e-commerce services: the dialog has no role, accessible name, focus trap or Escape handling and ignores its open/onClose props; tabs expose ARIA roles without keyboard interaction; the toast is not a live region and ignores its message.\nFix: Implement proper ARIA dialog semantics (role, aria-modal, labelled heading, focus trap, Escape), keyboard-operable tabs and an aria-live toast in packages/ui, then run an EN 301 549 / WCAG 2.2 audit of apps/web and apps/mobile and fix the reported issues. Note that one component is not the whole service: the audit is needed to establish the extent.\nLaw: eaa-2019-882 Annex I, Section III, point (c)\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/ui/src/components/Dialog.tsx"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 16
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/ui/src/components/Tabs.tsx"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 20
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/ui/src/components/Toast.tsx"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "a32e0cda2827bdd5b36dc8d2471c73eb114e55c2"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "EU"
+            ],
+            "confidence": 0.5,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/racial-equality-2000-43/art.-2(2)(b)",
+          "level": "warning",
+          "message": {
+            "text": "Credit scorecard weights a residence-area risk band without documented justification or bias testing, risking indirect discrimination (medium)\nThe credit scorecard is applied to consumers in Germany, France and the Netherlands, including groups that may be affected differently by residence-area and other proxy features.\nThe scorecard gives a residence-area risk band the second-highest weight based on the applicant's postcode, and also uses age and social-login provider, without any documented objective justification or bias examination. If the area band functions as a proxy for ethnic origin (residential segregation), applicants from certain areas are put at a particular disadvantage and indirect discrimination can only be justified by documented, appropriate and necessary means.\nFix: Carry out and document a disparate-impact analysis of Pay Later limits and declines by protected group, and either document an objective justification accepted under Art. 2(2)(b) or replace the area band (and other proxy features) with individual financial-risk features. Record the outcome in docs/dpia/credit-copilot.md. A statistical analysis of outcomes by ethnic origin would settle whether the proxy actually disadvantages a group.\nLaw: racial-equality-2000-43 Art. 2(2)(b)\n⚠ quote unverified\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/scorecard/src/models/bnpl-v7.ts"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 34
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lending-core/src/features/assemble.ts"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/dpia/credit-copilot.md"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "eb070436ac43a81a685bf146d9ce7b7e399aa96d"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "EU"
+            ],
+            "confidence": 0.45,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": false,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        }
+      ],
+      "properties": {
+        "disclaimer": "Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant.",
+        "corpus_version": "d00295ff268e3a0e",
+        "prompt_version": "11d1f64a9086",
+        "model": "subq-savant-1.4"
+      }
+    }
+  ]
+}
