@@ -51,7 +51,7 @@ export function CachePanel({ audit }: { audit: AuditRecord }) {
         <span className="font-medium text-ink">
           {fmtTokens(cached)} ({Math.round((cached / Math.max(prompt, 1)) * 100)}%) came from SubQ&rsquo;s cache
         </span>
-        . Every request puts the law first, then the repo, so each call after the first can reuse what came before.
+        . Every request opens with the instructions and the law, then the repo, so each call after the first can reuse what came before.
       </p>
 
       <ol className="mt-4 space-y-3">
@@ -115,8 +115,8 @@ export function CachePanel({ audit }: { audit: AuditRecord }) {
         )}
         <p>
           {firstHit > 0
-            ? `The first call found ${fmtTokens(firstHit)} of its ${fmtTokens(first?.prompt_tokens ?? 0)} tokens already in SubQ's cache, left by an earlier request with the same opening. The law opens every request, so an audit of any repo can reuse it.`
-            : "The first call read the law and the repo fresh: nothing matching was in SubQ's cache yet."}
+            ? `The first call found ${fmtTokens(firstHit)} of its ${fmtTokens(first?.prompt_tokens ?? 0)} tokens already in SubQ's cache, left by an earlier request with the same opening. The instructions and the law open every request, so an audit of any repo can reuse them.`
+            : "The first call read the law and the repo fresh; SubQ did not serve any of it from cache."}
         </p>
       </div>
     </div>
