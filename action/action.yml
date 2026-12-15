@@ -17,7 +17,7 @@ inputs:
     required: false
     default: ""
   fail-on:
-    description: "critical | high | medium | never. The EU Cop check run fails when a NEW finding is at or above this severity. Infra errors are always neutral."
+    description: "critical | high | medium | never. The EU Cop check run fails when a finding on the PR's changed lines (full audit: any finding) is at or above this severity, on every push. Infra errors are always neutral."
     required: false
     default: high
   fail-job:

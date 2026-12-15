@@ -57,7 +57,7 @@ Add a repository secret `SUBQ_API_KEY` (Settings → Secrets and variables → A
 |---|---|---|
 | `subq-api-key` | — (required) | SubQ API key. |
 | `mode` | `diff` on pull_request, else `full` | `diff`: the whole **base** repo is in context plus the PR's unified diff; findings focus on what the PR introduces. `full`: audit the checked-out tree. |
-| `fail-on` | `high` | `critical`, `high`, `medium` or `never`. Sets the **EU Cop check run** conclusion: **failure** if a *new* finding is at or above this level; **neutral** for lower or draft-law-only findings; **success** if nothing is new. SubQ, infra or budget errors are always **neutral** ("nothing was checked"), never failure. |
+| `fail-on` | `high` | `critical`, `high`, `medium` or `never`. Sets the **EU Cop check run** conclusion, on every push. **Failure** if a finding whose evidence touches the PR's changed lines is at or above this level (a full audit judges every finding). **Neutral** for lower or draft-law-only findings. **Success** if none. Debt elsewhere in the repo never blocks a PR, and a re-push never turns a live violation green. SubQ, infra or budget errors are always **neutral** ("nothing was checked"), never failure. |
 | `fail-job` | `false` | Also fail the workflow job when the gate fails. Prefer requiring the `EU Cop` check in branch protection, and start non-blocking. |
 | `audit-url` | empty | Link to the full audit in the EU Cop web app. |
 | `exclude` | empty | Newline-separated globs to leave out (generated, vendored, fixtures). Use them if the repo plus law exceeds the 3.5M-token budget; the error lists the largest directories. |
