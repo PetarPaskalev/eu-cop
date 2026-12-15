@@ -80,6 +80,8 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
   const s = (key: string) => ({ full: score(fItems, full, key), rag: score(rItems, rag, key) });
 
   const f1 = s("f1");
+  // Where each one wins, case by case, so one outlier can't hide in the average (or carry it).
+  const ahead = both.filter((k) => (fItems.get(k)!.scores.f1 ?? 0) > (rItems.get(k)!.scores.f1 ?? 0)).length;
   const gap = f1.full != null && f1.rag != null ? Math.round((f1.full - f1.rag) * 100) : null;
   const caseIds = cases.length ? cases : [...new Set([...fItems.keys(), ...rItems.keys()])];
 
@@ -103,6 +105,11 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
                 : "Each run's own average."}{" "}
               Scored against answer keys, not by a model.
             </p>
+            {both.length > 1 && (
+              <p className="mt-1 text-[0.85rem]">
+                Full context is ahead on <span className="font-semibold">{ahead} of {both.length}</span> test cases.
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-2">
             <RunChip exp={full} done={fItems.size} total={caseIds.length} />
