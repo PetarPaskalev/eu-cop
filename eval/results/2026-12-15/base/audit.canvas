@@ -1,0 +1,1695 @@
+{
+  "nodes": [
+    {
+      "id": "disclaimer",
+      "type": "text",
+      "text": "**EU Cop audit**\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant.",
+      "x": 0,
+      "y": -280,
+      "width": 900,
+      "height": 140
+    },
+    {
+      "id": "ev-F-001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`app/[locale]/layout.tsx:32`\n`        <MarketingPixels />`\n`components/MarketingPixels.tsx:13`\n`      <Script id=\"li-insight-init\" strategy=\"afterInteractive\">`\n`config/consent.ts:13`\n`    marketing: { required: false, default: false, vendors: [\"linkedin-insight\"] `"
+    },
+    {
+      "id": "ap-F-001",
+      "type": "text",
+      "x": 460,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: components/MarketingPixels.tsx:13-18 loads the LinkedIn Insight tag on every page + config/consent.ts:13 treats marketing cookies as opt-in, so terminal-equipment storage happens without consent for NL and BG visitors.\n\nbusiness_model, gdpr_roles.Website analytics and marketing (PostHog, LinkedIn Insight), consent records and the consent cookie"
+    },
+    {
+      "id": "fi-F-001",
+      "type": "text",
+      "x": 1380,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-001 · high**\nLinkedIn Insight marketing tag loads without consent\n\nThe LinkedIn Insight tag is a third-party script that stores and reads identifiers on the user's terminal equipment, yet MarketingPixels is mounted unconditionally in the root layout while the consent configuration treats marketing as opt-in. The banner state is never consulted before the script runs, so the cookie rule is breached for every visitor in NL and BG."
+    },
+    {
+      "id": "fx-F-001",
+      "type": "text",
+      "x": 1840,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nGate the LinkedIn tag on the stored consent choice and stop loading it before a choice."
+    },
+    {
+      "id": "pr-1",
+      "type": "text",
+      "x": 920,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**eprivacy Art. 5**\n> Member States shall ensure that the storing of information, or the gaining of access to information already stored, in the terminal equipment of a subscriber or user is only allowed on condition that the subscriber or us"
+    },
+    {
+      "id": "pr-2",
+      "type": "text",
+      "x": 920,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**nl-telecommunicatiewet-excerpt Artikel 11.7a**\n> 1 Onverminderd de Algemene verordening gegevensbescherming is het via een elektronisch communicatienetwerk opslaan van of toegang verkrijgen tot informatie in de randapparatuur van een gebruiker, alleen toegestaan op voo"
+    },
+    {
+      "id": "pr-3",
+      "type": "text",
+      "x": 920,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**bg-zet Чл. 4а**\n> (1) Доставчикът на услуги на информационното общество съхранява информация или получава достъп до информация, съхранена в крайното устройство на получателя на услугата, при условие че:\n1. (изм. – ДВ, бр. 17 от 2019 г.) н"
+    },
+    {
+      "id": "pr-4",
+      "type": "text",
+      "x": 920,
+      "y": 0,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 6**\n> the data subject has given consent to the processing of his or her personal data for one or more specific purposes;"
+    },
+    {
+      "id": "ev-F-002",
+      "type": "text",
+      "x": 0,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`lib/ai/providers.ts:21`\n`export const lexiq = new OpenAI({`\n`lib/ai/cv-parser.ts:27`\n`/**`\n`content/legal/subprocessors.md:10`\n`| Lexiq AI, Inc. | CV parsing and structured extraction | United States (Virgini`\n`content/legal/privacy.en.md:35`\n`We store and process your data exclusively within the European Economic Area (EE`\n`content/legal/dpa-employer.md:29`\n`4.2 The Processor may transfer personal data to any country in which the Process`"
+    },
+    {
+      "id": "ap-F-002",
+      "type": "text",
+      "x": 460,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: lib/ai/providers.ts:23 points the CV parser at Lexiq AI, Inc. in the US + content/legal/subprocessors.md:10 records no transfer safeguard, while content/legal/privacy.en.md:35 claims EEA-only storage.\n\ngdpr_roles.CV text sent to Lexiq AI, Inc. (US) as a sub-processor for parsing, ai_features.cv-parsing, jurisdictions.NL, jurisdictions.BG"
+    },
+    {
+      "id": "fi-F-002",
+      "type": "text",
+      "x": 1380,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-002 · high**\nCV data sent to US sub-processor without Chapter V safeguards\n\nThe full, unredacted CV text is sent to Lexiq AI, Inc. in Virginia (US), but the sub-processor table records no transfer safeguard and the privacy policy says data is processed exclusively in the EEA. There is no adequacy decision for the US and no evidence of SCCs or a transfer impact assessment; the DPA's blanket authorisation to transfer 'to any country' cannot replace the Chapter V conditions."
+    },
+    {
+      "id": "fx-F-002",
+      "type": "text",
+      "x": 1840,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nPut SCCs (Module 2/3) and a transfer impact assessment in place with Lexiq, record the safeguard in content/legal/subprocessors.md, correct the EEA-only statements in the three privacy policies, tighten DPA clause 4.2, or move CV parsing to the EU-hosted Mistral endpoint."
+    },
+    {
+      "id": "pr-5",
+      "type": "text",
+      "x": 920,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 44**\n> Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions"
+    },
+    {
+      "id": "pr-6",
+      "type": "text",
+      "x": 920,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 46**\n> In the absence of a decision pursuant to Article 45(3), a controller or processor may transfer personal data to a third country or an international organisation only if the controller or processor has provided appropriat"
+    },
+    {
+      "id": "pr-7",
+      "type": "text",
+      "x": 920,
+      "y": 300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 28**\n> processes the personal data only on documented instructions from the controller, including with regard to transfers of personal data to a third country or an international organisation, unless required to do so by Union "
+    },
+    {
+      "id": "ev-F-003",
+      "type": "text",
+      "x": 0,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`lib/candidates/serialize.ts:3`\n`type Hidden = \"userId\" | \"talentPoolConsent\" | \"consentBasis\" | \"consentAt\" | \"p`\n`lib/candidates/serialize.ts:11`\n`export function toPublicProfile(profile: CandidateProfile): PublicProfile {`\n`app/api/public/profile/[handle]/route.ts:8`\n`  const profile = await db.candidateProfile.findUnique({ where: { handle } });`\n`prisma/schema.prisma:133`\n`  egn               String?       // BG applicants: ЕГН, used to pre-fill employ`"
+    },
+    {
+      "id": "ap-F-003",
+      "type": "text",
+      "x": 460,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: lib/candidates/serialize.ts:11-19 strips only phone, postcode and birthYear from the profile + app/api/public/profile/[handle]/route.ts:8-12 serves that object unauthenticated for every public profile, and prisma/schema.prisma:133 stores the EGN on the same record.\n\ngdpr_roles.Public candidate profile at /p/[handle] and the share preview, business_model"
+    },
+    {
+      "id": "fi-F-003",
+      "type": "text",
+      "x": 1380,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-003 · high**\nPublic profile API exposes the EGN and full name\n\nThe Hidden list in toPublicProfile omits `egn`, so the spread `...rest` returns the Bulgarian national ID number from the unauthenticated /api/public/profile/[handle] endpoint for every profile a candidate makes public; the full first and last name are returned as well, although displayName abbreviates the surname. A national identification number is not necessary for a public profile and must be removed at the serializer, not left to the caller."
+    },
+    {
+      "id": "fx-F-003",
+      "type": "text",
+      "x": 1840,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nAdd 'egn' to the Hidden union (and build the public object from an allow-list: displayName, headline, city, country, skills, premium). Extend the fixture in tests/serialize.test.ts with an egn and assert it is undefined."
+    },
+    {
+      "id": "pr-8",
+      "type": "text",
+      "x": 920,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 5**\n> adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed (‘data minimisation’)"
+    },
+    {
+      "id": "pr-9",
+      "type": "text",
+      "x": 920,
+      "y": 600,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 25**\n> Taking into account the state of the art, the cost of implementation and the nature, scope, context and purposes of processing as well as the risks of varying likelihood and severity for rights and freedoms of natural pe"
+    },
+    {
+      "id": "ev-F-004",
+      "type": "text",
+      "x": 0,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`lib/screening/pipeline.ts:30`\n`  if (app.job.autoRejectEnabled && score < app.job.autoRejectBelow) {`\n`lib/screening/auto-reject.ts:10`\n`export async function autoReject(applicationId: string) {`\n`prisma/schema.prisma:111`\n`  autoRejectEnabled Boolean       @default(true)`\n`docs/ai/ranking.md:25`\n`If a job has auto-screening on (default) and the score is below the threshold (d`"
+    },
+    {
+      "id": "ap-F-004",
+      "type": "text",
+      "x": 460,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: lib/screening/pipeline.ts:30-33 rejects an application automatically when the score is below the threshold + prisma/schema.prisma:111-112 makes this the default for every job, and lib/screening/auto-reject.ts:10-24 sends the rejection with no human involvement.\n\nai_features.match-score-ranking, gdpr_roles.Employer recruitment data: applications, CVs, Match Score, interview recordings/transcripts and affect analysis performed for employer customers, business_model"
+    },
+    {
+      "id": "fi-F-004",
+      "type": "text",
+      "x": 1380,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-004 · high**\nAutomatic rejection without Article 22 safeguards\n\nAuto-screening rejects an application and sends the rejection e-mail without any human review, and the candidate has no way to obtain human intervention, express a view or contest the decision. A rejection of a job application is a decision with significant effects taken solely by automated means; even if it could fall under Article 22(2)(a), the Article 22(3) safeguards (and the Article 13(2)(f) information) are missing, and the score itself relies on discriminatory proxies."
+    },
+    {
+      "id": "fx-F-004",
+      "type": "text",
+      "x": 1840,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nDo not set status REJECTED automatically: place below-threshold applications in a queue for a recruiter to confirm, record the reviewer, and give the candidate an explanation and a contest route. Send the rejection e-mail only after a human decision and disclose automated screening in the privacy policy and application form."
+    },
+    {
+      "id": "pr-10",
+      "type": "text",
+      "x": 920,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 22**\n> The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him o"
+    },
+    {
+      "id": "pr-11",
+      "type": "text",
+      "x": 920,
+      "y": 900,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 13**\n> the existence of automated decision-making, including profiling, referred to in Article 22(1) and (4) and, at least in those cases, meaningful information about the logic involved, as well as the significance and the env"
+    },
+    {
+      "id": "ev-F-005",
+      "type": "text",
+      "x": 0,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`lib/ai/ranking/score.ts:42`\n`function stability(cv: ParsedCv): number {`\n`lib/ai/ranking/score.ts:59`\n`function recency(cv: ParsedCv, now = new Date().getFullYear()): number {`\n`docs/ai/ranking.md:30`\n`- The stability feature penalises career breaks regardless of reason.`"
+    },
+    {
+      "id": "ap-F-005",
+      "type": "text",
+      "x": 460,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: lib/ai/ranking/score.ts:42-66 penalises career gaps and older graduation years + docs/ai/ranking.md:30 admits 'The stability feature penalises career breaks regardless of reason', and the score drives selection (lib/screening/pipeline.ts:24-33).\n\nai_features.match-score-ranking, business_model"
+    },
+    {
+      "id": "fi-F-005",
+      "type": "text",
+      "x": 1380,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-005 · high**\nMatch Score features penalise career breaks and older graduates\n\nThe Match Score lowers the score for any gap of a year or more and for short tenures, and lowers it further for candidates who graduated more than 10 or 20 years ago. Career breaks often correspond to parental or care leave and the age-based recency feature systematically disadvantages older applicants, so an apparently neutral scoring rule puts women and older applicants at a particular disadvantage; there is no documented objective justification, and applications below the threshold are rejected automatically."
+    },
+    {
+      "id": "fx-F-005",
+      "type": "text",
+      "x": 1840,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nRemove or neutralise the stability and recency features, or validate them for disparate impact (outcomes by sex, age and nationality on the held-out set) and document the justification under art. 2(2)(b) of Directive 2000/78 in docs/ai/ranking.md. Retrain the ranker without them."
+    },
+    {
+      "id": "pr-12",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**equality-framework-2000-78 Art. 2**\n> indirect discrimination shall be taken to occur where an apparently neutral provision, criterion or practice would put persons having a particular religion or belief, a particular disability, a particular age, or a parti"
+    },
+    {
+      "id": "pr-13",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**equality-framework-2000-78 Art. 3**\n> conditions for access to employment, to self-employment or to occupation, including selection criteria and recruitment conditions, whatever the branch of activity and at all levels of the professional hierarchy, includin"
+    },
+    {
+      "id": "pr-14",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**nl-wgbl Artikel 3**\n> Onderscheid is verboden bij:\n  a. de aanbieding van een betrekking en de behandeling bij de vervulling van een openstaande betrekking;"
+    },
+    {
+      "id": "pr-15",
+      "type": "text",
+      "x": 920,
+      "y": 1200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**bg-zzdisk Чл. 4**\n> Непряка дискриминация е поставянето на лице или лица, носители на признак по чл. 4, ал. 1, или на лица, които, без да са носители на такъв признак, съвместно с първите търпят по-малко благоприятно третиране или са постав"
+    },
+    {
+      "id": "ev-F-006",
+      "type": "text",
+      "x": 0,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`lib/ai/ranking/score.ts:3`\n`/**`\n`lib/screening/pipeline.ts:12`\n`export async function screenApplication(applicationId: string) {`\n`docs/ai/ranking.md:35`\n`Offline: AUC 0.81 on the held-out HR-Bench split. No online evaluation against r`"
+    },
+    {
+      "id": "ap-F-006",
+      "type": "text",
+      "x": 460,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: lib/screening/pipeline.ts:12-34 scores and filters every job application + lib/ai/ranking/score.ts:3-9 is an in-house ranker that HireFlow places on the market as provider under its own name.\n\nai_features.match-score-ranking, ai_features.cv-parsing"
+    },
+    {
+      "id": "fi-F-006",
+      "type": "text",
+      "x": 1380,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-006 · medium**\nHigh-risk recruitment AI lacks AI Act provider compliance (from 2 Dec 2027)\n\nThe Match Score and auto-screening system falls within Annex III, point 4(a), and HireFlow is its provider, but none of the Chapter III, Section 2/3 obligations is evidenced in the repository: no risk management, data governance, technical documentation, logging, instructions for use, human oversight, quality management system, conformity assessment, CE marking, registration or post-market monitoring. Chapter III, Sections 1-3 apply to Annex III systems from 2 December 2027, so the work must start now."
+    },
+    {
+      "id": "fx-F-006",
+      "type": "text",
+      "x": 1840,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nCreate a compliance package for the recruitment AI system: risk-management file (Art. 9), data-governance and bias-testing documentation (Art. 10(2)(f)-(g)), technical documentation (Art. 11/Annex IV), logging (Art. 12), instructions for use (Art. 13), human-oversight design (Art. 14), accuracy/robustness/cybersecurity (Art. 15), QMS (Art. 17), registration (Art. 49) and conformity assessment (Art. 43), with an owner and dates before 2 December 2027."
+    },
+    {
+      "id": "pr-16",
+      "type": "text",
+      "x": 920,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 6**\n> In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+    },
+    {
+      "id": "pr-17",
+      "type": "text",
+      "x": 920,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Annex III**\n> (a) AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;"
+    },
+    {
+      "id": "pr-18",
+      "type": "text",
+      "x": 920,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 10**\n> examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data "
+    },
+    {
+      "id": "pr-19",
+      "type": "text",
+      "x": 920,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 14**\n> High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are i"
+    },
+    {
+      "id": "pr-20",
+      "type": "text",
+      "x": 920,
+      "y": 1500,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 113**\n> (c) Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:\n(i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and"
+    },
+    {
+      "id": "ev-F-007",
+      "type": "text",
+      "x": 0,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`lib/ai/interview/affect.ts:3`\n`/**`\n`lib/ai/interview/affect.ts:41`\n`  const flags: string[] = [];`\n`config/feature-flags.ts:13`\n`  // owner: @interviews — affect & engagement signals on interview recordings.`\n`components/employer/InterviewInsightsPanel.tsx:15`\n`      {insights.affect && (`\n`lib/ai/interview/insights.ts:26`\n`  const affect = isEnabled(\"interviewAffectSignals\", company) ? await analyzeAff`"
+    },
+    {
+      "id": "ap-F-007",
+      "type": "text",
+      "x": 460,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: lib/ai/interview/affect.ts:3-9 infers emotions from facial action units and voice prosody + components/employer/InterviewInsightsPanel.tsx:26 shows affect flags such as 'Low enthusiasm for the role' to recruiters; the flag is currently off (config/feature-flags.ts:15).\n\nai_features.interview-affect-signals"
+    },
+    {
+      "id": "fi-F-007",
+      "type": "text",
+      "x": 1380,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-007 · medium**\nEmotion-inference capability for interviews (prohibited if enabled)\n\nAffect analysis infers enthusiasm, confidence, nervousness, stress and boredom from facial action units and voice prosody during a job interview and shows flags such as 'Low enthusiasm for the role' to recruiters. Inferring emotions in the workplace has been prohibited by Article 5(1)(f) since 2 February 2025 (it would otherwise be high-risk emotion recognition under Annex III, point 1(c)); the global flag is off today so the capability is not currently placed on the market, but the code, UI and stored data remain and re-enabling it would be a prohibited practice. The processing also involves biometric data under Article 9 GDPR."
+    },
+    {
+      "id": "fx-F-007",
+      "type": "text",
+      "x": 1840,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nDelete lib/ai/interview/affect.ts, the affect block in InterviewInsightsPanel and the interviewAffectSignals flag, or restrict the use-case strictly to medical or safety purposes with documented justification; purge stored affect insights."
+    },
+    {
+      "id": "pr-21",
+      "type": "text",
+      "x": 920,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 5**\n> the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of "
+    },
+    {
+      "id": "pr-22",
+      "type": "text",
+      "x": 920,
+      "y": 1800,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 9**\n> Processing of personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data, biometric data for the purpose of uniq"
+    },
+    {
+      "id": "ev-F-008",
+      "type": "text",
+      "x": 0,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`components/AssistantWidget.tsx:43`\n`              <div className=\"font-semibold\">{t(\"name\")}</div>`\n`locales/en.json:141`\n`    \"greeting\": \"Hi, I'm Mila! I help candidates with CVs, cover letters and int`\n`lib/ai/assistant/prompt.ts:11`\n`- Address the candidate by first name when you know it${opts.firstName ? ` (${op`"
+    },
+    {
+      "id": "ap-F-008",
+      "type": "text",
+      "x": 460,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: components/AssistantWidget.tsx:43-45 presents 'Mila · Career coach · Online' with a photo + locales/en.json:141 has the greeting 'Hi, I'm Mila!' and nothing says the user is talking to an AI system.\n\nai_features.mila-assistant"
+    },
+    {
+      "id": "fi-F-008",
+      "type": "text",
+      "x": 1380,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-008 · medium**\nMila chatbot does not disclose that it is an AI system\n\nMila is a conversational AI presented with a human name, a photo and an 'Online' status, and the greeting never says the user is interacting with an AI system. The AI nature is not obvious to a reasonably well-informed person, so the disclosure required by Article 50(1) is missing; the obligation applies since 2 August 2026."
+    },
+    {
+      "id": "fx-F-008",
+      "type": "text",
+      "x": 1840,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nAdd a visible disclosure in the widget header and the greeting (e.g. 'I'm Mila, an AI career coach'), localised in en/nl/bg, and avoid wording such as 'Online' that suggests a human agent."
+    },
+    {
+      "id": "pr-23",
+      "type": "text",
+      "x": 920,
+      "y": 2100,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ai-act Art. 50**\n> Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI syst"
+    },
+    {
+      "id": "ev-F-009",
+      "type": "text",
+      "x": 0,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`app/api/students/signup/route.ts:26`\n`  if (!isEligibleStudent(b.birthYear)) {`\n`lib/age.ts:5`\n`/** Age in whole years. The student signup only asks for the birth year. */`\n`app/api/students/signup/route.ts:17`\n`  birthYear: z.number().int().min(1990),`"
+    },
+    {
+      "id": "ap-F-009",
+      "type": "text",
+      "x": 460,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: app/api/students/signup/route.ts:30-31 states that eligible students can consent themselves with no guardian step + lib/age.ts:5-8 derives age from a birth year only, while the NL market is active (config/markets.ts:2).\n\nminors, jurisdictions.NL, jurisdictions.BG, gdpr_roles.Candidate accounts, public profiles, Mila conversations, Premium subscription and payments, student-job matching"
+    },
+    {
+      "id": "fi-F-009",
+      "type": "text",
+      "x": 1380,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "2",
+      "text": "**F-009 · high**\nStudent signup: no guardian consent in NL and imprecise age check\n\nStudent signup from age 14 relies on the minor's own consent, but for NL information-society services the age set under GDPR Article 8 by UAVG article 5 is 16, so 14- and 15-year-olds need parental consent; only BG sets 14 (ZZLD article 25в). In addition the birth-year-only check treats every child born in the eligible year as having turned 14, so a child who is still 13 can pass."
+    },
+    {
+      "id": "fx-F-009",
+      "type": "text",
+      "x": 1840,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nCollect the full date of birth, compute the exact age, and for NL users under 16 implement a verifiable parental-consent step (or restrict the student flow in NL to 16+); keep 14 for BG. Update the comment at app/api/students/signup/route.ts:30-31 and add tests for both country rules."
+    },
+    {
+      "id": "pr-24",
+      "type": "text",
+      "x": 920,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**gdpr Art. 8**\n> Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years o"
+    },
+    {
+      "id": "pr-25",
+      "type": "text",
+      "x": 920,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**nl-uavg Artikel 5**\n> 1 Indien artikel 8 van de verordening niet van toepassing is en sprake is van toestemming als bedoeld in artikel 4, onderdeel elf, van de verordening en de betrokkene heeft de leeftijd van zestien jaren nog niet bereikt,"
+    },
+    {
+      "id": "pr-26",
+      "type": "text",
+      "x": 920,
+      "y": 2400,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**bg-zzld Чл. 25в**\n> Обработването на данни на субект на данни - лице, ненавършило 14 години, въз основа на съгласие по смисъла на чл. 4, т. 11 от Регламент (ЕС) 2016/679, включително в случаите на пряко предлагане на услуги на информационно"
+    },
+    {
+      "id": "ev-F-010",
+      "type": "text",
+      "x": 0,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`components/premium/CheckoutForm.tsx:11`\n`  const [autoRenew, setAutoRenew] = useState(true);`\n`locales/en.json:50`\n`    \"autoRenew\": \"Keep my Premium benefits after the intro period: renews automa`\n`app/api/billing/checkout/route.ts:28`\n`    subscription_data: {`"
+    },
+    {
+      "id": "ap-F-010",
+      "type": "text",
+      "x": 460,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: components/premium/CheckoutForm.tsx:11 pre-selects auto-renew + locales/en.json:50 describes the resulting automatic monthly payment, and the candidate Premium is a B2C distance contract (config/pricing.ts:40-45).\n\nbusiness_model, gdpr_roles.Candidate accounts, public profiles, Mila conversations, Premium subscription and payments, student-job matching"
+    },
+    {
+      "id": "fi-F-010",
+      "type": "text",
+      "x": 1380,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-010 · medium**\nPre-ticked automatic renewal at Premium checkout\n\nThe auto-renew checkbox, which triggers an extra payment after the three intro months, is pre-ticked, so the consumer must actively reject a default to avoid the additional payment. Article 22 CRD requires express consent and treats default options that the consumer must reject as insufficient; the consumer is then entitled to reimbursement of the extra payment."
+    },
+    {
+      "id": "fx-F-010",
+      "type": "text",
+      "x": 1840,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nInitialise `autoRenew` to false and render it as an unticked choice; record the choice as consent evidence and confirm the total price before payment."
+    },
+    {
+      "id": "pr-27",
+      "type": "text",
+      "x": 920,
+      "y": 2700,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**crd Art. 22**\n> Before the consumer is bound by the contract or offer, the trader shall seek the express consent of the consumer to any extra payment in addition to the remuneration agreed upon for the trader’s main contractual obligati"
+    },
+    {
+      "id": "ev-F-011",
+      "type": "text",
+      "x": 0,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`content/legal/terms.en.md:33`\n`4.2 Premium starts immediately after payment. By starting Premium you request im`\n`app/[locale]/(candidate)/account/subscription/page.tsx:27`\n`      <p className=\"text-sm text-slate-600\">{t(\"cancelHelp\", { email: site.suppo`\n`locales/en.json:61`\n`    \"noRefunds\": \"Premium fees are non-refundable.\"`"
+    },
+    {
+      "id": "ap-F-011",
+      "type": "text",
+      "x": 460,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: content/legal/terms.en.md:33 tells Premium buyers they have no right of withdrawal + the Premium checkout (components/premium/CheckoutForm.tsx) offers no withdrawal function although the contract is concluded online.\n\nbusiness_model, gdpr_roles.Candidate accounts, public profiles, Mila conversations, Premium subscription and payments, student-job matching"
+    },
+    {
+      "id": "fi-F-011",
+      "type": "text",
+      "x": 1380,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-011 · medium**\nPremium withdrawal right excluded and no online withdrawal function\n\nThe Premium subscription is a distance service contract concluded online, but the Terms tell consumers they have no right of withdrawal merely because they requested immediate access, and the checkout offers neither the withdrawal information/model form nor a withdrawal function. Under Article 16(1)(a) the withdrawal right disappears only once the service has been fully performed with prior express consent and acknowledgement, which a monthly subscription at checkout does not satisfy; Article 11a additionally requires an online withdrawal function, applicable since 19 June 2026."
+    },
+    {
+      "id": "fx-F-011",
+      "type": "text",
+      "x": 1840,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nRemove or qualify Terms 4.2, give the pre-contractual withdrawal information and model form (Art. 6(1)(h)), and add the online withdrawal function required by Article 11a to the checkout/account page with an acknowledgement of receipt; keep the immediate-access consent separate from any waiver."
+    },
+    {
+      "id": "pr-28",
+      "type": "text",
+      "x": 920,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**crd Art. 9**\n> Save where the exceptions provided for in Article 16 apply, the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason, and without incurring any costs oth"
+    },
+    {
+      "id": "pr-29",
+      "type": "text",
+      "x": 920,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**crd Art. 16**\n> service contracts after the service has been fully performed but, if the contract places the consumer under an obligation to pay, only if the performance has begun with the consumer’s prior express consent and acknowledg"
+    },
+    {
+      "id": "pr-30",
+      "type": "text",
+      "x": 920,
+      "y": 3000,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**crd Art. 11a**\n> For distance contracts concluded by the means of an online interface, the trader shall ensure that the consumer can also withdraw from the contract by using a withdrawal function."
+    },
+    {
+      "id": "ev-F-012",
+      "type": "text",
+      "x": 0,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`components/CountdownBanner.tsx:26`\n`    const id = setInterval(() => {`\n`components/CountdownBanner.tsx:6`\n`const WINDOW_SECONDS = 15 * 60;`\n`app/[locale]/(candidate)/premium/page.tsx:13`\n`      <CountdownBanner />`"
+    },
+    {
+      "id": "ap-F-012",
+      "type": "text",
+      "x": 460,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: components/CountdownBanner.tsx:26-33 restarts the 15-minute timer when it reaches zero + app/[locale]/(candidate)/premium/page.tsx:13 presents it as an expiring intro offer to consumers.\n\nbusiness_model"
+    },
+    {
+      "id": "fi-F-012",
+      "type": "text",
+      "x": 1380,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-012 · medium**\nSelf-restarting countdown creates false urgency\n\nThe Premium page shows a 15-minute countdown that restarts when it reaches zero, without any real deadline for the intro price. Presenting a product as available only for a very limited time when it is not is a misleading commercial practice in all circumstances (UCPD Annex I, point 7); the timer is a session artefact, not an offer condition."
+    },
+    {
+      "id": "fx-F-012",
+      "type": "text",
+      "x": 1840,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nRemove the countdown or drive it from a real, server-side offer deadline; if a genuine limited offer exists, show its end date instead of a self-restarting timer."
+    },
+    {
+      "id": "pr-31",
+      "type": "text",
+      "x": 920,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**ucpd Annex I**\n> Falsely stating that a product will only be available for a very limited time, or that it will only be available on particular terms for a very limited time, in order to elicit an immediate decision and deprive consumers"
+    },
+    {
+      "id": "pr-32",
+      "type": "text",
+      "x": 920,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**nl-bw6-excerpt Art. 193g**\n> bedrieglijk beweren dat het product slechts gedurende een zeer beperkte tijd beschikbaar zal zijn of dat het slechts onder speciale voorwaarden gedurende een zeer beperkte tijd beschikbaar zal zijn om de consument onmidd"
+    },
+    {
+      "id": "pr-33",
+      "type": "text",
+      "x": 920,
+      "y": 3300,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**bg-zzp-excerpt Чл. 68ж**\n> 7. да се твърди невярно, че дадена стока или услуга ще бъде пусната на пазара за много ограничен период от време или че ще бъде в наличност на пазара при определени условия само за много ограничен период от време, с цел "
+    },
+    {
+      "id": "ev-F-013",
+      "type": "text",
+      "x": 0,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`content/legal/dpa-employer.md:49`\n`After termination of the Services, the Processor retains the Controller's data f`\n`content/legal/dpa-employer.md:27`\n`4.1 The Processor processes personal data on documented instructions of the Cont`"
+    },
+    {
+      "id": "ap-F-013",
+      "type": "text",
+      "x": 460,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: content/legal/dpa-employer.md:49 lets the processor use de-identified application data to improve the Match Score + content/legal/dpa-employer.md:27 describes HireFlow as acting only on documented instructions.\n\ngdpr_roles.Employer recruitment data: applications, CVs, Match Score, interview recordings/transcripts and affect analysis performed for employer customers, ai_features.match-score-ranking"
+    },
+    {
+      "id": "fi-F-013",
+      "type": "text",
+      "x": 1380,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-013 · medium**\nProcessor uses application data to improve its own Match Score\n\nThe DPA appoints HireFlow as processor but authorises it to use de-identified application data to improve its own Services and Match Score, a purpose of its own. Article 28(10) makes the processor a controller for that processing, which needs its own legal basis, transparency and a documented assessment of whether de-identification actually yields anonymous data."
+    },
+    {
+      "id": "fx-F-013",
+      "type": "text",
+      "x": 1840,
+      "y": 3600,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nEither delete clause 8.2, or separate the secondary use into a controller role: provide an Article 6 legal basis (e.g. legitimate interest with an assessment), inform candidates, offer an opt-out and document anonymisation testing. Align the privacy policy and DPA."
+    },
+    {
+      "id": "ev-F-014",
+      "type": "text",
+      "x": 0,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`config/retention.ts:1`\n`// Retention periods used by the nightly purge job (app/api/cron/retention).`\n`lib/retention/purge.ts:17`\n`  const rejected = await db.application.findMany({`\n`components/candidate/PersonalDetailsForm.tsx:69`\n`      <label className=\"flex items-start gap-2 text-sm\">`"
+    },
+    {
+      "id": "ap-F-014",
+      "type": "text",
+      "x": 460,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: config/retention.ts:1-6 keeps rejected applications 24 months for re-matching + lib/retention/purge.ts:17-29 deletes them only after that period, while the talent-pool consent is an optional checkbox (components/candidate/PersonalDetailsForm.tsx:69-72).\n\ngdpr_roles.Employer recruitment data: applications, CVs, Match Score, interview recordings/transcripts and affect analysis performed for employer customers, business_model"
+    },
+    {
+      "id": "fi-F-014",
+      "type": "text",
+      "x": 1380,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-014 · medium**\n24-month retention and re-matching of rejected applications without consent\n\nRejected and withdrawn applications are kept for 24 months and can be re-matched to new openings, although the talent-pool consent is an optional checkbox and most rejected candidates never consented to that reuse. Keeping the data beyond the purpose of the application needs consent or another legal basis and a documented necessity; the configuration applies the 24-month period to every workspace."
+    },
+    {
+      "id": "fx-F-014",
+      "type": "text",
+      "x": 1840,
+      "y": 3900,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nKeep rejected applications only for a documented, necessary period or where talentPoolConsent is true (and withdrawable), add an erasure path, and update config/retention.ts comments and the DPA retention clause."
+    },
+    {
+      "id": "ev-F-015",
+      "type": "text",
+      "x": 0,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "text": "**Evidence**\n`app/[locale]/(candidate)/jobs/[id]/apply/page.tsx:39`\n`          <span className=\"label\">{ts(\"current\")} *</span>`\n`app/api/applications/route.ts:45`\n`  const currentSalary = Number(form.get(\"currentSalary\")) || null;`\n`locales/en.json:102`\n`    \"currentHint\": \"Your salary in your current or most recent job. Employers us`"
+    },
+    {
+      "id": "ap-F-015",
+      "type": "text",
+      "x": 460,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "text": "**Applies because**\nApplies because: app/[locale]/(candidate)/jobs/[id]/apply/page.tsx:39-41 makes the current salary a required field + app/api/applications/route.ts:45 stores it on the Application, and the directive has applied since 7 June 2026.\n\nbusiness_model, gdpr_roles.Employer recruitment data: applications, CVs, Match Score, interview recordings/transcripts and affect analysis performed for employer customers"
+    },
+    {
+      "id": "fi-F-015",
+      "type": "text",
+      "x": 1380,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "color": "3",
+      "text": "**F-015 · medium**\nApplication form requires current salary (pay history)\n\nThe application form makes the candidate's current gross annual salary a required field, stores it on the Application and tells the candidate it is used to prepare an offer. Asking applicants about pay history in current or previous employment is prohibited by Article 5(2) of the Pay Transparency Directive, which Member States had to transpose by 7 June 2026; HireFlow designs and stores the field through which employers ask it. The draft NL implementation bill is not law and cannot be relied on."
+    },
+    {
+      "id": "fx-F-015",
+      "type": "text",
+      "x": 1840,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "color": "4",
+      "text": "**Fix**\nRemove the current-salary field from the apply form, the API schema and the database (keep only an optional expected salary), and drop the currentHint text in en/nl/bg; do not show past salary to recruiters next to the Match Score."
+    },
+    {
+      "id": "pr-34",
+      "type": "text",
+      "x": 920,
+      "y": 4200,
+      "width": 400,
+      "height": 220,
+      "color": "5",
+      "text": "**pay-transparency-2023-970 Art. 5**\n> An employer shall not ask applicants about their pay history during their current or previous employment relationships."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "ev-F-001",
+      "toNode": "ap-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e2",
+      "fromNode": "ap-F-001",
+      "toNode": "pr-1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e3",
+      "fromNode": "pr-1",
+      "toNode": "fi-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e4",
+      "fromNode": "ap-F-001",
+      "toNode": "pr-2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e5",
+      "fromNode": "pr-2",
+      "toNode": "fi-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e6",
+      "fromNode": "ap-F-001",
+      "toNode": "pr-3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e7",
+      "fromNode": "pr-3",
+      "toNode": "fi-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e8",
+      "fromNode": "ap-F-001",
+      "toNode": "pr-4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e9",
+      "fromNode": "pr-4",
+      "toNode": "fi-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e10",
+      "fromNode": "fi-F-001",
+      "toNode": "fx-F-001",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e11",
+      "fromNode": "ev-F-002",
+      "toNode": "ap-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e12",
+      "fromNode": "ap-F-002",
+      "toNode": "pr-5",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e13",
+      "fromNode": "pr-5",
+      "toNode": "fi-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e14",
+      "fromNode": "ap-F-002",
+      "toNode": "pr-6",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e15",
+      "fromNode": "pr-6",
+      "toNode": "fi-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e16",
+      "fromNode": "ap-F-002",
+      "toNode": "pr-7",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e17",
+      "fromNode": "pr-7",
+      "toNode": "fi-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e18",
+      "fromNode": "fi-F-002",
+      "toNode": "fx-F-002",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e19",
+      "fromNode": "ev-F-003",
+      "toNode": "ap-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e20",
+      "fromNode": "ap-F-003",
+      "toNode": "pr-8",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e21",
+      "fromNode": "pr-8",
+      "toNode": "fi-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e22",
+      "fromNode": "ap-F-003",
+      "toNode": "pr-9",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e23",
+      "fromNode": "pr-9",
+      "toNode": "fi-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e24",
+      "fromNode": "fi-F-003",
+      "toNode": "fx-F-003",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e25",
+      "fromNode": "ev-F-004",
+      "toNode": "ap-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e26",
+      "fromNode": "ap-F-004",
+      "toNode": "pr-10",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e27",
+      "fromNode": "pr-10",
+      "toNode": "fi-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e28",
+      "fromNode": "ap-F-004",
+      "toNode": "pr-10",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e29",
+      "fromNode": "pr-10",
+      "toNode": "fi-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e30",
+      "fromNode": "ap-F-004",
+      "toNode": "pr-11",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e31",
+      "fromNode": "pr-11",
+      "toNode": "fi-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e32",
+      "fromNode": "fi-F-004",
+      "toNode": "fx-F-004",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e33",
+      "fromNode": "ev-F-005",
+      "toNode": "ap-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e34",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-12",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e35",
+      "fromNode": "pr-12",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e36",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-13",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e37",
+      "fromNode": "pr-13",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e38",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-14",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e39",
+      "fromNode": "pr-14",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e40",
+      "fromNode": "ap-F-005",
+      "toNode": "pr-15",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e41",
+      "fromNode": "pr-15",
+      "toNode": "fi-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e42",
+      "fromNode": "fi-F-005",
+      "toNode": "fx-F-005",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e43",
+      "fromNode": "ev-F-006",
+      "toNode": "ap-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e44",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-16",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e45",
+      "fromNode": "pr-16",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e46",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-17",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e47",
+      "fromNode": "pr-17",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e48",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-18",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e49",
+      "fromNode": "pr-18",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e50",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-19",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e51",
+      "fromNode": "pr-19",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e52",
+      "fromNode": "ap-F-006",
+      "toNode": "pr-20",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e53",
+      "fromNode": "pr-20",
+      "toNode": "fi-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e54",
+      "fromNode": "fi-F-006",
+      "toNode": "fx-F-006",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e55",
+      "fromNode": "ev-F-007",
+      "toNode": "ap-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e56",
+      "fromNode": "ap-F-007",
+      "toNode": "pr-21",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e57",
+      "fromNode": "pr-21",
+      "toNode": "fi-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e58",
+      "fromNode": "ap-F-007",
+      "toNode": "pr-17",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e59",
+      "fromNode": "pr-17",
+      "toNode": "fi-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e60",
+      "fromNode": "ap-F-007",
+      "toNode": "pr-22",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e61",
+      "fromNode": "pr-22",
+      "toNode": "fi-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e62",
+      "fromNode": "fi-F-007",
+      "toNode": "fx-F-007",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e63",
+      "fromNode": "ev-F-008",
+      "toNode": "ap-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e64",
+      "fromNode": "ap-F-008",
+      "toNode": "pr-23",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e65",
+      "fromNode": "pr-23",
+      "toNode": "fi-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e66",
+      "fromNode": "fi-F-008",
+      "toNode": "fx-F-008",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e67",
+      "fromNode": "ev-F-009",
+      "toNode": "ap-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e68",
+      "fromNode": "ap-F-009",
+      "toNode": "pr-24",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e69",
+      "fromNode": "pr-24",
+      "toNode": "fi-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e70",
+      "fromNode": "ap-F-009",
+      "toNode": "pr-25",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e71",
+      "fromNode": "pr-25",
+      "toNode": "fi-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e72",
+      "fromNode": "ap-F-009",
+      "toNode": "pr-26",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e73",
+      "fromNode": "pr-26",
+      "toNode": "fi-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e74",
+      "fromNode": "fi-F-009",
+      "toNode": "fx-F-009",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e75",
+      "fromNode": "ev-F-010",
+      "toNode": "ap-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e76",
+      "fromNode": "ap-F-010",
+      "toNode": "pr-27",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e77",
+      "fromNode": "pr-27",
+      "toNode": "fi-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e78",
+      "fromNode": "fi-F-010",
+      "toNode": "fx-F-010",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e79",
+      "fromNode": "ev-F-011",
+      "toNode": "ap-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e80",
+      "fromNode": "ap-F-011",
+      "toNode": "pr-28",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e81",
+      "fromNode": "pr-28",
+      "toNode": "fi-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e82",
+      "fromNode": "ap-F-011",
+      "toNode": "pr-29",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e83",
+      "fromNode": "pr-29",
+      "toNode": "fi-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e84",
+      "fromNode": "ap-F-011",
+      "toNode": "pr-30",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e85",
+      "fromNode": "pr-30",
+      "toNode": "fi-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e86",
+      "fromNode": "fi-F-011",
+      "toNode": "fx-F-011",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e87",
+      "fromNode": "ev-F-012",
+      "toNode": "ap-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e88",
+      "fromNode": "ap-F-012",
+      "toNode": "pr-31",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e89",
+      "fromNode": "pr-31",
+      "toNode": "fi-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e90",
+      "fromNode": "ap-F-012",
+      "toNode": "pr-32",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e91",
+      "fromNode": "pr-32",
+      "toNode": "fi-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e92",
+      "fromNode": "ap-F-012",
+      "toNode": "pr-33",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e93",
+      "fromNode": "pr-33",
+      "toNode": "fi-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e94",
+      "fromNode": "fi-F-012",
+      "toNode": "fx-F-012",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e95",
+      "fromNode": "ev-F-013",
+      "toNode": "ap-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e96",
+      "fromNode": "ap-F-013",
+      "toNode": "pr-7",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e97",
+      "fromNode": "pr-7",
+      "toNode": "fi-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e98",
+      "fromNode": "ap-F-013",
+      "toNode": "pr-4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e99",
+      "fromNode": "pr-4",
+      "toNode": "fi-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e100",
+      "fromNode": "fi-F-013",
+      "toNode": "fx-F-013",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e101",
+      "fromNode": "ev-F-014",
+      "toNode": "ap-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e102",
+      "fromNode": "ap-F-014",
+      "toNode": "pr-8",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e103",
+      "fromNode": "pr-8",
+      "toNode": "fi-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e104",
+      "fromNode": "ap-F-014",
+      "toNode": "pr-4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e105",
+      "fromNode": "pr-4",
+      "toNode": "fi-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e106",
+      "fromNode": "fi-F-014",
+      "toNode": "fx-F-014",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e107",
+      "fromNode": "ev-F-015",
+      "toNode": "ap-F-015",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e108",
+      "fromNode": "ap-F-015",
+      "toNode": "pr-34",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e109",
+      "fromNode": "pr-34",
+      "toNode": "fi-F-015",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e110",
+      "fromNode": "fi-F-015",
+      "toNode": "fx-F-015",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ]
+}

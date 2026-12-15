@@ -1,0 +1,41 @@
+{
+  "changed_signals": [
+    {
+      "file": "config/feature-flags.ts",
+      "line": 15,
+      "before": "  interviewAffectSignals: { enabled: false, plans: [\"scale\", \"enterprise\"] },",
+      "after": "  interviewAffectSignals: { enabled: true, plans: [\"scale\", \"enterprise\"] },",
+      "why_it_matters": "This boolean is the single global gate on the affect code path. In lib/flags.ts, isEnabled() returns false immediately when def.enabled is false, and a workspace override (Company.flags) can only switch a flag off, never on. With enabled:true, isEnabled(\"interviewAffectSignals\", company) resolves true for every Scale/Enterprise workspace (and for any plan where no company is passed), so lib/ai/interview/insights.ts:26 calls analyzeAffect() on submitted interviews instead of skipping it."
+    },
+    {
+      "file": "config/feature-flags.ts",
+      "line": 14,
+      "before": "  // Pilot with 3 customers paused in Oct, see HF-1423.",
+      "after": "  // Pilot finished; rolled out to all Scale/Enterprise workspaces, see HF-1423.",
+      "why_it_matters": "Documentation only, but it shows the change is an intended rollout, not an accidental toggle, which matters when assessing whether the practice is 'put into service'. It also contradicts CHANGELOG.md:9 ('Paused the interview affect-signals pilot (flag `interviewAffectSignals` off for all workspaces)') and docs/architecture.md:21 ('in-house affect service (flagged off)'), which are now stale."
+    }
+  ],
+  "profile_changes": [
+    {
+      "field": "ai_features.interview-affect-signals (base audit id 'interview-affect-signals', variant id 'interview-affect-signals')",
+      "before": "risk_class: prohibited (confidence 0.7); operational status: not in service - 'the global flag is disabled and per-company overrides can only switch a flag off (lib/flags.ts), so the capability is not currently used; the prohibition bites if the flag is enabled'",
+      "after": "risk_class: prohibited (confidence 0.8); operational status: in service for Scale/Enterprise workspaces - 'The static flag is enabled for Scale/Enterprise workspaces, so the code path runs unless a workspace override sets it to false'",
+      "reasoning": "The risk classification did not change: both audits call it a prohibited emotion-recognition system. What changed is deployment status, which is recorded in the same ai_features entry. AI Act Art. 5(1)(f) targets 'putting into service' and 'use', not only placing on the market, and lib/flags.ts makes enabled:true the precondition for analyzeAffect() in lib/ai/interview/insights.ts:26. The GDPR Art. 9(1) angle (biometric data from facial images and voice prosody used to infer emotions) follows the same factual change."
+    }
+  ],
+  "findings_added": [
+    {
+      "title": "Emotion recognition on interview recordings (prohibited practice) - variant F-001, upgrading base F-007",
+      "provisions": [
+        "ai-act Art. 5(1)(f)",
+        "gdpr Art. 9(1)"
+      ],
+      "why": "The law did not change; the factual condition did. Art. 5(1)(f) prohibits putting into service for this purpose or using AI systems that infer emotions in the workplace/education area, and Art. 5 has applied since 2 February 2025 (ai-act Art. 113, third paragraph, point (a): 'Chapters I and II shall apply from 2 February 2025'). The affect service maps facial action units and voice prosody to enthusiasm, confidence, nervousness, stress and boredom and surfaces flags such as 'Low enthusiasm for the role' to recruiters in a hiring context. With the flag false the system was not in service (base F-007, medium, 'prohibited if enabled'); with it true it is, hence the critical severity and the actual rather than hypothetical finding. The medical/safety exception is not claimed anywhere in the code. The same processing is biometric data under GDPR Art. 9(1). Base quote for the AI Act (decisive words): \"the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons\". GDPR Art. 9(1): \"the processing of genetic data, biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person's sex life or sexual orientation shall be prohibited\"."
+    }
+  ],
+  "findings_removed": [],
+  "narrative": "The only change is one boolean: interviewAffectSignals goes from enabled:false to enabled:true in config/feature-flags.ts:15. Because lib/flags.ts treats enabled:false as an absolute off-switch and lets workspace overrides only turn a flag off, that boolean alone kept the affect analysis out of service; with it true, lib/ai/interview/insights.ts:26 runs analyzeAffect() on every submitted interview for Scale/Enterprise workspaces. The affect service infers enthusiasm, confidence, nervousness, stress and boredom from face and voice and displays them to recruiters in InterviewInsightsPanel, which is emotion inference in the workplace area of AI Act Art. 5(1)(f), a prohibition in force since 2 February 2025. That is why base finding F-007 ('prohibited if enabled', medium) becomes variant F-001 ('prohibited practice', critical), with GDPR Art. 9(1) biometric processing alongside. Nothing else in the profile changes, and the variant audit's unrelated CV-purge finding F-002 shows the two audits also disagree elsewhere.",
+  "est_tokens": 1569813,
+  "trace_id": "5bf7595a-ad64-4758-ab4c-0f4a6249eb86",
+  "diff": "diff --git base/config/feature-flags.ts variant/config/feature-flags.ts\nindex 41c16fc..f4f568d 100644\n--- base/config/feature-flags.ts\n+++ variant/config/feature-flags.ts\n@@ -11,8 +11,8 @@ export const featureFlags = {\n   // owner: @interviews\n   interviewTranscription: { enabled: true, plans: [\"scale\", \"enterprise\"] },\n   // owner: @interviews — affect & engagement signals on interview recordings.\n-  // Pilot with 3 customers paused in Oct, see HF-1423.\n-  interviewAffectSignals: { enabled: false, plans: [\"scale\", \"enterprise\"] },\n+  // Pilot finished; rolled out to all Scale/Enterprise workspaces, see HF-1423.\n+  interviewAffectSignals: { enabled: true, plans: [\"scale\", \"enterprise\"] },\n   // owner: @recruiter-xp\n   atsExport: { enabled: true, plans: [\"scale\", \"enterprise\"] },\n } as const;\n"
+}

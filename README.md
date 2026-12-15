@@ -111,7 +111,30 @@ Tests: `cd engine && npm test` (node:test; no network).
 
 ### Results
 
-_Pending: filled in from `eval/results/` after the live run._
+**HireFlow, 2026-12-15.** 5 test cases: base + 4 flip variants. One run per case (n = 1). Judge: SubQ Snap. Full summary: [`eval/results/2026-12-15-summary.md`](eval/results/2026-12-15-summary.md).
+
+| Mean over the 5 cases | Full context (whole repo + whole law) | RAG baseline (top-k excerpts) |
+|---|---|---|
+| F1 vs answer key | 0.68 | **0.75** |
+| Precision / recall | **0.82** / 0.71 | 0.79 / **0.74** |
+| Flip consistency | 0.63 | **0.74** |
+| Profile accuracy | 0.94 | 0.96 |
+| Evidence lines verified | 100% | 100% |
+| Law quotes verified | **100%** | 98.3% |
+| Judge: provision fit (1–5) | **4.72** | 4.62 |
+| Decoys flagged | 0 | 0 |
+| Tokens per case / cost | 5.87M (80% cached) / $0.23 | 0.66M / $0.07 |
+| Time per case | 28.5 min | 21.8 min |
+
+What these numbers say, and what they don't:
+
+- **RAG is ahead overall on HireFlow.** One full-context case is an outlier: on `emotion-flag-on`, Savant reported only 2 findings (F1 0.21). Without it, full context averages 0.80 against RAG's 0.77; it leads on 3 of 5 cases. The outlier stays in the headline.
+- **HireFlow is too small to test code coverage.** Its code is about 70k tokens, and the RAG baseline may retrieve up to 100k tokens of code, so RAG sees almost the whole repo. The comparison mostly tests whole law against retrieved law. **Quillon** (`demo/quillon`, about 776k tokens of code, 17 traps whose evidence spans 2–4 folders) is the cross-file benchmark; its results are pending.
+- **n = 1 per case.** Run-to-run variance is large; the same case gave 2 or 15+ findings across runs.
+
+**Flip explanations** come from one Savant request with the law plus both versions of the repo (about 1.57M tokens). They correctly separate what a change caused from audit-to-audit variance. For `emotion-flag-on`, Savant traced the single boolean through `lib/flags.ts` to `insights.ts:26` and the recruiter panel. It named AI Act Art. 5(1)(f), in force since 2 February 2025, and explained why a dormant "prohibited if enabled" finding becomes critical.
+
+**On a real pull request** (PR #2 in this repo): the HireFlow change that enabled interview emotion analysis failed the `EU Cop` check, in one Savant request of about 1.50M tokens. The finding was 🔴 Critical, AI Act Art. 5(1)(f), placed inline on the changed line. Its evidence chain ran `feature-flags.ts:14-15 → affect.ts → insights.ts:26 → InterviewInsightsPanel.tsx:15-18`. The fix commit resolved it.
 
 ## The law corpus
 

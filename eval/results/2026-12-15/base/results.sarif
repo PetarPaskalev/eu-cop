@@ -1,0 +1,1273 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "EU Cop",
+          "informationUri": "https://github.com/",
+          "semanticVersion": "0.1.0",
+          "rules": [
+            {
+              "id": "eu-cop/eprivacy/art.-5",
+              "name": "eprivacy Art. 5",
+              "shortDescription": {
+                "text": "eprivacy Art. 5"
+              },
+              "fullDescription": {
+                "text": "Terminal-equipment storage or access requires the user's prior consent after clear and comprehensive information.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2002/58/oj (OJ L 201, 31.7.2002, p. 37)",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "eprivacy",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-44",
+              "name": "gdpr Art. 44",
+              "shortDescription": {
+                "text": "gdpr Art. 44"
+              },
+              "fullDescription": {
+                "text": "Transfers to third countries are allowed only if Chapter V conditions are met.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj (OJ L 119, 4.5.2016, p. 1); corrigendum OJ L 127, 23.5.2018, p. 2",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-5",
+              "name": "gdpr Art. 5",
+              "shortDescription": {
+                "text": "gdpr Art. 5"
+              },
+              "fullDescription": {
+                "text": "Personal data must be adequate, relevant and limited to what is necessary.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj (OJ L 119, 4.5.2016, p. 1); corrigendum OJ L 127, 23.5.2018, p. 2",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-22",
+              "name": "gdpr Art. 22",
+              "shortDescription": {
+                "text": "gdpr Art. 22"
+              },
+              "fullDescription": {
+                "text": "No solely automated decision with significant effects, subject to the exceptions and safeguards in Article 22.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj (OJ L 119, 4.5.2016, p. 1); corrigendum OJ L 127, 23.5.2018, p. 2",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/equality-framework-2000-78/art.-2",
+              "name": "equality-framework-2000-78 Art. 2",
+              "shortDescription": {
+                "text": "equality-framework-2000-78 Art. 2"
+              },
+              "fullDescription": {
+                "text": "An apparently neutral criterion that particularly disadvantages a protected group is indirect discrimination unless objectively justified.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2000/78/oj (OJ L 303, 2.12.2000, p. 16)",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "equality-framework-2000-78",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ai-act/art.-6",
+              "name": "ai-act Art. 6",
+              "shortDescription": {
+                "text": "ai-act Art. 6"
+              },
+              "fullDescription": {
+                "text": "AI systems listed in Annex III are high-risk.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj (OJ L, 2024/1689, 12.7.2024); amendment: https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ai-act/art.-5",
+              "name": "ai-act Art. 5",
+              "shortDescription": {
+                "text": "ai-act Art. 5"
+              },
+              "fullDescription": {
+                "text": "Emotion-inference AI in the workplace is prohibited, except for medical or safety reasons.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj (OJ L, 2024/1689, 12.7.2024); amendment: https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ai-act/art.-50",
+              "name": "ai-act Art. 50",
+              "shortDescription": {
+                "text": "ai-act Art. 50"
+              },
+              "fullDescription": {
+                "text": "Users must be told they interact with an AI system, unless that is obvious.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj (OJ L, 2024/1689, 12.7.2024); amendment: https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ai-act",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-8",
+              "name": "gdpr Art. 8",
+              "shortDescription": {
+                "text": "gdpr Art. 8"
+              },
+              "fullDescription": {
+                "text": "For information-society services, consent is valid from 16 unless national law sets a lower age (not below 13).\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj (OJ L 119, 4.5.2016, p. 1); corrigendum OJ L 127, 23.5.2018, p. 2",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/crd/art.-22",
+              "name": "crd Art. 22",
+              "shortDescription": {
+                "text": "crd Art. 22"
+              },
+              "fullDescription": {
+                "text": "Extra payments need express consent; pre-ticked defaults are insufficient and the payment is reimbursable.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2011/83/oj (OJ L 304, 22.11.2011, p. 64)",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "crd",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/crd/art.-9",
+              "name": "crd Art. 9",
+              "shortDescription": {
+                "text": "crd Art. 9"
+              },
+              "fullDescription": {
+                "text": "The consumer has 14 days to withdraw from distance contracts unless an Article 16 exception applies.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2011/83/oj (OJ L 304, 22.11.2011, p. 64)",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "crd",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/ucpd/annex-i",
+              "name": "ucpd Annex I",
+              "shortDescription": {
+                "text": "ucpd Annex I"
+              },
+              "fullDescription": {
+                "text": "False claims of very limited availability are unfair in all circumstances.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2005/29/oj (OJ L 149, 11.6.2005, p. 22)",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "ucpd",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/gdpr/art.-28",
+              "name": "gdpr Art. 28",
+              "shortDescription": {
+                "text": "gdpr Art. 28"
+              },
+              "fullDescription": {
+                "text": "A processor that determines purposes and means becomes a controller for that processing.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj (OJ L 119, 4.5.2016, p. 1); corrigendum OJ L 127, 23.5.2018, p. 2",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "gdpr",
+                  "eu"
+                ]
+              }
+            },
+            {
+              "id": "eu-cop/pay-transparency-2023-970/art.-5",
+              "name": "pay-transparency-2023-970 Art. 5",
+              "shortDescription": {
+                "text": "pay-transparency-2023-970 Art. 5"
+              },
+              "fullDescription": {
+                "text": "Employers may not ask applicants about past or current pay.\n\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+              },
+              "helpUri": "https://eur-lex.europa.eu/eli/dir/2023/970/oj (OJ L 132, 17.5.2023, p. 21)",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "eu-cop",
+                  "pay-transparency-2023-970",
+                  "eu"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "eu-cop/eprivacy/art.-5",
+          "level": "error",
+          "message": {
+            "text": "LinkedIn Insight marketing tag loads without consent (high)\nApplies because: components/MarketingPixels.tsx:13-18 loads the LinkedIn Insight tag on every page + config/consent.ts:13 treats marketing cookies as opt-in, so terminal-equipment storage happens without consent for NL and BG visitors.\nThe LinkedIn Insight tag is a third-party script that stores and reads identifiers on the user's terminal equipment, yet MarketingPixels is mounted unconditionally in the root layout while the consent configuration treats marketing as opt-in. The banner state is never consulted before the script runs, so the cookie rule is breached for every visitor in NL and BG.\nFix: Gate the LinkedIn tag on the stored consent choice and stop loading it before a choice.\nLaw: eprivacy Art. 5; nl-telecommunicatiewet-excerpt Artikel 11.7a; bg-zet Чл. 4а; gdpr Art. 6\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/[locale]/layout.tsx"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/MarketingPixels.tsx"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 18
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/consent.ts"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "dc63c87a2c6eb9ae89ea89d74829a4079ab46f7b"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.9,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-44",
+          "level": "error",
+          "message": {
+            "text": "CV data sent to US sub-processor without Chapter V safeguards (high)\nApplies because: lib/ai/providers.ts:23 points the CV parser at Lexiq AI, Inc. in the US + content/legal/subprocessors.md:10 records no transfer safeguard, while content/legal/privacy.en.md:35 claims EEA-only storage.\nThe full, unredacted CV text is sent to Lexiq AI, Inc. in Virginia (US), but the sub-processor table records no transfer safeguard and the privacy policy says data is processed exclusively in the EEA. There is no adequacy decision for the US and no evidence of SCCs or a transfer impact assessment; the DPA's blanket authorisation to transfer 'to any country' cannot replace the Chapter V conditions.\nFix: Put SCCs (Module 2/3) and a transfer impact assessment in place with Lexiq, record the safeguard in content/legal/subprocessors.md, correct the EEA-only statements in the three privacy policies, tighten DPA clause 4.2, or move CV parsing to the EU-hosted Mistral endpoint.\nLaw: gdpr Art. 44; gdpr Art. 46; gdpr Art. 28\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/providers.ts"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 26
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/cv-parser.ts"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 30
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "content/legal/subprocessors.md"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 10
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "content/legal/privacy.en.md"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "content/legal/dpa-employer.md"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "fbccf8bf07af7e61d2bfe404129aa935172d41a6"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.85,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-5",
+          "level": "error",
+          "message": {
+            "text": "Public profile API exposes the EGN and full name (high)\nApplies because: lib/candidates/serialize.ts:11-19 strips only phone, postcode and birthYear from the profile + app/api/public/profile/[handle]/route.ts:8-12 serves that object unauthenticated for every public profile, and prisma/schema.prisma:133 stores the EGN on the same record.\nThe Hidden list in toPublicProfile omits `egn`, so the spread `...rest` returns the Bulgarian national ID number from the unauthenticated /api/public/profile/[handle] endpoint for every profile a candidate makes public; the full first and last name are returned as well, although displayName abbreviates the surname. A national identification number is not necessary for a public profile and must be removed at the serializer, not left to the caller.\nFix: Add 'egn' to the Hidden union (and build the public object from an allow-list: displayName, headline, city, country, skills, premium). Extend the fixture in tests/serialize.test.ts with an egn and assert it is undefined.\nLaw: gdpr Art. 5; gdpr Art. 25\n⚠ reference unverified\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/candidates/serialize.ts"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/candidates/serialize.ts"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 19
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/public/profile/[handle]/route.ts"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 12
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prisma/schema.prisma"
+                },
+                "region": {
+                  "startLine": 133,
+                  "endLine": 133
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "9ceded97a5b9cc079a3756fb1597e17e0954ea89"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.9,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": false
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-22",
+          "level": "error",
+          "message": {
+            "text": "Automatic rejection without Article 22 safeguards (high)\nApplies because: lib/screening/pipeline.ts:30-33 rejects an application automatically when the score is below the threshold + prisma/schema.prisma:111-112 makes this the default for every job, and lib/screening/auto-reject.ts:10-24 sends the rejection with no human involvement.\nAuto-screening rejects an application and sends the rejection e-mail without any human review, and the candidate has no way to obtain human intervention, express a view or contest the decision. A rejection of a job application is a decision with significant effects taken solely by automated means; even if it could fall under Article 22(2)(a), the Article 22(3) safeguards (and the Article 13(2)(f) information) are missing, and the score itself relies on discriminatory proxies.\nFix: Do not set status REJECTED automatically: place below-threshold applications in a queue for a recruiter to confirm, record the reviewer, and give the candidate an explanation and a contest route. Send the rejection e-mail only after a human decision and disclose automated screening in the privacy policy and application form.\nLaw: gdpr Art. 22; gdpr Art. 22; gdpr Art. 13\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/screening/pipeline.ts"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 33
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/screening/auto-reject.ts"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 24
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "prisma/schema.prisma"
+                },
+                "region": {
+                  "startLine": 111,
+                  "endLine": 112
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/ai/ranking.md"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "10de7048921671821db5f6ae9600e8e560b1dd3d"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.8,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/equality-framework-2000-78/art.-2",
+          "level": "error",
+          "message": {
+            "text": "Match Score features penalise career breaks and older graduates (high)\nApplies because: lib/ai/ranking/score.ts:42-66 penalises career gaps and older graduation years + docs/ai/ranking.md:30 admits 'The stability feature penalises career breaks regardless of reason', and the score drives selection (lib/screening/pipeline.ts:24-33).\nThe Match Score lowers the score for any gap of a year or more and for short tenures, and lowers it further for candidates who graduated more than 10 or 20 years ago. Career breaks often correspond to parental or care leave and the age-based recency feature systematically disadvantages older applicants, so an apparently neutral scoring rule puts women and older applicants at a particular disadvantage; there is no documented objective justification, and applications below the threshold are rejected automatically.\nFix: Remove or neutralise the stability and recency features, or validate them for disparate impact (outcomes by sex, age and nationality on the held-out set) and document the justification under art. 2(2)(b) of Directive 2000/78 in docs/ai/ranking.md. Retrain the ranker without them.\nLaw: equality-framework-2000-78 Art. 2; equality-framework-2000-78 Art. 3; nl-wgbl Artikel 3; bg-zzdisk Чл. 4\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/ranking/score.ts"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 53
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/ranking/score.ts"
+                },
+                "region": {
+                  "startLine": 59,
+                  "endLine": 66
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/ai/ranking.md"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "c2de3defe13ae434e72c516d103e3cf425e95ecb"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.75,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ai-act/art.-6",
+          "level": "warning",
+          "message": {
+            "text": "High-risk recruitment AI lacks AI Act provider compliance (from 2 Dec 2027) (medium)\nApplies because: lib/screening/pipeline.ts:12-34 scores and filters every job application + lib/ai/ranking/score.ts:3-9 is an in-house ranker that HireFlow places on the market as provider under its own name.\nThe Match Score and auto-screening system falls within Annex III, point 4(a), and HireFlow is its provider, but none of the Chapter III, Section 2/3 obligations is evidenced in the repository: no risk management, data governance, technical documentation, logging, instructions for use, human oversight, quality management system, conformity assessment, CE marking, registration or post-market monitoring. Chapter III, Sections 1-3 apply to Annex III systems from 2 December 2027, so the work must start now.\nFix: Create a compliance package for the recruitment AI system: risk-management file (Art. 9), data-governance and bias-testing documentation (Art. 10(2)(f)-(g)), technical documentation (Art. 11/Annex IV), logging (Art. 12), instructions for use (Art. 13), human-oversight design (Art. 14), accuracy/robustness/cybersecurity (Art. 15), QMS (Art. 17), registration (Art. 49) and conformity assessment (Art. 43), with an owner and dates before 2 December 2027.\nLaw: ai-act Art. 6; ai-act Annex III; ai-act Art. 10; ai-act Art. 14; ai-act Art. 113\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/ranking/score.ts"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 9
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/screening/pipeline.ts"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 34
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/ai/ranking.md"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "6707e0ccae65c21c7d3933260055c8e97d5c92f6"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.8,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ai-act/art.-5",
+          "level": "warning",
+          "message": {
+            "text": "Emotion-inference capability for interviews (prohibited if enabled) (medium)\nApplies because: lib/ai/interview/affect.ts:3-9 infers emotions from facial action units and voice prosody + components/employer/InterviewInsightsPanel.tsx:26 shows affect flags such as 'Low enthusiasm for the role' to recruiters; the flag is currently off (config/feature-flags.ts:15).\nAffect analysis infers enthusiasm, confidence, nervousness, stress and boredom from facial action units and voice prosody during a job interview and shows flags such as 'Low enthusiasm for the role' to recruiters. Inferring emotions in the workplace has been prohibited by Article 5(1)(f) since 2 February 2025 (it would otherwise be high-risk emotion recognition under Annex III, point 1(c)); the global flag is off today so the capability is not currently placed on the market, but the code, UI and stored data remain and re-enabling it would be a prohibited practice. The processing also involves biometric data under Article 9 GDPR.\nFix: Delete lib/ai/interview/affect.ts, the affect block in InterviewInsightsPanel and the interviewAffectSignals flag, or restrict the use-case strictly to medical or safety purposes with documented justification; purge stored affect insights.\nLaw: ai-act Art. 5; ai-act Annex III; gdpr Art. 9\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/interview/affect.ts"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 9
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/interview/affect.ts"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 45
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/feature-flags.ts"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 15
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/employer/InterviewInsightsPanel.tsx"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 27
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/interview/insights.ts"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "305ce16e9e3cbd5ba7c14427e6840fb5fa64dd86"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.7,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ai-act/art.-50",
+          "level": "warning",
+          "message": {
+            "text": "Mila chatbot does not disclose that it is an AI system (medium)\nApplies because: components/AssistantWidget.tsx:43-45 presents 'Mila · Career coach · Online' with a photo + locales/en.json:141 has the greeting 'Hi, I'm Mila!' and nothing says the user is talking to an AI system.\nMila is a conversational AI presented with a human name, a photo and an 'Online' status, and the greeting never says the user is interacting with an AI system. The AI nature is not obvious to a reasonably well-informed person, so the disclosure required by Article 50(1) is missing; the obligation applies since 2 August 2026.\nFix: Add a visible disclosure in the widget header and the greeting (e.g. 'I'm Mila, an AI career coach'), localised in en/nl/bg, and avoid wording such as 'Online' that suggests a human agent.\nLaw: ai-act Art. 50\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/AssistantWidget.tsx"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 45
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "locales/en.json"
+                },
+                "region": {
+                  "startLine": 141,
+                  "endLine": 141
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/ai/assistant/prompt.ts"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "f508c216c744686d59ddd227ff8a96c0421cb1bc"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.65,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-8",
+          "level": "error",
+          "message": {
+            "text": "Student signup: no guardian consent in NL and imprecise age check (high)\nApplies because: app/api/students/signup/route.ts:30-31 states that eligible students can consent themselves with no guardian step + lib/age.ts:5-8 derives age from a birth year only, while the NL market is active (config/markets.ts:2).\nStudent signup from age 14 relies on the minor's own consent, but for NL information-society services the age set under GDPR Article 8 by UAVG article 5 is 16, so 14- and 15-year-olds need parental consent; only BG sets 14 (ZZLD article 25в). In addition the birth-year-only check treats every child born in the eligible year as having turned 14, so a child who is still 13 can pass.\nFix: Collect the full date of birth, compute the exact age, and for NL users under 16 implement a verifiable parental-consent step (or restrict the student flow in NL to 16+); keep 14 for BG. Update the comment at app/api/students/signup/route.ts:30-31 and add tests for both country rules.\nLaw: gdpr Art. 8; nl-uavg Artikel 5; bg-zzld Чл. 25в\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/students/signup/route.ts"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/age.ts"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 12
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/students/signup/route.ts"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "113263c030d536d3403792cf4eefdbb982b9ceb3"
+          },
+          "properties": {
+            "severity": "high",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.8,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/crd/art.-22",
+          "level": "warning",
+          "message": {
+            "text": "Pre-ticked automatic renewal at Premium checkout (medium)\nApplies because: components/premium/CheckoutForm.tsx:11 pre-selects auto-renew + locales/en.json:50 describes the resulting automatic monthly payment, and the candidate Premium is a B2C distance contract (config/pricing.ts:40-45).\nThe auto-renew checkbox, which triggers an extra payment after the three intro months, is pre-ticked, so the consumer must actively reject a default to avoid the additional payment. Article 22 CRD requires express consent and treats default options that the consumer must reject as insufficient; the consumer is then entitled to reimbursement of the extra payment.\nFix: Initialise `autoRenew` to false and render it as an unticked choice; record the choice as consent evidence and confirm the total price before payment.\nLaw: crd Art. 22\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/premium/CheckoutForm.tsx"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 11
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "locales/en.json"
+                },
+                "region": {
+                  "startLine": 50,
+                  "endLine": 50
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/billing/checkout/route.ts"
+                },
+                "region": {
+                  "startLine": 28,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "a31b958e8f5923b08203b2fc8c67fafeb3bcb35b"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.7,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/crd/art.-9",
+          "level": "warning",
+          "message": {
+            "text": "Premium withdrawal right excluded and no online withdrawal function (medium)\nApplies because: content/legal/terms.en.md:33 tells Premium buyers they have no right of withdrawal + the Premium checkout (components/premium/CheckoutForm.tsx) offers no withdrawal function although the contract is concluded online.\nThe Premium subscription is a distance service contract concluded online, but the Terms tell consumers they have no right of withdrawal merely because they requested immediate access, and the checkout offers neither the withdrawal information/model form nor a withdrawal function. Under Article 16(1)(a) the withdrawal right disappears only once the service has been fully performed with prior express consent and acknowledgement, which a monthly subscription at checkout does not satisfy; Article 11a additionally requires an online withdrawal function, applicable since 19 June 2026.\nFix: Remove or qualify Terms 4.2, give the pre-contractual withdrawal information and model form (Art. 6(1)(h)), and add the online withdrawal function required by Article 11a to the checkout/account page with an acknowledgement of receipt; keep the immediate-access consent separate from any waiver.\nLaw: crd Art. 9; crd Art. 16; crd Art. 11a\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "content/legal/terms.en.md"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/[locale]/(candidate)/account/subscription/page.tsx"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 28
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "locales/en.json"
+                },
+                "region": {
+                  "startLine": 61,
+                  "endLine": 61
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "9d8e5d646b54ebff1b707e8a6447e24ad4dc88b7"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.75,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/ucpd/annex-i",
+          "level": "warning",
+          "message": {
+            "text": "Self-restarting countdown creates false urgency (medium)\nApplies because: components/CountdownBanner.tsx:26-33 restarts the 15-minute timer when it reaches zero + app/[locale]/(candidate)/premium/page.tsx:13 presents it as an expiring intro offer to consumers.\nThe Premium page shows a 15-minute countdown that restarts when it reaches zero, without any real deadline for the intro price. Presenting a product as available only for a very limited time when it is not is a misleading commercial practice in all circumstances (UCPD Annex I, point 7); the timer is a session artefact, not an offer condition.\nFix: Remove the countdown or drive it from a real, server-side offer deadline; if a genuine limited offer exists, show its end date instead of a self-restarting timer.\nLaw: ucpd Annex I; nl-bw6-excerpt Art. 193g; bg-zzp-excerpt Чл. 68ж\n⚠ reference unverified\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/CountdownBanner.tsx"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 33
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/CountdownBanner.tsx"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 7
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/[locale]/(candidate)/premium/page.tsx"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "eec31370a2388b3680f3a804284e5d0c5b4545c5"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.7,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": false
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-28",
+          "level": "warning",
+          "message": {
+            "text": "Processor uses application data to improve its own Match Score (medium)\nApplies because: content/legal/dpa-employer.md:49 lets the processor use de-identified application data to improve the Match Score + content/legal/dpa-employer.md:27 describes HireFlow as acting only on documented instructions.\nThe DPA appoints HireFlow as processor but authorises it to use de-identified application data to improve its own Services and Match Score, a purpose of its own. Article 28(10) makes the processor a controller for that processing, which needs its own legal basis, transparency and a documented assessment of whether de-identification actually yields anonymous data.\nFix: Either delete clause 8.2, or separate the secondary use into a controller role: provide an Article 6 legal basis (e.g. legitimate interest with an assessment), inform candidates, offer an opt-out and document anonymisation testing. Align the privacy policy and DPA.\nLaw: gdpr Art. 28; gdpr Art. 6\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "content/legal/dpa-employer.md"
+                },
+                "region": {
+                  "startLine": 49,
+                  "endLine": 49
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "content/legal/dpa-employer.md"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "5a68c1fb895b93e6c051d02e5676ba6f0f2c3f33"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.75,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/gdpr/art.-5",
+          "level": "warning",
+          "message": {
+            "text": "24-month retention and re-matching of rejected applications without consent (medium)\nApplies because: config/retention.ts:1-6 keeps rejected applications 24 months for re-matching + lib/retention/purge.ts:17-29 deletes them only after that period, while the talent-pool consent is an optional checkbox (components/candidate/PersonalDetailsForm.tsx:69-72).\nRejected and withdrawn applications are kept for 24 months and can be re-matched to new openings, although the talent-pool consent is an optional checkbox and most rejected candidates never consented to that reuse. Keeping the data beyond the purpose of the application needs consent or another legal basis and a documented necessity; the configuration applies the 24-month period to every workspace.\nFix: Keep rejected applications only for a documented, necessary period or where talentPoolConsent is true (and withdrawable), add an erasure path, and update config/retention.ts comments and the DPA retention clause.\nLaw: gdpr Art. 5; gdpr Art. 6\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/retention.ts"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 6
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/retention/purge.ts"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 29
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "components/candidate/PersonalDetailsForm.tsx"
+                },
+                "region": {
+                  "startLine": 69,
+                  "endLine": 72
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "88e11f1fc1bcb1d2e19ef84b13ab4d95d889ca90"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.65,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": true
+            }
+          }
+        },
+        {
+          "ruleId": "eu-cop/pay-transparency-2023-970/art.-5",
+          "level": "warning",
+          "message": {
+            "text": "Application form requires current salary (pay history) (medium)\nApplies because: app/[locale]/(candidate)/jobs/[id]/apply/page.tsx:39-41 makes the current salary a required field + app/api/applications/route.ts:45 stores it on the Application, and the directive has applied since 7 June 2026.\nThe application form makes the candidate's current gross annual salary a required field, stores it on the Application and tells the candidate it is used to prepare an offer. Asking applicants about pay history in current or previous employment is prohibited by Article 5(2) of the Pay Transparency Directive, which Member States had to transpose by 7 June 2026; HireFlow designs and stores the field through which employers ask it. The draft NL implementation bill is not law and cannot be relied on.\nFix: Remove the current-salary field from the apply form, the API schema and the database (keep only an optional expected salary), and drop the currentHint text in en/nl/bg; do not show past salary to recruiters next to the Match Score.\nLaw: pay-transparency-2023-970 Art. 5\n⚠ reference unverified\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/[locale]/(candidate)/jobs/[id]/apply/page.tsx"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 41
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/applications/route.ts"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 46
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "locales/en.json"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "euCop/v1": "27677d6829bb4a01042ee6d984d2dbc025b39283"
+          },
+          "properties": {
+            "severity": "medium",
+            "jurisdictions": [
+              "NL",
+              "BG"
+            ],
+            "confidence": 0.6,
+            "citation_check": {
+              "evidence_ok": true,
+              "quotes_ok": true,
+              "draft_only": false,
+              "refs_ok": false
+            }
+          }
+        }
+      ],
+      "properties": {
+        "disclaimer": "Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant.",
+        "corpus_version": "d00295ff268e3a0e",
+        "prompt_version": "638140578d28",
+        "model": "subq-savant-1.4"
+      }
+    }
+  ]
+}
