@@ -17,7 +17,7 @@
 ## Global Constraints
 
 - Node ≥ 26. `"type": "module"`. Only erasable TypeScript syntax: no `enum`, no parameter properties, no `namespace`. Relative imports end in `.ts`.
-- Model `subq-savant-1.4`, base URL `https://api.subq.ai/v1`, key `SUBQ_API_KEY` read from `/Users/raptep/subq/.env.local`. Never set `temperature`. `reasoningEffort`: `high` for audit stages, `low` for chat and judge.
+- Model `subq-savant-1.4`, base URL `https://api.subq.ai/v1`, key `SUBQ_API_KEY` read from `.env.local`. Never set `temperature`. `reasoningEffort`: `high` for audit stages, `low` for chat and judge.
 - Prompt section order is always `[system][LAW][REPO][task]`. Cache key = `sha256(corpus_version + repo_hash + prompt_version)`, sent both as the `x-session-id` header and as body `prompt_cache_key`.
 - Prompt token budget: 3,500,000 estimated tokens. Estimate = o200k count × factor (code/en 1.07; nl, de, bg, fr 1.30).
 - Never combine tools and structured output in one SubQ call.

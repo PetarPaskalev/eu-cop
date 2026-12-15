@@ -2,7 +2,7 @@
 
 Status checked on 2026-12-14 against official sources: Publications Office CELLAR (the EUR-Lex data store, via SPARQL and content negotiation), the European Parliament Legislative Observatory (OEIL), the Council press release and Council register, and the EUR-Lex legal notice.
 
-Corpus files are in `corpus/eu/`. Each `<slug>.txt` begins with a header block, and each has a matching `<slug>.meta.json`. Raw downloads (untrusted data) are in `corpus/_raw/eu/`. The conversion scripts are in `/private/tmp/claude-501/s/220655473002/scratchpad/corpus-scripts-eu/`: `xhtml2text.py`, `reflow_pdftxt.py`, `build_corpus.py` and `sparql.py`.
+Corpus files are in `corpus/eu/`. Each `<slug>.txt` begins with a header block, and each has a matching `<slug>.meta.json`. Raw downloads (untrusted data) are in `corpus/_raw/eu/`. The conversion scripts are in `a scratch directory`: `xhtml2text.py`, `reflow_pdftxt.py`, `build_corpus.py` and `sparql.py`.
 
 ## 1. Laws in the corpus
 

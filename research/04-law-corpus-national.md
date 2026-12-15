@@ -1,6 +1,6 @@
 # 04 - Law corpus, national layer (NL, BG, DE, FR, BE)
 
-Retrieved 2026-12-14. Texts are kept in their original language. Corpus files are in `/Users/raptep/subq/corpus/national/<cc>/` and raw downloads in `/Users/raptep/subq/corpus/_raw/national/<cc>/`; the raw files are untrusted and were never executed. The conversion scripts are in `/private/tmp/claude-501/s/220655473002/scratchpad/corpus-scripts-national/`. Every key-provision quote below was taken by grep from the downloaded texts, not from memory.
+Retrieved 2026-12-14. Texts are kept in their original language. Corpus files are in `corpus/national/<cc>/` and raw downloads in `corpus/_raw/national/<cc>/`; the raw files are untrusted and were never executed. The conversion scripts are in `a scratch directory`. Every key-provision quote below was taken by grep from the downloaded texts, not from memory.
 
 ## 1. Status table
 
@@ -189,8 +189,8 @@ This is about 6.3% of the 4M-token SubQ Savant context.
 ## Extension (2026-12-14)
 
 This adds the national hiring, anti-discrimination, cookie, consumer, intermediary and pay-transparency texts for HireFlow (AI hiring SaaS, B2B and paid B2C, targeting NL and BG).
-- Same layout as above: corpus files are in `/Users/raptep/subq/corpus/national/<cc>/`, and raw downloads are in `/Users/raptep/subq/corpus/_raw/national/<cc>/` with an `ext_` prefix (untrusted, never executed).
-- Scripts and specs are in `/private/tmp/claude-501/s/220655473002/scratchpad/corpus-scripts-national-ext/`. `finalize_ext.py` writes the header, adds an `EXCERPT:` line, and writes `"excerpt"` to meta.json.
+- Same layout as above: corpus files are in `corpus/national/<cc>/`, and raw downloads are in `corpus/_raw/national/<cc>/` with an `ext_` prefix (untrusted, never executed).
+- Scripts and specs are in `a scratch directory`. `finalize_ext.py` writes the header, adds an `EXCERPT:` line, and writes `"excerpt"` to meta.json.
 - Every quote below was grepped from the corpus files.
 - Fetches ran 2026-12-14/15. Currency was checked against official sources: BWB SRU and WTI, officiele-bekendmakingen SRU, gesetze-im-internet.de and the BGBl, the DILA LEGI increments to 2026-12-14, Justel, parliament.bg and dv.parliament.bg.
 
