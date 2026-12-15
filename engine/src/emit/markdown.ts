@@ -1,5 +1,5 @@
 import { DISCLAIMER, type Finding } from "../contract.ts";
-import { type AuditOutput, badges, provisionLabel, n } from "./types.ts";
+import { type AuditOutput, badges, provisionLabel, n, contextLine } from "./types.ts";
 
 const SEV = { critical: "🟥 critical", high: "🟧 high", medium: "🟨 medium", low: "⬜ low" } as const;
 
@@ -31,7 +31,8 @@ function findingBlock(f: Finding): string {
 export function toMarkdown(a: AuditOutput): string {
   const p = a.profile;
   const u = a.meta?.usage;
-  const out: string[] = [`# EU Cop audit${a.meta?.repo ? `: ${a.meta.repo}` : ""}`, "", `> ${DISCLAIMER}`, ""];
+  const lead = contextLine(a.meta);
+  const out: string[] = [`# EU Cop audit${a.meta?.repo ? `: ${a.meta.repo}` : ""}`, "", ...(lead ? [`**${lead}**`, ""] : []), `> ${DISCLAIMER}`, ""];
   if (u) {
     out.push(`Context: ${n(u.prompt_tokens)} prompt tokens (${n(u.cached_tokens)} cached) · ${n(u.completion_tokens)} output · $${u.cost_usd.toFixed(4)} · model ${a.meta?.model ?? "subq-savant-1.4"}`, "");
   }

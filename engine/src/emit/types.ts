@@ -11,7 +11,18 @@ export interface AuditOutput {
     cache_key?: string | null;
     est_tokens?: number;
     usage?: Usage;
+    /** Estimated tokens in the single SubQ context: code + law. */
+    context?: { code: number; law: number; total: number };
   };
+}
+
+/** 2_870_000 → "2.87M", 70_000 → "70k". */
+export const tok = (x: number): string => (x >= 1_000_000 ? `${(x / 1_000_000).toFixed(2)}M` : `${Math.round(x / 1000)}k`);
+
+export function contextLine(meta: AuditOutput["meta"]): string | null {
+  const c = meta?.context;
+  if (!c) return null;
+  return `Read ≈${tok(c.total)} tokens (${tok(c.code)} code + ${tok(c.law)} law) in one SubQ Savant request.`;
 }
 
 export const severityLevel = (s: Finding["severity"]): "error" | "warning" | "note" =>

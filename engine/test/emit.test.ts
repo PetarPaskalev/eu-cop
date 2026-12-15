@@ -100,3 +100,17 @@ test("canvas: JSON Canvas 1.0 with valid edges and node types", () => {
   for (const n of c.nodes) assert.ok(["text", "file", "link", "group"].includes(n.type));
   assert.ok(c.edges.length >= 8, "evidence → applicability → provision → finding → fix per finding");
 });
+
+test("review: sticky summary leads with the SubQ context number; inline comments carry a fingerprint marker", () => {
+  const withCtx = { ...audit, meta: { ...audit.meta, context: { code: 1_440_000, law: 1_430_000, total: 2_870_000 } } };
+  const r = toReview(withCtx, { changedFiles: ["app/chat.tsx"], previousFingerprints: [] });
+  assert.ok(r.body.startsWith("<!-- eu-cop:summary -->"));
+  const lead = r.body.split("\n").find((l) => l.trim() && !l.startsWith("<!--"))!;
+  assert.match(lead, /Read ≈2\.87M tokens \(1\.44M code \+ 1\.43M law\) in one SubQ Savant request/);
+  assert.match(r.comments[0].body, new RegExp(`<!-- eu-cop:fp=${fingerprint(f1)} -->`));
+});
+
+test("markdown: leads with the SubQ context number when known", () => {
+  const md = toMarkdown({ ...audit, meta: { ...audit.meta, context: { code: 70_000, law: 1_430_000, total: 1_500_000 } } });
+  assert.match(md.split("\n").slice(0, 6).join("\n"), /Read ≈1\.50M tokens \(70k code \+ 1\.43M law\) in one SubQ Savant request/);
+});

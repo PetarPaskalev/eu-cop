@@ -1,7 +1,10 @@
 // PR review payload: one summary body + line comments for NEW findings in files the PR changed.
 import { createHash } from "node:crypto";
 import { DISCLAIMER, type Finding } from "../contract.ts";
-import { type AuditOutput, badges, provisionLabel } from "./types.ts";
+import { type AuditOutput, badges, provisionLabel, contextLine } from "./types.ts";
+
+export const SUMMARY_MARKER = "<!-- eu-cop:summary -->";
+export const fpMarker = (fp: string) => `<!-- eu-cop:fp=${fp} -->`;
 
 /** Stable across runs: ids are renumbered each run, wording changes; law + article + file do not. */
 export function fingerprint(f: Finding): string {
@@ -31,6 +34,7 @@ export function toReview(
         `**Fix:** ${f.chain.fix.description}`,
         badges(f),
         `<sub>${DISCLAIMER}</sub>`,
+        fpMarker(fingerprint(f)),
       ].filter(Boolean).join("\n\n"),
     }));
   const p = a.profile;
@@ -38,11 +42,14 @@ export function toReview(
     ? `Applicability: ${p.jurisdictions.map((j) => j.code).join(", ") || "no EU country detected"} · ${p.business_model.value.toUpperCase()} · minors: ${p.minors.value} · ${p.ai_features.length} AI feature(s)`
     : "";
   const sev = (s: Finding["severity"]) => a.findings.filter((f) => f.severity === s).length;
+  const lead = contextLine(a.meta);
   const body = [
+    SUMMARY_MARKER,
+    lead ? `**${lead}**` : "",
     `## EU Cop compliance check`,
     profileLine,
     `${a.findings.length} finding(s): ${sev("critical")} critical · ${sev("high")} high · ${sev("medium")} medium · ${sev("low")} low — ${fresh.length} new in this PR.`,
-    a.meta?.usage ? `Read ${a.meta.usage.prompt_tokens.toLocaleString("en-US")} tokens of code + EU/national law in one SubQ Savant context (${a.meta.usage.cached_tokens.toLocaleString("en-US")} cached).` : "",
+    a.meta?.usage ? `SubQ usage this run: ${a.meta.usage.prompt_tokens.toLocaleString("en-US")} prompt tokens across calls (${a.meta.usage.cached_tokens.toLocaleString("en-US")} cached) · $${a.meta.usage.cost_usd.toFixed(3)}.` : "",
     `> ${DISCLAIMER}`,
   ].filter(Boolean).join("\n\n");
   return { body, comments, fingerprints: a.findings.map(fingerprint) };

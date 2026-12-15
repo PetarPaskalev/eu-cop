@@ -48,3 +48,15 @@ test("engine CI: runs the engine test suite on Node 26", () => {
   assert.match(steps, /node-version.*26/);
   assert.match(steps, /npm test/);
 });
+
+test("action: CodeRabbit-style flow — sticky comment at start and end, dedupe against posted fingerprints, cached deps, neutral on infra errors", () => {
+  const steps = action.runs.steps as Array<{ uses?: string; run?: string; name?: string; if?: string; with?: Record<string, string>; id?: string }>;
+  const text = JSON.stringify(steps);
+  assert.match(text, /eu-cop:summary/, "sticky comment marker");
+  assert.ok(steps.filter((s) => s.uses?.startsWith("actions/github-script@") && /eu-cop:summary/.test(s.with?.script ?? "")).length >= 2, "start + final sticky updates");
+  assert.match(text, /eu-cop:fp=/, "existing fingerprints are collected for dedupe");
+  assert.ok(steps.some((s) => s.uses?.startsWith("actions/cache@")), "engine deps cached");
+  assert.ok(steps.some((s) => (s.if ?? "").includes("cache-hit")), "npm ci only on cache miss");
+  const enforce = steps.at(-1)!;
+  assert.match(enforce.if ?? "", /status == 'ok'/, "fail-on only judges real results, never infra errors");
+});

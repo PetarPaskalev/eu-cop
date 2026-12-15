@@ -122,7 +122,11 @@ async function audit(argv: string[]): Promise<number> {
 
   const output: AuditOutput = {
     profile: res.profile, findings: res.findings,
-    meta: { repo: basename(repo), corpus_version: res.corpusVersion, prompt_version: res.promptVersion, model: gateway.modelId, cache_key: res.cacheKey, est_tokens: res.estTokens, usage: res.usage },
+    meta: {
+      repo: basename(repo), corpus_version: res.corpusVersion, prompt_version: res.promptVersion, model: gateway.modelId, cache_key: res.cacheKey,
+      est_tokens: res.estTokens, usage: res.usage,
+      context: { code: (diff?.base ?? pack).manifest.est_tokens, law: Math.max(0, res.estTokens - (diff?.base ?? pack).manifest.est_tokens), total: res.estTokens },
+    },
   };
   const out = resolve(values.out!);
   mkdirSync(out, { recursive: true });
