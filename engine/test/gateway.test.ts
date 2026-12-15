@@ -144,3 +144,17 @@ test("gateway: ttft_ms measures the first content or reasoning delta, not stream
   const res = await call();
   assert.ok(res.ttft_ms !== null && res.ttft_ms >= 35, `ttft_ms=${res.ttft_ms}`);
 });
+
+test("gateway: a stream that stalls (no chunk within stallMs) is aborted and retried, then fails with UpstreamError", async () => {
+  const rec: Recorded[] = [];
+  const hang = () => new Response(new ReadableStream({ start() {} }), { status: 200, headers: { "content-type": "text/event-stream" } });
+  const db = openDb(":memory:");
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([hang], rec), db, backoffMs: [0, 0], stallMs: 60 });
+  const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
+  const t0 = Date.now();
+  await assert.rejects(gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "stage1", effort: "high", estTokens: 1 }), UpstreamError);
+  assert.equal(rec.length, 3);
+  assert.ok(Date.now() - t0 < 5000);
+  const obs = getTrace(db, trace.id)!.observations;
+  assert.ok(obs.every((o) => o.level === "error" && /stall/i.test(o.status_message ?? "")), "each attempt records the stall");
+});

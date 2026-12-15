@@ -118,9 +118,15 @@ export function createGateway(opts: {
   fetch?: typeof fetch;
   backoffMs?: number[];
   modelId?: string;
+  /** Abort and retry when no chunk arrives for this long (default 8 min; longer than a cold multi-million-token prefill). */
+  stallMs?: number;
+  /** Hard cap per attempt (default 30 min). */
+  totalMs?: number;
 }): Gateway {
   const modelId = opts.modelId ?? MODEL_ID;
   const backoff = opts.backoffMs ?? [1000, 4000, 16000];
+  const stallMs = opts.stallMs ?? 8 * 60_000;
+  const totalMs = opts.totalMs ?? 30 * 60_000;
   const wrapped = cacheKeyFetch(opts.fetch ?? globalThis.fetch);
   const provider = createSubquadratic({ apiKey: opts.apiKey, baseURL: opts.baseURL, fetch: wrapped });
   const large = new Semaphore(1);
@@ -138,6 +144,10 @@ export function createGateway(opts: {
         });
         const t0 = Date.now();
         let ttft: number | null = null;
+        const ac = new AbortController();
+        const stall = () => ac.abort(new Error(`stalled: no data from SubQ for ${Math.round(stallMs / 1000)} s`));
+        let watchdog = setTimeout(stall, stallMs);
+        const cap = setTimeout(() => ac.abort(new Error(`stalled: exceeded ${Math.round(totalMs / 60000)} min`)), totalMs);
         try {
           const strict = toStrictJsonSchema(c.schema);
           const result = streamText({
@@ -159,7 +169,10 @@ export function createGateway(opts: {
             headers: { "x-session-id": c.cacheKey },
             maxOutputTokens: c.maxOutputTokens,
             providerOptions: { subquadratic: { reasoningEffort: c.effort, strictJsonSchema: true } },
+            abortSignal: ac.signal,
             onChunk: ({ chunk }) => {
+              clearTimeout(watchdog);
+              watchdog = setTimeout(stall, stallMs);
               if (ttft === null && (chunk.type === "text-delta" || chunk.type === "reasoning-delta")) ttft = Date.now() - t0;
             },
             onError: () => {},
@@ -179,13 +192,17 @@ export function createGateway(opts: {
           return { object, usage, finishReason, latency_ms, ttft_ms: ttft };
         } catch (e) {
           if (e instanceof TruncatedError) throw e;
+          const reason = ac.signal.aborted ? (ac.signal.reason as Error) : (e as Error);
           endObservation(opts.db, obs.id, {
             model: modelId, prompt_version: c.promptVersion, latency_ms: Date.now() - t0, level: "error",
-            status_message: String((e as Error).message ?? e).slice(0, 500),
+            status_message: String(reason?.message ?? e).slice(0, 500),
           });
-          last = e;
-          const r = retryable(e);
+          last = ac.signal.aborted ? reason : e;
+          const r = ac.signal.aborted ? { retry: true, status: null } : retryable(e);
           if (!r.retry) throw new UpstreamError(`${c.name}: SubQ rejected the request: ${(e as Error).message}`, r.status);
+        } finally {
+          clearTimeout(watchdog);
+          clearTimeout(cap);
         }
       }
       throw new UpstreamError(`${c.name}: SubQ failed after ${backoff.length + 1} attempts: ${(last as Error)?.message}`, retryable(last).status);
