@@ -356,10 +356,10 @@ function CacheTest() {
       <div className="border-b border-rule px-5 py-4">
         <p className="text-[1.05rem] font-semibold">The cache, tested: 10&times; cheaper input</p>
         <p className="mt-1 max-w-[52rem] text-[0.9rem] leading-[1.6] text-quiet">
-          We sent one 2.08M-token request six ways. From cache it cost $0.021 instead of $0.208, and the first token
+          We sent one 2.08M-token request five times, and a HireFlow request once on the same key. From cache it cost $0.021 instead of $0.208, and the first token
           came after 12 seconds instead of 56. The cache key decides: the same content under another key read nothing.
-          So EU Cop gives every repo one key, made from the law and the prompt version, and any audit reuses the law
-          another audit cached.
+          So EU Cop gives every repo one key, made from the law and the prompt version, and any audit can reuse the
+          law another audit cached.
         </p>
       </div>
       <div className="px-5 pb-2 pt-3">
@@ -495,7 +495,7 @@ export default function Inside() {
                 <p className="text-[1.05rem] font-semibold">The law is read once and reused</p>
                 <p className="mt-2 text-[0.95rem] leading-[1.6] text-quiet">
                   All 47 acts share one SubQ cache key across every audit of every repo, so the law one audit cached
-                  is there for the next. In our latest HireFlow audit,
+                  can be there for the next. In our latest HireFlow audit,
                   4.18M of its 5.59M prompt tokens came from cache. Cached tokens cost $0.01 per million instead of
                   $0.10.
                 </p>
