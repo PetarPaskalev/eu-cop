@@ -9,7 +9,7 @@ export const USE_MOCKS = process.env.NEXT_PUBLIC_USE_MOCKS !== "0";
 
 /** Engine endpoints that exist today. Everything else stays on sample data even when USE_MOCKS is off. */
 const LIVE = [
-  /^\/api\/audits(\/[^/]+)?(\/(revisions|profile|events|export\/.+))?(\?.*)?$/,
+  /^\/api\/audits(\/[^/]+)?(\/(revisions|profile|events|reviews|findings\/[^/]+\/review|export\/.+))?(\?.*)?$/,
   /^\/api\/files\//,
   /^\/api\/corpus/,
   /^\/api\/health/,

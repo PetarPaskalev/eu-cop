@@ -21,7 +21,7 @@ function K({ children }: { children: React.ReactNode }) {
   return <span className="text-eu">{children}</span>;
 }
 function S({ children }: { children: React.ReactNode }) {
-  return <span className="text-[#0B6E4F]">{children}</span>;
+  return <span className="text-ok">{children}</span>;
 }
 
 export function EvidenceChain() {
@@ -50,7 +50,7 @@ export function EvidenceChain() {
         className="relative grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-12"
       >
         {/* Code */}
-        <div className="relative z-10 self-start overflow-hidden rounded-xl border border-rule bg-white shadow-[0_1px_0_rgb(14_27_61/0.04),0_12px_32px_-18px_rgb(0_36_107/0.35)]">
+        <div className="relative z-10 self-start overflow-hidden rounded-xl border border-rule bg-surface shadow-[0_1px_0_rgb(14_27_61/0.04),0_12px_32px_-18px_rgb(0_36_107/0.35)]">
           <div className="flex items-center justify-between border-b border-rule px-4 py-2.5 text-[0.8rem] text-quiet">
             <span className="font-mono">app/signup/actions.ts</span>
             <span>HireFlow</span>
@@ -61,7 +61,7 @@ export function EvidenceChain() {
                 key={l.n}
                 className={
                   l.flagged
-                    ? "relative bg-[#C8102E0D] before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-violation"
+                    ? "relative bg-violation/5 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-violation"
                     : undefined
                 }
               >
@@ -87,11 +87,11 @@ export function EvidenceChain() {
         {/* Finding */}
         <div
           ref={finding}
-          className="relative z-10 self-center rounded-xl border border-rule bg-white p-5 shadow-[0_12px_32px_-18px_rgb(0_36_107/0.35)]"
+          className="relative z-10 self-center rounded-xl border border-rule bg-surface p-5 shadow-[0_12px_32px_-18px_rgb(0_36_107/0.35)]"
         >
           <div className="flex items-center justify-between text-[0.8rem]">
             <span className="tabular-nums text-quiet">Finding F-003</span>
-            <span className="rounded-full bg-[#C8102E14] px-2.5 py-0.5 font-medium text-violation">
+            <span className="rounded-full bg-violation/8 px-2.5 py-0.5 font-medium text-violation">
               High
             </span>
           </div>
@@ -127,7 +127,7 @@ export function EvidenceChain() {
         {/* Law */}
         <div
           ref={article}
-          className="relative z-10 self-start rounded-xl border border-rule bg-[#FBFCFE] p-6 lg:mt-6"
+          className="relative z-10 self-start rounded-xl border border-rule bg-surface-2 p-6 lg:mt-6"
         >
           <p className="text-[0.8rem] text-quiet">Regulation (EU) 2016/679, GDPR</p>
           <p className="law-quote mt-1 text-[1.35rem] font-semibold text-ink">Article 9(1)</p>

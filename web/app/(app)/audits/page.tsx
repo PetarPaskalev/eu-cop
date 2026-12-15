@@ -58,9 +58,9 @@ export default function AuditsPage() {
             value={source}
             onChange={(e) => setSource(e.target.value)}
             placeholder="Repo path or Git URL"
-            className="h-9 min-w-0 flex-1 rounded-lg border border-rule bg-white px-3 text-[0.9rem] outline-none focus:border-eu/50 sm:w-72"
+            className="h-9 min-w-0 flex-1 rounded-lg border border-rule bg-surface px-3 text-[0.9rem] outline-none focus:border-eu/50 sm:w-72"
           />
-          <div role="radiogroup" aria-label="How to read the repo" className="flex h-9 shrink-0 rounded-lg border border-rule bg-white p-0.5 text-[0.8rem]">
+          <div role="radiogroup" aria-label="How to read the repo" className="flex h-9 shrink-0 rounded-lg border border-rule bg-surface p-0.5 text-[0.8rem]">
             {(
               [
                 ["auditor", "Full context", "The whole repo and every law in one SubQ Savant request"],
@@ -74,7 +74,7 @@ export default function AuditsPage() {
                 aria-checked={target === t}
                 title={hint}
                 onClick={() => setTarget(t)}
-                className={cn("rounded-md px-2.5", target === t ? "bg-ink text-white" : "text-quiet hover:text-ink")}
+                className={cn("rounded-md px-2.5", target === t ? "bg-ink text-paper" : "text-quiet hover:text-ink")}
               >
                 {label}
               </button>
@@ -103,7 +103,7 @@ export default function AuditsPage() {
         </form>
       </PageHeader>
       {skipOpen && (
-        <div id="skip-row" className="flex flex-wrap items-center gap-3 border-b border-rule bg-white px-6 py-2.5 text-[0.85rem]">
+        <div id="skip-row" className="flex flex-wrap items-center gap-3 border-b border-rule bg-surface px-6 py-2.5 text-[0.85rem]">
           <label htmlFor="skip" className="text-quiet">
             Leave out
           </label>
@@ -118,7 +118,7 @@ export default function AuditsPage() {
         </div>
       )}
       {picked.length > 0 && (
-        <div className="flex items-center justify-between border-b border-rule bg-white px-6 py-2 text-[0.85rem]">
+        <div className="flex items-center justify-between border-b border-rule bg-surface px-6 py-2 text-[0.85rem]">
           <span className="text-quiet">{picked.length === 2 ? "Two picked" : "Pick one more to compare, e.g. a full-context and a RAG run of the same repo"}</span>
           {picked.length === 2 && (
             <Link href={`/audits/compare?a=${picked[0]}&b=${picked[1]}`} className="rounded-lg bg-eu px-3 py-1.5 font-medium text-white">
@@ -128,7 +128,7 @@ export default function AuditsPage() {
         </div>
       )}
       {startError && (
-        <p role="alert" className="border-b border-violation/30 bg-[#C8102E0D] px-6 py-2.5 text-[0.85rem] text-violation">
+        <p role="alert" className="border-b border-violation/30 bg-violation/5 px-6 py-2.5 text-[0.85rem] text-violation">
           {startError}
         </p>
       )}
@@ -154,9 +154,9 @@ function AuditRow({ a, picked, onPick }: { a: AuditRecord; picked: boolean; onPi
   const counts = order.map((s) => [s, a.findings.filter((f) => f.severity === s).length] as const);
   const running = a.status !== "done" && a.status !== "error";
   return (
-    <li className="flex items-center bg-white hover:bg-paper">
+    <li className="flex items-center bg-surface hover:bg-paper">
       <label className="grid place-items-center self-stretch pl-5" title="Pick to compare">
-        <input type="checkbox" checked={picked} onChange={onPick} className="size-4 accent-[#003399]" aria-label={`Compare ${repoName(a.source)}`} />
+        <input type="checkbox" checked={picked} onChange={onPick} className="size-4 accent-eu" aria-label={`Compare ${repoName(a.source)}`} />
       </label>
       <Link href={`/audits/${a.id}`} className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-2 py-4 pr-6 pl-4">
         <span className="min-w-0 flex-1">

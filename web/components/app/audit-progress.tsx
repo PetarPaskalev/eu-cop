@@ -75,7 +75,7 @@ type PackTokens = { code: number; law: number; total: number; window: number };
 function ContextBreakdown({ t, rag }: { t: PackTokens; rag: boolean }) {
   const pct = (n: number) => `${Math.min((n / t.window) * 100, 100)}%`;
   return (
-    <figure className="mt-6 rounded-xl border border-rule bg-white p-4">
+    <figure className="mt-6 rounded-xl border border-rule bg-surface p-4">
       <div className="flex items-baseline justify-between">
         <figcaption className="text-[0.85rem] font-medium text-eu">
           {rag ? "Retrieved excerpts sent to SubQ Savant" : "One SubQ Savant request"}
@@ -86,7 +86,7 @@ function ContextBreakdown({ t, rag }: { t: PackTokens; rag: boolean }) {
         </span>
       </div>
       <div
-        className="mt-2.5 flex h-3 overflow-hidden rounded-full bg-[#0033991A]"
+        className="mt-2.5 flex h-3 overflow-hidden rounded-full bg-eu/10"
         role="img"
         aria-label={`${fmtTokens(t.code)} tokens of code and ${fmtTokens(t.law)} of law, out of ${fmtTokens(t.window)}`}
       >
@@ -96,7 +96,7 @@ function ContextBreakdown({ t, rag }: { t: PackTokens; rag: boolean }) {
       <dl className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-[0.8rem]">
         <Legend swatch="bg-eu" label="Code" value={fmtTokens(t.code)} />
         <Legend swatch="bg-gold" label="Law" value={fmtTokens(t.law)} />
-        <Legend swatch="bg-[#0033991A]" label="Free" value={fmtTokens(Math.max(t.window - t.total, 0))} />
+        <Legend swatch="bg-eu/10" label="Free" value={fmtTokens(Math.max(t.window - t.total, 0))} />
       </dl>
     </figure>
   );
@@ -170,7 +170,7 @@ export function AuditProgress({ audit }: { audit: AuditRecord }) {
               key={s.key}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5",
-                active && "bg-white shadow-[inset_3px_0_0_#003399] ring-1 ring-rule"
+                active && "bg-surface shadow-[inset_3px_0_0_var(--eu)] ring-1 ring-rule"
               )}
             >
               <span

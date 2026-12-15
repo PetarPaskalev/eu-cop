@@ -93,7 +93,7 @@ function Comparison({ left, right, mode }: { left: AuditRecord; right: AuditReco
 
       <div className="mx-auto max-w-5xl space-y-8 p-6">
         {running && (
-          <p className="rounded-lg border border-rule bg-white px-4 py-3 text-[0.88rem] text-quiet" aria-live="polite">
+          <p className="rounded-lg border border-rule bg-surface px-4 py-3 text-[0.88rem] text-quiet" aria-live="polite">
             One of these audits is still running. This page fills in when both finish.
           </p>
         )}
@@ -134,7 +134,7 @@ function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
     <Link
       href={`/audits/${audit.id}`}
       className={cn(
-        "block rounded-xl border bg-white p-5 hover:border-eu/40",
+        "block rounded-xl border bg-surface p-5 hover:border-eu/40",
         isRag ? "border-rule" : "border-eu/40 shadow-[0_10px_28px_-20px_rgb(0_36_107/0.5)]"
       )}
     >
@@ -151,7 +151,7 @@ function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
             <span className="text-quiet"> / 4M</span>
           </span>
         </div>
-        <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#0033991A]" aria-hidden>
+        <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-eu/10" aria-hidden>
           <span
             className={cn("block h-full", isRag ? "bg-quiet/50" : "bg-eu")}
             style={{ width: `${Math.min(((context ?? 0) / WINDOW) * 100, 100)}%` }}
@@ -202,7 +202,7 @@ function Group({
       {findings.length === 0 ? (
         <p className="text-[0.85rem] text-quiet">None</p>
       ) : (
-        <ul className={cn("divide-y divide-rule rounded-xl border bg-white", tone === "eu" ? "border-eu/30" : "border-rule")}>
+        <ul className={cn("divide-y divide-rule rounded-xl border bg-surface", tone === "eu" ? "border-eu/30" : "border-rule")}>
           {findings.map((f) => {
             const fileCount = files(f).size;
             const lawIds = [...laws(f)];
@@ -254,7 +254,7 @@ function FlipPanel({ base, variant }: { base: AuditRecord; variant: AuditRecord 
   const r = job?.result;
 
   return (
-    <section aria-label="Why it changed" className="rounded-xl border border-eu/30 bg-white p-5">
+    <section aria-label="Why it changed" className="rounded-xl border border-eu/30 bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-[1.05rem] font-semibold">Why the legal picture changed</h2>
         {!flipId && (

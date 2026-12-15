@@ -5,6 +5,7 @@ import { FlipTest } from "@/components/site/flip-test";
 import { RealCase } from "@/components/site/real-case";
 import { Mark, Wordmark } from "@/components/site/mark";
 import { REPO_URL } from "@/lib/config";
+import { ThemeSwitch } from "@/components/theme-switch";
 
 const steps = [
   {
@@ -57,7 +58,7 @@ export default function Home() {
     <div className="paper-grid flex min-h-full flex-col text-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
@@ -75,10 +76,13 @@ export default function Home() {
             <li><a className="hover:text-ink" href={REPO_URL}>GitHub</a></li>
             <li><Link className="font-medium text-eu hover:underline" href="/audits">App preview</Link></li>
           </ul>
-          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-[0.85rem] text-quiet">
-            <span aria-hidden className="size-1.5 rounded-full bg-gold ring-2 ring-gold/30" />
-            In development
-          </span>
+          <div className="flex items-center gap-3">
+            <ThemeSwitch className="hidden sm:inline-flex" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1 text-[0.85rem] text-quiet">
+              <span aria-hidden className="size-1.5 rounded-full bg-gold ring-2 ring-gold/30" />
+              In development
+            </span>
+          </div>
         </nav>
       </header>
 
@@ -104,7 +108,7 @@ export default function Home() {
               </a>
               <a
                 href="#laws"
-                className="inline-flex h-11 items-center rounded-lg border border-rule bg-white px-5 text-[0.98rem] font-medium text-ink transition-colors hover:border-eu/40"
+                className="inline-flex h-11 items-center rounded-lg border border-rule bg-surface px-5 text-[0.98rem] font-medium text-ink transition-colors hover:border-eu/40"
               >
                 Check the laws in scope
               </a>
@@ -170,7 +174,7 @@ export default function Home() {
                   ["$0.01", "per million cached tokens, so follow-ups cost almost nothing"],
                   ["92.6%", "on RULER at 4M tokens"],
                 ].map(([v, l]) => (
-                  <div key={v} className="bg-white p-3">
+                  <div key={v} className="bg-surface p-3">
                     <dt className="text-[1.05rem] font-semibold text-eu">{v}</dt>
                     <dd className="mt-0.5 leading-snug text-quiet">{l}</dd>
                   </div>
@@ -217,8 +221,8 @@ export default function Home() {
                 As a GitHub Actions check, EU Cop will comment on the lines a pull
                 request changes and file code-scanning alerts in SARIF.
               </p>
-              <div className="mt-6 overflow-hidden rounded-xl border border-rule bg-white">
-                <div className="flex items-center gap-3 border-b border-rule bg-[#FBFCFE] px-4 py-3 text-[0.9rem]">
+              <div className="mt-6 overflow-hidden rounded-xl border border-rule bg-surface">
+                <div className="flex items-center gap-3 border-b border-rule bg-surface-2 px-4 py-3 text-[0.9rem]">
                   <Mark className="h-5" />
                   <span className="font-semibold">eu-cop</span>
                   <span className="text-quiet">commented on app/signup/actions.ts, line 16</span>
@@ -247,7 +251,7 @@ export default function Home() {
                 <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-eu px-4 py-3 text-white">
                   Does the AI Act apply to our CV ranking?
                 </p>
-                <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-rule bg-white px-4 py-3">
+                <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-rule bg-surface px-4 py-3">
                   <p>
                     Likely yes, as high-risk. Annex III, point 4(a) covers AI
                     systems used to filter job applications and evaluate
@@ -292,11 +296,11 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 overflow-hidden rounded-xl border border-rule bg-white">
+          <div className="mt-12 overflow-hidden rounded-xl border border-rule bg-surface">
             <table className="block w-full border-collapse text-left text-[0.95rem] sm:table">
               <caption className="sr-only">EU laws in scope</caption>
               <thead className="hidden sm:table-header-group">
-                <tr className="border-b border-rule bg-[#FBFCFE] text-[0.85rem] text-quiet">
+                <tr className="border-b border-rule bg-surface-2 text-[0.85rem] text-quiet">
                   <th scope="col" className="px-5 py-3 font-normal">EU law</th>
                   <th scope="col" className="px-5 py-3 font-normal">Reference</th>
                   <th scope="col" className="px-5 py-3 font-normal">Status</th>
@@ -309,7 +313,7 @@ export default function Home() {
                     <td className="law-quote block text-[1rem] sm:table-cell sm:px-5 sm:py-3.5">{l.ref}</td>
                     <td className="mt-1.5 block sm:mt-0 sm:table-cell sm:px-5 sm:py-3.5">
                       {l.draft ? (
-                        <span className="rounded-full border border-gold bg-[#FFCC0026] px-2.5 py-0.5 text-[0.85rem] font-medium">
+                        <span className="rounded-full border border-gold bg-gold/15 px-2.5 py-0.5 text-[0.85rem] font-medium">
                           {l.status}
                         </span>
                       ) : (
@@ -324,7 +328,7 @@ export default function Home() {
 
           <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
             {nationalLaws.map((c) => (
-              <div key={c.country} className="bg-white p-5">
+              <div key={c.country} className="bg-surface p-5">
                 <p className="font-semibold">{c.country}</p>
                 <p className="text-[0.85rem] text-quiet">{c.lang}</p>
                 <ul className="mt-3 space-y-2.5">
@@ -335,7 +339,7 @@ export default function Home() {
                         <span
                           className={
                             l.draft
-                              ? "mt-1 block w-fit rounded-full border border-gold bg-[#FFCC0026] px-2 py-0.5 font-sans text-[0.78rem] font-medium"
+                              ? "mt-1 block w-fit rounded-full border border-gold bg-gold/15 px-2 py-0.5 font-sans text-[0.78rem] font-medium"
                               : "mt-1 block font-sans text-[0.8rem] text-quiet"
                           }
                         >
@@ -365,7 +369,7 @@ export default function Home() {
                 honest.
               </p>
             </div>
-            <div className="self-center rounded-xl border border-rule bg-white">
+            <div className="self-center rounded-xl border border-rule bg-surface">
               <div className="grid grid-cols-[minmax(0,1fr)_6rem_6rem] border-b border-rule px-5 py-3 text-[0.85rem] text-quiet">
                 <span>Metric</span>
                 <span className="text-right">EU Cop</span>
@@ -404,7 +408,7 @@ export default function Home() {
             </p>
             <a
               href={REPO_URL}
-              className="relative mt-8 inline-flex h-11 items-center rounded-lg bg-white px-5 text-[0.98rem] font-medium text-eu transition-colors hover:bg-gold hover:text-ink"
+              className="relative mt-8 inline-flex h-11 items-center rounded-lg bg-surface px-5 text-[0.98rem] font-medium text-eu transition-colors hover:bg-gold hover:text-ink"
             >
               Read the code on GitHub
             </a>
@@ -412,7 +416,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-rule bg-white/60">
+      <footer className="border-t border-rule bg-surface/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[0.85rem] text-quiet sm:px-8 md:flex-row md:items-center md:justify-between">
           <Wordmark className="opacity-80" />
           <p className="max-w-[46rem] leading-relaxed">

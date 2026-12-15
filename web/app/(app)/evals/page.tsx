@@ -1,45 +1,214 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 
+import { Dumbbell, Legend, PairBars, StatPair } from "@/components/app/charts";
 import { JudgeTag, METRICS, TargetPill, fmtMetric } from "@/components/app/metrics";
 import { ErrorNote, Loading, PageHeader } from "@/components/app/ui";
-import { useExperiments } from "@/lib/api";
+import { useDatasets, useExperimentDetail, useExperiments, type ExperimentItem } from "@/lib/api";
+import type { Experiment } from "@/lib/contract";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+/** Plain names for the HireFlow test cases; unknown ids fall back to the id itself. */
+const CASE_NAMES: Record<string, string> = {
+  "hireflow-base": "Base app",
+  "hireflow-no-consumer-plan": "No consumer plan",
+  "hireflow-no-bg-locale": "No Bulgarian locale",
+  "hireflow-no-student-jobs": "No student jobs",
+  "hireflow-emotion-flag-on": "Emotion flag on",
+};
+const caseName = (id: string) => CASE_NAMES[id] ?? id;
+
+const ROWS = [
+  { key: "f1", label: "Overall", hint: "F1, balance of the two below" },
+  { key: "recall", label: "Finds the real issues", hint: "Recall" },
+  { key: "precision", label: "Right when it flags", hint: "Precision" },
+  { key: "profile.overall", label: "Picks the right laws", hint: "Which laws apply" },
+];
+
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+
+/** Latest full-context run for the dataset, and the RAG run with the same prompt version when there is one. */
+function pickPair(list: Experiment[]) {
+  const live = list.filter((e) => e.status !== "error").sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const full = live.find((e) => e.target === "auditor");
+  const rag = live.find((e) => e.target === "rag" && e.prompt_version === full?.prompt_version) ?? live.find((e) => e.target === "rag");
+  return { full, rag };
+}
+
 export default function ExperimentsPage() {
   const { data, error, isLoading } = useExperiments();
-  const [picked, setPicked] = useState<string[]>([]);
-
-  const toggle = (id: string) =>
-    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id].slice(-2)));
+  const pair = useMemo(() => pickPair(data ?? []), [data]);
 
   return (
     <>
       <PageHeader title="Experiments">
-        {picked.length === 2 ? (
-          <Link
-            href={`/evals/compare?a=${picked[0]}&b=${picked[1]}`}
-            className="h-9 rounded-lg bg-eu px-3.5 text-[0.9rem] font-medium leading-9 text-white"
-          >
-            Compare 2
-          </Link>
-        ) : (
-          <span className="text-[0.85rem] text-quiet">Pick two to compare</span>
-        )}
+        <span className="text-[0.85rem] text-quiet">Full context vs a RAG baseline, same test cases</span>
       </PageHeader>
-
       {error ? (
         <ErrorNote error={error} />
       ) : isLoading || !data ? (
         <Loading />
       ) : (
+        <div className="space-y-6">
+          {pair.full || pair.rag ? <Report full={pair.full} rag={pair.rag} /> : <p className="text-quiet">No experiments yet.</p>}
+          <AllRuns list={data} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
+  const f = useExperimentDetail(full?.id);
+  const r = useExperimentDetail(rag?.id);
+  const { data: datasets } = useDatasets();
+  const cases = datasets?.find((d) => d.id === (full ?? rag)?.dataset_id)?.items.map((i) => i.id) ?? [];
+
+  const fItems = new Map((f.data?.items ?? []).map((i) => [i.item_id, i]));
+  const rItems = new Map((r.data?.items ?? []).map((i) => [i.item_id, i]));
+  const both = [...fItems.keys()].filter((k) => rItems.has(k));
+
+  // Mean over the test cases both runs finished, so a run that is further along never looks better or worse for it.
+  // Without per-case scores (sample mode), fall back to each run's own aggregate.
+  const score = (items: Map<string, ExperimentItem>, exp: Experiment | undefined, key: string) =>
+    both.length
+      ? mean(both.map((k) => items.get(k)!.scores[key]).filter((v): v is number => typeof v === "number"))
+      : (exp?.aggregate[key] ?? null);
+  const s = (key: string) => ({ full: score(fItems, full, key), rag: score(rItems, rag, key) });
+
+  const f1 = s("f1");
+  const gap = f1.full != null && f1.rag != null ? Math.round((f1.full - f1.rag) * 100) : null;
+  const caseIds = cases.length ? cases : [...new Set([...fItems.keys(), ...rItems.keys()])];
+
+  return (
+    <>
+      <section className="rounded-2xl border border-rule bg-surface p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="text-[1.35rem] font-semibold leading-tight">
+              {gap == null
+                ? "Waiting for the first test case to finish"
+                : gap > 0
+                  ? `Full context scores ${gap} points higher overall`
+                  : gap < 0
+                    ? `RAG scores ${-gap} points higher overall`
+                    : "Both score the same overall"}
+            </h2>
+            <p className="mt-1 text-[0.85rem] text-quiet">
+              {both.length
+                ? `Average over the ${both.length} test case${both.length === 1 ? "" : "s"} both runs have finished.`
+                : "Each run's own average."}{" "}
+              Scored against answer keys, not by a model.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <RunChip exp={full} done={fItems.size} total={caseIds.length} />
+            <RunChip exp={rag} done={rItems.size} total={caseIds.length} />
+          </div>
+        </div>
+        <Legend className="mt-5" />
+        <div className="mt-4">
+          <PairBars rows={ROWS.map((row) => ({ ...row, ...s(row.key) }))} />
+        </div>
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section className="rounded-2xl border border-rule bg-surface p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[1.05rem] font-semibold">Overall score per test case</h2>
+            <Legend />
+          </div>
+          <p className="mt-1 text-[0.8rem] text-quiet">Each case is the same app with one fact changed. The number is the gap in points.</p>
+          <div className="mt-4">
+            <Dumbbell
+              rows={caseIds.map((id) => {
+                const fi = fItems.get(id);
+                const found = fi?.scores.tp ?? 0;
+                return {
+                  label: caseName(id),
+                  full: fi?.scores.f1 ?? null,
+                  rag: rItems.get(id)?.scores.f1 ?? null,
+                  detail: fi ? `full context found ${found} of ${found + (fi.scores.fn ?? 0)} real issues` : undefined,
+                };
+              })}
+            />
+          </div>
+          <Link href="/evals/datasets" className="mt-4 inline-block text-[0.82rem] text-eu hover:underline">
+            See the test cases
+          </Link>
+        </section>
+
+        <section className="grid content-start gap-3">
+          <h2 className="sr-only">Cost and speed, per test case</h2>
+          <StatPair label="Tokens sent per test case" {...s("usage.prompt_tokens")} fmt={fmtTokens} />
+          <StatPair label="Cost per test case" {...s("usage.cost_usd")} fmt={(v) => `$${v.toFixed(2)}`} />
+          <StatPair label="Time per test case" {...s("usage.latency_ms")} fmt={(v) => `${(v / 60000).toFixed(1)} min`} />
+          <StatPair label="Findings per test case" {...s("findings")} fmt={(v) => v.toFixed(1)} />
+          <p className="px-1 text-[0.75rem] text-quiet">Full context first, RAG after “vs”.</p>
+        </section>
+      </div>
+    </>
+  );
+}
+
+function fmtTokens(v: number) {
+  return v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : `${Math.round(v / 1e3)}k`;
+}
+
+function RunChip({ exp, done, total }: { exp?: Experiment; done: number; total: number }) {
+  if (!exp) return null;
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-rule py-1 pl-1 pr-2.5 text-[0.78rem]">
+      <TargetPill target={exp.target} />
+      {exp.status === "running" ? (
+        <span className="inline-flex items-center gap-1.5 text-quiet">
+          <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-eu" />
+          Running{total ? ` · ${done} of ${total}` : ""}
+        </span>
+      ) : (
+        <span className="text-quiet">Done{total ? ` · ${done} of ${total}` : ""}</span>
+      )}
+    </span>
+  );
+}
+
+function AllRuns({ list }: { list: Experiment[] }) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id].slice(-2)));
+  return (
+    <details className="group rounded-2xl border border-rule bg-surface">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-4">
+        <span className="font-semibold">
+          All runs <span className="font-normal text-quiet">({list.length})</span>
+        </span>
+        <span className="text-[0.85rem] text-quiet">
+          <span className="group-open:hidden">Show</span>
+          <span className="hidden group-open:inline">Hide</span>
+        </span>
+      </summary>
+      <div className="border-t border-rule">
+        <div className="flex items-center justify-between gap-3 px-6 py-3">
+          <Link href="/evals/review" className="text-[0.85rem] text-eu hover:underline">
+            Grade the judge&apos;s scores
+          </Link>
+          {picked.length === 2 ? (
+            <Link
+              href={`/evals/compare?a=${picked[0]}&b=${picked[1]}`}
+              className="h-9 rounded-lg bg-eu px-3.5 text-[0.9rem] font-medium leading-9 text-white"
+            >
+              Compare 2
+            </Link>
+          ) : (
+            <span className="text-[0.85rem] text-quiet">Pick two to compare</span>
+          )}
+        </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[56rem] border-collapse bg-white text-left text-[0.88rem]">
+          <table className="w-full min-w-[56rem] border-collapse text-left text-[0.88rem]">
             <thead>
-              <tr className="border-b border-rule text-[0.78rem] text-quiet">
+              <tr className="border-y border-rule text-[0.78rem] text-quiet">
                 <th scope="col" className="w-10 px-4 py-2.5 font-normal">
                   <span className="sr-only">Compare</span>
                 </th>
@@ -55,8 +224,8 @@ export default function ExperimentsPage() {
               </tr>
             </thead>
             <tbody>
-              {data.map((e) => (
-                <tr key={e.id} className={cn("border-b border-rule/70", picked.includes(e.id) && "bg-[#0033990A]")}>
+              {list.map((e) => (
+                <tr key={e.id} className={cn("border-b border-rule/70 last:border-b-0", picked.includes(e.id) && "bg-eu/[0.04]")}>
                   <td className="px-4 py-3">
                     <input
                       type="checkbox"
@@ -71,7 +240,9 @@ export default function ExperimentsPage() {
                       <TargetPill target={e.target} />
                       <span className="font-mono text-[0.8rem]">{e.prompt_version}</span>
                     </span>
-                    <span className="text-[0.75rem] text-quiet">{e.dataset_id}</span>
+                    <span className="text-[0.75rem] text-quiet">
+                      {e.dataset_id}, {e.status === "error" ? "failed" : e.status}
+                    </span>
                   </td>
                   {METRICS.map((m) => (
                     <td key={m.key} className={cn("px-3 py-3 text-right tabular-nums", m.key === "f1" && "font-semibold")}>
@@ -84,7 +255,7 @@ export default function ExperimentsPage() {
             </tbody>
           </table>
         </div>
-      )}
-    </>
+      </div>
+    </details>
   );
 }

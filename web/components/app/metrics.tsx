@@ -43,7 +43,7 @@ export function JudgeTag({ model, self }: { model?: string | null; self?: boolea
       title={self ? "Savant grades its own findings. Human review calibrates it." : `Graded by ${name}. Human review calibrates it.`}
       className={cn(
         "rounded border px-1 text-[0.68rem] font-medium text-ink",
-        self ? "border-gold bg-[#FFCC0026]" : "border-rule bg-white"
+        self ? "border-gold bg-gold/15" : "border-rule bg-surface"
       )}
     >
       {self ? "self-judged" : name}
@@ -56,7 +56,7 @@ export function TargetPill({ target }: { target: "auditor" | "rag" }) {
     <span
       className={cn(
         "rounded-md px-1.5 py-0.5 text-[0.75rem] font-medium",
-        target === "auditor" ? "bg-eu text-white" : "bg-[#56607A1A] text-ink"
+        target === "auditor" ? "bg-eu text-white" : "bg-quiet/10 text-ink"
       )}
     >
       {target === "auditor" ? "Full context" : "RAG baseline"}

@@ -40,7 +40,7 @@ function Compare() {
           ))}
           <span className="text-right text-quiet">Change</span>
         </div>
-        <ul className="divide-y divide-rule rounded-xl border border-rule bg-white">
+        <ul className="divide-y divide-rule rounded-xl border border-rule bg-surface">
           {METRICS.map((m) => {
             const va = a.aggregate[m.key] ?? 0;
             const vb = b.aggregate[m.key] ?? 0;

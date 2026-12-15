@@ -16,7 +16,7 @@ export default function TracesPage() {
       ) : isLoading || !data ? (
         <Loading />
       ) : (
-        <ul className="divide-y divide-rule bg-white">
+        <ul className="divide-y divide-rule bg-surface">
           {data.map((t) => (
             <li key={t.id}>
               <Link href={`/evals/traces/${t.id}`} className="flex items-center gap-4 px-6 py-3 hover:bg-paper">

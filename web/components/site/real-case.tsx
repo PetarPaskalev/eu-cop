@@ -45,7 +45,7 @@ export function RealCase() {
           </p>
         </div>
 
-        <div className="self-center overflow-hidden rounded-xl border border-rule bg-white">
+        <div className="self-center overflow-hidden rounded-xl border border-rule bg-surface">
           <table className="w-full text-left text-[0.95rem]">
             <thead>
               <tr className="border-b border-rule text-[0.85rem] text-quiet">
@@ -73,7 +73,7 @@ export function RealCase() {
             </tbody>
           </table>
           <div className="border-t border-rule px-5 py-3">
-            <div className="flex h-2.5 overflow-hidden rounded-full bg-[#0033991A]" aria-hidden>
+            <div className="flex h-2.5 overflow-hidden rounded-full bg-eu/10" aria-hidden>
               <span className="h-full bg-eu" style={{ width: `${(full.codeTokens / 4_000_000) * 100}%` }} />
               <span className="h-full bg-gold" style={{ width: `${(full.lawTokens / 4_000_000) * 100}%` }} />
             </div>
@@ -86,7 +86,7 @@ export function RealCase() {
         </div>
       </div>
 
-      <figure className="mt-10 overflow-hidden rounded-xl border border-rule bg-white">
+      <figure className="mt-10 overflow-hidden rounded-xl border border-rule bg-surface">
         <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule px-5 py-3 text-[0.9rem]">
           <span className="font-medium">{h.title}</span>
           <span className="text-quiet">
@@ -94,7 +94,7 @@ export function RealCase() {
           </span>
         </figcaption>
         <div className="grid gap-px bg-rule lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <ol className="bg-white py-2">
+          <ol className="bg-surface py-2">
             {h.evidence.map((e) => (
               <li key={`${e.file}:${e.line}`} className="px-5 py-2">
                 <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-[0.75rem] text-quiet">
@@ -107,7 +107,7 @@ export function RealCase() {
               </li>
             ))}
           </ol>
-          <div className="space-y-4 bg-white px-5 py-4">
+          <div className="space-y-4 bg-surface px-5 py-4">
             {h.laws.map((l) => (
               <div key={l.ref}>
                 <p className="text-[0.85rem] font-medium text-eu">

@@ -263,6 +263,20 @@ export const AnnotationQueueItem = z.object({
 });
 export type AnnotationQueueItem = z.infer<typeof AnnotationQueueItem>;
 
+/** POST /api/audits/:id/findings/:findingId/review {verdict, note?} → 201 FindingReview; GET /api/audits/:id/reviews → FindingReview[] (latest per finding). */
+export const FindingReview = z.object({
+  finding_id: z.string(),
+  fingerprint: z.string().describe("stable across revisions: law + article + file"),
+  verdict: z.enum(["right", "wrong", "unsure"]),
+  note: z.string().nullable(),
+  created_at: z.string(),
+});
+export type FindingReview = z.infer<typeof FindingReview>;
+
+/** Chat card asking the user to pick: UI message data part type "data-clarify". Clicking an option sends it as the next user message. */
+export const ClarifyCard = z.object({ question: z.string(), options: z.array(z.string()).min(2).max(4) });
+export type ClarifyCard = z.infer<typeof ClarifyCard>;
+
 const ArticleRef = z.object({ law_id: z.string(), article: z.string() });
 
 export const AnswerKey = z.object({

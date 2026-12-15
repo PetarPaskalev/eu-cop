@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, Check, Download, MessageSquare, X } from "lucide-react";
+import { AlertTriangle, Check, CircleHelp, Download, MessageSquare, X } from "lucide-react";
 import { useSWRConfig } from "swr";
 
 import { AuditProgress } from "@/components/app/audit-progress";
@@ -18,9 +18,9 @@ import {
   askAgent,
   severityStyle,
 } from "@/components/app/ui";
-import { exportUrl, patchProfile, useAudit, useContextTokens } from "@/lib/api";
+import { exportUrl, patchProfile, reviewFinding, useAudit, useContextTokens, useReviews, type Verdict } from "@/lib/api";
 import { isLive } from "@/lib/config";
-import type { ApplicabilityProfile, AuditRecord, Finding, Severity } from "@/lib/contract";
+import type { ApplicabilityProfile, AuditRecord, Finding, FindingReview, Severity } from "@/lib/contract";
 import { fmtMs, fmtTokens, fmtUsd, repoName } from "@/lib/format";
 import { COUNTRY_NAMES } from "@/lib/laws";
 import { cn } from "@/lib/utils";
@@ -35,7 +35,7 @@ export function AuditWorkspace({ id }: { id: string }) {
       {audit.status === "done" && audit.profile ? (
         <Workspace audit={audit} profile={audit.profile} />
       ) : audit.status === "error" ? (
-        <p className="m-6 rounded-lg border border-violation/30 bg-[#C8102E0D] px-4 py-3 text-[0.9rem] text-violation">
+        <p className="m-6 rounded-lg border border-violation/30 bg-violation/5 px-4 py-3 text-[0.9rem] text-violation">
           {audit.error ?? "The audit failed."} Run it again from the Audits page.
         </p>
       ) : (
@@ -50,7 +50,7 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
   const cachedShare = u.prompt_tokens ? u.cached_tokens / u.prompt_tokens : 0;
   const context = useContextTokens(audit);
   return (
-    <div className="border-b border-rule bg-white px-6 py-3.5">
+    <div className="border-b border-rule bg-surface px-6 py-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="truncate font-mono text-[1rem] font-medium" title={audit.source.value}>{repoName(audit.source)}</h1>
@@ -92,7 +92,7 @@ function ContextMeter({ tokens, rag }: { tokens: number; rag: boolean }) {
         </span>
       </div>
       <div
-        className="relative mt-1 h-2 overflow-hidden rounded-full bg-[#0033991A]"
+        className="relative mt-1 h-2 overflow-hidden rounded-full bg-eu/10"
         role="meter"
         aria-label="SubQ Savant context used"
         aria-valuemin={0}
@@ -134,7 +134,7 @@ function ExportMenu({ auditId }: { auditId: string }) {
         <Download className="size-3.5" aria-hidden /> Export
       </button>
       {open && (
-        <ul className="absolute right-0 z-20 mt-1 w-52 overflow-hidden rounded-lg border border-rule bg-white py-1 shadow-lg">
+        <ul className="absolute right-0 z-20 mt-1 w-52 overflow-hidden rounded-lg border border-rule bg-surface py-1 shadow-lg">
           {files.map((f) => (
             <li key={f.file}>
               <a
@@ -159,6 +159,18 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
   const [filter, setFilter] = useState<Severity | "all">("all");
   const findings = audit.findings.filter((f) => filter === "all" || f.severity === filter);
   const finding = audit.findings.find((f) => f.id === selected);
+  const { data: reviews, mutate } = useReviews(audit.id);
+  const byFinding = new Map((reviews ?? []).map((r) => [r.finding_id, r]));
+  const graded = audit.findings.filter((f) => byFinding.has(f.id)).length;
+
+  const save = async (findingId: string, verdict: Verdict, note: string | null) => {
+    const local: FindingReview = { finding_id: findingId, fingerprint: "", verdict, note, created_at: new Date().toISOString() };
+    const merge = (list: FindingReview[] | undefined, r: FindingReview) => [...(list ?? []).filter((x) => x.finding_id !== findingId), r];
+    await mutate(
+      async (list) => merge(list, (await reviewFinding(audit.id, findingId, verdict, note)) ?? local),
+      { optimisticData: (list) => merge(list, local), rollbackOnError: true, revalidate: false }
+    );
+  };
 
   return (
     <div className="grid flex-1 @3xl:grid-cols-[20rem_minmax(0,1fr)] @6xl:grid-cols-[16rem_22rem_minmax(0,1fr)]">
@@ -166,7 +178,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
 
       <section
         aria-label="Findings"
-        className="border-b border-rule bg-white @3xl:sticky @3xl:top-0 @3xl:h-[calc(100dvh-3rem)] @3xl:overflow-y-auto @3xl:border-r @3xl:border-b-0"
+        className="border-b border-rule bg-surface @3xl:sticky @3xl:top-0 @3xl:h-[calc(100dvh-3rem)] @3xl:overflow-y-auto @3xl:border-r @3xl:border-b-0"
       >
         <div className="flex gap-1 overflow-x-auto border-b border-rule px-3 py-2">
           {(["all", "critical", "high", "medium", "low"] as const).map((s) => {
@@ -179,7 +191,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
                 aria-pressed={filter === s}
                 className={cn(
                   "shrink-0 rounded-md px-2 py-1 text-[0.8rem] tabular-nums",
-                  filter === s ? "bg-ink text-white" : "text-quiet hover:bg-paper"
+                  filter === s ? "bg-ink text-paper" : "text-quiet hover:bg-paper"
                 )}
               >
                 {s === "all" ? "All" : severityStyle[s].label} {n}
@@ -187,6 +199,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
             );
           })}
         </div>
+        {audit.findings.length > 0 && <GradedBar graded={graded} total={audit.findings.length} reviews={byFinding} />}
         {audit.findings.length === 0 ? (
           <p className="p-4 text-[0.9rem] text-quiet">
             No findings. That doesn&rsquo;t mean the code is compliant; check the profile on the left.
@@ -200,7 +213,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
                   aria-current={selected === f.id}
                   className={cn(
                     "flex w-full gap-3 border-b border-rule/70 px-4 py-3 text-left",
-                    selected === f.id ? "bg-[#0033990A] shadow-[inset_3px_0_0_#003399]" : "hover:bg-paper"
+                    selected === f.id ? "bg-eu/[0.04] shadow-[inset_3px_0_0_var(--eu)]" : "hover:bg-paper"
                   )}
                 >
                   <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", severityStyle[f.severity].dot)} aria-hidden />
@@ -217,6 +230,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
                       )}
                     </span>
                   </span>
+                  <VerdictMark verdict={byFinding.get(f.id)?.verdict} />
                 </button>
               </li>
             ))}
@@ -225,7 +239,16 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
       </section>
 
       <section aria-label="Finding detail" className="min-w-0">
-        {finding ? <FindingDetail f={finding} /> : <p className="p-6 text-quiet">Pick a finding.</p>}
+        {finding ? (
+          <FindingDetail
+            key={finding.id}
+            f={finding}
+            review={byFinding.get(finding.id)}
+            onReview={(verdict, note) => save(finding.id, verdict, note)}
+          />
+        ) : (
+          <p className="p-6 text-quiet">Pick a finding.</p>
+        )}
       </section>
     </div>
   );
@@ -235,7 +258,7 @@ function ProfilePane({ auditId, profile }: { auditId: string; profile: Applicabi
   return (
     <aside
       aria-label="Which laws apply"
-      className="grid content-start gap-5 border-b border-rule bg-[#FBFCFE] p-4 @3xl:col-span-2 @3xl:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] @6xl:sticky @6xl:top-0 @6xl:col-span-1 @6xl:h-[calc(100dvh-3rem)] @6xl:grid-cols-1 @6xl:overflow-y-auto @6xl:border-r @6xl:border-b-0"
+      className="grid content-start gap-5 border-b border-rule bg-surface-2 p-4 @3xl:col-span-2 @3xl:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] @6xl:sticky @6xl:top-0 @6xl:col-span-1 @6xl:h-[calc(100dvh-3rem)] @6xl:grid-cols-1 @6xl:overflow-y-auto @6xl:border-r @6xl:border-b-0"
     >
       <Group title="Countries">
         <div className="flex flex-wrap gap-1.5">
@@ -243,7 +266,7 @@ function ProfilePane({ auditId, profile }: { auditId: string; profile: Applicabi
             <span
               key={j.code}
               title={`${COUNTRY_NAMES[j.code] ?? j.code}: ${j.reasoning}`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-2 py-1 text-[0.82rem]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-rule bg-surface px-2 py-1 text-[0.82rem]"
             >
               <span className="font-semibold">{j.code}</span>
               <Confidence value={j.confidence} />
@@ -377,7 +400,7 @@ function OverrideField<T extends string>({
                 onClick={() => setNext(o)}
                 className={cn(
                   "rounded-md border px-2 py-1 text-[0.8rem]",
-                  next === o ? "border-eu bg-eu text-white" : "border-rule bg-white"
+                  next === o ? "border-eu bg-eu text-white" : "border-rule bg-surface"
                 )}
               >
                 {labels[o]}
@@ -418,7 +441,137 @@ function OverrideField<T extends string>({
   );
 }
 
-function FindingDetail({ f }: { f: Finding }) {
+const VERDICTS: { v: Verdict; label: string; icon: typeof Check; on: string }[] = [
+  { v: "right", label: "Right", icon: Check, on: "border-ok bg-ok text-paper" },
+  { v: "wrong", label: "Wrong", icon: X, on: "border-violation bg-violation text-paper" },
+  { v: "unsure", label: "Not sure", icon: CircleHelp, on: "border-ink bg-ink text-paper" },
+];
+
+function VerdictMark({ verdict }: { verdict?: Verdict }) {
+  if (!verdict) return null;
+  const d = VERDICTS.find((x) => x.v === verdict)!;
+  const Icon = d.icon;
+  return (
+    <span
+      title={`You graded this ${d.label.toLowerCase()}`}
+      className={cn(
+        "ml-auto mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
+        verdict === "right" ? "bg-ok/12 text-ok" : verdict === "wrong" ? "bg-violation/10 text-violation" : "bg-quiet/10 text-quiet"
+      )}
+    >
+      <Icon className="size-3" aria-hidden />
+      <span className="sr-only">Graded {d.label.toLowerCase()}</span>
+    </span>
+  );
+}
+
+/** How much of this audit you have graded: one bar, split by verdict. */
+function GradedBar({ graded, total, reviews }: { graded: number; total: number; reviews: Map<string, FindingReview> }) {
+  const count = (v: Verdict) => [...reviews.values()].filter((r) => r.verdict === v).length;
+  const parts = [
+    { v: "right", n: count("right"), cls: "bg-ok" },
+    { v: "wrong", n: count("wrong"), cls: "bg-violation" },
+    { v: "unsure", n: count("unsure"), cls: "bg-quiet" },
+  ];
+  return (
+    <div className="border-b border-rule px-4 py-2.5">
+      <div className="flex items-baseline justify-between text-[0.78rem]">
+        <span className="text-quiet">
+          You graded <span className="font-medium text-ink tabular-nums">{graded}</span> of {total}
+        </span>
+        {graded > 0 && (
+          <span className="tabular-nums text-quiet">
+            {parts[0].n} right · {parts[1].n} wrong{parts[2].n ? ` · ${parts[2].n} not sure` : ""}
+          </span>
+        )}
+      </div>
+      <div className="mt-1.5 flex h-1.5 gap-[2px] overflow-hidden rounded-full bg-rule/50" aria-hidden>
+        {parts.map((p) => (p.n ? <span key={p.v} className={p.cls} style={{ width: `${(p.n / total) * 100}%` }} /> : null))}
+      </div>
+    </div>
+  );
+}
+
+function ReviewCard({ review, onReview }: { review?: FindingReview; onReview: (v: Verdict, note: string | null) => Promise<void> }) {
+  const [note, setNote] = useState(review?.note ?? "");
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+  const send = async (v: Verdict, n: string | null) => {
+    setState("saving");
+    try {
+      await onReview(v, n);
+      setState("saved");
+    } catch {
+      setState("failed");
+    }
+  };
+  const noteChanged = (review?.note ?? "") !== note.trim();
+
+  return (
+    <section aria-label="Your review" className="mt-8 rounded-xl border border-rule bg-surface-2 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-[0.95rem] font-semibold">Is this finding right?</h3>
+        <span className="text-[0.75rem] text-quiet" aria-live="polite">
+          {state === "saving" ? "Saving…" : state === "saved" ? "Saved" : state === "failed" ? "Couldn\u2019t save. Is the engine running?" : ""}
+        </span>
+      </div>
+      <div role="radiogroup" aria-label="Your verdict" className="mt-3 flex flex-wrap gap-2">
+        {VERDICTS.map(({ v, label, icon: Icon, on }) => {
+          const active = review?.verdict === v;
+          return (
+            <button
+              key={v}
+              role="radio"
+              aria-checked={active}
+              onClick={() => send(v, note.trim() || null)}
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[0.88rem] font-medium transition-colors",
+                active ? on : "border-rule bg-surface hover:border-ink/30"
+              )}
+            >
+              <Icon className="size-4" aria-hidden /> {label}
+            </button>
+          );
+        })}
+      </div>
+      {review && (
+        <form
+          className="mt-3 flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (noteChanged) send(review.verdict, note.trim() || null);
+          }}
+        >
+          <label className="sr-only" htmlFor="review-note">Note</label>
+          <input
+            id="review-note"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder={review.verdict === "wrong" ? "What's wrong with it? (optional)" : "Add a note (optional)"}
+            className="h-9 min-w-0 flex-1 rounded-lg border border-rule bg-surface px-3 text-[0.88rem] placeholder:text-quiet focus:border-eu focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={!noteChanged}
+            className="h-9 rounded-lg border border-rule bg-surface px-3 text-[0.85rem] disabled:opacity-40"
+          >
+            Save note
+          </button>
+        </form>
+      )}
+      <p className="mt-2.5 text-[0.75rem] text-quiet">Your grade goes on the trace and into EU Cop&rsquo;s measured precision.</p>
+    </section>
+  );
+}
+
+function FindingDetail({
+  f,
+  review,
+  onReview,
+}: {
+  f: Finding;
+  review?: FindingReview;
+  onReview: (v: Verdict, note: string | null) => Promise<void>;
+}) {
   const steps = [
     {
       title: "Code",
@@ -488,7 +641,7 @@ function FindingDetail({ f }: { f: Finding }) {
       <h2 className="mt-2 text-[1.35rem] font-semibold leading-tight tracking-[-0.02em]">{f.title}</h2>
 
       {f.citation_check.draft_only && (
-        <p className="mt-3 flex items-start gap-2 rounded-lg border border-gold bg-[#FFCC001F] px-3 py-2 text-[0.85rem]">
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-gold bg-gold/12 px-3 py-2 text-[0.85rem]">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
           Based on draft law only. This isn&rsquo;t a requirement today.
         </p>
@@ -497,7 +650,7 @@ function FindingDetail({ f }: { f: Finding }) {
       <ol className="mt-6 space-y-6">
         {steps.map((s, i) => (
           <li key={s.title} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3">
-            <span className="grid size-6 place-items-center rounded-full bg-[#0033990F] text-[0.75rem] font-semibold text-eu">
+            <span className="grid size-6 place-items-center rounded-full bg-eu/6 text-[0.75rem] font-semibold text-eu">
               {i + 1}
             </span>
             <div>
@@ -508,7 +661,9 @@ function FindingDetail({ f }: { f: Finding }) {
         ))}
       </ol>
 
-      <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
+      <ReviewCard review={review} onReview={onReview} />
+
+      <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8rem]">
           <CheckItem ok={f.citation_check.quotes_ok} label="Quote matches the law" />
           <CheckItem ok={f.citation_check.evidence_ok} label="Lines exist in the code" />

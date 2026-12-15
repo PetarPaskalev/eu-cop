@@ -52,7 +52,7 @@ export function TraceView({ id }: { id: string }) {
         <p className="p-6 text-quiet">This trace has no spans yet.</p>
       ) : (
         <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <ul className="border-b border-rule bg-white lg:border-r lg:border-b-0" aria-label="Spans">
+          <ul className="border-b border-rule bg-surface lg:border-r lg:border-b-0" aria-label="Spans">
             {ordered.map(({ o, depth }) => {
               const s = Date.parse(o.started_at) - start;
               const d = (o.ended_at ? Date.parse(o.ended_at) : end) - Date.parse(o.started_at);
@@ -63,7 +63,7 @@ export function TraceView({ id }: { id: string }) {
                     aria-current={obs?.id === o.id}
                     className={cn(
                       "grid w-full grid-cols-[minmax(0,13rem)_minmax(0,1fr)_4.5rem] items-center gap-3 border-b border-rule/70 px-4 py-2.5 text-left",
-                      obs?.id === o.id ? "bg-[#0033990A]" : "hover:bg-paper"
+                      obs?.id === o.id ? "bg-eu/[0.04]" : "hover:bg-paper"
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-1.5 text-[0.85rem]" style={{ paddingLeft: depth * 14 }}>
@@ -90,7 +90,7 @@ export function TraceView({ id }: { id: string }) {
       )}
 
       {scores.length > 0 && (
-        <section className="border-t border-rule bg-white px-6 py-4">
+        <section className="border-t border-rule bg-surface px-6 py-4">
           <h2 className="mb-2 text-[0.82rem] font-medium text-quiet">Scores</h2>
           <ScoreList
             scores={scores}
@@ -137,7 +137,7 @@ function ObservationDetail({ o }: { o: Observation }) {
     <section className="p-5" aria-label={`Span ${o.name}`}>
       <h2 className="text-[1rem] font-semibold">{o.name}</h2>
       {o.status_message && (
-        <p className={cn("mt-2 rounded-lg px-3 py-2 text-[0.85rem]", o.level === "error" ? "bg-[#C8102E0D] text-violation" : "bg-paper")}>
+        <p className={cn("mt-2 rounded-lg px-3 py-2 text-[0.85rem]", o.level === "error" ? "bg-violation/5 text-violation" : "bg-paper")}>
           {o.status_message}
         </p>
       )}
@@ -163,7 +163,7 @@ function ObservationDetail({ o }: { o: Observation }) {
 
 function Json({ value }: { value: unknown }) {
   return (
-    <pre className="max-h-72 overflow-auto rounded-lg border border-rule bg-white p-3 font-mono text-[0.75rem] leading-relaxed">
+    <pre className="max-h-72 overflow-auto rounded-lg border border-rule bg-surface p-3 font-mono text-[0.75rem] leading-relaxed">
       {JSON.stringify(value, null, 2) ?? "null"}
     </pre>
   );

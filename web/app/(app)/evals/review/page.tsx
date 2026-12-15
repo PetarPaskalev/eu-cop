@@ -46,7 +46,7 @@ export default function ReviewPage() {
 
   return (
     <>
-      <PageHeader title="Review">
+      <PageHeader title="Grade the judge" back={{ href: "/evals", label: "Experiments" }}>
         <span className="flex items-center gap-2 text-[0.85rem] text-quiet">
           {decided.length > 0 && (
             <span>
@@ -68,7 +68,7 @@ export default function ReviewPage() {
         </div>
       ) : (
         <div className="mx-auto max-w-2xl p-6">
-          <article className="overflow-hidden rounded-xl border border-rule bg-white shadow-[0_14px_36px_-22px_rgb(0_36_107/0.45)]">
+          <article className="overflow-hidden rounded-xl border border-rule bg-surface shadow-[0_14px_36px_-22px_rgb(0_36_107/0.45)]">
             <div className="space-y-3 p-5">
               <div className="flex items-center gap-2">
                 <SeverityPill s={item.finding.severity} />
@@ -88,7 +88,7 @@ export default function ReviewPage() {
               </More>
             </div>
 
-            <div className="border-t border-rule bg-[#FBFCFE] p-5">
+            <div className="border-t border-rule bg-surface-2 p-5">
               <div className="grid grid-cols-[6rem_repeat(5,2.25rem)_auto] items-center gap-y-2 text-[0.85rem]">
                 <span />
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -117,7 +117,7 @@ export default function ReviewPage() {
                         onClick={() => setScores((s) => ({ ...s, [r.key]: n }))}
                         className={cn(
                           "mx-auto grid size-7 place-items-center rounded-full border text-[0.78rem]",
-                          scores[r.key] === n ? "border-eu bg-eu text-white" : "border-rule bg-white hover:border-eu/40",
+                          scores[r.key] === n ? "border-eu bg-eu text-white" : "border-rule bg-surface hover:border-eu/40",
                           item.judge?.[r.key] === n && scores[r.key] !== n && "ring-2 ring-gold/70"
                         )}
                       >
@@ -138,7 +138,7 @@ export default function ReviewPage() {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Why? (optional)"
-                className="mt-3 block w-full resize-none rounded-lg border border-rule bg-white px-3 py-2 text-[0.88rem] outline-none focus:border-eu/50"
+                className="mt-3 block w-full resize-none rounded-lg border border-rule bg-surface px-3 py-2 text-[0.88rem] outline-none focus:border-eu/50"
               />
             </div>
 

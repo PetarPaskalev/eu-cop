@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -9,9 +10,9 @@ import { cn } from "@/lib/utils";
 
 export const severityStyle: Record<Severity, { dot: string; pill: string; label: string }> = {
   critical: { dot: "bg-violation", pill: "bg-violation text-white", label: "Critical" },
-  high: { dot: "bg-[#E0452F]", pill: "bg-[#C8102E14] text-violation", label: "High" },
-  medium: { dot: "bg-[#D99A00]", pill: "bg-[#FFCC0033] text-[#7A5600]", label: "Medium" },
-  low: { dot: "bg-quiet/50", pill: "bg-[#56607A14] text-quiet", label: "Low" },
+  high: { dot: "bg-[#E0452F]", pill: "bg-violation/8 text-violation", label: "High" },
+  medium: { dot: "bg-[#D99A00]", pill: "bg-gold/20 text-gold-ink", label: "Medium" },
+  low: { dot: "bg-quiet/50", pill: "bg-quiet/8 text-quiet", label: "Low" },
 };
 
 export function SeverityPill({ s }: { s: Severity }) {
@@ -27,9 +28,9 @@ export function Chip({ children, tone = "plain", className }: { children: React.
     <span
       className={cn(
         "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[0.75rem] font-medium tabular-nums",
-        tone === "plain" && "border-rule bg-white text-ink",
-        tone === "eu" && "border-eu/20 bg-[#0033990D] text-eu",
-        tone === "draft" && "border-gold bg-[#FFCC0026] text-ink",
+        tone === "plain" && "border-rule bg-surface text-ink",
+        tone === "eu" && "border-eu/20 bg-eu/5 text-eu",
+        tone === "draft" && "border-gold bg-gold/15 text-ink",
         className
       )}
     >
@@ -59,7 +60,7 @@ export function More({ label = "More", children }: { label?: string; children: R
 export function CodeBlock({ ev, flagged = true }: { ev: Evidence; flagged?: boolean }) {
   const lines = ev.snippet.split("\n");
   return (
-    <figure className="m-0 overflow-hidden rounded-lg border border-rule bg-white">
+    <figure className="m-0 overflow-hidden rounded-lg border border-rule bg-surface">
       <figcaption className="flex justify-between border-b border-rule px-3 py-1.5 font-mono text-[0.75rem] text-quiet">
         <span>{ev.file}</span>
         <span>
@@ -68,7 +69,7 @@ export function CodeBlock({ ev, flagged = true }: { ev: Evidence; flagged?: bool
       </figcaption>
       <pre className="overflow-x-auto py-2 font-mono text-[0.78rem] leading-[1.7]">
         {lines.map((l, i) => (
-          <div key={i} className={cn(flagged && "bg-[#C8102E08]")}>
+          <div key={i} className={cn(flagged && "bg-violation/[0.03]")}>
             <span className="inline-block w-9 select-none pr-2.5 text-right text-quiet/50">{ev.line_start + i}</span>
             <span className="whitespace-pre">{l}</span>
           </div>
@@ -80,14 +81,14 @@ export function CodeBlock({ ev, flagged = true }: { ev: Evidence; flagged?: bool
 
 export function PatchBlock({ patch }: { patch: string }) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-rule bg-white px-3 py-2 font-mono text-[0.78rem] leading-[1.7]">
+    <pre className="overflow-x-auto rounded-lg border border-rule bg-surface px-3 py-2 font-mono text-[0.78rem] leading-[1.7]">
       {patch.split("\n").map((l, i) => (
         <div
           key={i}
           className={cn(
             "whitespace-pre",
-            l.startsWith("+") && "bg-[#0B6E4F10] text-[#0B6E4F]",
-            l.startsWith("-") && "bg-[#C8102E0D] text-violation"
+            l.startsWith("+") && "bg-ok/6 text-ok",
+            l.startsWith("-") && "bg-violation/5 text-violation"
           )}
         >
           {l}
@@ -100,7 +101,7 @@ export function PatchBlock({ patch }: { patch: string }) {
 export function LawQuote({ p }: { p: Provision }) {
   const law = LAWS[p.law_id];
   return (
-    <div className="rounded-lg border border-rule bg-[#FBFCFE] p-3.5">
+    <div className="rounded-lg border border-rule bg-surface-2 p-3.5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="law-quote text-[1rem] font-semibold">
           {law?.short ?? p.law_id} {p.article}
@@ -132,10 +133,20 @@ export function LawQuote({ p }: { p: Provision }) {
   );
 }
 
-export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
+export function PageHeader({ title, back, children }: { title: string; back?: { href: string; label: string }; children?: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-white px-6 py-4">
-      <h1 className="text-[1.25rem] font-semibold tracking-[-0.02em]">{title}</h1>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-surface px-6 py-4">
+      <h1 className="text-[1.25rem] font-semibold tracking-[-0.02em]">
+        {back && (
+          <>
+            <Link href={back.href} className="font-normal text-quiet hover:text-ink">
+              {back.label}
+            </Link>
+            <span aria-hidden className="mx-2 font-normal text-rule">/</span>
+          </>
+        )}
+        {title}
+      </h1>
       {children}
     </div>
   );
@@ -151,7 +162,7 @@ export function Loading({ label = "Loading…" }: { label?: string }) {
 
 export function ErrorNote({ error }: { error: Error }) {
   return (
-    <p className="m-6 rounded-lg border border-violation/30 bg-[#C8102E0D] px-4 py-3 text-[0.9rem] text-violation">
+    <p className="m-6 rounded-lg border border-violation/30 bg-violation/5 px-4 py-3 text-[0.9rem] text-violation">
       {error.message}. Check that the engine is running at NEXT_PUBLIC_ENGINE_URL, then reload.
     </p>
   );

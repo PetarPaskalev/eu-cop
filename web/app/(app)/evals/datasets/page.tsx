@@ -7,7 +7,7 @@ export default function DatasetsPage() {
   const { data, error, isLoading } = useDatasets();
   return (
     <>
-      <PageHeader title="Datasets" />
+      <PageHeader title="Test cases" back={{ href: "/evals", label: "Experiments" }} />
       {error ? (
         <ErrorNote error={error} />
       ) : isLoading || !data ? (
@@ -18,7 +18,7 @@ export default function DatasetsPage() {
             <h2 className="text-[1rem] font-semibold">
               {d.name} <span className="font-normal text-quiet">{d.items.length} variants</span>
             </h2>
-            <ul className="mt-3 divide-y divide-rule rounded-xl border border-rule bg-white">
+            <ul className="mt-3 divide-y divide-rule rounded-xl border border-rule bg-surface">
               {d.items.map((item) => (
                 <li key={item.id} className="grid gap-2 px-4 py-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
                   <span className="font-mono text-[0.85rem] font-medium">{item.variant}</span>

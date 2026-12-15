@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { ArrowUp, Check, FileCode2, ListChecks, Scale, X } from "lucide-react";
+import { ArrowUp, Check, CircleHelp, FileCode2, ListChecks, Scale, X } from "lucide-react";
 import { useSWRConfig } from "swr";
 
 import { Mark } from "@/components/site/mark";
 import { chatUrl, exportUrl, patchProfile, useAudit, type ExportFile } from "@/lib/api";
 import { USE_MOCKS, isLive } from "@/lib/config";
-import type { Override } from "@/lib/contract";
+import type { ClarifyCard, Override } from "@/lib/contract";
 import { cn } from "@/lib/utils";
 
 /** What the agent can propose. It never acts on its own: each one waits for Approve. */
@@ -17,7 +17,26 @@ type ActionData =
   | { kind: "override_profile"; title: string; fields: Record<string, string>; payload: { overrides: Override[] } }
   | { kind: "export"; title: string; fields: Record<string, string>; payload: { file: ExportFile } };
 
-type AgentMessage = UIMessage<never, { action: ActionData }>;
+type AgentMessage = UIMessage<never, { action: ActionData; clarify: ClarifyCard }>;
+type Decision = "approved" | "rejected";
+
+/**
+ * The chat is kept per audit on this device. The engine gets the whole history each turn; its repo + law prefix stays
+ * cached however long the chat gets, and it drops the oldest turns past ~150k tokens.
+ */
+const chatKey = (auditId: string) => `eu-cop-chat:${auditId}`;
+const TRIM_CHARS = 150_000 * 4;
+
+function loadChat(auditId: string): { messages: AgentMessage[]; decisions: Record<string, Decision> } {
+  try {
+    const raw = localStorage.getItem(chatKey(auditId));
+    if (raw) {
+      const saved = JSON.parse(raw) as { v: number; messages: AgentMessage[]; decisions?: Record<string, Decision> };
+      if (saved.v === 1 && Array.isArray(saved.messages)) return { messages: saved.messages, decisions: saved.decisions ?? {} };
+    }
+  } catch {}
+  return { messages: [], decisions: {} };
+}
 
 const suggestions = [
   "What's the most serious finding?",
@@ -69,7 +88,7 @@ export function AgentPanel({
   onClose: () => void;
 }) {
   return (
-    <aside aria-label="EU Cop agent" className="flex h-full w-full flex-col border-l border-rule bg-white sm:w-[420px]">
+    <aside aria-label="EU Cop agent" className="flex h-full w-full flex-col border-l border-rule bg-surface sm:w-[420px]">
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-rule px-4">
         <span className="inline-flex items-center gap-2">
           <Mark className="h-6" />
@@ -91,7 +110,14 @@ export function AgentPanel({
 
 function Chat({ auditId, question }: { auditId: string; question: { text: string; n: number } | null }) {
   const transport = useMemo(() => new DefaultChatTransport<AgentMessage>({ api: chatUrl(auditId) }), [auditId]);
-  const { messages, sendMessage, status, error } = useChat<AgentMessage>({ id: `agent-${auditId}`, transport });
+  // The panel only mounts in the browser (after a click), so localStorage is there on first render.
+  const [saved] = useState(() => loadChat(auditId));
+  const [decisions, setDecisions] = useState(saved.decisions);
+  const { messages, sendMessage, setMessages, status, error } = useChat<AgentMessage>({
+    id: `agent-${auditId}`,
+    messages: saved.messages,
+    transport,
+  });
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -110,6 +136,21 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [messages, status]);
+  // Save once a turn settles (not on every streamed token).
+  useEffect(() => {
+    if (status === "streaming") return;
+    try {
+      if (messages.length) localStorage.setItem(chatKey(auditId), JSON.stringify({ v: 1, messages, decisions }));
+      else localStorage.removeItem(chatKey(auditId));
+    } catch {}
+  }, [auditId, messages, decisions, status]);
+
+  const trimmed = useMemo(() => JSON.stringify(messages).length > TRIM_CHARS, [messages]);
+  const decide = (key: string, d: Decision) => setDecisions((all) => ({ ...all, [key]: d }));
+  function clear() {
+    setMessages([]);
+    setDecisions({});
+  }
 
   function send(text: string) {
     if (!text.trim() || busy) return;
@@ -139,7 +180,13 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
           </div>
         ) : (
           <ol className="space-y-4">
-            {messages.map((m) => (
+            <li className="flex items-center justify-between text-[0.75rem] text-quiet">
+              <span>{trimmed ? "Older messages aren\u2019t sent to SubQ anymore" : "Kept for this audit on this device"}</span>
+              <button onClick={clear} disabled={busy} className="rounded px-1.5 py-0.5 hover:bg-paper hover:text-ink disabled:opacity-40">
+                Clear chat
+              </button>
+            </li>
+            {messages.map((m, mi) => (
               <li key={m.id}>
                 {m.parts.map((part, i) => {
                   if (part.type === "text") {
@@ -154,7 +201,15 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
                     );
                   }
                   if (part.type === "data-action") {
-                    return <ApprovalCard key={i} auditId={auditId} action={part.data} />;
+                    const key = `${m.id}:${i}`;
+                    return (
+                      <ApprovalCard key={i} auditId={auditId} action={part.data} decided={decisions[key]} onDecide={(d) => decide(key, d)} />
+                    );
+                  }
+                  if (part.type === "data-clarify") {
+                    const answer = messages.slice(mi + 1).find((x) => x.role === "user");
+                    const answerText = answer?.parts.find((x) => x.type === "text")?.text;
+                    return <Clarify key={i} card={part.data} answer={answer ? (answerText ?? "") : null} disabled={busy} onPick={send} />;
                   }
                   if (part.type.startsWith("tool-")) {
                     const chip = toolChip(part.type, (part as { input?: Record<string, unknown> }).input);
@@ -176,7 +231,7 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
             ))}
             {status === "submitted" && <Waiting />}
             {error && (
-              <li className="rounded-lg border border-violation/30 bg-[#C8102E0D] px-3 py-2 text-[0.88rem] text-violation">
+              <li className="rounded-lg border border-violation/30 bg-violation/5 px-3 py-2 text-[0.88rem] text-violation">
                 {chatError(error)}
               </li>
             )}
@@ -217,7 +272,7 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send"
-              className="grid size-8 place-items-center rounded-full bg-ink text-white disabled:opacity-30"
+              className="grid size-8 place-items-center rounded-full bg-ink text-paper disabled:opacity-30"
             >
               <ArrowUp className="size-4" />
             </button>
@@ -246,10 +301,51 @@ function Waiting() {
   );
 }
 
-function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData }) {
+/** The agent asks instead of guessing: one question, 2–4 answers. Picking one sends it as your next message. */
+function Clarify({ card, answer, disabled, onPick }: { card: ClarifyCard; answer: string | null; disabled: boolean; onPick: (text: string) => void }) {
+  return (
+    <div className="mt-3 rounded-xl border border-eu/25 bg-eu/[0.04] p-3.5">
+      <p className="flex items-start gap-2 text-[0.93rem] font-medium">
+        <CircleHelp className="mt-0.5 size-4 shrink-0 text-eu" aria-hidden />
+        {card.question}
+      </p>
+      <div className="mt-3 flex flex-wrap gap-1.5 pl-6">
+        {card.options.map((o) => {
+          const picked = answer === o;
+          return (
+            <button
+              key={o}
+              onClick={() => onPick(o)}
+              disabled={answer !== null || disabled}
+              aria-pressed={picked}
+              className={cn(
+                "rounded-full border px-3 py-1.5 text-[0.85rem]",
+                picked ? "border-eu bg-eu text-white" : "border-rule bg-surface enabled:hover:border-eu/50 disabled:opacity-50"
+              )}
+            >
+              {o}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ApprovalCard({
+  auditId,
+  action,
+  decided,
+  onDecide,
+}: {
+  auditId: string;
+  action: ActionData;
+  decided?: Decision;
+  onDecide: (d: Decision) => void;
+}) {
   const { mutate } = useSWRConfig();
   const { data: audit } = useAudit(auditId);
-  const [state, setState] = useState<"waiting" | "running" | "approved" | "rejected">("waiting");
+  const [state, setState] = useState<"waiting" | "running" | "approved" | "rejected">(decided ?? "waiting");
   const [failure, setFailure] = useState<string | null>(null);
   // The engine refuses a profile change while a re-check is still running (409).
   const rechecking = action.kind === "override_profile" && !!audit && audit.status !== "done" && audit.status !== "error";
@@ -264,6 +360,7 @@ function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData
       }
       if (action.kind === "export" && !USE_MOCKS) window.open(exportUrl(auditId, action.payload.file), "_blank");
       setState("approved");
+      onDecide("approved");
     } catch (err) {
       // Keep the buttons so it can be approved again, e.g. once a re-check finishes.
       setFailure((err as Error).message);
@@ -272,7 +369,7 @@ function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData
   }
 
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-rule bg-white shadow-[0_10px_28px_-18px_rgb(0_36_107/0.45)]">
+    <div className="mt-3 overflow-hidden rounded-xl border border-rule bg-surface shadow-[0_10px_28px_-18px_rgb(0_36_107/0.45)]">
       <p className="px-4 pt-3.5 text-[0.95rem] font-semibold">{action.title}</p>
       <dl className="grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 px-4 py-3 text-[0.88rem]">
         {Object.entries(action.fields).map(([k, v]) => (
@@ -291,7 +388,10 @@ function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData
         {state === "waiting" || state === "running" ? (
           <>
             <button
-              onClick={() => setState("rejected")}
+              onClick={() => {
+                setState("rejected");
+                onDecide("rejected");
+              }}
               disabled={state === "running"}
               className="rounded-lg px-3 py-1.5 text-[0.88rem] font-medium hover:bg-paper"
             >

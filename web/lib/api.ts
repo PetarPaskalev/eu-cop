@@ -3,7 +3,7 @@
 import useSWR from "swr";
 
 import { CHAT_LIVE, ENGINE_URL, USE_MOCKS, isLive } from "./config";
-import type { AnnotationQueueItem, AuditRecord, AuditSource, DatasetItem, Experiment, Observation, Override, Score, Trace } from "./contract";
+import type { AnnotationQueueItem, AuditRecord, AuditSource, DatasetItem, Experiment, FindingReview, Observation, Override, Score, Trace } from "./contract";
 import {
   mockAnnotationQueue,
   mockAudits,
@@ -42,6 +42,12 @@ async function mock(path: string): Promise<unknown> {
     return found;
   }
   if (p === "/api/eval/experiments") return mockExperiments;
+  const exp = p.match(/^\/api\/eval\/experiments\/([^/]+)$/);
+  if (exp) {
+    const found = mockExperiments.find((e) => e.id === exp[1]);
+    if (!found) throw new Error(`No experiment ${exp[1]}`);
+    return { ...found, items: [] };
+  }
   if (p === "/api/eval/datasets") return [{ id: "hireflow", name: "HireFlow variants", items: mockDatasetItems }];
   if (p === "/api/traces") {
     const id = url.searchParams.get("audit_id");
@@ -57,6 +63,7 @@ async function mock(path: string): Promise<unknown> {
       scores: mockScores.filter((s) => s.trace_id === t.id),
     };
   }
+  if (/^\/api\/audits\/[^/]+\/reviews$/.test(p)) return [];
   if (p === "/api/annotations/queue") return mockAnnotationQueue;
   throw new Error(`No mock for ${path}`);
 }
@@ -76,6 +83,19 @@ export function useExperiments() {
   // Experiments run in the background on the engine; poll while one is running.
   return useSWR<Experiment[]>("/api/eval/experiments", fetcher, {
     refreshInterval: (list) => (list?.some((e) => e.status === "running") ? 5000 : 0),
+  });
+}
+export type ExperimentItem = {
+  id: string;
+  item_id: string;
+  trace_id: string | null;
+  scores: Record<string, number>;
+  created_at: string;
+};
+/** One experiment with its per-test-case scores. Polls while it runs, since items arrive one by one. */
+export function useExperimentDetail(id: string | null | undefined) {
+  return useSWR<Experiment & { items: ExperimentItem[] }>(id ? `/api/eval/experiments/${id}` : null, fetcher, {
+    refreshInterval: (e) => (e?.status === "running" ? 10000 : 0),
   });
 }
 export function useDatasets() {
@@ -115,6 +135,23 @@ export function useTrace(id: string) {
 }
 export function useAnnotationQueue() {
   return useSWR<AnnotationQueueItem[]>("/api/annotations/queue", fetcher);
+}
+
+/** Your grade per finding (latest wins). Sample mode starts empty and keeps grades in memory only. */
+export function useReviews(auditId: string) {
+  return useSWR<FindingReview[]>(`/api/audits/${auditId}/reviews`, fetcher);
+}
+
+export type Verdict = FindingReview["verdict"];
+
+/** Saves a grade; it also lands as a human.verdict score on the audit's trace. Returns null in sample mode. */
+export async function reviewFinding(auditId: string, findingId: string, verdict: Verdict, note: string | null): Promise<FindingReview | null> {
+  const path = `/api/audits/${auditId}/findings/${encodeURIComponent(findingId)}/review`;
+  if (!isLive(path)) {
+    await wait(200);
+    return null;
+  }
+  return engine<FindingReview>(path, { method: "POST", body: JSON.stringify({ verdict, note }) });
 }
 
 /**

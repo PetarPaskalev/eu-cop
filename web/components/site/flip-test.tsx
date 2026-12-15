@@ -20,7 +20,7 @@ export function FlipTest() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
       <div>
-        <div className="overflow-hidden rounded-xl border border-rule bg-white">
+        <div className="overflow-hidden rounded-xl border border-rule bg-surface">
           <div className="border-b border-rule px-4 py-2.5 font-mono text-[0.8rem] text-quiet">
             config/signup.ts
           </div>
@@ -28,13 +28,13 @@ export function FlipTest() {
             <span className="text-quiet">{"// youngest user who can sign up alone"}</span>
             {"\n"}
             <span className="text-eu">export const</span> MIN_SIGNUP_AGE ={" "}
-            <span className="rounded bg-[#FFCC0033] px-1 font-semibold">{gate}</span>;
+            <span className="rounded bg-gold/20 px-1 font-semibold">{gate}</span>;
           </pre>
         </div>
 
         <fieldset className="mt-5">
           <legend className="text-[0.9rem] text-quiet">Change the line</legend>
-          <div className="mt-2 inline-flex rounded-lg border border-rule bg-white p-1">
+          <div className="mt-2 inline-flex rounded-lg border border-rule bg-surface p-1">
             {gates.map((g) => (
               <label
                 key={g}
