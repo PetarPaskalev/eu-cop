@@ -224,3 +224,20 @@ test("review: PR scope uses the PRIMARY evidence — a finding that merely also 
   assert.equal(r2.check.conclusion, "neutral");
   assert.match(r2.comments[0].body, /Prompt for an AI agent: In CHANGELOG\.md around line 4: /);
 });
+
+test("review: only findings the PR introduced can be 'Resolved'; other missing findings are 'not reported this run'", () => {
+  const inPr = f1; // primary evidence app/chat.tsx:10-12
+  const preexisting = { ...f2, chain: { ...f2.chain, evidence: [{ file: "app/premium/page.tsx", line_start: 5, line_end: 5, snippet: "x" }] } };
+  const changed = new Map([["app/chat.tsx", new Set([11])]]);
+  const first = toReview({ ...withCtx, findings: [inPr, preexisting] }, { changedFiles: ["app/chat.tsx"], changedLines: changed, previousFingerprints: [] });
+  const prev = parseState(first.body)!;
+  assert.equal(prev.findings[fingerprint(inPr)].in_scope, true);
+  assert.equal(prev.findings[fingerprint(preexisting)].in_scope, false);
+  prev.findings[fingerprint(inPr)].comment_id = 7;
+  const next = toReview({ ...withCtx, findings: [] }, { changedFiles: ["CHANGELOG.md"], changedLines: new Map([["CHANGELOG.md", new Set([4])]]), previous: prev });
+  assert.match(next.body, /### EU Cop: no new findings, 1 resolved/);
+  assert.match(next.body, /✅ Resolved \| Chatbot does not disclose it is an AI/);
+  assert.ok(!/✅ Resolved \| Countdown banner/.test(next.body), "a pre-existing finding that simply wasn't reported is not 'resolved'");
+  assert.match(next.body, /<details><summary>1 earlier finding not reported this run \(not marked fixed\)<\/summary>/);
+  assert.deepEqual(next.resolved, [{ fp: fingerprint(inPr), comment_id: 7 }]);
+});

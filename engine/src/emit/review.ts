@@ -21,7 +21,7 @@ export function fingerprint(f: Finding): string {
 
 export interface ReviewState {
   v: 1;
-  findings: Record<string, { title: string; law: string; where: string; severity: Finding["severity"]; comment_id?: number }>;
+  findings: Record<string, { title: string; law: string; where: string; severity: Finding["severity"]; comment_id?: number; in_scope?: boolean }>;
 }
 
 export function parseState(body: string): ReviewState | null {
@@ -91,8 +91,19 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
   const current = new Map(a.findings.map((f) => [fingerprint(f), f]));
   const fresh = a.findings.filter((f) => !prevFps.has(fingerprint(f))).sort((x, y) => RANK[y.severity] - RANK[x.severity]);
   const unchanged = a.findings.filter((f) => prevFps.has(fingerprint(f)));
-  const resolvedFps = [...prevFps].filter((fp) => !current.has(fp));
-  const resolvedInfo = resolvedFps.map((fp) => ({ fp, info: o.previous?.findings[fp] }));
+  // PR mode: does the finding's PRIMARY evidence touch the PR's changed lines? (full mode: everything is in scope)
+  const touchesChange = (f: Finding) => !o.changedLines || f.chain.evidence.slice(0, 1).some((e) => {
+    const lines = o.changedLines!.get(e.file);
+    if (!lines) return false;
+    for (let l = e.line_start; l <= e.line_end; l++) if (lines.has(l)) return true;
+    return false;
+  });
+  // A missing finding is "resolved" only if the PR introduced it (in scope earlier, or it had an inline thread);
+  // anything else that is simply not reported this run is model variance and is never claimed as fixed.
+  const missing = [...prevFps].filter((fp) => !current.has(fp)).map((fp) => ({ fp, info: o.previous?.findings[fp] }));
+  const resolvedInfo = missing.filter(({ info }) => info && (info.in_scope === true || info.comment_id !== undefined));
+  const notReported = missing.filter((m) => !resolvedInfo.includes(m));
+  const resolvedFps = resolvedInfo.map(({ fp }) => fp);
 
   // ---- inline comments: new findings on changed lines only ----
   const changedFiles = new Set(o.changedFiles);
@@ -132,7 +143,10 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
     ? `Countries ${p.jurisdictions.map((j) => `${j.code} ${j.confidence.toFixed(2)}`).join(", ") || "none detected"} · Customers: ${p.business_model.value === "b2b" ? "businesses" : p.business_model.value === "b2c" ? "consumers" : "businesses and consumers"} · Minors: ${p.minors.value} · AI features: ${p.ai_features.map((x) => `${x.name} (${x.risk_class.replace("_", "-")})`).join(", ") || "none"}`
     : "";
   const state: ReviewState = { v: 1, findings: {} };
-  for (const [fp, f] of current) state.findings[fp] = { title: f.title, law: lawLabel(f.chain.provisions[0]), where: where(f), severity: f.severity };
+  for (const [fp, f] of current) {
+    const earlier = o.previous?.findings[fp];
+    state.findings[fp] = { title: f.title, law: lawLabel(f.chain.provisions[0]), where: where(f), severity: f.severity, in_scope: touchesChange(f) || earlier?.in_scope === true };
+  }
   const body = [
     SUMMARY_MARKER,
     header,
@@ -140,6 +154,7 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
     rows.length ? ["", "| | Finding | Law | Where |", "|---|---|---|---|", ...rows].join("\n") : "",
     profileLine ? `\n<details><summary>Which laws apply to this repo</summary>\n\n${profileLine}\n</details>` : "",
     unchanged.length ? `\n<details><summary>${n(unchanged.length, "earlier finding")}, unchanged</summary>\n\n${unchanged.map((f) => `- ${SEV[f.severity]} ${f.title} · ${lawLabel(f.chain.provisions[0])} · \`${where(f)}\``).join("\n")}\n</details>` : "",
+    notReported.length ? `\n<details><summary>${n(notReported.length, "earlier finding")} not reported this run (not marked fixed)</summary>\n\n${notReported.map(({ info, fp }) => `- ${info ? `${SEV[info.severity]} ${info.title} · ${info.law} · \`${info.where}\`` : fp}`).join("\n")}\n</details>` : "",
     "",
     `${DISCLAIMER}${o.auditUrl ? ` [Open the full audit](${o.auditUrl})` : ""}`,
     "<sub>Updated automatically on every push.</sub>",
@@ -147,14 +162,7 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
   ].filter((x) => x !== "").join("\n");
 
   // ---- check run (the merge gate) ----
-  // PR mode: judge what the PR touches (evidence on changed lines), on EVERY push — "new since the last push" is only
-  // for de-duplicating comments. Full mode (no diff): judge every finding.
-  const touchesChange = (f: Finding) => !o.changedLines || f.chain.evidence.slice(0, 1).some((e) => {
-    const lines = o.changedLines!.get(e.file);
-    if (!lines) return false;
-    for (let l = e.line_start; l <= e.line_end; l++) if (lines.has(l)) return true;
-    return false;
-  });
+  // PR mode: judge what the PR touches, on EVERY push — "new since the last push" only de-duplicates comments.
   const inScope = a.findings.filter(touchesChange);
   const gate = o.gateOn ?? "high";
   const threshold = gate === "never" ? Infinity : RANK[gate as keyof typeof RANK];
