@@ -223,7 +223,8 @@ function ContextMap() {
         </ul>
       </div>
       <p className="border-t border-rule px-5 py-2.5 text-[0.78rem] leading-snug text-quiet">
-        The law goes first and is the same for every audit, so SubQ serves it from cache. Quillon&rsquo;s size is from a
+        The law goes first and is the same for every audit, so SubQ serves it from cache. Sizes are the engine&rsquo;s
+        estimates; SubQ counts the law at 1.33M, so a measured Quillon call is about 2.1M. Quillon&rsquo;s size is from a
         dry run; the flip test and baseline sizes are approximate.
       </p>
     </figure>
@@ -490,8 +491,8 @@ export default function Inside() {
               <Status done>Done &middot; 5 test cases</Status>
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">Problems spread across files</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
-                Quillon is a 776k-token codebase with 17 planted problems, each spread over two to four folders, so one
-                audit sends about 2.2M tokens. Here full context won: F1 0.83 against 0.70. It found 89% of the problems;
+                Quillon is a 776k-token codebase with 17 planted problems, each spread over two to four folders. Each
+                call sends about 2.1M tokens (the code plus the whole law). Here full context won: F1 0.83 against 0.70. It found 89% of the problems;
                 retrieval found 60%.
               </p>
               <More>
