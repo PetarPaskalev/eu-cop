@@ -20,3 +20,5 @@ Go through `<LAW>` law by law. For **every** law (EU and national) whose scope c
 - AI Act classification and its dates.
 
 Return ONLY new findings: new problems, or the same code with a different legal basis that is materially different. Do not repeat or rephrase the findings above. Use the same evidence, citation and quoting rules. If nothing is missing, return an empty list. Number new findings S-001, S-002, …
+
+{{diff_block}}

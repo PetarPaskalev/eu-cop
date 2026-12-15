@@ -9,7 +9,7 @@ import { loadEnv } from "./env.ts";
 import { openDb } from "./store/db.ts";
 import { createAudit, updateAudit } from "./store/audits.ts";
 import { loadCorpus } from "./corpus/load.ts";
-import { packRepo, type Pack } from "./pack/pack.ts";
+import { packRepo, filterPatch, type Pack } from "./pack/pack.ts";
 import { buildPrefix, BudgetError } from "./prompt/build.ts";
 import { loadPrompts } from "./audit/prompts.ts";
 import { runAudit } from "./audit/pipeline.ts";
@@ -53,7 +53,7 @@ function diffContext(repo: string, baseRef: string): { base: string; patch: stri
   const tar = git(repo, ["archive", "--format=tar", baseRef]);
   const t = spawnSync("tar", ["-x", "-C", dir], { input: tar });
   if (t.status !== 0) throw new UsageError(`could not extract ${baseRef}`);
-  const patch = git(repo, ["diff", "--no-color", baseRef]).toString();
+  const patch = git(repo, ["diff", "--no-color", "--no-ext-diff", "--src-prefix=a/", "--dst-prefix=b/", baseRef]).toString();
   const changed = git(repo, ["diff", "--name-only", baseRef]).toString().split("\n").filter(Boolean);
   return { base: dir, patch, changed };
 }
@@ -94,9 +94,11 @@ async function audit(argv: string[]): Promise<number> {
   let changedLines: Map<string, Set<number>> | undefined;
   if (values.diff) {
     const d = diffContext(repo, values.diff);
-    diff = { base: packRepo(d.base, { exclude: values.exclude }), patch: d.patch };
+    const filtered = filterPatch(d.patch, { exclude: values.exclude });
+    if (filtered.dropped.length) console.log(`diff: left out ${filtered.dropped.length} file(s) (secrets, lockfiles, binaries, excluded)`);
+    diff = { base: packRepo(d.base, { exclude: values.exclude }), patch: filtered.patch };
     changed = d.changed;
-    changedLines = changedLinesFromPatch(d.patch);
+    changedLines = changedLinesFromPatch(filtered.patch);
   }
   const pre = buildPrefix(corpus, diff?.base ?? pack, prompts.version);
   console.log(`EU Cop · ${basename(repo)} · files: ${pack.files.length} · laws: ${corpus.laws.length} · est_tokens: ${pre.estTokens} · cache_key: ${pre.cacheKey}`);

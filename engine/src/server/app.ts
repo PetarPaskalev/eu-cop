@@ -47,6 +47,13 @@ export function createApp(d: AppDeps): Hono {
   const app = new Hono();
   app.use("/api/*", cors({ origin: d.webOrigin, allowMethods: ["GET", "POST", "PATCH", "OPTIONS"], allowHeaders: ["content-type"] }));
   app.onError((e, c) => c.json({ error: e.message }, 500));
+  // Only JSON bodies may change state: blocks no-preflight cross-site form/text POSTs from other websites.
+  app.use("/api/*", async (c, next) => {
+    if (["POST", "PATCH", "PUT", "DELETE"].includes(c.req.method) && !(c.req.header("content-type") ?? "").toLowerCase().startsWith("application/json")) {
+      return c.json({ error: "content-type must be application/json" }, 415);
+    }
+    await next();
+  });
 
   const packs = new Map<string, Pack>();
   const sourceDir = d.sourceDir ?? ((a: AuditRecord) => resolve(a.source.value));
@@ -119,11 +126,16 @@ export function createApp(d: AppDeps): Hono {
     const id = c.req.param("id");
     const a = getAudit(d.db, id);
     if (!a) return c.json({ error: "not found" }, 404);
-    const body = z.object({ overrides: z.array(Override) }).safeParse(await c.req.json().catch(() => null));
-    if (!body.success) return c.json({ error: "body must be {overrides:[{field,value,note}]}" }, 400);
+    if (a.status !== "done" && a.status !== "error") return c.json({ error: `audit is ${a.status}; wait until it is done before changing the profile` }, 409);
+    const body = z.object({ overrides: z.array(Override), replace: z.boolean().optional() }).safeParse(await c.req.json().catch(() => null));
+    if (!body.success) return c.json({ error: "body must be {overrides:[{field,value,note}], replace?: boolean}" }, 400);
+    // merge by field (new wins) so two approved cards never undo each other; replace:true sets the list as given
+    const merged = body.data.replace
+      ? body.data.overrides
+      : [...a.overrides.filter((o) => !body.data.overrides.some((n) => n.field === o.field)), ...body.data.overrides];
     const baseProfile = a.profile;
-    const updated = addRevision(d.db, id, { profile: a.profile, findings: [], overrides: body.data.overrides });
-    d.runner.enqueue(id, { overrides: body.data.overrides, baseProfile });
+    const updated = addRevision(d.db, id, { profile: a.profile, findings: [], overrides: merged });
+    d.runner.enqueue(id, { overrides: merged, baseProfile });
     return c.json(updated);
   });
 

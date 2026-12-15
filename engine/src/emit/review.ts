@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { DISCLAIMER, type Finding, type Provision } from "../contract.ts";
 import { type AuditOutput, contextLine, tok } from "./types.ts";
+import { refToKey } from "../corpus/articles.ts";
 
 export const SUMMARY_MARKER = "<!-- eu-cop:summary -->";
 export const fpMarker = (fp: string) => `<!-- eu-cop:fp=${fp} -->`;
@@ -13,7 +14,8 @@ const MAX_INLINE = 20;
 /** Stable across runs: ids are renumbered each run, wording changes; law + article + file do not. */
 export function fingerprint(f: Finding): string {
   const p = f.chain.provisions[0];
-  const key = `${p?.law_id ?? "-"}|${(p?.article ?? "-").replace(/\s+/g, "").toLowerCase()}|${f.chain.evidence[0]?.file ?? "-"}`;
+  const article = p ? (refToKey(p.article) ?? p.article.replace(/\s+/g, "").toLowerCase()) : "-";
+  const key = `${p?.law_id ?? "-"}|${article}|${f.chain.evidence[0]?.file ?? "-"}`;
   return createHash("sha1").update(key).digest("hex").slice(0, 16);
 }
 
@@ -142,11 +144,23 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
   ].filter((x) => x !== "").join("\n");
 
   // ---- check run (the merge gate) ----
+  // PR mode: judge what the PR touches (evidence on changed lines), on EVERY push — "new since the last push" is only
+  // for de-duplicating comments. Full mode (no diff): judge every finding.
+  const touchesChange = (f: Finding) => !o.changedLines || f.chain.evidence.some((e) => {
+    const lines = o.changedLines!.get(e.file);
+    if (!lines) return false;
+    for (let l = e.line_start; l <= e.line_end; l++) if (lines.has(l)) return true;
+    return false;
+  });
+  const inScope = a.findings.filter(touchesChange);
   const gate = o.gateOn ?? "high";
   const threshold = gate === "never" ? Infinity : RANK[gate as keyof typeof RANK];
-  const blocking = fresh.filter((f) => !f.citation_check.draft_only && RANK[f.severity] >= threshold);
-  const conclusion = blocking.length ? "failure" : fresh.length ? "neutral" : "success";
-  const title = fresh.length ? `${n(fresh.length, "new finding")}${blocking.length ? ` (${blocking.length} at or above ${gate})` : ""}` : "No new findings";
+  const blocking = inScope.filter((f) => !f.citation_check.draft_only && RANK[f.severity] >= threshold);
+  const conclusion = blocking.length ? "failure" : inScope.length ? "neutral" : "success";
+  const scope = o.changedLines ? "on changed lines" : "";
+  const title = inScope.length
+    ? `${n(inScope.length, "finding")} ${scope}${blocking.length ? ` (${blocking.length} at or above ${gate})` : ""}`.replace(/\s+/g, " ").trim()
+    : `No findings ${scope}`.trim();
   const lead = contextLine(a.meta) ?? "";
   return {
     body, comments, fingerprints: [...current.keys()],

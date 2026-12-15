@@ -1,6 +1,6 @@
 // Deterministic repo packer. Every line is prefixed "NNNN| " (no trimming) so file:line citations can be checked
 // mechanically. Secrets, lockfiles, binaries and vendored code never leave the machine.
-import { readdirSync, readFileSync, statSync, existsSync, openSync, readSync, closeSync } from "node:fs";
+import { readdirSync, readFileSync, lstatSync, existsSync, openSync, readSync, closeSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { createHash } from "node:crypto";
 import ignore from "ignore";
@@ -40,12 +40,16 @@ const MAX_BYTES = 1_000_000;
 function isSecretFile(name: string): boolean {
   if (/^\.env(\..+)?$/.test(name)) return !/\.(example|sample|template)$/.test(name);
   if (/\.env$/.test(name)) return true; // prod.env, local.env
+  if (name === ".envrc" || name === ".dev.vars" || /\.tfvars(\.json)?$/.test(name) || /^credentials(\.|$)/i.test(name)) return true;
   return /\.(pem|key|p12|pfx|p8|jks|keystore|ppk|kdbx|gpg|asc)$/i.test(name) || /^id_(rsa|dsa|ecdsa|ed25519)$/.test(name) || name === ".npmrc" || name === ".pypirc" || name === ".netrc";
 }
 
 const REDACTED = "[REDACTED:secret]";
 const SECRET_PATTERNS: RegExp[] = [
-  /\bsk-(?:proj-|ant-|live_|test_)?[A-Za-z0-9_-]{20,}/g, // OpenAI/SubQ/Anthropic/Stripe-style keys
+  /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}/g, // OpenAI/SubQ/Anthropic-style keys
+  /\b(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{16,}/g, // Stripe keys
+  /(aws_secret_access_key|secret_access_key|AWS_SECRET_ACCESS_KEY)(\s*[:=]\s*["']?)[A-Za-z0-9/+=]{30,}/g, // AWS secrets
+  /(\b[a-z][a-z0-9+.-]*:\/\/[^\s:@/"']+:)[^\s@/"']+(@)/gi, // passwords in URLs (postgres://user:pass@host)
   /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g, // AWS access key ids
   /\bxox[abposr]-[A-Za-z0-9-]{10,}/g, // Slack tokens
   /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b/g, // GitHub tokens
@@ -59,13 +63,22 @@ export function redactSecrets(lines: string[]): { lines: string[]; count: number
   let count = 0;
   let inKey = false;
   const out = lines.map((line) => {
-    if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(line)) { inKey = true; count++; return REDACTED; }
+    if (/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(line) && !/-----END [A-Z ]*PRIVATE KEY-----/.test(line)) { inKey = true; count++; return REDACTED; }
     if (inKey) {
       if (/-----END [A-Z ]*PRIVATE KEY-----/.test(line)) inKey = false;
       return REDACTED;
     }
     let l = line;
-    for (const re of SECRET_PATTERNS) l = l.replace(re, () => { count++; return REDACTED; });
+    // a whole PEM key on one line (e.g. inside JSON): redact just that span
+    l = l.replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----/g, () => { count++; return REDACTED; });
+    for (const re of SECRET_PATTERNS) {
+      l = l.replace(re, (...m: string[]) => {
+        count++;
+        // keep the key name / URL scheme+user where the pattern captured them
+        return m.length > 4 && typeof m[1] === "string" && typeof m[2] === "string" && re.source.includes("@") ? `${m[1]}${REDACTED}${m[2]}`
+          : m.length > 4 && typeof m[1] === "string" && /aws|secret/i.test(m[1]) ? `${m[1]}${m[2]}${REDACTED}` : REDACTED;
+      });
+    }
     return l;
   });
   return { lines: out, count };
@@ -96,7 +109,8 @@ export function packRepo(rootIn: string, opts: { exclude?: string[] } = {}): Pac
     for (const name of readdirSync(dir)) {
       const abs = join(dir, name);
       const rel = relative(root, abs).split(sep).join("/");
-      const st = statSync(abs);
+      const st = lstatSync(abs); // never follow symlinks: they can point outside the repo, dangle or loop
+      if (st.isSymbolicLink()) continue;
       if (st.isDirectory()) {
         if (SKIP_DIRS.has(name) || ig.ignores(`${rel}/`)) continue;
         walk(abs);
@@ -152,4 +166,29 @@ export function readLines(pack: Pack, file: string, start: number, end: number):
   const f = pack.files.find((x) => x.path === file.replace(/^\.?\//, ""));
   if (!f || start < 1 || end < start || end > f.lines.length) return null;
   return f.lines.slice(start - 1, end);
+}
+
+/** Applies the packer's rules to a unified diff: drops secret files, lockfiles, binaries, skipped dirs and excluded
+ * paths, and redacts secrets in what remains. PR mode sends the patch to SubQ, so it must be as safe as the pack. */
+export function filterPatch(patch: string, opts: { exclude?: string[] } = {}): { patch: string; dropped: string[]; redactions: number } {
+  const ig = ignore();
+  if (opts.exclude?.length) ig.add(opts.exclude);
+  const blocks = patch.split(/(?=^diff --git )/m).filter((b) => b.length);
+  const kept: string[] = [];
+  const dropped: string[] = [];
+  let redactions = 0;
+  for (const b of blocks) {
+    const header = /^diff --git a\/(\S+) b\/(\S+)/.exec(b);
+    if (!header) { kept.push(b); continue; }
+    const path = header[2];
+    const name = path.split("/").pop() ?? path;
+    const skip = ig.ignores(path) || LOCKFILES.has(name) || isSecretFile(name) || BINARY_EXT.test(name)
+      || /^Binary files .* differ$/m.test(b) || b.includes("GIT binary patch")
+      || path.split("/").some((seg) => SKIP_DIRS.has(seg));
+    if (skip) { dropped.push(path); continue; }
+    const red = redactSecrets(b.split("\n"));
+    redactions += red.count;
+    kept.push(red.lines.join("\n"));
+  }
+  return { patch: kept.join(""), dropped, redactions };
 }

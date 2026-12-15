@@ -14,3 +14,5 @@ Keep the same ids, titles and substance. Return only the findings listed here.
 <PROBLEMS>
 {{problems}}
 </PROBLEMS>
+
+{{diff_block}}

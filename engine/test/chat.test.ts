@@ -148,3 +148,20 @@ test("chat: a SubQ rate limit becomes a friendly message in the stream", async (
   const res = await handleChat({ messages: [{ id: "u1", role: "user", parts: [{ type: "text", text: "hi" }] }] }, { ...ctx, gateway });
   assert.match(await res.text(), /SubQ is busy/);
 });
+
+test("review fix: the chat route forwards the HTTP request's abort signal to the model call", async () => {
+  const { ctx } = setup();
+  let seen: AbortSignal | undefined;
+  const model = new MockLanguageModelV4({
+    doStream: async (opts: unknown) => {
+      seen = (opts as { abortSignal?: AbortSignal }).abortSignal;
+      return { stream: simulateReadableStream({ chunks: [{ type: "text-start", id: "t" }, { type: "text-delta", id: "t", delta: "ok" }, { type: "text-end", id: "t" }, { type: "finish", finishReason: { unified: "stop", raw: undefined }, logprobs: undefined, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: undefined }, outputTokens: { total: 1, text: 1, reasoning: undefined } } }] }) };
+    },
+  });
+  const ac = new AbortController();
+  const res = await handleChat({ messages: [{ id: "u1", role: "user", parts: [{ type: "text", text: "hi" }] }] }, { ...ctx, gateway: { ...ctx.gateway, chatModel: () => model as unknown as LanguageModel } }, ac.signal);
+  await res.text();
+  assert.ok(seen, "an abort signal reaches the model");
+  ac.abort();
+  assert.equal(seen!.aborted, true, "aborting the request aborts the SubQ call");
+});

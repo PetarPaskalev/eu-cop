@@ -25,7 +25,10 @@ function ensureSource(a: AuditRecord): string {
   const dir = sourceDir(a);
   if (a.source.kind === "git" && !existsSync(dir)) {
     mkdirSync(REPOS_DIR, { recursive: true });
-    const r = spawnSync("git", ["clone", "--depth", "1", "--", a.source.value, dir], { encoding: "utf8", timeout: 120_000 });
+    // no symlinks (they could point at host files), no credential helpers or terminal prompts (public https only)
+    const r = spawnSync("git", ["-c", "core.symlinks=false", "-c", "credential.helper=", "clone", "--depth", "1", "--", a.source.value, dir], {
+      encoding: "utf8", timeout: 120_000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "" },
+    });
     if (r.status !== 0) throw new Error(`git clone failed: ${r.stderr.trim()}`);
   }
   return dir;

@@ -26,6 +26,7 @@ const app = createApp({
   extend: (a) => registerExtensions(a, { db, corpus, gateway, runner, sourceDir }),
 });
 const port = Number(process.env.PORT ?? 8787);
-serve({ fetch: app.fetch, port }, () => {
-  console.log(`EU Cop API on http://localhost:${port} · ${corpus.laws.length} laws (corpus ${corpus.version}) · model ${gateway.modelId} · allowed roots: ${allowedRoots.join(", ")}${recovered ? ` · marked ${recovered} stuck audit(s) as error` : ""}`);
+const hostname = process.env.HOST ?? "127.0.0.1"; // local only by default: the API has no auth
+serve({ fetch: app.fetch, port, hostname }, () => {
+  console.log(`EU Cop API on http://${hostname}:${port} · ${corpus.laws.length} laws (corpus ${corpus.version}) · model ${gateway.modelId} · allowed roots: ${allowedRoots.join(", ")}${recovered ? ` · marked ${recovered} stuck audit(s) as error` : ""}`);
 });

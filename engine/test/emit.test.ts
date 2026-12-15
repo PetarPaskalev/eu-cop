@@ -152,13 +152,14 @@ test("review v2: inline comments only on changed lines, severity-sorted, capped 
   assert.equal(off.comments.length, 0, "lines outside the diff stay in the summary only");
 });
 
-test("review v2: check-run gate — failure for new high, neutral for lower or draft-only, success when nothing is new", () => {
+test("review v2: check-run gate — failure for a high finding in scope, neutral for lower or draft-only, success when none", () => {
   assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [] }).check.conclusion, "failure");
   const medium = { ...f1, severity: "medium" as const };
   assert.equal(toReview({ ...withCtx, findings: [medium] }, { changedFiles: [], previousFingerprints: [] }).check.conclusion, "neutral");
   const draftHigh = { ...f2, severity: "high" as const };
   assert.equal(toReview({ ...withCtx, findings: [draftHigh] }, { changedFiles: [], previousFingerprints: [] }).check.conclusion, "neutral");
-  assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [fingerprint(f1), fingerprint(f2)] }).check.conclusion, "success");
+  assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [fingerprint(f1), fingerprint(f2)] }).check.conclusion, "failure", "already reported is not the same as fixed");
+  assert.equal(toReview({ ...withCtx, findings: [] }, { changedFiles: [], previousFingerprints: [fingerprint(f1)] }).check.conclusion, "success");
   assert.equal(toReview(withCtx, { changedFiles: [], previousFingerprints: [], gateOn: "critical" }).check.conclusion, "neutral");
 });
 
@@ -166,4 +167,23 @@ test("review v2: changedLinesFromPatch reads new-file line numbers from unified 
   const patch = "diff --git a/app/x.ts b/app/x.ts\n--- a/app/x.ts\n+++ b/app/x.ts\n@@ -1,3 +1,4 @@\n line1\n-old\n+new\n+added\n line3\n";
   const m = changedLinesFromPatch(patch);
   assert.deepEqual([...m.get("app/x.ts")!].sort(), [2, 3]);
+});
+
+test("review fix: the gate judges findings on the PR's changed lines on every push, not 'new since last push'", () => {
+  const changed = new Map([["app/chat.tsx", new Set([11])]]);
+  const first = toReview(withCtx, { changedFiles: ["app/chat.tsx"], changedLines: changed, previousFingerprints: [] });
+  assert.equal(first.check.conclusion, "failure");
+  const second = toReview(withCtx, { changedFiles: ["app/chat.tsx"], changedLines: changed, previous: parseState(first.body) });
+  assert.equal(second.check.conclusion, "failure", "a re-push does not turn a live violation green");
+  assert.equal(second.comments.length, 0, "but it is not commented again");
+  const elsewhere = toReview(withCtx, { changedFiles: ["README.md"], changedLines: new Map([["README.md", new Set([1])]]), previousFingerprints: [] });
+  assert.equal(elsewhere.check.conclusion, "success", "pre-existing debt outside the PR's lines does not block it");
+  assert.match(elsewhere.body, /2 new findings/, "but it is still reported in the summary");
+});
+
+test("review fix: fingerprints normalise the article (Art. 13(1)(e) ≡ Art. 13 ≡ Article 13)", () => {
+  const variant = (article: string) => ({ ...f1, chain: { ...f1.chain, provisions: [{ ...f1.chain.provisions[0], law_id: "gdpr", article }] } });
+  assert.equal(fingerprint(variant("Art. 13(1)(e)")), fingerprint(variant("Art. 13")));
+  assert.equal(fingerprint(variant("Article 13")), fingerprint(variant("Art. 13")));
+  assert.notEqual(fingerprint(variant("Art. 14")), fingerprint(variant("Art. 13")));
 });

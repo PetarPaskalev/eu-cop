@@ -61,9 +61,25 @@ function cacheKeyFetch(base: typeof fetch, budget?: { acquire(n: number): Promis
     try {
       const res = await base(url, { ...init, headers, body });
       if (!res.body) { release(); return res; }
-      const tracked = res.body.pipeThrough(new TransformStream({ flush: () => release() }));
-      const done = () => release();
-      init?.signal?.addEventListener("abort", done, { once: true });
+      // Release the budget however the stream ends: completed, errored, cancelled by the consumer, or aborted.
+      const reader = res.body.getReader();
+      init?.signal?.addEventListener("abort", () => release(), { once: true });
+      setTimeout(() => release(), 45 * 60_000).unref(); // backstop: never hold budget forever
+      const tracked = new ReadableStream<Uint8Array>({
+        async pull(ctrl) {
+          try {
+            const { done, value } = await reader.read();
+            if (done) { release(); ctrl.close(); } else ctrl.enqueue(value);
+          } catch (e) {
+            release();
+            ctrl.error(e);
+          }
+        },
+        cancel(reason) {
+          release();
+          return reader.cancel(reason);
+        },
+      });
       return new Response(tracked, { status: res.status, statusText: res.statusText, headers: res.headers });
     } catch (e) {
       release();

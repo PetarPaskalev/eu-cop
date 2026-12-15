@@ -34,6 +34,11 @@ function corpusEstimate(c: Corpus): number {
   return n;
 }
 
+/** Throws BudgetError when an estimate exceeds the (possibly lowered) budget. */
+export function assertBudget(estTokens: number, largestDirs: Array<[string, number]>): void {
+  if (estTokens > budget()) throw new BudgetError(estTokens, largestDirs, budget());
+}
+
 export function systemPrompt(): string {
   return readFileSync(resolve(ENGINE_ROOT, "prompts/system.md"), "utf8");
 }

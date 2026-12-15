@@ -22,6 +22,6 @@ export function registerChatRoutes(app: Hono, d: ExtensionDeps): void {
     }
     const body = (await c.req.json().catch(() => null)) as { messages?: unknown } | null;
     if (!body || !Array.isArray(body.messages)) return c.json({ error: "body must be {messages: UIMessage[]}" }, 400);
-    return handleChat({ messages: body.messages as never }, { db: d.db, corpus: d.corpus, gateway: d.gateway, runner: d.runner, audit, pack, prompts: loadPrompts() });
+    return handleChat({ messages: body.messages as never }, { db: d.db, corpus: d.corpus, gateway: d.gateway, runner: d.runner, audit, pack, prompts: loadPrompts() }, c.req.raw.signal);
   });
 }

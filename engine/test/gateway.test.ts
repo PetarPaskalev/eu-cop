@@ -230,3 +230,25 @@ test("gateway: chat streams share the token budget (a 3M chat waits for a 3M aud
   await Promise.all([audit, chat.text]);
   assert.equal(maxActive, 1);
 });
+
+test("review fix: a chat stream abandoned by the client releases its token budget", async () => {
+  const { streamText } = await import("ai");
+  const endless = () => new Response(new ReadableStream({
+    start(ctrl) {
+      const enc = new TextEncoder();
+      ctrl.enqueue(enc.encode(`data: ${JSON.stringify({ id: "c", object: "chat.completion.chunk", created: 1, model: "m", choices: [{ index: 0, delta: { role: "assistant", content: "partial" } }] })}\n\n`));
+    },
+  }), { status: 200, headers: { "content-type": "text/event-stream" } });
+  const db = openDb(":memory:");
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([endless, ok]), db, backoffMs: [0], tokenBudget: 4_500_000 });
+  const ac = new AbortController(); // the HTTP request's signal (forwarded by the chat route)
+  const chat = streamText({ model: gw.chatModel("k", 3_000_000), prompt: "hi", abortSignal: ac.signal, onError: () => {} });
+  const reader = chat.textStream.getReader();
+  await reader.read(); // first chunk arrived, budget held
+  ac.abort(); // the browser tab closed → the server request aborts
+  await reader.cancel().catch(() => {});
+  const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
+  const next = gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "x", effort: "low", estTokens: 3_000_000 });
+  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("budget leaked: audit still waiting")), 2000));
+  await Promise.race([next, timeout]);
+});

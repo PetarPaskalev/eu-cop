@@ -137,3 +137,54 @@ test("pack: EU Cop's own source can be audited (the canary is never a literal in
   const { resolve } = await import("node:path");
   assert.doesNotThrow(() => packRepo(resolve(ENGINE_ROOT, "src")));
 });
+
+test("review fix: symlinks are never followed (outside targets, dangling links and loops)", async () => {
+  const { symlinkSync } = await import("node:fs");
+  const outside = mkdtempSync(join(tmpdir(), "eucop-outside-"));
+  writeFileSync(join(outside, "credentials"), "aws_secret_access_key=SHOULD-NOT-LEAK\n");
+  const root = makeRepo();
+  symlinkSync(join(outside, "credentials"), join(root, "src/settings.txt"));
+  symlinkSync(join(root, "does-not-exist"), join(root, "src/dangling.ts"));
+  symlinkSync("..", join(root, "src/loop"));
+  const pack = packRepo(root);
+  const paths = pack.files.map((f) => f.path);
+  assert.ok(!paths.includes("src/settings.txt"));
+  assert.ok(!pack.text.includes("SHOULD-NOT-LEAK"));
+  assert.ok(paths.includes("src/a.ts"));
+});
+
+test("review fix: more secret files and patterns are caught", () => {
+  const pack = packRepo(makeRepo({
+    ".envrc": "export TOKEN=x\n", ".dev.vars": "K=v\n", "infra/prod.tfvars": "pw=1\n", "credentials.json": "{}\n",
+    "src/keys.ts": [
+      'const stripe = "sk_live_51HxAbCdEfGhIjKlMnOpQrStUv";',
+      "aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+      'const db = "postgres://admin:s3cretPassw0rd@db.example.com:5432/app";',
+      'const k = {"key": "-----BEGIN PRIVATE KEY-----\\nMIIEv\\n-----END PRIVATE KEY-----"};',
+      "export const after = 1;",
+    ].join("\n") + "\n",
+  }));
+  const paths = pack.files.map((f) => f.path);
+  for (const p of [".envrc", ".dev.vars", "infra/prod.tfvars", "credentials.json"]) assert.ok(!paths.includes(p), p);
+  const text = pack.files.find((f) => f.path === "src/keys.ts")!.lines.join("\n");
+  for (const leak of ["sk_live_51HxAbCd", "wJalrXUtnFEMI", "s3cretPassw0rd", "MIIEv"]) assert.ok(!text.includes(leak), leak);
+  assert.match(text, /export const after = 1;/, "a one-line PEM does not swallow the rest of the file");
+});
+
+test("review fix: PR diffs get the same filters as the repo (secrets, lockfiles, binaries, excludes) and redaction", async () => {
+  const { filterPatch } = await import("../src/pack/pack.ts");
+  const block = (path: string, body: string) => `diff --git a/${path} b/${path}\n--- a/${path}\n+++ b/${path}\n@@ -1,1 +1,2 @@\n ctx\n${body}\n`;
+  const patch = [
+    block("src/app.ts", '+const key = "sk-proj-abcdefghijklmnopqrstuvwxyz123456";'),
+    block("config/prod.env", "+DB_PASSWORD=hunter2"),
+    block("package-lock.json", '+"lodash": "4.17.21"'),
+    block("generated/out.ts", "+export const g = 1;"),
+    "diff --git a/logo.png b/logo.png\nBinary files a/logo.png and b/logo.png differ\n",
+  ].join("");
+  const r = filterPatch(patch, { exclude: ["generated/**"] });
+  assert.match(r.patch, /src\/app\.ts/);
+  assert.ok(!r.patch.includes("sk-proj-abcdefghij"), "secret redacted");
+  assert.match(r.patch, /\[REDACTED:secret\]/);
+  for (const p of ["config/prod.env", "package-lock.json", "generated/out.ts", "logo.png"]) assert.ok(!r.patch.includes(p), p);
+  assert.deepEqual(r.dropped.sort(), ["config/prod.env", "generated/out.ts", "logo.png", "package-lock.json"]);
+});

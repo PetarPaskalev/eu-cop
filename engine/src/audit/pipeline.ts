@@ -7,7 +7,8 @@ import type { Db } from "../store/db.ts";
 import { startTrace, endTrace, startObservation, endObservation, addScore, traceUsage, mergeTraceMetadata } from "../store/traces.ts";
 import type { Corpus } from "../corpus/load.ts";
 import type { Pack } from "../pack/pack.ts";
-import { buildPrefix } from "../prompt/build.ts";
+import { buildPrefix, assertBudget } from "../prompt/build.ts";
+import { estimateTokens } from "../prompt/tokens.ts";
 import { loadPrompts, type Prompts } from "./prompts.ts";
 import { checkFinding, verifyEvidence } from "./verify.ts";
 import { fingerprint } from "../emit/review.ts";
@@ -108,6 +109,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
 
   const prefixPack = o.diff?.base ?? o.pack;
   const pre = o.prefixOverride ?? buildPrefix(o.corpus, prefixPack, prompts.version);
+  if (o.diff) assertBudget(pre.estTokens + estimateTokens(o.diff.patch, "code"), [["the PR diff", estimateTokens(o.diff.patch, "code")]]);
   const codeTokens = o.prefixOverride ? (o.prefixOverride.codeTokens ?? 0) : prefixPack.manifest.est_tokens;
   emit({ type: "stage", stage: "pack", tokens: { code: codeTokens, law: Math.max(0, pre.estTokens - codeTokens), total: pre.estTokens, window: CONTEXT_WINDOW } });
   const mode = o.prefixOverride ? "rag" : o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
@@ -176,7 +178,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
       const brief = drafts.map((d) => `- ${d.id}: ${d.title} | ${d.chain.provisions.map((p) => `${p.law_id} ${p.article}`).join(", ")} | ${d.chain.evidence.map((e) => `${e.file}:${e.line_start}`).join(", ")}`).join("\n");
       const sw = await o.gateway.structured({
         ...common, parent_id: span2.id, name: "stage2-sweep", schema: Stage2Output, maxOutputTokens: STAGE2_MAX_TOKENS,
-        task: prompts.render("sweep", { today, profile_json: JSON.stringify(profile, null, 2), findings_brief: brief || "(none)" }),
+        task: prompts.render("sweep", { today, profile_json: JSON.stringify(profile, null, 2), findings_brief: brief || "(none)", diff_block: diffBlock }),
       });
       const seen = new Set(drafts.map((d) => fingerprint(d as Finding)));
       for (const d of sw.object.findings) {
@@ -192,6 +194,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
 
     // ---- Verify + one repair round ----
     emit({ type: "stage", stage: "verify2" });
+    drafts = drafts.map((d, i) => ({ ...d, id: `F-${String(i + 1).padStart(3, "0")}` })); // unique before repair
     const checked = drafts.map((d) => checkFinding(o.pack, o.corpus, d));
     const failing = checked.filter((c) => c.problems.some((p) => !p.startsWith("every cited provision is from a draft")));
     let findings = checked.map((c) => c.finding);
@@ -203,6 +206,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
           ...common, parent_id: span3.id, name: "repair", schema: Stage2Output, maxOutputTokens: STAGE2_MAX_TOKENS,
           task: prompts.render("repair", {
             today,
+            diff_block: diffBlock,
             findings_json: JSON.stringify(failing.map((c) => c.finding), null, 2),
             problems: failing.map((c) => `${c.finding.id}: ${c.problems.join("; ")}`).join("\n"),
           }),
@@ -212,7 +216,8 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
           .map((f) => {
             const fix = repaired.get(f.id);
             if (!fix) return f;
-            if (!fix.chain.provisions.length) return null; // model says no legal support: drop
+            // model says no legal support: drop — except in PR mode, where the repair may simply not see the PR's code well
+            if (!fix.chain.provisions.length) return o.diff ? f : null;
             return okCount(fix) >= okCount(f) ? fix : f;
           })
           .filter((f): f is Finding => f !== null);

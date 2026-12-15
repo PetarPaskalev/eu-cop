@@ -117,7 +117,7 @@ export function friendlyError(e: unknown): string {
   return "EU Cop could not answer (SubQ error). Try again.";
 }
 
-export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatContext): Promise<Response> {
+export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatContext, signal?: AbortSignal): Promise<Response> {
   const pre = buildPrefix(ctx.corpus, ctx.pack, ctx.prompts.version);
   const cacheKey = ctx.audit.cache_key ?? pre.cacheKey;
   const auditJson = JSON.stringify({ profile: ctx.audit.profile, findings: ctx.audit.findings.map((f) => ({ ...f, chain: { ...f.chain, provisions: f.chain.provisions.map((p) => ({ ...p, quote: p.quote.slice(0, 300) })) } })) });
@@ -140,6 +140,7 @@ export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatConte
         stopWhen: isStepCount(6),
         providerOptions: { subquadratic: { reasoningEffort: "low" } },
         maxRetries: 0,
+        abortSignal: signal,
         onEnd: (e) => {
           endObservation(ctx.db, gen.id, {
             output: { text: e.text?.slice(0, 4000) }, usage: toTokenUsage(e.totalUsage as never), model: ctx.gateway.modelId,

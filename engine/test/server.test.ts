@@ -201,3 +201,29 @@ test("server: options.exclude is stored with the source and applied everywhere t
   assert.equal((await app.request(`/api/files/${audit_id}?path=locales/bg.json&start=1&end=1`)).status, 404);
   assert.equal((await app.request(`/api/files/${audit_id}?path=app/signup/page.tsx&start=1&end=1`)).status, 200);
 });
+
+test("review fix: state-changing requests must be application/json (no cross-site form/text posts)", async () => {
+  const { app } = setup(async () => {});
+  const r = await app.request("/api/audits", { method: "POST", body: JSON.stringify({ source: { kind: "path", value: MINI } }), headers: { "content-type": "text/plain" } });
+  assert.equal(r.status, 415);
+  const ok = await post(app, { source: { kind: "path", value: MINI } });
+  assert.equal(ok.status, 201);
+});
+
+test("review fix: overrides merge by field, and PATCH is refused (409) while a run is in progress", async () => {
+  const { app, release, db } = setup();
+  const { audit_id } = (await (await post(app, { source: { kind: "path", value: MINI } })).json()) as { audit_id: string };
+  const patch = (overrides: unknown[], extra: Record<string, unknown> = {}) =>
+    app.request(`/api/audits/${audit_id}/profile`, { method: "PATCH", body: JSON.stringify({ overrides, ...extra }), headers: { "content-type": "application/json" } });
+  assert.equal((await patch([{ field: "business_model", value: "b2b", note: "" }])).status, 409, "stage 1 still running");
+  await release();
+  assert.equal((await patch([{ field: "jurisdictions.BG", value: "false", note: "no BG" }])).status, 200);
+  await release();
+  assert.equal((await patch([{ field: "business_model", value: "b2b", note: "employers only" }])).status, 200);
+  await release();
+  const fields = getAudit(db, audit_id)!.overrides.map((o) => o.field).sort();
+  assert.deepEqual(fields, ["business_model", "jurisdictions.BG"], "the first approved override is kept");
+  assert.equal((await patch([{ field: "minors", value: "no", note: "" }], { replace: true })).status, 200);
+  await release();
+  assert.deepEqual(getAudit(db, audit_id)!.overrides.map((o) => o.field), ["minors"], "replace:true replaces the list");
+});

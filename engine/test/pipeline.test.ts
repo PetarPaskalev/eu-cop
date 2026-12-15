@@ -227,3 +227,54 @@ test("pipeline: an attached trace (experiment item / RAG) gets the context metad
   assert.ok(Number(md.est_tokens) > 100_000);
   assert.ok(md.cache_key);
 });
+
+test("review fix: ids are unique before repair even when topic batches each number from F-001", async () => {
+  const badA = goodFinding("F-001", "лице, ненавършило 16 години");
+  const badB: FindingDraft = { ...goodFinding("F-001", "nonexistent quote"), title: "Other", chain: { ...goodFinding().chain, provisions: [{ law_id: "ai-act", article: "Art. 50", quote: "nonexistent quote", quote_en: null, layer: "eu", status: "in_force", url: "" }] } };
+  let repairTask = "";
+  const gw = new FakeGateway(byName({
+    stage1: () => profile,
+    "stage2-sweep": () => ({ findings: [] }),
+    "stage2-gdpr": () => ({ findings: [badA] }),
+    "stage2-ai_act": () => ({ findings: [badB] }),
+    "stage2-other": () => ({ findings: [] }),
+    stage2: () => new TruncatedError("too long"),
+    repair: (c) => { repairTask = c.task; return { findings: [] }; },
+  }));
+  const { res } = await run(gw);
+  const ids = [...repairTask.matchAll(/"id": "([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, 2);
+  assert.equal(new Set(ids).size, 2, "distinct ids reach the repair step");
+  assert.equal(res.findings.length, 2, "both findings survive (kept unverified)");
+});
+
+test("review fix: in PR mode repair and sweep see the diff, and a zero-provision repair keeps the finding unverified", async () => {
+  const bad = goodFinding("F-001", "лице, ненавършило 16 години");
+  const gw = new FakeGateway(byName({
+    stage1: () => profile,
+    "stage2-sweep": () => ({ findings: [] }),
+    stage2: () => ({ findings: [bad] }),
+    repair: () => ({ findings: [{ ...bad, chain: { ...bad.chain, provisions: [] } }] }),
+  }));
+  const { res } = await run(gw, { diff: { base: makePack(16), patch: "+  const minAge = 13;" } });
+  assert.match(gw.calls.find((c) => c.name === "repair")!.task, /\+  const minAge = 13;/);
+  assert.match(gw.calls.find((c) => c.name === "stage2-sweep")!.task, /\+  const minAge = 13;/);
+  assert.equal(res.findings.length, 1);
+  assert.equal(res.findings[0].citation_check.quotes_ok, false);
+});
+
+test("review fix: in PR mode the patch counts toward the token budget", async () => {
+  const { BudgetError } = await import("../src/prompt/build.ts");
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
+  const base = makePack(16);
+  const { buildPrefix } = await import("../src/prompt/build.ts");
+  const est = buildPrefix(corpus, base, loadPrompts().version).estTokens;
+  process.env.EUCOP_PROMPT_BUDGET = String(est + 1000);
+  try {
+    const patch = "+" + "const x = 1; ".repeat(20_000);
+    await assert.rejects(run(gw, { diff: { base, patch } }), BudgetError);
+    assert.equal(gw.calls.length, 0, "rejected before any SubQ call");
+  } finally {
+    delete process.env.EUCOP_PROMPT_BUDGET;
+  }
+});
