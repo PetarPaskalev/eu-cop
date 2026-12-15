@@ -86,3 +86,30 @@ test("dogfood: EU Cop audits its own repo with the local action, excluding corpu
   assert.equal(wf.permissions.checks, "write");
   assert.match(wf.jobs.audit.if, /head\.repo\.full_name == github\.repository/);
 });
+
+test("action: run steps behave as GitHub runs them (bash -e): no API key → neutral status, never a red step", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const { mkdtempSync, writeFileSync, readFileSync: rf } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const steps = action.runs.steps as Array<{ id?: string; run?: string; env?: Record<string, string> }>;
+  const tmp = mkdtempSync(join(tmpdir(), "eucop-action-"));
+  const out = join(tmp, "out.txt");
+  const summary = join(tmp, "summary.md");
+  writeFileSync(out, "");
+  writeFileSync(summary, "");
+  const env = {
+    ...process.env, SUBQ_API_KEY: "", DB_PATH: join(tmp, "db.sqlite"), RUNNER_TEMP: tmp, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: summary,
+    ENGINE_DIR: resolve(REPO_ROOT, "engine"), EUCOP_PATH: resolve(REPO_ROOT, "engine/test/fixtures/mini-repo"), EUCOP_EXCLUDE: "", EUCOP_MODE: "full",
+    EVENT_NAME: "push", BASE_SHA: "", HEAD_SHA: "", GITHUB_SHA: "abc1234", FAIL_ON: "high",
+  };
+  for (const id of ["size", "audit"]) {
+    const step = steps.find((s) => s.id === id)!;
+    const r = spawnSync("bash", ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", step.run!], { env, encoding: "utf8", timeout: 60_000 });
+    assert.equal(r.status, 0, `step ${id} must not fail the job:\n${r.stdout}\n${r.stderr}`);
+  }
+  const outputs = rf(out, "utf8");
+  assert.match(outputs, /status=error/);
+  assert.match(outputs, /error-message=.*SUBQ_API_KEY/);
+  assert.match(rf(summary, "utf8"), /could not complete/);
+});

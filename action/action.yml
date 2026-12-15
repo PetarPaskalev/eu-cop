@@ -63,7 +63,7 @@ runs:
   using: composite
   steps:
     - name: Set up Node 26
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: 26
 
@@ -76,7 +76,7 @@ runs:
 
     - name: Cache engine dependencies
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ github.action_path }}/../engine/node_modules
         key: eu-cop-engine-${{ runner.os }}-node26-${{ steps.lock.outputs.hash }}
@@ -96,7 +96,8 @@ runs:
         EUCOP_EXCLUDE: ${{ inputs.exclude }}
         EUCOP_PATH: ${{ inputs.path }}
       run: |
-        set -uo pipefail
+        # GitHub runs bash with -e; this step must never fail the job (a budget error is reported by the audit step)
+        set +e -uo pipefail
         args=(audit "$EUCOP_PATH" --dry-run)
         while IFS= read -r glob; do
           if [ -n "$glob" ]; then args+=(--exclude "$glob"); fi
@@ -107,7 +108,7 @@ runs:
 
     - name: Start (check run, 👀, sticky comment, previous state)
       id: start
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       env:
         EST_TOKENS: ${{ steps.size.outputs.est-tokens }}
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -160,7 +161,8 @@ runs:
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         DB_PATH: ${{ runner.temp }}/eu-cop.db
       run: |
-        set -uo pipefail
+        # GitHub runs bash with -e; turn it off so a failing CLI is recorded as status=error (neutral), not a red step
+        set +e -uo pipefail
         out="$RUNNER_TEMP/eu-cop"
         commit="${HEAD_SHA:-$GITHUB_SHA}"
         args=(audit "$EUCOP_PATH" --out "$out" --format json,sarif,md,review --fail-on never --gate-on "$FAIL_ON" --commit "$commit")
@@ -181,7 +183,8 @@ runs:
         if [ "$code" -ne 0 ] || [ ! -f "$out/findings.json" ]; then
           # SubQ / infra / budget problems are not compliance results: report them neutrally.
           echo "status=error" >> "$GITHUB_OUTPUT"
-          msg=$(tail -3 "$RUNNER_TEMP/eu-cop.log" | tr '\n' ' ' | cut -c1-400)
+          msg=$(grep -m1 '^eu-cop:' "$RUNNER_TEMP/eu-cop.log" || tail -3 "$RUNNER_TEMP/eu-cop.log")
+          msg=$(printf '%s' "$msg" | tr '\n' ' ' | cut -c1-400)
           echo "error-message=$msg" >> "$GITHUB_OUTPUT"
           echo "::warning title=EU Cop could not complete::$msg"
           printf '## EU Cop could not complete\n\n%s\n\nThis is not a compliance result.\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
@@ -198,7 +201,7 @@ runs:
 
     - name: Upload SARIF to code scanning
       if: inputs.upload-sarif == 'true' && steps.audit.outputs.status == 'ok'
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ steps.audit.outputs.sarif-path }}
         category: eu-cop
@@ -206,7 +209,7 @@ runs:
     - name: Finish (sticky comment, inline comments, replies, check run, reactions)
       id: final
       if: always()
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       env:
         STATUS: ${{ steps.audit.outputs.status }}
         REVIEW_PATH: ${{ steps.audit.outputs.review-path }}
