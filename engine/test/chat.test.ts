@@ -137,3 +137,14 @@ test("chat route: POST /api/audits/:id/chat streams; unknown audit 404; unfinish
   const pending = createAudit(db, { kind: "path", value: MINI });
   assert.equal((await app.request(`/api/audits/${pending.id}/chat`, { method: "POST", body, headers: { "content-type": "application/json" } })).status, 409);
 });
+
+test("chat: a SubQ rate limit becomes a friendly message in the stream", async () => {
+  const { APICallError } = await import("ai");
+  const { ctx } = setup();
+  const busyModel = new MockLanguageModelV4({
+    doStream: async () => { throw new APICallError({ message: "Concurrent input tokens limit exceeded", url: "x", requestBodyValues: {}, statusCode: 429, isRetryable: true }); },
+  });
+  const gateway = { ...ctx.gateway, chatModel: () => busyModel as unknown as LanguageModel };
+  const res = await handleChat({ messages: [{ id: "u1", role: "user", parts: [{ type: "text", text: "hi" }] }] }, { ...ctx, gateway });
+  assert.match(await res.text(), /SubQ is busy/);
+});

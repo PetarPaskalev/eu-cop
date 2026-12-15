@@ -126,7 +126,7 @@ test("gateway: failed calls are recorded as error observations", async () => {
   assert.equal(g.level, "error");
 });
 
-test("gateway: two calls over 1M estimated tokens never overlap", async () => {
+test("gateway: two calls that together exceed the token budget never overlap", async () => {
   let active = 0;
   let maxActive = 0;
   const slow = () => {
@@ -135,8 +135,8 @@ test("gateway: two calls over 1M estimated tokens never overlap", async () => {
     return sse(JSON.stringify({ answer: "x" }), { delayMs: 30, onDone: () => active-- });
   };
   const { call } = setup([slow, slow]);
-  await Promise.all([call({ estTokens: 2_000_000 }), call({ estTokens: 2_000_000 })]);
-  assert.equal(maxActive, 1);
+  await Promise.all([call({ estTokens: 3_000_000 }), call({ estTokens: 3_000_000 })]);
+  assert.equal(maxActive, 1, "3M + 3M exceeds the 4.5M in-flight budget");
 });
 
 test("gateway: ttft_ms measures the first content or reasoning delta, not stream start", async () => {
@@ -183,4 +183,50 @@ test("gateway: silence before the first chunk is allowed up to firstChunkMs (Sub
   const t0 = Date.now();
   await assert.rejects(gw2.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "stage1", effort: "high", estTokens: 1 }), UpstreamError);
   assert.ok(Date.now() - t0 < 3000, "the gap after streaming started was caught by stallMs");
+});
+
+test("gateway: a token budget keeps concurrent input under the limit (2M + 2M fit in 4.5M, a third waits)", async () => {
+  let active = 0;
+  let maxActive = 0;
+  const slow = () => {
+    active++;
+    maxActive = Math.max(maxActive, active);
+    return sse(JSON.stringify({ answer: "x" }), { delayMs: 30, onDone: () => active-- });
+  };
+  const db = openDb(":memory:");
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([slow, slow, slow]), db, backoffMs: [0], tokenBudget: 4_500_000 });
+  const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
+  const call = () => gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "x", effort: "low", estTokens: 2_000_000 });
+  await Promise.all([call(), call(), call()]);
+  assert.equal(maxActive, 2);
+});
+
+test("gateway: SubQ's concurrent-token 429 is waited out (retry-after) beyond the normal retry count", async () => {
+  const rec: Recorded[] = [];
+  const busy = () => new Response(JSON.stringify({ error: { type: "rate_limit_error", message: "Concurrent input tokens limit exceeded" } }), { status: 429, headers: { "content-type": "application/json", "retry-after": "0" } });
+  const db = openDb(":memory:");
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([busy, busy, busy, busy, busy, ok], rec), db, backoffMs: [0, 0, 0], rateLimitWaitMs: 5_000 });
+  const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
+  const r = await gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "x", effort: "low", estTokens: 10 });
+  assert.equal(r.object.answer, "hi");
+  assert.equal(rec.length, 6);
+});
+
+test("gateway: chat streams share the token budget (a 3M chat waits for a 3M audit call)", async () => {
+  const { streamText } = await import("ai");
+  let active = 0;
+  let maxActive = 0;
+  const slow = () => {
+    active++;
+    maxActive = Math.max(maxActive, active);
+    return sse(JSON.stringify({ answer: "x" }), { delayMs: 40, onDone: () => active-- });
+  };
+  const db = openDb(":memory:");
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([slow, slow]), db, backoffMs: [0], tokenBudget: 4_500_000 });
+  const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
+  const audit = gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "x", effort: "low", estTokens: 3_000_000 });
+  await new Promise((r) => setTimeout(r, 5));
+  const chat = streamText({ model: gw.chatModel("k", 3_000_000), prompt: "hi" });
+  await Promise.all([audit, chat.text]);
+  assert.equal(maxActive, 1);
 });

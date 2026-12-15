@@ -109,6 +109,14 @@ export function chatTools(ctx: ChatContext, writer: UIMessageStreamWriter) {
   };
 }
 
+export function friendlyError(e: unknown): string {
+  const msg = String((e as Error)?.message ?? e);
+  if (/429|rate.?limit|concurrent input tokens/i.test(msg) || (e as { statusCode?: number })?.statusCode === 429) {
+    return "SubQ is busy (too many tokens in flight on this key). Try again in a minute.";
+  }
+  return "EU Cop could not answer (SubQ error). Try again.";
+}
+
 export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatContext): Promise<Response> {
   const pre = buildPrefix(ctx.corpus, ctx.pack, ctx.prompts.version);
   const cacheKey = ctx.audit.cache_key ?? pre.cacheKey;
@@ -125,12 +133,13 @@ export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatConte
   const stream = createUIMessageStream({
     execute: ({ writer }) => {
       const result = streamText({
-        model: ctx.gateway.chatModel(cacheKey),
+        model: ctx.gateway.chatModel(cacheKey, pre.estTokens),
         instructions: pre.system,
         messages: [...context, ...history],
         tools: chatTools(ctx, writer),
         stopWhen: isStepCount(6),
         providerOptions: { subquadratic: { reasoningEffort: "low" } },
+        maxRetries: 0,
         onEnd: (e) => {
           endObservation(ctx.db, gen.id, {
             output: { text: e.text?.slice(0, 4000) }, usage: toTokenUsage(e.totalUsage as never), model: ctx.gateway.modelId,
@@ -139,12 +148,12 @@ export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatConte
           endTrace(ctx.db, trace.id);
         },
       });
-      writer.merge(toUIMessageStream({ stream: result.stream }));
+      writer.merge(toUIMessageStream({ stream: result.stream, onError: friendlyError }));
     },
     onError: (e) => {
       endObservation(ctx.db, gen.id, { level: "error", status_message: String((e as Error)?.message ?? e), latency_ms: Date.now() - t0 });
       endTrace(ctx.db, trace.id);
-      return "EU Cop could not answer (SubQ error). Try again.";
+      return friendlyError(e);
     },
   });
   return createUIMessageStreamResponse({ stream });

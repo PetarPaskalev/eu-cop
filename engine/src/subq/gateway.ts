@@ -37,10 +37,14 @@ class Semaphore {
   }
 }
 
-/** Copies x-session-id into the JSON body as prompt_cache_key; strips temperature (SubQ requires the default). */
-function cacheKeyFetch(base: typeof fetch): typeof fetch {
+/** Copies x-session-id into the JSON body as prompt_cache_key; strips temperature (SubQ requires the default).
+ * Requests tagged with x-eucop-est-tokens (chat) hold that many tokens of the in-flight budget until the body ends. */
+function cacheKeyFetch(base: typeof fetch, budget?: { acquire(n: number): Promise<() => void> }): typeof fetch {
   return (async (url: RequestInfo | URL, init?: RequestInit) => {
     const headers = new Headers(init?.headers);
+    const est = Number(headers.get("x-eucop-est-tokens") ?? 0);
+    headers.delete("x-eucop-est-tokens");
+    const release = est && budget ? await budget.acquire(est) : null;
     const key = headers.get("x-session-id");
     let body = init?.body;
     if (typeof body === "string") {
@@ -53,11 +57,44 @@ function cacheKeyFetch(base: typeof fetch): typeof fetch {
         /* not JSON: send as is */
       }
     }
-    return base(url, { ...init, headers, body });
+    if (!release) return base(url, { ...init, headers, body });
+    try {
+      const res = await base(url, { ...init, headers, body });
+      if (!res.body) { release(); return res; }
+      const tracked = res.body.pipeThrough(new TransformStream({ flush: () => release() }));
+      const done = () => release();
+      init?.signal?.addEventListener("abort", done, { once: true });
+      return new Response(tracked, { status: res.status, statusText: res.statusText, headers: res.headers });
+    } catch (e) {
+      release();
+      throw e;
+    }
   }) as typeof fetch;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** SubQ limits input tokens in flight per key (5M). Calls wait until their estimate fits; one oversized call may run alone. */
+class TokenBudget {
+  private inFlight = 0;
+  private waiters: Array<() => void> = [];
+  private readonly budget: number;
+  constructor(budget: number) {
+    this.budget = budget;
+  }
+  async acquire(n: number): Promise<() => void> {
+    while (this.inFlight > 0 && this.inFlight + n > this.budget) await new Promise<void>((r) => this.waiters.push(r));
+    this.inFlight += n;
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      this.inFlight -= n;
+      const w = this.waiters.splice(0);
+      w.forEach((r) => r());
+    };
+  }
+}
 
 export type Effort = "low" | "high" | "max";
 
@@ -87,7 +124,8 @@ export interface StructuredResult<T> {
 export interface Gateway {
   modelId: string;
   structured<T>(call: StructuredCall<T>): Promise<StructuredResult<T>>;
-  chatModel(cacheKey: string): LanguageModel;
+  /** estTokens: hold that much of the in-flight token budget while the chat request streams. */
+  chatModel(cacheKey: string, estTokens?: number): LanguageModel;
 }
 
 interface SdkUsage {
@@ -124,23 +162,33 @@ export function createGateway(opts: {
   stallMs?: number;
   /** Hard cap per attempt (default 45 min). */
   totalMs?: number;
+  /** Input tokens allowed in flight from this process (SubQ allows 5M per key). Default 4.5M. */
+  tokenBudget?: number;
+  /** How long to keep waiting out SubQ 429 rate limits (concurrent-token limit) before giving up. Default 3 min. */
+  rateLimitWaitMs?: number;
 }): Gateway {
   const modelId = opts.modelId ?? MODEL_ID;
   const backoff = opts.backoffMs ?? [1000, 4000, 16000];
   const firstChunkMs = opts.firstChunkMs ?? 25 * 60_000;
   const stallMs = opts.stallMs ?? 3 * 60_000;
   const totalMs = opts.totalMs ?? 45 * 60_000;
-  const wrapped = cacheKeyFetch(opts.fetch ?? globalThis.fetch);
+  const budget = new TokenBudget(opts.tokenBudget ?? 4_500_000);
+  const wrapped = cacheKeyFetch(opts.fetch ?? globalThis.fetch, budget);
   const provider = createSubquadratic({ apiKey: opts.apiKey, baseURL: opts.baseURL, fetch: wrapped });
-  const large = new Semaphore(1);
-  const small = new Semaphore(4);
+  const requests = new Semaphore(8); // SubQ allows 10 concurrent requests per key
+  const rateLimitWaitMs = opts.rateLimitWaitMs ?? 3 * 60_000;
 
   async function structured<T>(c: StructuredCall<T>): Promise<StructuredResult<T>> {
-    const release = await (c.estTokens > LARGE_REQUEST_TOKENS ? large : small).acquire();
+    const releaseTokens = await budget.acquire(c.estTokens);
+    const releaseSlot = await requests.acquire();
+    const release = () => { releaseSlot(); releaseTokens(); };
     try {
       let last: unknown;
+      let rateLimitedSince: number | null = null;
+      let waitBeforeNext = 0;
       for (let attempt = 0; attempt <= backoff.length; attempt++) {
-        if (attempt > 0) await sleep(backoff[attempt - 1]);
+        if (waitBeforeNext) { await sleep(waitBeforeNext); waitBeforeNext = 0; }
+        else if (attempt > 0) await sleep(backoff[attempt - 1]);
         const obs = startObservation(opts.db, c.trace_id, {
           type: "generation", name: c.name, parent_id: c.parent_id ?? null,
           input: { task: c.task.slice(0, 4000), cache_key: c.cacheKey, est_tokens: c.estTokens, attempt },
@@ -148,6 +196,7 @@ export function createGateway(opts: {
         const t0 = Date.now();
         let ttft: number | null = null;
         const ac = new AbortController();
+        let streamErr: unknown = null;
         const stall = (ms: number, what: string) => () => ac.abort(new Error(`stalled: ${what} from SubQ for ${Math.round(ms / 1000)} s`));
         let watchdog = setTimeout(stall(firstChunkMs, "no first chunk"), firstChunkMs);
         const cap = setTimeout(() => ac.abort(new Error(`stalled: exceeded ${Math.round(totalMs / 60000)} min`)), totalMs);
@@ -180,7 +229,9 @@ export function createGateway(opts: {
               watchdog = setTimeout(stall(stallMs, "no data"), stallMs);
               if (ttft === null && (chunk.type === "text-delta" || chunk.type === "reasoning-delta")) ttft = Date.now() - t0;
             },
-            onError: () => {},
+            onError: ({ error }) => {
+              streamErr ??= error;
+            },
           });
           const finishReason = String(await result.finishReason);
           const usage = toTokenUsage((await result.usage) as SdkUsage);
@@ -197,14 +248,25 @@ export function createGateway(opts: {
           return { object, usage, finishReason, latency_ms, ttft_ms: ttft };
         } catch (e) {
           if (e instanceof TruncatedError) throw e;
-          const reason = ac.signal.aborted ? (ac.signal.reason as Error) : (e as Error);
+          const root = (streamErr ?? e) as Error; // the SDK wraps API errors; classify on the original
+          const reason = ac.signal.aborted ? (ac.signal.reason as Error) : root;
           endObservation(opts.db, obs.id, {
             model: modelId, prompt_version: c.promptVersion, latency_ms: Date.now() - t0, level: "error",
             status_message: String(reason?.message ?? e).slice(0, 500),
           });
-          last = ac.signal.aborted ? reason : e;
-          const r = ac.signal.aborted ? { retry: true, status: null } : retryable(e);
-          if (!r.retry) throw new UpstreamError(`${c.name}: SubQ rejected the request: ${(e as Error).message}`, r.status);
+          last = reason;
+          const r = ac.signal.aborted ? { retry: true, status: null } : retryable(root);
+          if (!r.retry) throw new UpstreamError(`${c.name}: SubQ rejected the request: ${root.message}`, r.status);
+          if (r.status === 429) {
+            // Concurrent-token / rate limits: wait it out (honouring retry-after) without using up the normal retries.
+            rateLimitedSince ??= Date.now();
+            if (Date.now() - rateLimitedSince < rateLimitWaitMs) {
+              const ra = Number((APICallError.isInstance(root) ? root.responseHeaders?.["retry-after"] : undefined) ?? NaN);
+              waitBeforeNext = Math.min(Number.isFinite(ra) ? ra * 1000 : 5000, rateLimitWaitMs) || 1;
+              attempt--;
+              continue;
+            }
+          }
         } finally {
           clearTimeout(watchdog);
           clearTimeout(cap);
@@ -216,9 +278,10 @@ export function createGateway(opts: {
     }
   }
 
-  function chatModel(cacheKey: string): LanguageModel {
-    return createSubquadratic({ apiKey: opts.apiKey, baseURL: opts.baseURL, fetch: wrapped, headers: { "x-session-id": cacheKey } })
-      .chatModel(modelId);
+  function chatModel(cacheKey: string, estTokens = 0): LanguageModel {
+    const headers: Record<string, string> = { "x-session-id": cacheKey };
+    if (estTokens) headers["x-eucop-est-tokens"] = String(estTokens);
+    return createSubquadratic({ apiKey: opts.apiKey, baseURL: opts.baseURL, fetch: wrapped, headers }).chatModel(modelId);
   }
 
   return { modelId, structured, chatModel };
