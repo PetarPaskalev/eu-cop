@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 import { JudgeTag, METRICS, TargetPill, fmtDelta, fmtMetric } from "@/components/app/metrics";
 import { ErrorNote, Loading, PageHeader } from "@/components/app/ui";
-import { useExperiments } from "@/lib/api";
+import { useExperimentDetail, useExperiments } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export default function ComparePage() {
@@ -16,9 +16,13 @@ export default function ComparePage() {
   );
 }
 
+const mean = (xs: number[]) => (xs.length ? xs.reduce((x, y) => x + y, 0) / xs.length : undefined);
+
 function Compare() {
   const params = useSearchParams();
   const { data, error, isLoading } = useExperiments();
+  const da = useExperimentDetail(params.get("a"));
+  const db = useExperimentDetail(params.get("b"));
   if (error) return <ErrorNote error={error} />;
   if (isLoading || !data) return <Loading />;
 
@@ -26,10 +30,27 @@ function Compare() {
   const b = data.find((e) => e.id === params.get("b"));
   if (!a || !b) return <p className="p-6 text-quiet">Pick two experiments on the Experiments page.</p>;
 
+  // A run that is still going has no aggregate yet: compare both on the test cases they have both finished.
+  const ia = new Map((da.data?.items ?? []).map((i) => [i.item_id, i.scores]));
+  const ib = new Map((db.data?.items ?? []).map((i) => [i.item_id, i.scores]));
+  const both = [...ia.keys()].filter((k) => ib.has(k));
+  const partial = a.status === "running" || b.status === "running";
+  const value = (items: Map<string, Record<string, number>>, agg: Record<string, number>, key: string) =>
+    partial && both.length
+      ? mean(both.map((k) => items.get(k)![key]).filter((v): v is number => typeof v === "number"))
+      : agg[key];
+
   return (
     <>
-      <PageHeader title="Compare" />
+      <PageHeader title="Compare" back={{ href: "/evals", label: "Experiments" }} />
       <div className="mx-auto max-w-4xl p-6">
+        {partial && (
+          <p className="mb-4 text-[0.85rem] text-quiet">
+            {both.length
+              ? `Still running: average over the ${both.length} test case${both.length === 1 ? "" : "s"} both have finished.`
+              : "Still running: no test case has finished in both yet."}
+          </p>
+        )}
         <div className="grid grid-cols-[10rem_1fr_1fr_5rem] items-end gap-4 pb-3 text-[0.85rem]">
           <span />
           {[a, b].map((e) => (
@@ -42,8 +63,8 @@ function Compare() {
         </div>
         <ul className="divide-y divide-rule rounded-xl border border-rule bg-surface">
           {METRICS.map((m) => {
-            const va = a.aggregate[m.key] ?? 0;
-            const vb = b.aggregate[m.key] ?? 0;
+            const va = value(ia, a.aggregate, m.key) ?? 0;
+            const vb = value(ib, b.aggregate, m.key) ?? 0;
             const max = m.scale === "ratio" ? 1 : Math.max(va, vb, 1e-9);
             const delta = vb - va;
             const better = m.lowerBetter ? delta < 0 : delta > 0;
