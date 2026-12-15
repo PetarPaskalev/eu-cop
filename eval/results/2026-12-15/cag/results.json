@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "model": "subq-savant-1.4",
+  "nonce": "3e01b764-d537-4198-966d-0401ff9710e5",
+  "prompt_version": "114e061fac15",
+  "corpus_version": "d00295ff268e3a0e",
+  "repo": "quillon",
+  "other": "hireflow",
+  "rows": [
+    {
+      "step": "1",
+      "what": "quillon, cold (new content)",
+      "wait_s": 0,
+      "prompt_tokens": 2084367,
+      "cached_tokens": 0,
+      "cached_pct": 0,
+      "latency_s": 56.361,
+      "ttft_s": 56.327,
+      "cost_usd": 0.2084887,
+      "cold_cost_usd": 0.2084887
+    },
+    {
+      "step": "2",
+      "what": "quillon, identical, 0 s after the previous call returned",
+      "wait_s": 0,
+      "prompt_tokens": 2084367,
+      "cached_tokens": 2084352,
+      "cached_pct": 100,
+      "latency_s": 12.452,
+      "ttft_s": 12.227,
+      "cost_usd": 0.02087202,
+      "cold_cost_usd": 0.2084637
+    },
+    {
+      "step": "3",
+      "what": "quillon, identical, 10 s after the previous call returned",
+      "wait_s": 10,
+      "prompt_tokens": 2084367,
+      "cached_tokens": 2084352,
+      "cached_pct": 100,
+      "latency_s": 11.296,
+      "ttft_s": 11.276,
+      "cost_usd": 0.02085652,
+      "cold_cost_usd": 0.2084482
+    },
+    {
+      "step": "4",
+      "what": "quillon, identical, 60 s after the previous call returned",
+      "wait_s": 60,
+      "prompt_tokens": 2084367,
+      "cached_tokens": 2084352,
+      "cached_pct": 100,
+      "latency_s": 14.922,
+      "ttft_s": 14.9,
+      "cost_usd": 0.02089502,
+      "cold_cost_usd": 0.20848670000000002
+    },
+    {
+      "step": "5",
+      "what": "hireflow on the same key: same system + law, different repo",
+      "wait_s": 0,
+      "prompt_tokens": 1393028,
+      "cached_tokens": 1325440,
+      "cached_pct": 95,
+      "latency_s": 12.21,
+      "ttft_s": 12.21,
+      "cost_usd": 0.020134700000000002,
+      "cold_cost_usd": 0.13942430000000003
+    },
+    {
+      "step": "6",
+      "what": "quillon, identical content, different cache key",
+      "wait_s": 0,
+      "prompt_tokens": 2084367,
+      "cached_tokens": 0,
+      "cached_pct": 0,
+      "latency_s": 48.661,
+      "ttft_s": 48.623,
+      "cost_usd": 0.2084802,
+      "cold_cost_usd": 0.2084802
+    }
+  ]
+}

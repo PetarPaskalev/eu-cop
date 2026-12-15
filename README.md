@@ -64,6 +64,7 @@ Both demos were run on 2026-12-15: 5 test cases each, one run per case, judged b
 
 - **Full context leads on Quillon.** It has the higher F1 in 4 of the 5 cases. RAG missed 40% of the problems and full context 11%. The cost is precision: full context flagged 2 compliant decoys and RAG none.
 - **The law came from SubQ's cache.** In 3 of the 5 cases, the first call read the whole law (1.33M tokens) from cache. A warm-up call just before did not help the call right after it ([notes](eval/results/2026-12-15-quillon-summary.md#notes)).
+- **The cache, tested on one identical request** ([details](eval/results/2026-12-15/cag/README.md)): from cache it cost $0.021 instead of $0.208 and answered in 12 s instead of 56 s. Every repo uses the same cache key, so a HireFlow request read the 1.33M tokens of law a Quillon request had cached. Under a different key, the same content read nothing.
 
 **HireFlow**: a small repo. Full numbers are in [eval/results/2026-12-15-summary.md](eval/results/2026-12-15-summary.md).
 
