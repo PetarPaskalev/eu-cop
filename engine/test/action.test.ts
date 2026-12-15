@@ -1,0 +1,50 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { parse } from "yaml";
+import { REPO_ROOT } from "../src/env.ts";
+
+const action = parse(readFileSync(resolve(REPO_ROOT, "action/action.yml"), "utf8"));
+const demoWf = parse(readFileSync(resolve(REPO_ROOT, "demo/hireflow/.github/workflows/eu-cop.yml"), "utf8"));
+const ciWf = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/engine-ci.yml"), "utf8"));
+
+test("action: composite action with the documented inputs and outputs", () => {
+  assert.equal(action.runs.using, "composite");
+  assert.equal(action.inputs["subq-api-key"].required, true);
+  for (const k of ["mode", "fail-on", "exclude", "path", "upload-sarif", "post-review"]) assert.ok(action.inputs[k], `input ${k}`);
+  assert.equal(action.inputs["fail-on"].default, "high");
+  assert.ok(action.outputs["findings-count"] && action.outputs["sarif-path"]);
+  assert.match(action.description, /Not legal advice/);
+});
+
+test("action: uploads SARIF, posts a PR review, writes a job summary, and enforces fail-on last", () => {
+  const steps = action.runs.steps as Array<{ uses?: string; run?: string; name?: string }>;
+  assert.ok(steps.some((s) => s.uses?.startsWith("github/codeql-action/upload-sarif@")));
+  assert.ok(steps.some((s) => s.uses?.startsWith("actions/github-script@")));
+  assert.ok(steps.some((s) => s.run?.includes("GITHUB_STEP_SUMMARY")));
+  assert.match(steps.at(-1)!.name ?? "", /fail-on/i);
+});
+
+test("action: inputs never reach a shell script by ${{ }} interpolation (script-injection safe)", () => {
+  for (const s of action.runs.steps as Array<{ run?: string; with?: { script?: string } }>) {
+    assert.ok(!/\$\{\{\s*(inputs|github\.event)\./.test(s.run ?? ""), `run step interpolates untrusted context:\n${s.run}`);
+    assert.ok(!/\$\{\{\s*(inputs|github\.event)\./.test(s.with?.script ?? ""), "github-script interpolates untrusted context");
+  }
+});
+
+test("demo workflow: PR trigger, least-privilege permissions, concurrency, timeout, same-repo PRs only", () => {
+  assert.ok(demoWf.on.pull_request !== undefined);
+  assert.deepEqual(demoWf.permissions, { contents: "read", "pull-requests": "write", "security-events": "write" });
+  assert.ok(demoWf.concurrency);
+  const job = demoWf.jobs.audit;
+  assert.ok(job["timeout-minutes"] <= 30);
+  assert.match(job.if, /head\.repo\.full_name == github\.repository/);
+  assert.ok(job.steps.some((s: { with?: Record<string, string> }) => s.with?.["subq-api-key"] === "${{ secrets.SUBQ_API_KEY }}"));
+});
+
+test("engine CI: runs the engine test suite on Node 26", () => {
+  const steps = JSON.stringify(ciWf.jobs);
+  assert.match(steps, /node-version.*26/);
+  assert.match(steps, /npm test/);
+});

@@ -1,0 +1,135 @@
+name: EU Cop compliance check
+description: >-
+  Audits the repository against EU and national law (GDPR, AI Act, consumer law, national implementations) with
+  SubQ Savant: the whole repo and the whole law in one long context. Posts a PR review, uploads SARIF and writes a
+  job summary. Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant.
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  subq-api-key:
+    description: SubQ API key (store it as a repository secret, e.g. SUBQ_API_KEY).
+    required: true
+  mode:
+    description: "full | diff. Default: diff on pull_request (whole base repo in context + the PR diff), full otherwise."
+    required: false
+    default: ""
+  fail-on:
+    description: "critical | high | never. Fail the job when a finding at or above this severity exists."
+    required: false
+    default: high
+  exclude:
+    description: Newline-separated globs to leave out of the context (generated, vendored or fixture code).
+    required: false
+    default: ""
+  path:
+    description: Directory to audit.
+    required: false
+    default: "."
+  upload-sarif:
+    description: Upload results to GitHub code scanning (free for public repositories).
+    required: false
+    default: "true"
+  post-review:
+    description: Post one PR review with comments on new findings in changed files.
+    required: false
+    default: "true"
+
+outputs:
+  findings-count:
+    description: Number of findings.
+    value: ${{ steps.audit.outputs.findings-count }}
+  sarif-path:
+    description: Path to the SARIF file.
+    value: ${{ steps.audit.outputs.sarif-path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node 26
+      uses: actions/setup-node@v4
+      with:
+        node-version: 26
+
+    - name: Install EU Cop engine
+      shell: bash
+      env:
+        ENGINE_DIR: ${{ github.action_path }}/../engine
+      run: npm ci --prefix "$ENGINE_DIR" --no-audit --no-fund
+
+    - name: Audit with SubQ Savant
+      id: audit
+      shell: bash
+      env:
+        ENGINE_DIR: ${{ github.action_path }}/../engine
+        SUBQ_API_KEY: ${{ inputs.subq-api-key }}
+        EUCOP_MODE: ${{ inputs.mode }}
+        EUCOP_EXCLUDE: ${{ inputs.exclude }}
+        EUCOP_PATH: ${{ inputs.path }}
+        EVENT_NAME: ${{ github.event_name }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        DB_PATH: ${{ runner.temp }}/eu-cop.db
+      run: |
+        set -euo pipefail
+        out="$RUNNER_TEMP/eu-cop"
+        args=(audit "$EUCOP_PATH" --out "$out" --format json,sarif,md,review --fail-on never)
+        mode="$EUCOP_MODE"
+        if [ -z "$mode" ]; then
+          if [ "$EVENT_NAME" = "pull_request" ]; then mode=diff; else mode=full; fi
+        fi
+        if [ "$mode" = "diff" ] && [ -n "$BASE_SHA" ]; then
+          git -C "$EUCOP_PATH" fetch --no-tags --depth=1 origin "$BASE_SHA" || true
+          args+=(--diff "$BASE_SHA")
+        fi
+        while IFS= read -r glob; do
+          if [ -n "$glob" ]; then args+=(--exclude "$glob"); fi
+        done <<< "$EUCOP_EXCLUDE"
+        node "$ENGINE_DIR/src/cli.ts" "${args[@]}"
+        count=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).findings.length)' "$out/findings.json")
+        echo "findings-count=$count" >> "$GITHUB_OUTPUT"
+        echo "sarif-path=$out/results.sarif" >> "$GITHUB_OUTPUT"
+        echo "review-path=$out/review.json" >> "$GITHUB_OUTPUT"
+        echo "findings-path=$out/findings.json" >> "$GITHUB_OUTPUT"
+        cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload SARIF to code scanning
+      if: inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ steps.audit.outputs.sarif-path }}
+        category: eu-cop
+
+    - name: Post PR review
+      if: inputs.post-review == 'true' && github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      env:
+        REVIEW_PATH: ${{ steps.audit.outputs.review-path }}
+      with:
+        script: |
+          const fs = require("fs");
+          const review = JSON.parse(fs.readFileSync(process.env.REVIEW_PATH, "utf8"));
+          const base = { owner: context.repo.owner, repo: context.repo.repo, pull_number: context.issue.number, event: "COMMENT" };
+          try {
+            await github.rest.pulls.createReview({ ...base, body: review.body, comments: review.comments });
+          } catch (e) {
+            // GitHub rejects comments on lines outside the diff; fall back to one review with the comments inline.
+            const extra = review.comments.map((c) => `**${c.path}:${c.line}**\n\n${c.body}`).join("\n\n---\n\n");
+            await github.rest.pulls.createReview({ ...base, body: [review.body, extra].filter(Boolean).join("\n\n---\n\n") });
+          }
+
+    - name: Enforce fail-on
+      shell: bash
+      env:
+        FAIL_ON: ${{ inputs.fail-on }}
+        FINDINGS: ${{ steps.audit.outputs.findings-path }}
+      run: |
+        node -e '
+          const rank = { critical: 3, high: 2, medium: 1, low: 0 };
+          const failOn = process.env.FAIL_ON;
+          if (failOn === "never") process.exit(0);
+          const t = failOn === "critical" ? 3 : 2;
+          const f = JSON.parse(require("fs").readFileSync(process.env.FINDINGS, "utf8")).findings;
+          const bad = f.filter((x) => rank[x.severity] >= t);
+          if (bad.length) { console.log(`EU Cop: ${bad.length} finding(s) at or above "${failOn}". Not legal advice.`); process.exit(1); }
+        '

@@ -1,0 +1,36 @@
+# EU Cop on every pull request: the whole repo + EU/national law in one SubQ Savant context.
+# Replace YOUR-ORG/eu-cop with the repository that hosts EU Cop, and add a SUBQ_API_KEY repository secret.
+name: EU Cop
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+concurrency:
+  group: eu-cop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    # Fork PRs get no secrets; see action/README.md for the workflow_run variant.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: YOUR-ORG/eu-cop/action@v1
+        with:
+          subq-api-key: ${{ secrets.SUBQ_API_KEY }}
+          fail-on: high
+          exclude: |
+            **/*.test.*
+            docs/**

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, existsSync, readFileSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ENGINE_ROOT } from "../src/env.ts";
@@ -76,4 +76,23 @@ test("cli: eval run over a fixture dataset with the fake gateway, then eval repo
   const rep = cli(["eval", "report", id], env);
   assert.equal(rep.code, 0, rep.out);
   assert.match(rep.out, /profile\.overall/);
+});
+
+test("cli: --diff on a git repo packs the base, reviews only changed files", () => {
+  const repo = mkdtempSync(join(tmpdir(), "eucop-git-"));
+  const g = (...a: string[]) => spawnSync("git", ["-C", repo, ...a], { encoding: "utf8" });
+  g("init", "-q", "-b", "main");
+  g("config", "user.email", "t@example.com");
+  g("config", "user.name", "t");
+  spawnSync("cp", ["-R", `${MINI}/.`, repo]);
+  g("add", "-A");
+  g("commit", "-q", "-m", "base");
+  const base = g("rev-parse", "HEAD").stdout.trim();
+  writeFileSync(join(repo, "app/signup/page.tsx"), readFileSync(join(repo, "app/signup/page.tsx"), "utf8").replace("return <form>", "// PR change\n  return <form>"));
+  const out = mkdtempSync(join(tmpdir(), "eucop-diffout-"));
+  const r = cli(["audit", repo, "--diff", base, "--out", out, "--format", "json,sarif,review", "--fail-on", "never"], { EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json") });
+  assert.equal(r.code, 0, r.out);
+  const review = JSON.parse(readFileSync(join(out, "review.json"), "utf8")) as { comments: Array<{ path: string }> };
+  assert.deepEqual(review.comments.map((c) => c.path), ["app/signup/page.tsx"]);
+  assert.ok(existsSync(join(out, "results.sarif")));
 });
