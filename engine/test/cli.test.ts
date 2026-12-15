@@ -1,0 +1,67 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, existsSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { ENGINE_ROOT } from "../src/env.ts";
+
+const CLI = resolve(ENGINE_ROOT, "src/cli.ts");
+const MINI = resolve(ENGINE_ROOT, "test/fixtures/mini-repo");
+
+function cli(args: string[], env: Record<string, string> = {}) {
+  const r = spawnSync(process.execPath, [CLI, ...args], {
+    encoding: "utf8",
+    env: { ...process.env, SUBQ_API_KEY: "", DB_PATH: ":memory:", ...env },
+    timeout: 60_000,
+  });
+  return { code: r.status, out: r.stdout + r.stderr };
+}
+
+test("cli: audit --dry-run prints pack stats and the cache key without calling SubQ", () => {
+  const r = cli(["audit", MINI, "--dry-run"]);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /files: 2/);
+  assert.match(r.out, /est_tokens: \d+/);
+  assert.match(r.out, /cache_key: [0-9a-f]{32}/);
+});
+
+test("cli: a prompt over budget exits 2 with the BudgetError message", () => {
+  const r = cli(["audit", MINI, "--dry-run"], { EUCOP_PROMPT_BUDGET: "1000" });
+  assert.equal(r.code, 2, r.out);
+  assert.match(r.out, /--exclude/);
+});
+
+test("cli: audit with a fake gateway writes the requested formats and exits 1 on a high finding", () => {
+  const out = mkdtempSync(join(tmpdir(), "eucop-cli-"));
+  const r = cli(["audit", MINI, "--out", out, "--format", "json,sarif,md,review,vault,canvas"], {
+    EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json"),
+  });
+  assert.equal(r.code, 1, r.out);
+  for (const f of ["findings.json", "results.sarif", "summary.md", "review.json", "vault.zip", "audit.canvas"]) {
+    assert.ok(existsSync(join(out, f)), `${f} written`);
+  }
+  const json = JSON.parse(readFileSync(join(out, "findings.json"), "utf8"));
+  assert.equal(json.findings[0].citation_check.quotes_ok, true);
+  assert.match(readFileSync(join(out, "summary.md"), "utf8"), /Not legal advice/);
+});
+
+test("cli: --fail-on never exits 0 even with high findings", () => {
+  const out = mkdtempSync(join(tmpdir(), "eucop-cli-"));
+  const r = cli(["audit", MINI, "--out", out, "--format", "json", "--fail-on", "never"], {
+    EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json"),
+  });
+  assert.equal(r.code, 0, r.out);
+});
+
+test("cli: an unknown command prints usage and exits 2", () => {
+  const r = cli(["frobnicate"]);
+  assert.equal(r.code, 2);
+  assert.match(r.out, /Usage: eu-cop/);
+});
+
+test("cli: a real audit without an API key fails with a clear message, exit 2", () => {
+  const r = cli(["audit", MINI]);
+  assert.equal(r.code, 2);
+  assert.match(r.out, /SUBQ_API_KEY/);
+});

@@ -1,0 +1,19 @@
+{
+  "profile": {
+    "jurisdictions": [{ "code": "BG", "confidence": 0.9, "evidence": [{ "file": "locales/bg.json", "line_start": 1, "line_end": 1, "snippet": "\"signup\": \"Регистрация\"" }], "reasoning": "bg locale" }],
+    "business_model": { "value": "b2c", "confidence": 0.8, "evidence": [], "reasoning": "consumer signup" },
+    "minors": { "value": "possible", "age_gates": [{ "threshold": 13, "evidence": [{ "file": "app/signup/page.tsx", "line_start": 2, "line_end": 2, "snippet": "const minAge = 13;" }] }], "confidence": 0.8, "evidence": [], "reasoning": "gate at 13" },
+    "ai_features": [], "gdpr_roles": [], "conflicts": [], "overrides": []
+  },
+  "findings": [{
+    "id": "F-001", "title": "Age gate below the Bulgarian age of digital consent", "severity": "high", "jurisdictions": ["BG"],
+    "applies_because": "Applies because: BG users (locales/bg.json:1) + consent-based signup (app/signup/page.tsx:2)",
+    "chain": {
+      "evidence": [{ "file": "app/signup/page.tsx", "line_start": 2, "line_end": 2, "snippet": "const minAge = 13;" }],
+      "applicability": { "profile_fields": ["jurisdictions.BG", "minors"], "explanation": "BG children can sign up on the basis of their own consent" },
+      "provisions": [{ "law_id": "bg-zzld", "article": "чл. 25в", "quote": "лице, ненавършило 14 години", "quote_en": "a person under 14 years of age", "layer": "national", "status": "in_force", "url": "" }],
+      "finding": "The signup admits 13-year-olds on their own consent.", "fix": { "description": "Require parental consent below 14 for BG users.", "patch": null }
+    },
+    "confidence": 0.85
+  }]
+}

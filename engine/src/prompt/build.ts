@@ -9,13 +9,15 @@ import { estimateTokens, langOf } from "./tokens.ts";
 import { ENGINE_ROOT } from "../env.ts";
 
 export const PROMPT_BUDGET = 3_500_000;
+/** EUCOP_PROMPT_BUDGET lowers the budget (e.g. for a smaller model tier or tests). */
+const budget = (): number => Number(process.env.EUCOP_PROMPT_BUDGET) || PROMPT_BUDGET;
 
 export class BudgetError extends Error {
   largestDirs: Array<[string, number]>;
-  constructor(est: number, largestDirs: Array<[string, number]>) {
+  constructor(est: number, largestDirs: Array<[string, number]>, limit = PROMPT_BUDGET) {
     const dirs = largestDirs.map(([d, t]) => `${d} (~${Math.round(t / 1000)}k)`).join(", ");
     super(
-      `Prompt would be ~${Math.round(est / 1000)}k tokens, over the ${PROMPT_BUDGET / 1000}k budget. ` +
+      `Prompt would be ~${Math.round(est / 1000)}k tokens, over the ${limit / 1000}k budget. ` +
         `Largest directories: ${dirs}. Re-run with --exclude <glob> for generated, vendored or test-fixture code.`,
     );
     this.largestDirs = largestDirs;
@@ -46,9 +48,9 @@ export interface Prefix {
 export function buildPrefix(corpus: Corpus, pack: Pack, promptVersion: string): Prefix {
   const system = systemPrompt();
   const estTokens = estimateTokens(system, "en") + corpusEstimate(corpus) + pack.manifest.est_tokens;
-  if (estTokens > PROMPT_BUDGET) {
+  if (estTokens > budget()) {
     const largest = Object.entries(pack.manifest.by_dir).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    throw new BudgetError(estTokens, largest);
+    throw new BudgetError(estTokens, largest, budget());
   }
   const prefix =
     `<LAW corpus_version="${corpus.version}">\n${renderCorpus(corpus)}\n</LAW>\n\n` +
