@@ -145,11 +145,11 @@ test("gateway: ttft_ms measures the first content or reasoning delta, not stream
   assert.ok(res.ttft_ms !== null && res.ttft_ms >= 35, `ttft_ms=${res.ttft_ms}`);
 });
 
-test("gateway: a stream that stalls (no chunk within stallMs) is aborted and retried, then fails with UpstreamError", async () => {
+test("gateway: no first chunk within firstChunkMs → aborted and retried, then UpstreamError", async () => {
   const rec: Recorded[] = [];
   const hang = () => new Response(new ReadableStream({ start() {} }), { status: 200, headers: { "content-type": "text/event-stream" } });
   const db = openDb(":memory:");
-  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([hang], rec), db, backoffMs: [0, 0], stallMs: 60 });
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([hang], rec), db, backoffMs: [0, 0], firstChunkMs: 60, stallMs: 10_000 });
   const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
   const t0 = Date.now();
   await assert.rejects(gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "stage1", effort: "high", estTokens: 1 }), UpstreamError);
@@ -157,4 +157,30 @@ test("gateway: a stream that stalls (no chunk within stallMs) is aborted and ret
   assert.ok(Date.now() - t0 < 5000);
   const obs = getTrace(db, trace.id)!.observations;
   assert.ok(obs.every((o) => o.level === "error" && /stall/i.test(o.status_message ?? "")), "each attempt records the stall");
+});
+
+test("gateway: silence before the first chunk is allowed up to firstChunkMs (SubQ reasons silently), but a gap after streaming starts trips stallMs", async () => {
+  const enc = new TextEncoder();
+  const base = { id: "c1", object: "chat.completion.chunk", created: 1, model: "subq-savant-1.4" };
+  const slowStart = () => new Response(new ReadableStream({
+    async start(ctrl) {
+      await new Promise((r) => setTimeout(r, 120)); // silent "reasoning" longer than stallMs
+      ctrl.enqueue(enc.encode(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: { role: "assistant", content: JSON.stringify({ answer: "ok" }) } }] })}\n\n`));
+      ctrl.enqueue(enc.encode(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } })}\n\n`));
+      ctrl.enqueue(enc.encode("data: [DONE]\n\n"));
+      ctrl.close();
+    },
+  }), { status: 200, headers: { "content-type": "text/event-stream" } });
+  const db = openDb(":memory:");
+  const trace = startTrace(db, { name: "t", kind: "audit", metadata: {} });
+  const gw = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([slowStart]), db, backoffMs: [], firstChunkMs: 5_000, stallMs: 50 });
+  const r = await gw.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "stage1", effort: "high", estTokens: 1 });
+  assert.equal(r.object.answer, "ok");
+  const startsThenHangs = () => new Response(new ReadableStream({
+    start(ctrl) { ctrl.enqueue(enc.encode(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: { role: "assistant", content: "{" } }] })}\n\n`)); },
+  }), { status: 200, headers: { "content-type": "text/event-stream" } });
+  const gw2 = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([startsThenHangs]), db, backoffMs: [], firstChunkMs: 5_000, stallMs: 50 });
+  const t0 = Date.now();
+  await assert.rejects(gw2.structured({ schema: Schema, system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "stage1", effort: "high", estTokens: 1 }), UpstreamError);
+  assert.ok(Date.now() - t0 < 3000, "the gap after streaming started was caught by stallMs");
 });

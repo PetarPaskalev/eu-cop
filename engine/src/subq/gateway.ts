@@ -118,15 +118,18 @@ export function createGateway(opts: {
   fetch?: typeof fetch;
   backoffMs?: number[];
   modelId?: string;
-  /** Abort and retry when no chunk arrives for this long (default 8 min; longer than a cold multi-million-token prefill). */
+  /** Max wait for the FIRST chunk: SubQ prefills and reasons silently before streaming (measured up to ~8.5 min). Default 25 min. */
+  firstChunkMs?: number;
+  /** Once streaming has started, abort and retry when no chunk arrives for this long. Default 3 min. */
   stallMs?: number;
-  /** Hard cap per attempt (default 30 min). */
+  /** Hard cap per attempt (default 45 min). */
   totalMs?: number;
 }): Gateway {
   const modelId = opts.modelId ?? MODEL_ID;
   const backoff = opts.backoffMs ?? [1000, 4000, 16000];
-  const stallMs = opts.stallMs ?? 8 * 60_000;
-  const totalMs = opts.totalMs ?? 30 * 60_000;
+  const firstChunkMs = opts.firstChunkMs ?? 25 * 60_000;
+  const stallMs = opts.stallMs ?? 3 * 60_000;
+  const totalMs = opts.totalMs ?? 45 * 60_000;
   const wrapped = cacheKeyFetch(opts.fetch ?? globalThis.fetch);
   const provider = createSubquadratic({ apiKey: opts.apiKey, baseURL: opts.baseURL, fetch: wrapped });
   const large = new Semaphore(1);
@@ -145,8 +148,8 @@ export function createGateway(opts: {
         const t0 = Date.now();
         let ttft: number | null = null;
         const ac = new AbortController();
-        const stall = () => ac.abort(new Error(`stalled: no data from SubQ for ${Math.round(stallMs / 1000)} s`));
-        let watchdog = setTimeout(stall, stallMs);
+        const stall = (ms: number, what: string) => () => ac.abort(new Error(`stalled: ${what} from SubQ for ${Math.round(ms / 1000)} s`));
+        let watchdog = setTimeout(stall(firstChunkMs, "no first chunk"), firstChunkMs);
         const cap = setTimeout(() => ac.abort(new Error(`stalled: exceeded ${Math.round(totalMs / 60000)} min`)), totalMs);
         try {
           const strict = toStrictJsonSchema(c.schema);
@@ -171,8 +174,10 @@ export function createGateway(opts: {
             providerOptions: { subquadratic: { reasoningEffort: c.effort, strictJsonSchema: true } },
             abortSignal: ac.signal,
             onChunk: ({ chunk }) => {
+              // Only content counts as progress; bookkeeping chunks arrive before SubQ's (silent) reasoning ends.
+              if (!["text-delta", "reasoning-delta", "tool-call", "tool-input-delta", "tool-input-start"].includes(chunk.type)) return;
               clearTimeout(watchdog);
-              watchdog = setTimeout(stall, stallMs);
+              watchdog = setTimeout(stall(stallMs, "no data"), stallMs);
               if (ttft === null && (chunk.type === "text-delta" || chunk.type === "reasoning-delta")) ttft = Date.now() - t0;
             },
             onError: () => {},
