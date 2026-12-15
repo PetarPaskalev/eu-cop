@@ -97,9 +97,10 @@ test("pipeline: the cached prefix does not change when the date changes", async 
   const pack = makePack();
   await run(gw, { today: "2026-12-15", pack });
   await run(gw, { today: "2027-01-31", pack });
-  assert.ok(gw.calls[0].prefix === gw.calls[2].prefix, "prefix identical across dates");
-  assert.equal(gw.calls[0].cacheKey, gw.calls[2].cacheKey);
-  assert.notEqual(gw.calls[0].task, gw.calls[2].task);
+  const [a, b] = gw.calls.filter((c) => c.name === "stage1");
+  assert.ok(a.prefix === b.prefix, "prefix identical across dates");
+  assert.equal(a.cacheKey, b.cacheKey);
+  assert.notEqual(a.task, b.task);
 });
 
 test("pipeline: a bad quote triggers exactly one repair call; a failed repair keeps the finding with quotes_ok:false", async () => {
@@ -125,7 +126,7 @@ test("pipeline: overrides with a base profile skip stage 1 and are applied to th
   const gw = new FakeGateway(byName({ stage2: () => ({ findings: [] }) }));
   const overrides = [{ field: "jurisdictions.BG", value: "false", note: "we don't serve Bulgaria" }];
   const { res } = await run(gw, { overrides, baseProfile: profile });
-  assert.equal(gw.calls.length, 1);
+  assert.ok(!gw.calls.some((c) => c.name === "stage1"), "stage 1 is skipped");
   assert.equal(gw.calls[0].name, "stage2");
   assert.deepEqual(res.profile.overrides, overrides);
   assert.equal(res.profile.jurisdictions.length, 0, "BG removed by the override");
@@ -151,7 +152,7 @@ test("pipeline: TruncatedError on stage 2 → one retry with doubled maxOutputTo
   const s2 = gw.calls.filter((c) => c.name === "stage2");
   assert.equal(s2.length, 2);
   assert.equal(s2[1].maxOutputTokens, s2[0].maxOutputTokens! * 2);
-  const batches = gw.calls.filter((c) => c.name.startsWith("stage2-"));
+  const batches = gw.calls.filter((c) => c.name.startsWith("stage2-") && c.name !== "stage2-sweep");
   assert.deepEqual(batches.map((c) => c.name), ["stage2-gdpr", "stage2-ai_act", "stage2-other"]);
   assert.equal(res.findings.length, 3);
   assert.deepEqual(res.findings.map((f) => f.id), ["F-001", "F-002", "F-003"], "ids renumbered and unique");
@@ -193,4 +194,24 @@ test("pipeline: the pack stage event reports context token counts up front", asy
   assert.ok(pack.tokens && pack.tokens.law > 100_000 && pack.tokens.code > 0);
   assert.equal(pack.tokens.window, 4_000_000);
   assert.ok(pack.tokens.total >= pack.tokens.law + pack.tokens.code);
+});
+
+test("pipeline: a coverage sweep on the cached context adds only genuinely new findings", async () => {
+  const dup = goodFinding("S-001"); // same law + article + file as F-001 → dropped
+  const extra: FindingDraft = { ...goodFinding("S-002"), title: "Locale shows BG users without BG privacy notice",
+    chain: { ...goodFinding().chain, evidence: [{ file: "locales/bg.json", line_start: 1, line_end: 1, snippet: '"signup": "Регистрация"' }] } };
+  const gw = new FakeGateway(byName({ stage1: () => profile, "stage2-sweep": () => ({ findings: [dup, extra] }), stage2: () => ({ findings: [goodFinding()] }) }));
+  const { res } = await run(gw);
+  const sweep = gw.calls.find((c) => c.name === "stage2-sweep")!;
+  assert.ok(sweep, "sweep call made");
+  assert.equal(sweep.cacheKey, gw.calls[0].cacheKey, "same cached prefix");
+  assert.match(sweep.task, /Age gate below BG consent age/, "the sweep sees the findings so far");
+  assert.equal(res.findings.length, 2, "duplicate dropped, new one kept");
+  assert.deepEqual(res.findings.map((f) => f.id), ["F-001", "F-002"]);
+});
+
+test("pipeline: a failing sweep never loses the stage-2 findings", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, "stage2-sweep": () => new Error("boom"), stage2: () => ({ findings: [goodFinding()] }) }));
+  const { res } = await run(gw);
+  assert.equal(res.findings.length, 1);
 });

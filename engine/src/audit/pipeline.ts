@@ -10,6 +10,7 @@ import type { Pack } from "../pack/pack.ts";
 import { buildPrefix } from "../prompt/build.ts";
 import { loadPrompts, type Prompts } from "./prompts.ts";
 import { checkFinding, verifyEvidence } from "./verify.ts";
+import { fingerprint } from "../emit/review.ts";
 import {
   ApplicabilityProfile, Stage2Output,
   type Finding, type FindingDraft, type Override, type Usage, type Evidence,
@@ -168,6 +169,23 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
           drafts.push(...(await call2(`stage2-${name}`, `<SCOPE>\n${topic}\n</SCOPE>`, STAGE2_MAX_TOKENS * 2)).object.findings);
         }
       }
+    }
+    // ---- Stage 2b: coverage sweep on the same cached context (only new findings are kept) ----
+    try {
+      const brief = drafts.map((d) => `- ${d.id}: ${d.title} | ${d.chain.provisions.map((p) => `${p.law_id} ${p.article}`).join(", ")} | ${d.chain.evidence.map((e) => `${e.file}:${e.line_start}`).join(", ")}`).join("\n");
+      const sw = await o.gateway.structured({
+        ...common, parent_id: span2.id, name: "stage2-sweep", schema: Stage2Output, maxOutputTokens: STAGE2_MAX_TOKENS,
+        task: prompts.render("sweep", { today, profile_json: JSON.stringify(profile, null, 2), findings_brief: brief || "(none)" }),
+      });
+      const seen = new Set(drafts.map((d) => fingerprint(d as Finding)));
+      for (const d of sw.object.findings) {
+        const fp = fingerprint(d as Finding);
+        if (seen.has(fp)) continue;
+        seen.add(fp);
+        drafts.push(d);
+      }
+    } catch {
+      /* the sweep only adds coverage; stage-2 findings stand on their own */
     }
     endObservation(o.db, span2.id, { output: { findings: drafts.length }, latency_ms: Date.now() - t2 });
 
