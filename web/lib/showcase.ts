@@ -31,7 +31,8 @@ export const showcase = {
   firstRequest: { prompt: 2_721_845, cached: 1_325_312 },
   rag: {
     label: "RAG baseline",
-    contextTokens: 200_760,
+    /** SubQ's count of the first request (the engine estimated 200,760). */
+    contextTokens: 191_102,
     findings: 3,
     verified: 3,
     costUsd: 0.04,

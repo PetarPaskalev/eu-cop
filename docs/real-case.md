@@ -13,7 +13,7 @@ One repo is an example, not a benchmark. The scored comparison over HireFlow's a
 
 | | Full context | RAG baseline |
 |---|---|---|
-| One request | 2,870,891 tokens, the engine's estimate (code 1,440,444 + law 1,430,447) | 200,760 tokens |
+| One request, SubQ's count | 2,721,845 tokens (the engine estimated 2,870,891: code 1,440,444 + law 1,430,447) | 191,102 tokens (estimated 200,760) |
 | Findings, all passing the citation checks | 3 | 3 |
 | Found by both | 2 | 2 |
 | Found only by this run | 1 | 1 |

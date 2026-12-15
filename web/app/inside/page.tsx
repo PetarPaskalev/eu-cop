@@ -23,9 +23,18 @@ const pct = (n: number) => `${(n / WINDOW) * 100}%`;
  * engine/data/eu-cop.db; the real codebase from lib/showcase.ts). The code share is the total minus the law, so it is
  * approximate; the retrieval split assumes its 100k law budget was filled.
  */
-const contexts: { name: string; note: string; total: number; law: number; approxTotal?: boolean; approxLaw?: boolean }[] = [
+const contexts: {
+  name: string;
+  note: string;
+  total: number;
+  law: number;
+  /** What the non-law part holds, when it is more than one repo's code. */
+  rest?: string;
+  approxTotal?: boolean;
+  approxLaw?: boolean;
+}[] = [
   { name: "HireFlow audit", note: "AI hiring demo, NL and BG", total: 1_400_000, law: LAW },
-  { name: "Flip test", note: "HireFlow before and after one change", total: 1_486_000, law: LAW, approxTotal: true },
+  { name: "Flip test", note: "HireFlow before and after one change", total: 1_486_000, law: LAW, rest: "two repo versions and both audits", approxTotal: true },
   { name: "Quillon audit", note: "AI finance demo, DE, FR and NL", total: 2_080_000, law: LAW },
   { name: "A real codebase", note: showcase.repo, total: showcase.firstRequest.prompt, law: LAW },
   { name: "Retrieval baseline", note: "what a search returned on Quillon", total: 192_000, law: 100_000, approxLaw: true },
@@ -201,7 +210,7 @@ function ContextMap() {
                 <div>
                   <div
                     className="relative flex h-6 gap-[2px] rounded-[4px] outline outline-1 -outline-offset-1 outline-dashed outline-rule"
-                    title={`${c.name}: ${lawT}${fmt(c.law)} law + ~${fmt(code)} code = ${totT}${fmt(c.total)} of 4M`}
+                    title={`${c.name}: ${lawT}${fmt(c.law)} law + ~${fmt(code)} ${c.rest ?? "code"} = ${totT}${fmt(c.total)} of 4M`}
                     aria-hidden
                   >
                     {[1, 2, 3].map((t) => (
@@ -212,7 +221,7 @@ function ContextMap() {
                   </div>
                   <p className="mt-1.5 text-[0.8rem] text-quiet">
                     {lawT}
-                    {fmt(c.law)} law + ~{fmt(code)} code ={" "}
+                    {fmt(c.law)} law + ~{fmt(code)} {c.rest ?? "code"} ={" "}
                     <span className="font-semibold text-ink">
                       {totT}
                       {fmt(c.total)}
@@ -225,8 +234,8 @@ function ContextMap() {
         </ul>
       </div>
       <p className="border-t border-rule px-5 py-2.5 text-[0.78rem] leading-snug text-quiet">
-        Totals are SubQ&rsquo;s own token counts for the first request of each run. The code share is the rest after
-        the law, so it is approximate. The law goes first and is the same for every audit, so SubQ serves it from
+        Totals are SubQ&rsquo;s own token counts for the first request of each run. The law share includes the
+        instructions, a few thousand tokens; the code share is the rest, so it is approximate. The law goes first and is the same for every audit, so SubQ serves it from
         cache.
       </p>
     </figure>
