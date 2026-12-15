@@ -7,7 +7,7 @@ How EU Cop should look and behave on GitHub PRs, modelled on CodeRabbit and Data
 1. **One summary comment, edited in place.** Never a new review per push. Find it by a hidden marker and update it.
 2. **Only what this PR changes.** Inline comments only for findings on changed lines, each posted once. Known findings stay in their threads; fixed ones get "Addressed in `<sha>`".
 3. **The merge gate is a check run, not the comment.** Serious findings on the changed lines fail the check, lower ones are neutral, and infra errors never block a merge.
-4. **Show it's working.** EU Cop takes 4–8 minutes. Say so at once, then replace the placeholder with the result.
+4. **Show it's working.** A full audit takes 12–40 minutes; an incremental PR audit measured 14–91 seconds. Say so at once, then replace the placeholder with the result.
 5. **No filler.** No poems, fortunes or tips. Every line is a finding, a number or an action.
 6. **Lead with SubQ.** The summary's first line says how much was read in one request. That's the product and the competition story.
 
@@ -58,6 +58,8 @@ Clean:
 Read 2.87M tokens (1.44M code + 1.43M law) in one SubQ Savant request · commit a1b2c3d
 11 earlier findings unchanged. Not legal advice; no findings does not mean compliant.
 ```
+
+The token counts in these mockups are the engine's estimates, the numbers the comment shows; SubQ itself counts the law at 1.33M tokens. Cost and time are illustrative: a measured full PR audit took 35 min and $0.23, an incremental one 91 s and $0.024.
 
 ## 2. Inline comment (one per new finding on a changed line)
 

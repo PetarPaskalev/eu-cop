@@ -224,7 +224,8 @@ function ContextMap() {
       </div>
       <p className="border-t border-rule px-5 py-2.5 text-[0.78rem] leading-snug text-quiet">
         The law goes first and is the same for every audit, so SubQ serves it from cache. Sizes are the engine&rsquo;s
-        estimates; SubQ counts the law at 1.33M, so a measured Quillon call is about 2.1M. Quillon&rsquo;s size is from a
+        estimates; SubQ counts the law at 1.33M, so measured requests are smaller: about 2.1M for Quillon, 2.72M
+        for the real codebase. Quillon&rsquo;s size is from a
         dry run; the flip test and baseline sizes are approximate.
       </p>
     </figure>
@@ -542,7 +543,7 @@ export default function Inside() {
               <Status done>Done &middot; with the owner&rsquo;s permission</Status>
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">A real codebase</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
-                {showcase.repo}: {fmt(showcase.full.contextTokens)} tokens in one request. Both runs found three
+                {showcase.repo}: {fmt(showcase.firstRequest.prompt)} tokens in one request. Both runs found three
                 problems. Only full context found a German employee-monitoring issue that needed the project notes, code
                 in another folder and German law together.
               </p>
@@ -560,8 +561,8 @@ export default function Inside() {
               <Status done>Done &middot; 15 Dec 2026</Status>
               <h3 className="mt-2 text-[1.2rem] font-semibold tracking-[-0.01em]">A live audit in the app</h3>
               <p className="mt-2 text-[0.97rem] leading-[1.6] text-quiet">
-                HireFlow, audited from the web app: 1.50M tokens, 17 findings (1 critical, 7 high, 9 medium) in 24.5
-                minutes for $0.25.
+                HireFlow, audited from the web app: 1.50M tokens by the engine&rsquo;s estimate, 17 findings (1 critical,
+                7 high, 9 medium) in 24.5 minutes for $0.25.
               </p>
               <More>
                 <p>

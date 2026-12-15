@@ -8,7 +8,7 @@ const mins = (n: number) => `${Math.round(n)} min`;
 export function RealCase() {
   const { full, rag, overlap, highlight: h, firstRequest } = showcase;
   const rows: [string, string, string][] = [
-    ["In one SubQ request", `${m(full.contextTokens)} tokens`, `${m(rag.contextTokens)} tokens`],
+    ["In one SubQ request", `${m(firstRequest.prompt)} tokens`, `${m(rag.contextTokens)} tokens`],
     ["Findings, all verified", String(full.verified), String(rag.verified)],
     ["Found by both", String(overlap.both.length), String(overlap.both.length)],
     ["Found only by this run", "1", "1"],

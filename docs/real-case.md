@@ -13,14 +13,14 @@ One repo is an example, not a benchmark. The scored comparison over HireFlow's a
 
 | | Full context | RAG baseline |
 |---|---|---|
-| One request | 2,870,891 tokens (code 1,440,444 + law 1,430,447) | 200,760 tokens |
+| One request | 2,870,891 tokens, the engine's estimate (code 1,440,444 + law 1,430,447) | 200,760 tokens |
 | Findings, all passing the citation checks | 3 | 3 |
 | Found by both | 2 | 2 |
 | Found only by this run | 1 | 1 |
 | Cost | $0.23 | $0.04 |
 | Time | 11 min 15 s | 6 min 26 s |
 
-The full-context run read 8,172,419 prompt tokens across all its calls; 83% came from SubQ's cache. Its first request already had 1,325,312 of 2,721,845 tokens cached, because the law corpus was cached from an earlier audit of a different repo.
+The full-context run read 8,172,419 prompt tokens across all its calls; 83% came from SubQ's cache. SubQ counted its first request at 2,721,845 tokens (the law is 1.33M by SubQ's count), and 1,325,312 of them were already cached, because the law corpus was cached from an earlier audit of a different repo.
 
 **Found by both:**
 

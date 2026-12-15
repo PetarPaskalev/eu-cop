@@ -12,7 +12,7 @@ Voice-over: "Is this AI hiring app legal in the Netherlands and Bulgaria? The an
 Show: the HireFlow repo tree, then the corpus list (EU + NL/BG/DE/FR/BE, original languages, drafts badged).
 
 ## 2. One context (0:20–0:40)
-Show: start an audit on `demo/hireflow`. The context meter fills right away: **~70k tokens of code + ~1.43M of law in one SubQ Savant context.**
+Show: start an audit on `demo/hireflow`. The context meter fills right away: **~70k tokens of code + ~1.43M of law in one SubQ Savant context.** (The meter shows the engine's estimate; SubQ itself counts the law at 1.33M tokens.)
 Voice-over: "No retrieval. EU Cop reads all the code and all the law at once."
 
 ## 3. Stage 1: who is this product for? (0:40–1:10)
