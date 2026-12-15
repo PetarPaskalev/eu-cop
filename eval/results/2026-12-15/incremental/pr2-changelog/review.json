@@ -1,0 +1,11 @@
+{
+  "body": "<!-- eu-cop:summary -->\n### EU Cop: no new findings\nRead **1.50M tokens** (67k code + 1.43M law) in one SubQ Savant request · $0.021 · 95% from cache · 1 min · commit 91edf28\nIncremental: built on the full audit of `b7c35d8` (17 known findings); only this PR's changes were analysed, with the whole repo in context.\n\n<details><summary>Which laws apply to this repo</summary>\n\nCountries NL 0.96, BG 0.90 · Customers: businesses and consumers · Minors: yes · AI features: Match Score ranking and auto-screening (high-risk), CV parsing and structured extraction (Lexiq extract) (high-risk), Mila candidate assistant (chat) (transparency), Job-ad wording assistant (transparency), Interview answer transcription (minimal), Interview affect and engagement signals (prohibited)\n</details>\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant.\n<sub>Updated automatically on every push.</sub>\n<!-- eu-cop:state eyJ2IjoxLCJmaW5kaW5ncyI6e319 -->",
+  "comments": [],
+  "fingerprints": [],
+  "resolved": [],
+  "check": {
+    "conclusion": "success",
+    "title": "No findings on changed lines",
+    "summary": "Read ≈1.50M tokens (67k code + 1.43M law) in one SubQ Savant request. Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+  }
+}

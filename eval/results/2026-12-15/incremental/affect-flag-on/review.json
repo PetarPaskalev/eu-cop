@@ -1,0 +1,19 @@
+{
+  "body": "<!-- eu-cop:summary -->\n### EU Cop: 1 new finding\nRead **1.50M tokens** (67k code + 1.43M law) in one SubQ Savant request · $0.024 · 95% from cache · 2 min · commit dba662d\nIncremental: built on the full audit of `b7c35d8` (17 known findings); only this PR's changes were analysed, with the whole repo in context.\n\n| | Finding | Law | Where |\n|---|---|---|---|\n| 🔴 Critical | Affect/emotion inference in interviews is switched on globally, a prohibited practice | AI Act Art. 5(1)(f) | `config/feature-flags.ts:14` |\n\n<details><summary>Which laws apply to this repo</summary>\n\nCountries NL 0.96, BG 0.90 · Customers: businesses and consumers · Minors: yes · AI features: Match Score ranking and auto-screening (high-risk), CV parsing and structured extraction (Lexiq extract) (high-risk), Mila candidate assistant (chat) (transparency), Job-ad wording assistant (transparency), Interview answer transcription (minimal), Interview affect and engagement signals (prohibited)\n</details>\nNot legal advice. EU Cop is an engineering aid; no findings does not mean compliant.\n<sub>Updated automatically on every push.</sub>\n<!-- eu-cop:state eyJ2IjoxLCJmaW5kaW5ncyI6eyI4ZTQ4YTc2ZTA1Njg5ZjRhIjp7InRpdGxlIjoiQWZmZWN0L2Vtb3Rpb24gaW5mZXJlbmNlIGluIGludGVydmlld3MgaXMgc3dpdGNoZWQgb24gZ2xvYmFsbHksIGEgcHJvaGliaXRlZCBwcmFjdGljZSIsImxhdyI6IkFJIEFjdCBBcnQuIDUoMSkoZikiLCJ3aGVyZSI6ImNvbmZpZy9mZWF0dXJlLWZsYWdzLnRzOjE0Iiwic2V2ZXJpdHkiOiJjcml0aWNhbCIsImluX3Njb3BlIjp0cnVlfX19 -->",
+  "comments": [
+    {
+      "path": "demo/hireflow/config/feature-flags.ts",
+      "line": 15,
+      "body": "🔴 **Critical** · AI Act Art. 5(1)(f)\n\n**Affect/emotion inference in interviews is switched on globally, a prohibited pr…**\n\nThis PR flips the global flag, so every Scale and Enterprise workspace now runs facial action-unit and voice-prosody analysis on async interview recordings and shows recruiters inferred enthusiasm, confidence, nervousness, stress and boredom scores plus 'High nervousness' / 'Low engagement' flags.\n\n> \"(f) the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in …\" (AI Act Art. 5(1)(f), [source](https://eur-lex.europa.eu/eli/reg/2024/1689/oj))\n\n<details><summary>Why it applies · evidence · prompt for an AI agent</summary>\n\nApplies because: ai_features.affect-signals (the PR turns config/feature-flags.ts:15 from enabled:false to enabled:true) + HireFlow, as provider, puts an AI system that infers emotions into service for use on candidates during job interviews, i.e. in the workplace area.\n\nEvidence: `config/feature-flags.ts:14-15` → `lib/ai/interview/insights.ts:26` → `lib/ai/interview/affect.ts:3-10` → `components/employer/InterviewInsightsPanel.tsx:17-18` → `lib/flags.ts:7-9`\n\nAlso cites: AI Act Annex III point 1(c)\n\nPrompt for an AI agent: In config/feature-flags.ts around line 15: Do not enable it. Revert config/feature-flags.ts to `interviewAffectSignals: { enabled: false, plans: [\"scale\", \"enterprise\"] }`, remove the `analyzeAffect` branch in lib/ai/interview/insights.ts:26, and drop the emotion section from components/employer/InterviewInsightsPanel.tsx (or delete lib/ai/interview/affect.ts). Emotion inference in hiring cannot be cured by consent or disclosure; if kept for research it must not process real candidate interviews.\n</details>\n\n✓ Quote and lines verified · Not legal advice\n\n<!-- eu-cop:fp=8e48a76e05689f4a -->"
+    }
+  ],
+  "fingerprints": [
+    "8e48a76e05689f4a"
+  ],
+  "resolved": [],
+  "check": {
+    "conclusion": "failure",
+    "title": "1 finding on changed lines (1 at or above high)",
+    "summary": "Read ≈1.50M tokens (67k code + 1.43M law) in one SubQ Savant request. Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant."
+  }
+}

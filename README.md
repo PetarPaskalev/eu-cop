@@ -45,7 +45,7 @@ Tests: `npm test` in `engine/`, with no network. To work offline at no SubQ cost
 ```
 
 - **A push to main** runs a full audit and saves it as a baseline.
-- **A PR** reuses that baseline. It skips the "which law applies" step and the coverage sweep and analyses only the PR's changes, with the whole repo still in context.
+- **A PR** reuses that baseline. It skips the "which law applies" step and the coverage sweep and analyses only the PR's changes, with the whole repo still in context. Measured: **91 seconds and $0.02** instead of 35 minutes and $0.23 ([details](eval/results/2026-12-15/incremental/README.md)).
 - **PRs from forks** get a safe two-workflow setup in [action/examples/](action/examples/).
 
 ## Results
@@ -62,6 +62,7 @@ Tests: `npm test` in `engine/`, with no network. To work offline at no SubQ cost
 
 - **RAG leads on HireFlow.** One full-context case is an outlier: Savant returned only 2 findings. Without it, full context averages 0.80 against RAG's 0.77.
 - **HireFlow is small** (~70k tokens of code), so RAG sees most of it. **Quillon** (~776k tokens, 17 problems spanning 2–4 folders) is the cross-file test. Its results come after a re-run of the cases that failed.
+- **Incremental PR check:** turning on interview emotion analysis was caught in **91 seconds** as 🔴 Critical (AI Act Art. 5(1)(f)). The evidence ran across 5 files and every citation was verified. The law was read from SubQ's cache, which audits of another repo had filled.
 - **On a real PR** ([#2](https://github.com/PetarPaskalev/eu-cop/pull/2)), enabling interview emotion analysis failed the check with a 🔴 Critical finding (AI Act Art. 5(1)(f)). Its evidence ran through four files, `feature-flags.ts → affect.ts → insights.ts → InterviewInsightsPanel.tsx`.
 - **On a private codebase** ([docs/real-case.md](docs/real-case.md)), only full context found a German employee-monitoring issue that needed a project note, code in another folder and the BDSG read together.
 

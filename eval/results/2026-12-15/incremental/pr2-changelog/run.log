@@ -1,0 +1,10 @@
+10:35:29
+EU Cop · hireflow · files: 119 · laws: 47 · est_tokens: 1497484 · cache_key: d0f63c19b742cf31b4af9c96c4b8eed1
+[0.0s] pack
+[0.0s] stage2
+[13.8s] verify2
+[13.8s] tokens: 1401616 in (1325312 cached), 161 out, $0.0210
+[13.8s] done
+wrote json, md, review to /private/tmp/claude-501/s/560830986410/scratchpad/pr2-out
+node src/cli.ts audit "$WT/demo/hireflow" --diff bbc36b3 --baseline  --exclud  0.82s user 0.17s system 6% cpu 14.486 total
+10:35:43

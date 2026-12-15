@@ -77,6 +77,8 @@ A full audit reads the whole repo, works out which laws apply (stage 1), lists f
 2. **A PR** restores the baseline for its base commit (or the latest one there is), skips stage 1 and the sweep, and asks Savant only for problems on the lines the PR adds or changes, or problems it makes worse. The whole repo and the law are still in context, so it can follow a change across files. Known findings are not repeated.
 3. The PR comment says so: `Incremental: built on the full audit of abc1234 (N known findings)`.
 
+Measured on HireFlow (1.5M tokens): a PR that turns on emotion analysis got a verified 🔴 Critical finding in **91 s for $0.024**. A changelog-only PR came back clean in 14 s. The full PR audit took 35 min and $0.23. See [eval/results/2026-12-15/incremental](../eval/results/2026-12-15/incremental/README.md).
+
 There is no baseline until the first push to the default branch (or a manual `workflow_dispatch` there) finishes. Until then PRs fall back to a full PR audit. If the restored baseline comes from an older commit than the PR's base, changes made in between are not re-checked until the next push audit.
 
 ## Spend control on busy or public repos
@@ -101,7 +103,7 @@ The law corpus is about 1.4M tokens. A typical web repo adds 0.2–1.5M. Measure
 - **Time:** a full audit took 12–40 minutes, about 24 typically. Stage 1 took 4–13 minutes, stage 2 took 4–20, and the coverage sweep took 6–13. Most of that is Savant reasoning, not reading: a RAG run that sends only 0.2M tokens took about as long. The job timeout in the examples is 60 minutes for that reason.
 - **Cost:** about $0.20–$0.35 per full audit at list price ($0.10 per M input tokens, $0.01 per M cached, $0.50 per M output).
 - **Cache:** every audit asks SubQ for the same cached law, whatever the repo, and stage 2 reuses stage 1's prefix (over 90% cached). The PR comment shows the share of input read from cache.
-- **Incremental PRs** skip stage 1 and the sweep (see above), so they need roughly the stage 2 time.
+- **Incremental PRs** skip stage 1 and the sweep (see above): 14–91 s and about $0.02 in our measurements.
 
 ## Forks
 
