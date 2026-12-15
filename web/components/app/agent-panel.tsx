@@ -43,14 +43,20 @@ function toolChip(type: string, input: Record<string, unknown> | undefined) {
   }
 }
 
-/** The engine answers errors as JSON {error}; the transport hands us the raw body. */
+/** The engine answers errors as JSON {error}; the transport hands us the raw body or a stream error. */
 function chatError(e: Error) {
+  let msg = e.message;
   try {
-    const msg = (JSON.parse(e.message) as { error?: string }).error;
-    if (msg?.includes("stage 1")) return "Chat opens once the audit has worked out which laws apply.";
-    if (msg) return `${msg.charAt(0).toUpperCase()}${msg.slice(1)}.`;
+    msg = (JSON.parse(e.message) as { error?: string }).error ?? msg;
   } catch {}
-  return "The agent didn't answer. Check that the engine is running, then send again.";
+  if (/rate.?limit|concurrent input tokens|busy/i.test(msg)) {
+    return "SubQ is busy: too many tokens are being read at once on this key. Send again in a minute.";
+  }
+  if (msg.includes("stage 1")) return "Chat opens once the audit has worked out which laws apply.";
+  if (/failed to fetch|networkerror|load failed/i.test(msg)) return "Can't reach the engine. Check that it's running, then send again.";
+  // The AI SDK masks stream errors as "An error occurred." unless the server forwards them.
+  if (msg && msg.length < 160 && !msg.startsWith("{") && !/^an error occurred/i.test(msg)) return `${msg.charAt(0).toUpperCase()}${msg.slice(1).replace(/\.?$/, ".")}`;
+  return "The agent didn't answer. Send again; if it keeps failing, check the engine log.";
 }
 
 export function AgentPanel({
@@ -168,11 +174,7 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
                 })}
               </li>
             ))}
-            {status === "submitted" && (
-              <li className="text-[0.88rem] text-quiet" aria-live="polite">
-                Reading the cached audit…
-              </li>
-            )}
+            {status === "submitted" && <Waiting />}
             {error && (
               <li className="rounded-lg border border-violation/30 bg-[#C8102E0D] px-3 py-2 text-[0.88rem] text-violation">
                 {chatError(error)}
@@ -223,6 +225,24 @@ function Chat({ auditId, question }: { auditId: string; question: { text: string
         </div>
       </form>
     </>
+  );
+}
+
+/** The first token can take a while on a multi-million-token context: show that it's working. */
+function Waiting() {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setSeconds((n) => n + 1), 1000);
+    return () => {
+      clearInterval(t);
+    };
+  }, []);
+  return (
+    <li className="flex items-center gap-2 text-[0.88rem] text-quiet" aria-live="polite">
+      <span className="size-1.5 animate-pulse rounded-full bg-eu motion-reduce:animate-none" aria-hidden />
+      Reading your repo and the law from SubQ&rsquo;s cache
+      {seconds >= 3 && <span className="tabular-nums">{`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</span>}
+    </li>
   );
 }
 

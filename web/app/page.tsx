@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { EvidenceChain } from "@/components/site/evidence-chain";
 import { FlipTest } from "@/components/site/flip-test";
+import { RealCase } from "@/components/site/real-case";
 import { Mark, Wordmark } from "@/components/site/mark";
 
 const steps = [
@@ -128,9 +129,11 @@ export default function Home() {
               </p>
               <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-[1.65] text-quiet">
                 SubQ Savant takes up to 4 million tokens in a single request, so
-                EU Cop sends all of it at once and the model can connect them.
-                We&rsquo;ll publish how that compares with a retrieval baseline on
-                the same questions.
+                EU Cop sends all of it at once and the model can connect them.{" "}
+                <a href="#real-case" className="font-medium text-eu underline-offset-4 hover:underline">
+                  See it on a real codebase
+                </a>
+                .
               </p>
             </div>
 
@@ -175,6 +178,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <RealCase />
 
         {/* How it works */}
         <section id="how" className="mx-auto mt-28 max-w-6xl scroll-mt-24 px-5 sm:mt-36 sm:px-8">
