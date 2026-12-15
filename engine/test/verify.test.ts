@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { normalize, verifyEvidence, verifyProvision, verifyFinding } from "../src/audit/verify.ts";
+import { normalize, verifyEvidence, verifyProvision, verifyFinding, checkFinding } from "../src/audit/verify.ts";
 import { packRepo } from "../src/pack/pack.ts";
 import { loadCorpus } from "../src/corpus/load.ts";
 import type { FindingDraft, Provision } from "../src/contract.ts";
@@ -91,7 +91,7 @@ const draft = (provisions: Provision[]): FindingDraft => ({
 
 test("verify: verifyFinding sets citation_check and takes status/layer/url from the corpus, not the model", () => {
   const f = verifyFinding(pack, corpus, draft([prov({ status: "draft", layer: "eu", url: "made-up" })]));
-  assert.deepEqual(f.citation_check, { evidence_ok: true, quotes_ok: true, draft_only: false });
+  assert.deepEqual(f.citation_check, { evidence_ok: true, quotes_ok: true, draft_only: false, refs_ok: true });
   assert.equal(f.chain.provisions[0].status, "in_force");
   assert.equal(f.chain.provisions[0].layer, "national");
   assert.notEqual(f.chain.provisions[0].url, "made-up");
@@ -109,4 +109,17 @@ test("verify: a finding whose only provision is a draft law gets draft_only", ()
 
 test("verify: a finding with no provisions is not quotes_ok", () => {
   assert.equal(verifyFinding(pack, corpus, draft([])).citation_check.quotes_ok, false);
+});
+
+test("verify: file:line references inside applies_because are checked (refs_ok)", () => {
+  const ok = verifyFinding(pack, corpus, { ...draft([prov({})]), applies_because: "Applies because: signup at app/signup/page.tsx:2 (min age) and app/signup/page.tsx:3-4" });
+  assert.equal(ok.citation_check.refs_ok, true);
+  const badLine = verifyFinding(pack, corpus, { ...draft([prov({})]), applies_because: "Applies because: app/signup/page.tsx:99" });
+  assert.equal(badLine.citation_check.refs_ok, false);
+  const badFile = verifyFinding(pack, corpus, { ...draft([prov({})]), applies_because: "Applies because: locales/bg.json:1" });
+  assert.equal(badFile.citation_check.refs_ok, false, "file not in this repo");
+  const none = verifyFinding(pack, corpus, { ...draft([prov({})]), applies_because: "Applies because: Bulgarian users can sign up" });
+  assert.equal(none.citation_check.refs_ok, true, "no references → nothing to fail");
+  const { problems } = checkFinding(pack, corpus, { ...draft([prov({})]), applies_because: "x app/signup/page.tsx:99" });
+  assert.ok(problems.some((p) => /applies_because/.test(p)));
 });

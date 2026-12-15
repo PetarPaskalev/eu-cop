@@ -125,6 +125,8 @@ export const CitationCheck = z.object({
   evidence_ok: z.boolean(),
   quotes_ok: z.boolean(),
   draft_only: z.boolean(),
+  /** file:line references written inside applies_because exist in the audited repo. */
+  refs_ok: z.boolean().optional(),
 });
 
 export const Finding = z.object({ ...FindingBody, citation_check: CitationCheck });

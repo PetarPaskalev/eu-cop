@@ -100,6 +100,9 @@ export function checkFinding(pack: Pack, corpus: Corpus, f: FindingDraft | Findi
     }
     return r.ok;
   });
+  const refs = [...f.applies_because.matchAll(/([A-Za-z0-9_.@\-/]+\.[A-Za-z0-9]{1,10}):(\d+)(?:-(\d+))?/g)];
+  const badRefs = refs.filter((m) => !readLines(pack, m[1], Number(m[2]), Number(m[3] ?? m[2])));
+  for (const m of badRefs) problems.push(`applies_because reference ${m[0]} does not exist in the repository`);
   if (!f.chain.evidence.length) problems.push("no code evidence");
   if (!provisions.length) problems.push("no legal provision");
   const draft_only = provisions.length > 0 && provisions.every((p) => p.status === "draft");
@@ -111,6 +114,7 @@ export function checkFinding(pack: Pack, corpus: Corpus, f: FindingDraft | Findi
       evidence_ok: evOk.length > 0 && evOk.every(Boolean),
       quotes_ok: qOk.length > 0 && qOk.every(Boolean),
       draft_only,
+      refs_ok: badRefs.length === 0,
     },
   };
   return { finding, problems };

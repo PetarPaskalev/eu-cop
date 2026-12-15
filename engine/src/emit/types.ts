@@ -37,6 +37,7 @@ export function badges(f: Finding): string {
   if (!f.citation_check.evidence_ok) b.push("⚠ evidence unverified");
   if (!f.citation_check.quotes_ok) b.push("⚠ quote unverified");
   if (f.citation_check.draft_only) b.push("⚠ based on DRAFT law only");
+  if (f.citation_check.refs_ok === false) b.push("⚠ reference unverified");
   return b.join(" · ");
 }
 
