@@ -1,0 +1,178 @@
+"use client";
+
+import useSWR from "swr";
+
+import { CHAT_LIVE, ENGINE_URL, USE_MOCKS, isLive } from "./config";
+import type { AnnotationQueueItem, AuditRecord, AuditSource, DatasetItem, Experiment, Observation, Override, Score, Trace } from "./contract";
+import {
+  mockAnnotationQueue,
+  mockAudits,
+  mockDatasetItems,
+  mockExperiments,
+  mockObservations,
+  mockScores,
+  mockTraces,
+} from "./mock-data";
+
+async function engine<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${ENGINE_URL}${path}`, {
+    ...init,
+    headers: { "content-type": "application/json", ...init?.headers },
+  });
+  if (!res.ok) {
+    // The engine answers errors as {error}; show that message when there is one.
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(body?.error ?? `${init?.method ?? "GET"} ${path} returned ${res.status}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Mock responses mirror the engine's HTTP API (docs/superpowers/specs/2026-12-14-eu-cop-backend-design.md). */
+async function mock(path: string): Promise<unknown> {
+  await wait(250);
+  const url = new URL(path, "http://mock");
+  const p = url.pathname;
+  if (p === "/api/audits") return mockAudits;
+  const audit = p.match(/^\/api\/audits\/([^/]+)$/);
+  if (audit) {
+    const found = mockAudits.find((a) => a.id === audit[1]);
+    if (!found) throw new Error(`No audit ${audit[1]}`);
+    return found;
+  }
+  if (p === "/api/eval/experiments") return mockExperiments;
+  if (p === "/api/eval/datasets") return [{ id: "hireflow", name: "HireFlow variants", items: mockDatasetItems }];
+  if (p === "/api/traces") {
+    const id = url.searchParams.get("audit_id");
+    return id ? mockTraces.filter((t) => t.audit_id === id) : mockTraces;
+  }
+  const trace = p.match(/^\/api\/traces\/([^/]+)$/);
+  if (trace) {
+    const t = mockTraces.find((x) => x.id === trace[1]);
+    if (!t) throw new Error(`No trace ${trace[1]}`);
+    return {
+      ...t,
+      observations: mockObservations.filter((o) => o.trace_id === t.id),
+      scores: mockScores.filter((s) => s.trace_id === t.id),
+    };
+  }
+  if (p === "/api/annotations/queue") return mockAnnotationQueue;
+  throw new Error(`No mock for ${path}`);
+}
+
+export const fetcher = <T,>(path: string) => (isLive(path) ? engine<T>(path) : (mock(path) as Promise<T>));
+
+export function useAudits() {
+  // Poll while any audit is running so the list's stage labels move.
+  return useSWR<AuditRecord[]>("/api/audits", fetcher, {
+    refreshInterval: (list) => (list?.some((a) => a.status !== "done" && a.status !== "error") ? 4000 : 0),
+  });
+}
+export function useAudit(id: string) {
+  return useSWR<AuditRecord>(`/api/audits/${id}`, fetcher);
+}
+export function useExperiments() {
+  // Experiments run in the background on the engine; poll while one is running.
+  return useSWR<Experiment[]>("/api/eval/experiments", fetcher, {
+    refreshInterval: (list) => (list?.some((e) => e.status === "running") ? 5000 : 0),
+  });
+}
+export function useDatasets() {
+  return useSWR<{ id: string; name: string; items: DatasetItem[] }[]>("/api/eval/datasets", fetcher);
+}
+export function useTraces(auditId?: string) {
+  return useSWR<Trace[]>(auditId ? `/api/traces?audit_id=${auditId}` : "/api/traces", fetcher);
+}
+/**
+ * Size of the one SubQ Savant request (repo + law), from the audit's trace. usage.prompt_tokens can't be used
+ * for this: it adds up every call (stage 1, stage 2, repair), so it can exceed the 4M window.
+ */
+export function useContextTokens(audit: AuditRecord) {
+  const { data } = useSWR<Trace[]>(
+    audit.status === "done" ? `/api/traces?audit_id=${audit.id}&kind=audit` : null,
+    fetcher
+  );
+  const t = data?.find((x) => typeof x.metadata.est_tokens === "number");
+  return (t?.metadata.est_tokens as number | undefined) ?? null;
+}
+
+export function useTrace(id: string) {
+  return useSWR<Trace & { observations: Observation[]; scores: Score[] }>(`/api/traces/${id}`, fetcher);
+}
+export function useAnnotationQueue() {
+  return useSWR<AnnotationQueueItem[]>("/api/annotations/queue", fetcher);
+}
+
+/** Returns the new revision (status queued), or null in sample mode. */
+export async function patchProfile(auditId: string, overrides: Override[]): Promise<AuditRecord | null> {
+  if (!isLive(`/api/audits/${auditId}/profile`)) {
+    await wait(600);
+    return null;
+  }
+  return engine<AuditRecord>(`/api/audits/${auditId}/profile`, { method: "PATCH", body: JSON.stringify({ overrides }) });
+}
+
+export async function startAudit(source: AuditSource, target: "auditor" | "rag" = "auditor"): Promise<{ audit_id: string }> {
+  return engine<{ audit_id: string }>("/api/audits", {
+    method: "POST",
+    body: JSON.stringify({ source, ...(target === "rag" && { options: { target } }) }),
+  });
+}
+
+export function eventsUrl(auditId: string) {
+  return isLive(`/api/audits/${auditId}/events`) ? `${ENGINE_URL}/api/audits/${auditId}/events` : null;
+}
+
+/** Runs in the background on the engine (202). With a real gateway this spends SubQ credit. */
+export async function startExperiment(body: { dataset_id: string; target: "auditor" | "rag"; judge: "snap" | "savant" | "both" | "none" }) {
+  return engine<unknown>("/api/eval/experiments", { method: "POST", body: JSON.stringify(body) });
+}
+
+/** Mirrors FlipExplanation in engine/src/audit/flip.ts (not in contract.ts yet). */
+export type FlipExplanation = {
+  changed_signals: { file: string; line: number; before: string; after: string; why_it_matters: string }[];
+  profile_changes: { field: string; before: string; after: string; reasoning: string }[];
+  findings_added: { title: string; provisions: string[]; why: string }[];
+  findings_removed: { title: string; provisions: string[]; why: string }[];
+  narrative: string;
+};
+export type FlipJob = {
+  id: string;
+  status: "running" | "done" | "error";
+  result: FlipExplanation | null;
+  diff: string | null;
+  trace_id: string | null;
+  est_tokens: number | null;
+  error: string | null;
+};
+
+/** Savant reads the law plus BOTH repo versions in one request and explains why the legal picture changed. */
+export async function startFlip(base_audit_id: string, variant_audit_id: string) {
+  return engine<{ flip_id: string }>("/api/flip", { method: "POST", body: JSON.stringify({ base_audit_id, variant_audit_id }) });
+}
+
+export function useFlip(id: string | null) {
+  return useSWR<FlipJob>(id ? `/api/flip/${id}` : null, (p: string) => engine<FlipJob>(p), {
+    refreshInterval: (j) => (j?.status === "running" ? 3000 : 0),
+  });
+}
+
+/** agree: null means unsure. */
+export async function postAnnotation(body: { item_id: string; agree: boolean | null; rubric: Record<string, number>; comment: string }) {
+  if (!isLive("/api/annotations")) {
+    await wait(300);
+    return { ok: true };
+  }
+  return engine("/api/annotations", { method: "POST", body: JSON.stringify(body) });
+}
+
+export type ExportFile = "vault.zip" | "audit.canvas" | "results.sarif" | "summary.md" | "findings.json";
+
+export function exportUrl(auditId: string, file: ExportFile) {
+  return `${ENGINE_URL}/api/audits/${auditId}/export/${file}`;
+}
+
+export function chatUrl(auditId: string) {
+  return USE_MOCKS || !CHAT_LIVE ? "/api/mock/chat" : `${ENGINE_URL}/api/audits/${auditId}/chat`;
+}
