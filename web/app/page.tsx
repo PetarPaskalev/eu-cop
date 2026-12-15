@@ -20,7 +20,7 @@ const steps = [
   },
   {
     title: "Check its own citations",
-    body: "Every quote is matched against the law text and every file and line against your code before a finding is shown. A judge model then grades the reasoning.",
+    body: "Every quote is matched against the law text and every file and line against your code before a finding is shown. In our eval, a second SubQ model, Snap, grades the reasoning.",
   },
   {
     title: "Answer follow-up questions",
@@ -184,7 +184,7 @@ export default function Home() {
         {/* How it works */}
         <section id="how" className="mx-auto mt-28 max-w-6xl scroll-mt-24 px-5 sm:mt-36 sm:px-8">
           <h2 className="max-w-[18ch] text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-            How an audit will run
+            How an audit runs
           </h2>
           <ol className="mt-12 border-t border-rule">
             {steps.map((s, i) => (
@@ -238,8 +238,8 @@ export default function Home() {
 
             <div>
               <p className="text-[1.05rem] leading-[1.65] text-quiet">
-                As a chat agent over the same audit, it will answer questions with
-                the evidence attached.
+                As a chat agent over the same audit, it answers questions with the
+                evidence attached, and proposes changes only as cards you approve.
               </p>
               <div className="mt-6 space-y-3 text-[0.95rem] leading-relaxed">
                 <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-eu px-4 py-3 text-white">
@@ -356,11 +356,11 @@ export default function Home() {
                 Graded, not taken on trust
               </h2>
               <p className="mt-5 max-w-[34rem] text-[1.05rem] leading-[1.65] text-quiet">
-                HireFlow, our demo app, will ship with planted problems and an
-                answer key. Every run will be traced with its tokens, cache
-                hits, latency and cost, scored against that key and compared
-                with a retrieval baseline. People will review the reasoning to
-                keep the judge model honest.
+                HireFlow, our demo app, has planted problems and an answer key.
+                Every run is traced with its tokens, cache hits, latency and
+                cost, scored against that key and compared with a retrieval
+                baseline. People review the reasoning to keep the judge model
+                honest.
               </p>
             </div>
             <div className="self-center rounded-xl border border-rule bg-white">
@@ -397,8 +397,8 @@ export default function Home() {
             </h2>
             <p className="relative mt-5 max-w-[36rem] text-[1.05rem] leading-[1.65] text-white/80">
               EU Cop runs on SubQ Savant and its 4M-token context. We&rsquo;re
-              building it in the open, and this page will show the first real
-              audit as soon as it runs.
+              building it in the open; the first real audit is above, and the
+              scored results land here as the runs finish.
             </p>
             <a
               href="#how"
