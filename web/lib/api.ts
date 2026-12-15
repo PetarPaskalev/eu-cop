@@ -89,10 +89,13 @@ export function useTraces(auditId?: string) {
  * for this: it adds up every call (stage 1, stage 2, repair), so it can exceed the 4M window.
  */
 export function useContextTokens(audit: AuditRecord) {
+  const known = audit.context_tokens?.total;
+  // Audits from before context_tokens existed: fall back to the audit trace's estimate.
   const { data } = useSWR<Trace[]>(
-    audit.status === "done" ? `/api/traces?audit_id=${audit.id}&kind=audit` : null,
+    !known && audit.status === "done" ? `/api/traces?audit_id=${audit.id}&kind=audit` : null,
     fetcher
   );
+  if (known) return known;
   const t = data?.find((x) => typeof x.metadata.est_tokens === "number");
   return (t?.metadata.est_tokens as number | undefined) ?? null;
 }

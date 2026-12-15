@@ -48,7 +48,7 @@ EUCOP_FAKE_GATEWAY=test/fixtures/fake-audit.json EUCOP_FAKE_DELAY_MS=6000 \
 ## How it is built
 
 - Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, shadcn/ui on Base UI, Magic UI's animated beam, SWR, the AI SDK's `useChat`.
-- `lib/contract.ts` is a verbatim copy of `engine/src/contract.ts`, the API's source of truth. Re-copy it when the engine changes; don't import across folders.
+- `lib/contract.ts` (and the `lib/canary.ts` it imports) are verbatim copies of `engine/src/`, the API's source of truth. Re-copy them when the engine changes; don't import across folders. `allowImportingTsExtensions` is on so the copy stays verbatim.
 - `lib/config.ts` decides which endpoints go to the engine and which use sample data (`lib/mock-data.ts`, which mirrors the engine's shapes).
 - `lib/api.ts` has the fetchers, SWR hooks and actions. Audit progress follows the engine's server-sent events (`components/app/audit-progress.tsx`).
 - The agent streams AI SDK UI messages. `data-action` parts become approval cards; nothing changes until you approve.
