@@ -258,8 +258,11 @@ export function createGateway(opts: {
           }
           if (finishReason !== "stop") throw new Error(`stream ended with finish_reason=${finishReason}`);
           const object = (await result.output) as T;
+          const summary = object && typeof object === "object"
+            ? Object.fromEntries(Object.entries(object as Record<string, unknown>).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, (v as unknown[]).length]))
+            : {};
           endObservation(opts.db, obs.id, {
-            output: { finish_reason: finishReason, ttft_ms: ttft }, usage, model: modelId, prompt_version: c.promptVersion, latency_ms,
+            output: { finish_reason: finishReason, ttft_ms: ttft, summary }, usage, model: modelId, prompt_version: c.promptVersion, latency_ms,
           });
           return { object, usage, finishReason, latency_ms, ttft_ms: ttft };
         } catch (e) {

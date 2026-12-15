@@ -188,3 +188,12 @@ test("chat: very long histories are trimmed (oldest turns first) so the prefix a
   assert.equal((kept[0] as { role: string }).role, "user", "history starts on a user turn");
   assert.deepEqual(trimHistory(msgs.slice(0, 3), 150_000), msgs.slice(0, 3), "short histories untouched");
 });
+
+test("chat: a completed turn ends its trace (ended_at set)", async () => {
+  const { ctx, db } = setup();
+  const res = await handleChat({ messages: [{ id: "u1", role: "user", parts: [{ type: "text", text: "hi" }] }] }, ctx);
+  await res.text();
+  await new Promise((r) => setTimeout(r, 20));
+  const t = listTraces(db, { audit_id: ctx.audit.id, kind: "chat" })[0];
+  assert.ok(t.ended_at, "chat trace ended");
+});

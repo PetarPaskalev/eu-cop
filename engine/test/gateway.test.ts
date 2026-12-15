@@ -252,3 +252,12 @@ test("review fix: a chat stream abandoned by the client releases its token budge
   const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("budget leaked: audit still waiting")), 2000));
   await Promise.race([next, timeout]);
 });
+
+test("gateway: generation observations record a summary of the structured output (e.g. how many findings)", async () => {
+  const { db, trace } = setup([() => sse(JSON.stringify({ answer: "hi" }))]);
+  const gw2 = createGateway({ apiKey: "k", baseURL: "https://api.subq.test/v1", fetch: fakeFetch([() => sse(JSON.stringify({ findings: [{ a: 1 }, { a: 2 }] }))]), db, backoffMs: [] });
+  const { z: zz } = await import("zod");
+  await gw2.structured({ schema: zz.object({ findings: zz.array(zz.object({ a: zz.number() })) }), system: "s", prefix: "p", task: "t", cacheKey: "k", trace_id: trace.id, name: "stage2", effort: "low", estTokens: 1 });
+  const g = getTrace(db, trace.id)!.observations.find((o) => o.name === "stage2")!;
+  assert.deepEqual((g.output as { summary: Record<string, number> }).summary, { findings: 2 });
+});

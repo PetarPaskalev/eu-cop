@@ -96,8 +96,9 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
 
   // ---- inline comments: new findings on changed lines only ----
   const changedFiles = new Set(o.changedFiles);
+  // The PRIMARY evidence (listed first) decides whether a finding belongs to this PR; other evidence is context.
   const anchor = (f: Finding): { path: string; line: number } | null => {
-    for (const e of f.chain.evidence) {
+    for (const e of f.chain.evidence.slice(0, 1)) {
       if (o.changedLines) {
         const lines = o.changedLines.get(e.file);
         if (!lines) continue;
@@ -148,7 +149,7 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
   // ---- check run (the merge gate) ----
   // PR mode: judge what the PR touches (evidence on changed lines), on EVERY push — "new since the last push" is only
   // for de-duplicating comments. Full mode (no diff): judge every finding.
-  const touchesChange = (f: Finding) => !o.changedLines || f.chain.evidence.some((e) => {
+  const touchesChange = (f: Finding) => !o.changedLines || f.chain.evidence.slice(0, 1).some((e) => {
     const lines = o.changedLines!.get(e.file);
     if (!lines) return false;
     for (let l = e.line_start; l <= e.line_end; l++) if (lines.has(l)) return true;
@@ -200,7 +201,7 @@ function inlineBody(f: Finding, at: { path: string; line: number }, lawLabel: (p
     `Applies because: ${f.applies_because.replace(/^applies because:\s*/i, "")}`,
     `Evidence: ${chain}`,
     rest.length ? `Also cites: ${rest.map(lawLabel).join(", ")}` : "",
-    `Prompt for an AI agent: In ${at.path} around line ${at.line}, ${f.chain.fix.description}`,
+    `Prompt for an AI agent: In ${at.path} around line ${at.line}: ${f.chain.fix.description}`,
     auditUrl ? `[View in EU Cop](${auditUrl})` : "",
   ].filter(Boolean).join("\n\n");
   return [

@@ -149,6 +149,15 @@ export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatConte
   const gen = startObservation(ctx.db, trace.id, { type: "generation", name: "chat", input: { last: body.messages.at(-1) } });
   const t0 = Date.now();
   const history = await convertToModelMessages(trimHistory(body.messages));
+  let ended = false;
+  const finish = (e: Parameters<typeof endObservation>[2]) => {
+    if (ended) return;
+    ended = true;
+    endObservation(ctx.db, gen.id, e);
+    endTrace(ctx.db, trace.id);
+  };
+  // a client that disconnects mid-answer must still close the trace
+  signal?.addEventListener("abort", () => finish({ level: "error", status_message: "client disconnected", latency_ms: Date.now() - t0 }), { once: true });
 
   const stream = createUIMessageStream({
     execute: ({ writer }) => {
@@ -161,19 +170,15 @@ export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatConte
         providerOptions: { subquadratic: { reasoningEffort: "low" } },
         maxRetries: 0,
         abortSignal: signal,
-        onEnd: (e) => {
-          endObservation(ctx.db, gen.id, {
-            output: { text: e.text?.slice(0, 4000) }, usage: toTokenUsage(e.totalUsage as never), model: ctx.gateway.modelId,
-            prompt_version: ctx.prompts.version, latency_ms: Date.now() - t0,
-          });
-          endTrace(ctx.db, trace.id);
-        },
+        onEnd: (e) => finish({
+          output: { text: e.text?.slice(0, 4000) }, usage: toTokenUsage(e.totalUsage as never), model: ctx.gateway.modelId,
+          prompt_version: ctx.prompts.version, latency_ms: Date.now() - t0,
+        }),
       });
       writer.merge(toUIMessageStream({ stream: result.stream, onError: friendlyError }));
     },
     onError: (e) => {
-      endObservation(ctx.db, gen.id, { level: "error", status_message: String((e as Error)?.message ?? e), latency_ms: Date.now() - t0 });
-      endTrace(ctx.db, trace.id);
+      finish({ level: "error", status_message: String((e as Error)?.message ?? e), latency_ms: Date.now() - t0 });
       return friendlyError(e);
     },
   });

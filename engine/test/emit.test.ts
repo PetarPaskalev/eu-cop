@@ -210,3 +210,17 @@ test("review: the comment's one-sentence body starts with a capital letter", () 
   const c = toReview({ ...withCtx, findings: [lower] }, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([11])]]), previousFingerprints: [] }).comments[0];
   assert.match(c.body, /\n\nThis pull request switches on emotion inference\.\n\n/);
 });
+
+test("review: PR scope uses the PRIMARY evidence — a finding that merely also cites a changed line elsewhere is not attributed to the PR", () => {
+  const preexisting = { ...f1, severity: "medium" as const, chain: { ...f1.chain, evidence: [
+    { file: "lib/ai/affect.ts", line_start: 22, line_end: 28, snippet: "x" },
+    { file: "CHANGELOG.md", line_start: 4, line_end: 4, snippet: "signals stay off" },
+  ] } };
+  const r = toReview({ ...withCtx, findings: [preexisting] }, { changedFiles: ["CHANGELOG.md"], changedLines: new Map([["CHANGELOG.md", new Set([4])]]), previousFingerprints: [] });
+  assert.equal(r.check.conclusion, "success", "not in the PR's scope");
+  assert.equal(r.comments.length, 0, "no inline comment on the changelog line");
+  const introduced = { ...preexisting, chain: { ...preexisting.chain, evidence: [preexisting.chain.evidence[1], preexisting.chain.evidence[0]] } };
+  const r2 = toReview({ ...withCtx, findings: [introduced] }, { changedFiles: ["CHANGELOG.md"], changedLines: new Map([["CHANGELOG.md", new Set([4])]]), previousFingerprints: [] });
+  assert.equal(r2.check.conclusion, "neutral");
+  assert.match(r2.comments[0].body, /Prompt for an AI agent: In CHANGELOG\.md around line 4: /);
+});
