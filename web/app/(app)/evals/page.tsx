@@ -207,7 +207,7 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
 
         <section className="grid content-start gap-3">
           <h2 className="sr-only">Cost and speed, per test case</h2>
-          <StatPair label="Tokens sent per test case" {...s("usage.prompt_tokens")} fmt={fmtTokens} />
+          <StatPair label="Tokens sent per test case, all passes" {...s("usage.prompt_tokens")} fmt={fmtTokens} />
           <StatPair label="Cost per test case" {...s("usage.cost_usd")} fmt={(v) => `$${v.toFixed(2)}`} />
           <StatPair label="Time per test case" {...s("usage.latency_ms")} fmt={(v) => `${(v / 60000).toFixed(1)} min`} />
           <StatPair label="Findings per test case" {...s("findings")} fmt={(v) => v.toFixed(1)} />
