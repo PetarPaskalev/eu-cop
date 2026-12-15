@@ -48,7 +48,8 @@ Each new application goes through `lib/screening/pipeline.ts`: parse CV → Matc
 ## Tests
 
 ```bash
-npm test
+npm test            # unit tests (Vitest)
+npm run typecheck   # tsc --noEmit
 ```
 
 ## Deploys
