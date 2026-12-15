@@ -1,0 +1,120 @@
+# EU Cop on a pull request
+
+How EU Cop should look and behave on GitHub PRs, modelled on CodeRabbit and Datadog (research: 2026-12-15, sources at the end). Implemented in `action/action.yml` and `engine/src/emit/review.ts`.
+
+## Principles
+
+1. **One summary comment, edited in place.** Never a new review per push. Find it by a hidden marker and update it.
+2. **Only what this PR changes.** Inline comments only for new findings on changed lines. Known findings stay in their threads; fixed ones get "Addressed in `<sha>`".
+3. **The merge gate is a check run, not the comment.** Errors fail the check, warnings are neutral, and infra errors never block a merge.
+4. **Show it's working.** EU Cop takes 4–8 minutes. Say so at once, then replace the placeholder with the result.
+5. **No filler.** No poems, fortunes or tips. Every line is a finding, a number or an action.
+6. **Lead with SubQ.** The summary's first line says how much was read in one request. That's the product and the competition story.
+
+## 1. Summary comment (sticky)
+
+The mockups below use example values.
+
+Marker: `<!-- eu-cop:summary -->`. Created when the run starts, edited when it ends and on every later push.
+
+While running:
+
+```markdown
+<!-- eu-cop:summary -->
+### EU Cop is reading this PR
+SubQ Savant is reading 2.87M tokens in one request: 1.44M of code (the whole repo at the base commit, plus this diff) and 1.43M of law (47 acts, EU + NL, DE, BE, BG, FR). This takes about 5 minutes.
+```
+
+Done, with findings:
+
+```markdown
+<!-- eu-cop:summary -->
+### EU Cop: 2 new findings, 1 resolved
+Read **2.87M tokens** (1.44M code + 1.43M law) in one SubQ Savant request · $0.04 · 5 min · commit a1b2c3d
+
+| | Finding | Law | Where |
+|---|---|---|---|
+| 🔴 High | Driver location kept after the shift ends | GDPR Art. 5(1)(e) | `src/tracking/store.py:88` |
+| 🟠 Medium | Route-scoring model not disclosed to drivers | AI Act Art. 50(1) | `frontend/move-dashboard/app/routes/page.tsx:41` |
+| ✅ Resolved | Age gate below the Bulgarian age of consent | ЗЗЛД чл. 25в | `app/signup/page.tsx:2` |
+
+<details><summary>Which laws apply to this repo (unchanged)</summary>
+
+Countries NL 0.92, BG 0.71 · Customers: businesses · AI features: route scoring (limited risk) · GDPR: controller for driver data
+</details>
+
+<details><summary>11 earlier findings, unchanged</summary>
+...
+</details>
+
+Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant. [Open the full audit](https://…) · [How EU Cop works](https://…)
+<sub>Updated automatically on every push.</sub>
+```
+
+Clean:
+
+```markdown
+### EU Cop: no new findings
+Read 2.87M tokens (1.44M code + 1.43M law) in one SubQ Savant request · commit a1b2c3d
+11 earlier findings unchanged. Not legal advice; no findings does not mean compliant.
+```
+
+## 2. Inline comment (one per new finding on a changed line)
+
+```markdown
+🔴 **High** · GDPR Art. 5(1)(e) · NL, BG
+
+**Driver location kept after the shift ends**
+
+`locations` rows are never deleted. `retention_days` is read in `config.py:12` but not used here.
+
+> Personal data shall be … kept in a form which permits identification of data subjects for no longer than is necessary …
+> GDPR Art. 5(1)(e), [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+Applies because: drivers in NL and BG (`locales/bg.json:1`), and a tracking table keyed by driver (`supabase/migrations/…_locations.sql:4`).
+
+```suggestion
+    await purge_older_than(conn, days=settings.retention_days)
+```
+
+<details><summary>Prompt for an AI agent</summary>
+In src/tracking/store.py around line 88, delete location rows older than settings.retention_days …
+</details>
+
+Quote and lines verified against the law text and the code. [View in EU Cop](https://…) · Reply `@eu-cop false positive` to dismiss
+```
+
+- Severity scale, fixed: 🔴 Critical, 🔴 High, 🟠 Medium, 🟡 Low. Draft-law findings get an extra 🟨 **Draft law** label and never fail the check.
+- Cap: 20 inline comments, highest severity first. The rest go in the summary table.
+- Lines outside the diff go in the summary only, never as fake inline comments.
+
+## 3. Check run: the merge gate
+
+- Name: `EU Cop`. In progress while it runs, with the same one-line summary as the comment.
+- Conclusion:
+  - **failure** when a new finding is at or above `fail-on` (default `high`);
+  - **neutral** for lower findings and for draft-law findings;
+  - **success** when there are no new findings;
+  - **neutral** with "SubQ didn't answer; nothing was checked" on any infra error. Never failure.
+- It blocks only if branch protection requires it. The README says to start non-blocking.
+
+## 4. Reactions
+
+👀 on the PR description while running, then 👍 when there are no new findings. Cheap and quiet, as Datadog does it.
+
+## 5. Commands and config (later)
+
+- `@eu-cop review` re-runs; `@eu-cop false positive` dismisses a finding with a note, which is stored as a human annotation for the eval; `@eu-cop pause` and `@eu-cop resume`.
+- `.eucop.yaml`: `fail_on`, `exclude`, `countries` (override the profile), `paths` to watch, `label` (run only with a label, for cost control on public repos).
+
+## Don't
+
+- Post "0 findings" reviews on every push (CodeRabbit did this four times on one PR).
+- Re-post known findings as duplicates.
+- Fail a PR because SubQ was slow.
+
+## Sources
+
+- CodeRabbit summaries, walkthroughs, status check, pre-merge checks: docs.coderabbit.ai/pr-reviews/{summaries, walkthroughs, status-check, pre-merge-checks}. Example PRs: wailsapp/wails#4472, NVIDIA/cudf#26106, MesilimLLC/Trackdub#771.
+- Datadog PR comments and gates: docs.datadoghq.com/source_code/pr-comments, …/security/code_security/dev_tool_int/pull_request_comments, …/pr_gates/setup. Example: GroepOnline/opencodex#472.
+- The noise to avoid: softhsm/SoftHSMv2#805.
