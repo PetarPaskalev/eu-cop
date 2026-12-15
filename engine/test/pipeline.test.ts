@@ -94,9 +94,10 @@ test("pipeline: stage 2's task carries the stage-1 profile and both calls share 
 
 test("pipeline: the cached prefix does not change when the date changes", async () => {
   const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
-  await run(gw, { today: "2026-12-15" });
-  await run(gw, { today: "2027-01-31" });
-  assert.equal(gw.calls[0].prefix, gw.calls[2].prefix);
+  const pack = makePack();
+  await run(gw, { today: "2026-12-15", pack });
+  await run(gw, { today: "2027-01-31", pack });
+  assert.ok(gw.calls[0].prefix === gw.calls[2].prefix, "prefix identical across dates");
   assert.equal(gw.calls[0].cacheKey, gw.calls[2].cacheKey);
   assert.notEqual(gw.calls[0].task, gw.calls[2].task);
 });
