@@ -1,0 +1,43 @@
+# Dogfooding: EU Cop audits its own repository on every PR (engine + web app), with the local action.
+# Needs a SUBQ_API_KEY repository secret.
+name: EU Cop (dogfood)
+
+on:
+  pull_request:
+    paths: ["engine/src/**", "engine/prompts/**", "web/**", "action/**"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+  checks: write
+
+concurrency:
+  group: eu-cop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./action
+        with:
+          subq-api-key: ${{ secrets.SUBQ_API_KEY }}
+          fail-on: high
+          # the law corpus is already in context as <LAW>; answer keys, fixtures and the seeded demo are not product code
+          exclude: |
+            corpus/**
+            eval/**
+            demo/**
+            research/**
+            engine/test/**
+            docs/superpowers/**
+            marketing/**

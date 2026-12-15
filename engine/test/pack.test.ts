@@ -131,3 +131,9 @@ test("pack: secret-looking strings are redacted in packed files, line numbers un
   assert.equal(f.lines[8], "export const fine = 1;");
   assert.ok(pack.manifest.redactions >= 6);
 });
+
+test("pack: EU Cop's own source can be audited (the canary is never a literal in engine/src)", async () => {
+  const { ENGINE_ROOT } = await import("../src/env.ts");
+  const { resolve } = await import("node:path");
+  assert.doesNotThrow(() => packRepo(resolve(ENGINE_ROOT, "src")));
+});

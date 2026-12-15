@@ -77,3 +77,12 @@ test("action v2: EU Cop check run is the gate, reactions, previous state from th
   assert.match(steps.at(-1)!.if ?? "", /fail-job == 'true'/);
   assert.equal(demoWf.permissions.checks, "write");
 });
+
+test("dogfood: EU Cop audits its own repo with the local action, excluding corpus, answer keys and fixtures", () => {
+  const wf = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/eu-cop.yml"), "utf8"));
+  const step = wf.jobs.audit.steps.find((s: { uses?: string }) => s.uses === "./action");
+  assert.ok(step, "uses ./action");
+  for (const g of ["corpus/**", "eval/**", "demo/**", "engine/test/**", "docs/superpowers/**"]) assert.match(step.with.exclude, new RegExp(g.replace(/\*/g, "\\*")));
+  assert.equal(wf.permissions.checks, "write");
+  assert.match(wf.jobs.audit.if, /head\.repo\.full_name == github\.repository/);
+});

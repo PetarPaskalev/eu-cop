@@ -6,7 +6,8 @@ import { createHash } from "node:crypto";
 import ignore from "ignore";
 import { estimateTokens } from "../prompt/tokens.ts";
 
-export const CANARY = "EUCOP-CANARY-7f3a9c";
+import { CANARY } from "../canary.ts";
+export { CANARY };
 export class CanaryError extends Error {}
 
 export interface PackedFile {

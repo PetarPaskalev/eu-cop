@@ -1,5 +1,6 @@
 // EU Cop API + data contract. Source of truth for the web app (copy into web/, don't import across folders).
 import { z } from "zod";
+import { CANARY } from "./canary.ts";
 
 export const DISCLAIMER =
   "Not legal advice. EU Cop is an engineering aid; no findings does not mean compliant.";
@@ -260,7 +261,7 @@ export type AnnotationQueueItem = z.infer<typeof AnnotationQueueItem>;
 const ArticleRef = z.object({ law_id: z.string(), article: z.string() });
 
 export const AnswerKey = z.object({
-  canary: z.literal("EUCOP-CANARY-7f3a9c"),
+  canary: z.literal(CANARY),
   variant: z.string(),
   expected_profile: z.object({
     jurisdictions: z.array(z.string()),
