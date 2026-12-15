@@ -68,7 +68,17 @@ export function PairBars({ rows }: { rows: { label: string; hint: string; full: 
 }
 
 /** Dumbbell per test case: where each approach scored, and the gap between them, on one 0–100% axis. */
-export function Dumbbell({ rows }: { rows: { label: string; full: number | null; rag: number | null; detail?: string }[] }) {
+type DumbbellRow = {
+  label: string;
+  full: number | null;
+  rag: number | null;
+  /** What a missing value means: still "running" (default) or "failed". */
+  fullNote?: string;
+  ragNote?: string;
+  detail?: string;
+};
+
+export function Dumbbell({ rows }: { rows: DumbbellRow[] }) {
   return (
     <div>
       <ul className="space-y-1">
@@ -80,7 +90,8 @@ export function Dumbbell({ rows }: { rows: { label: string; full: number | null;
               <span className="truncate text-[0.88rem]" title={r.label}>
                 {r.label}
                 <span className="sr-only">
-                  : {SIDE_LABEL.full} {r.full == null ? "running" : pct(r.full)}, {SIDE_LABEL.rag} {r.rag == null ? "running" : pct(r.rag)}
+                  : {SIDE_LABEL.full} {r.full == null ? (r.fullNote ?? "running") : pct(r.full)}, {SIDE_LABEL.rag}{" "}
+                  {r.rag == null ? (r.ragNote ?? "running") : pct(r.rag)}
                 </span>
               </span>
               <span className="relative h-4">
@@ -104,10 +115,15 @@ export function Dumbbell({ rows }: { rows: { label: string; full: number | null;
                 )}
               </span>
               <span className="text-right text-[0.8rem] tabular-nums">
-                {r.full != null && r.rag != null ? <Gap d={r.full - r.rag} /> : <span className="text-quiet">running</span>}
+                {r.full != null && r.rag != null ? (
+                  <Gap d={r.full - r.rag} />
+                ) : (
+                  <span className="text-quiet">{r.fullNote === "failed" || r.ragNote === "failed" ? "failed" : "running"}</span>
+                )}
               </span>
               <Tip>
-                {r.label}: {SIDE_LABEL.full} {r.full == null ? "running" : pct(r.full)} · {SIDE_LABEL.rag} {r.rag == null ? "running" : pct(r.rag)}
+                {r.label}: {SIDE_LABEL.full} {r.full == null ? (r.fullNote ?? "running") : pct(r.full)} · {SIDE_LABEL.rag}{" "}
+                {r.rag == null ? (r.ragNote ?? "running") : pct(r.rag)}
                 {r.detail ? ` · ${r.detail}` : ""}
               </Tip>
             </li>

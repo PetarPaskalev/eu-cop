@@ -90,8 +90,13 @@ export type ExperimentItem = {
   item_id: string;
   trace_id: string | null;
   scores: Record<string, number>;
+  /** The target's output; on a failed test case only `error` (e.g. a SubQ timeout), and scores are `{ error: 1 }`. */
+  output?: { error?: string };
   created_at: string;
 };
+
+/** A test case that failed to run (SubQ error, timeout, output cut off): it has no scores and is left out of means. */
+export const itemFailed = (i: ExperimentItem) => i.scores.error === 1 || Boolean(i.output?.error);
 /** One experiment with its per-test-case scores. Polls while it runs, since items arrive one by one. */
 export function useExperimentDetail(id: string | null | undefined) {
   return useSWR<Experiment & { items: ExperimentItem[] }>(id ? `/api/eval/experiments/${id}` : null, fetcher, {

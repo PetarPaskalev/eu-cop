@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Dumbbell, Legend, PairBars, StatPair } from "@/components/app/charts";
 import { JudgeTag, METRICS, TargetPill, fmtMetric } from "@/components/app/metrics";
 import { ErrorNote, Loading, PageHeader } from "@/components/app/ui";
-import { useDatasets, useExperimentDetail, useExperiments, type ExperimentItem } from "@/lib/api";
+import { itemFailed, useDatasets, useExperimentDetail, useExperiments, type ExperimentItem } from "@/lib/api";
 import type { Experiment } from "@/lib/contract";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -120,9 +120,13 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
   const { data: datasets } = useDatasets();
   const cases = datasets?.find((d) => d.id === (full ?? rag)?.dataset_id)?.items.map((i) => i.id) ?? [];
 
-  const fItems = new Map((f.data?.items ?? []).map((i) => [i.item_id, i]));
-  const rItems = new Map((r.data?.items ?? []).map((i) => [i.item_id, i]));
+  // Every finished test case, and the ones that ran: a failed case (SubQ error, timeout) has no score and is left out.
+  const fAll = new Map((f.data?.items ?? []).map((i) => [i.item_id, i]));
+  const rAll = new Map((r.data?.items ?? []).map((i) => [i.item_id, i]));
+  const fItems = new Map([...fAll].filter(([, i]) => !itemFailed(i)));
+  const rItems = new Map([...rAll].filter(([, i]) => !itemFailed(i)));
   const both = [...fItems.keys()].filter((k) => rItems.has(k));
+  const failed = [...fAll.values(), ...rAll.values()].filter(itemFailed).length;
 
   // Mean over the test cases both runs finished, so a run that is further along never looks better or worse for it.
   // Without per-case scores (sample mode), fall back to each run's own aggregate.
@@ -136,7 +140,8 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
   // Where each one wins, case by case, so one outlier can't hide in the average (or carry it).
   const ahead = both.filter((k) => (fItems.get(k)!.scores.f1 ?? 0) > (rItems.get(k)!.scores.f1 ?? 0)).length;
   const gap = f1.full != null && f1.rag != null ? Math.round((f1.full - f1.rag) * 100) : null;
-  const caseIds = cases.length ? cases : [...new Set([...fItems.keys(), ...rItems.keys()])];
+  const caseIds = cases.length ? cases : [...new Set([...fAll.keys(), ...rAll.keys()])];
+  const reason = (i?: ExperimentItem) => i?.output?.error?.split(":").slice(0, 2).join(":");
 
   return (
     <>
@@ -144,19 +149,14 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-[1.35rem] font-semibold leading-tight">
-              {gap == null
-                ? "Waiting for the first test case to finish"
-                : gap > 0
-                  ? `Full context scores ${gap} points higher overall`
-                  : gap < 0
-                    ? `RAG scores ${-gap} points higher overall`
-                    : "Both score the same overall"}
+              {headline(gap, both.length, caseIds.length)}
             </h2>
             <p className="mt-1 text-[0.85rem] text-quiet">
               {both.length
                 ? `Average over the ${both.length} test case${both.length === 1 ? "" : "s"} both runs have finished.`
                 : "Each run's own average."}{" "}
               Scored against answer keys, not by a model.
+              {failed > 0 && ` ${failed} test case run${failed === 1 ? "" : "s"} failed to run and ${failed === 1 ? "is" : "are"} left out; hover a case for why.`}
             </p>
             {both.length > 1 && (
               <p className="mt-1 text-[0.85rem]">
@@ -165,8 +165,8 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
             )}
           </div>
           <div className="flex flex-wrap gap-2">
-            <RunChip exp={full} done={fItems.size} total={caseIds.length} />
-            <RunChip exp={rag} done={rItems.size} total={caseIds.length} />
+            <RunChip exp={full} done={fAll.size} failed={fAll.size - fItems.size} total={caseIds.length} />
+            <RunChip exp={rag} done={rAll.size} failed={rAll.size - rItems.size} total={caseIds.length} />
           </div>
         </div>
         <Legend className="mt-5" />
@@ -190,12 +190,22 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
             <Dumbbell
               rows={caseIds.map((id) => {
                 const fi = fItems.get(id);
+                const ff = fAll.has(id) && !fi ? fAll.get(id) : undefined;
+                const rf = rAll.has(id) && !rItems.has(id) ? rAll.get(id) : undefined;
                 const found = fi?.scores.tp ?? 0;
                 return {
                   label: caseName(id),
                   full: fi?.scores.f1 ?? null,
                   rag: rItems.get(id)?.scores.f1 ?? null,
-                  detail: fi ? `full context found ${found} of ${found + (fi.scores.fn ?? 0)} real issues` : undefined,
+                  fullNote: ff ? "failed" : undefined,
+                  ragNote: rf ? "failed" : undefined,
+                  detail: fi
+                    ? `full context found ${found} of ${found + (fi.scores.fn ?? 0)} real issues`
+                    : ff
+                      ? `full context failed (${reason(ff)})`
+                      : rf
+                        ? `RAG failed (${reason(rf)})`
+                        : undefined,
                 };
               })}
             />
@@ -218,11 +228,21 @@ function Report({ full, rag }: { full?: Experiment; rag?: Experiment }) {
   );
 }
 
+/** The result in one line; until every test case has a score on both sides it says how few it rests on. */
+function headline(gap: number | null, common: number, total: number) {
+  if (gap == null) return "Waiting for the first test case to finish";
+  const result =
+    gap > 0 ? `full context scores ${gap} points higher` : gap < 0 ? `RAG scores ${-gap} points higher` : "both score the same";
+  if (common === 1) return `On the one test case both have scored, ${result}`;
+  if (common < total) return `So far, ${result}`;
+  return `${result[0].toUpperCase()}${result.slice(1)} overall`;
+}
+
 function fmtTokens(v: number) {
   return v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : `${Math.round(v / 1e3)}k`;
 }
 
-function RunChip({ exp, done, total }: { exp?: Experiment; done: number; total: number }) {
+function RunChip({ exp, done, failed, total }: { exp?: Experiment; done: number; failed: number; total: number }) {
   if (!exp) return null;
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-rule py-1 pl-1 pr-2.5 text-[0.78rem]">
@@ -230,10 +250,15 @@ function RunChip({ exp, done, total }: { exp?: Experiment; done: number; total: 
       {exp.status === "running" ? (
         <span className="inline-flex items-center gap-1.5 text-quiet">
           <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-eu" />
-          Running{total ? ` · ${done} of ${total}` : ""}
+          <span>
+            Running{total ? ` · ${done} of ${total}` : ""}
+            {failed > 0 && <span className="text-violation">, {failed} failed</span>}
+          </span>
         </span>
       ) : (
-        <span className="text-quiet">Done{total ? ` · ${done} of ${total}` : ""}</span>
+        <span className="text-quiet">
+          Done{total ? ` · ${done} of ${total}` : ""}{failed > 0 && <span className="text-violation">, {failed} failed</span>}
+        </span>
       )}
     </span>
   );

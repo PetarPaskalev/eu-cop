@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 import { JudgeTag, METRICS, TargetPill, fmtDelta, fmtMetric } from "@/components/app/metrics";
 import { ErrorNote, Loading, PageHeader } from "@/components/app/ui";
-import { useExperimentDetail, useExperiments } from "@/lib/api";
+import { itemFailed, useExperimentDetail, useExperiments } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export default function ComparePage() {
@@ -31,8 +31,9 @@ function Compare() {
   if (!a || !b) return <p className="p-6 text-quiet">Pick two experiments on the Experiments page.</p>;
 
   // A run that is still going has no aggregate yet: compare both on the test cases they have both finished.
-  const ia = new Map((da.data?.items ?? []).map((i) => [i.item_id, i.scores]));
-  const ib = new Map((db.data?.items ?? []).map((i) => [i.item_id, i.scores]));
+  // Failed test cases (SubQ error, timeout) have no scores: leave them out of the common set.
+  const ia = new Map((da.data?.items ?? []).filter((i) => !itemFailed(i)).map((i) => [i.item_id, i.scores]));
+  const ib = new Map((db.data?.items ?? []).filter((i) => !itemFailed(i)).map((i) => [i.item_id, i.scores]));
   const both = [...ia.keys()].filter((k) => ib.has(k));
   const partial = a.status === "running" || b.status === "running";
   const value = (items: Map<string, Record<string, number>>, agg: Record<string, number>, key: string) =>
