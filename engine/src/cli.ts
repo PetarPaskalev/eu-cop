@@ -21,7 +21,7 @@ import { toReview, changedLinesFromPatch, type ReviewState } from "./emit/review
 import { toVault } from "./emit/vault.ts";
 import { toCanvas } from "./emit/canvas.ts";
 import type { AuditOutput } from "./emit/types.ts";
-import { DISCLAIMER, type Finding } from "./contract.ts";
+import { DISCLAIMER, type Finding, type ApplicabilityProfile } from "./contract.ts";
 
 const USAGE = `Usage: eu-cop <command> [options]
 
@@ -31,6 +31,7 @@ const USAGE = `Usage: eu-cop <command> [options]
       --diff <base-ref>      PR mode: base branch/commit; whole base repo in context + the diff
       --exclude <glob>       exclude paths (repeatable)
       --previous <file>      JSON array of fingerprints already reported (review format)
+      --baseline <file>      PR mode: findings.json of a full audit of the base branch (skip stage 1 + sweep)
       --fail-on <level>      critical | high | never (default: high)
       --dry-run              pack and estimate only; no SubQ call
   serve          Start the HTTP API on :8787
@@ -86,6 +87,7 @@ async function audit(argv: string[]): Promise<number> {
       diff: { type: "string" },
       exclude: { type: "string", multiple: true, default: [] },
       previous: { type: "string" },
+      baseline: { type: "string" },
       commit: { type: "string" },
       "gate-on": { type: "string" },
       "fail-on": { type: "string", default: "high" },
@@ -110,6 +112,12 @@ async function audit(argv: string[]): Promise<number> {
     changed = d.changed;
     changedLines = changedLinesFromPatch(filtered.patch);
   }
+  let baseline: { profile: ApplicabilityProfile; findings: Finding[]; commit: string | null } | null = null;
+  if (values.baseline && diff) {
+    if (!existsSync(values.baseline)) throw new UsageError(`baseline ${values.baseline} not found`);
+    const b = JSON.parse(readFileSync(values.baseline, "utf8")) as { profile?: ApplicabilityProfile; findings?: Finding[]; meta?: { commit?: string } };
+    if (b.profile && Array.isArray(b.findings)) baseline = { profile: b.profile, findings: b.findings, commit: b.meta?.commit ?? null };
+  }
   const pre = buildPrefix(corpus, diff?.base ?? pack, prompts.version);
   console.log(`EU Cop · ${basename(repo)} · files: ${pack.files.length} · laws: ${corpus.laws.length} · est_tokens: ${pre.estTokens} · cache_key: ${pre.cacheKey}`);
   if (values["dry-run"]) return 0;
@@ -122,7 +130,7 @@ async function audit(argv: string[]): Promise<number> {
   let res;
   try {
     res = await runAudit({
-      gateway, db, corpus, pack, prompts, diff, audit_id: rec.id,
+      gateway, db, corpus, pack, prompts, diff, baseline, audit_id: rec.id,
       onEvent: (e) => {
         const ts = `[${((Date.now() - t0) / 1000).toFixed(1)}s]`;
         if (e.type === "stage") { console.log(ts, e.stage); updateAudit(db, rec.id, { stage: e.stage, status: e.stage === "stage2" || e.stage === "verify2" ? "stage2" : e.stage === "done" ? "done" : "stage1" }); }
@@ -142,6 +150,8 @@ async function audit(argv: string[]): Promise<number> {
       repo: basename(repo), corpus_version: res.corpusVersion, prompt_version: res.promptVersion, model: gateway.modelId, cache_key: res.cacheKey,
       est_tokens: res.estTokens, usage: res.usage,
       context: { code: (diff?.base ?? pack).manifest.est_tokens, law: Math.max(0, res.estTokens - (diff?.base ?? pack).manifest.est_tokens), total: res.estTokens },
+      commit: values.commit ?? null,
+      baseline: baseline ? { commit: baseline.commit, findings: baseline.findings.length } : null,
       law_names: Object.fromEntries(corpus.laws.map((l) => [l.id, String(l.meta.short_name ?? /\(([^()]+)\)\s*$/.exec(String(l.meta.title_en ?? ""))?.[1] ?? l.id).replace(/\s*-\s*DRAFT$/i, "")])),
     },
   };

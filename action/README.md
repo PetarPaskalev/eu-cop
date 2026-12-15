@@ -64,8 +64,19 @@ Add a repository secret `SUBQ_API_KEY` (Settings → Secrets and variables → A
 | `path` | `.` | Directory to audit. |
 | `upload-sarif` | `true` | Upload to code scanning. This is free for public repos; private repos need GitHub Code Security. |
 | `post-review` | `true` | Post the PR review. |
+| `incremental` | `true` | Pushes save their full audit as a baseline; PRs reuse it (see below). Set `false` to run a full PR audit every time. |
 
 Outputs: `status` (`ok` or `error`), `conclusion`, `findings-count`, `sarif-path`.
+
+## Incremental PRs
+
+A full audit reads the whole repo, works out which laws apply (stage 1), lists findings (stage 2) and runs a coverage sweep. Repeating all of that on every PR is wasted work, so:
+
+1. **A push to the default branch** runs the full audit and saves its `findings.json` (profile + findings) in the Actions cache, keyed by commit.
+2. **A PR** restores the baseline for its base commit (or the latest one there is), skips stage 1 and the sweep, and asks Savant only for problems on the lines the PR adds or changes, or problems it makes worse. The whole repo and the law are still in context, so it can follow a change across files. Known findings are not repeated.
+3. The PR comment says so: `Incremental: built on the full audit of abc1234 (N known findings)`.
+
+There is no baseline until the first push to the default branch (or a manual `workflow_dispatch` there) finishes. Until then PRs fall back to a full PR audit. If the restored baseline comes from an older commit than the PR's base, changes made in between are not re-checked until the next push audit.
 
 ## Spend control on busy or public repos
 

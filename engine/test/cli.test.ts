@@ -127,3 +127,26 @@ test("cli: --diff on a SUBFOLDER of a git repo — changed lines match, comments
   assert.equal(findings.findings[0].chain.evidence[0].file, "app/signup/page.tsx", "findings stay path-relative for the app");
   assert.ok(findings.meta.context.code > 0, "the whole BASE repo is in context in PR mode (not just the diff)");
 });
+
+test("cli: incremental PR — a full run's findings.json is the baseline; --baseline reuses it and says so", () => {
+  const repo = mkdtempSync(join(tmpdir(), "eucop-inc-"));
+  const g = (...a: string[]) => spawnSync("git", ["-C", repo, ...a], { encoding: "utf8" });
+  g("init", "-q", "-b", "main"); g("config", "user.email", "t@example.com"); g("config", "user.name", "t");
+  spawnSync("cp", ["-R", `${MINI}/.`, repo]);
+  g("add", "-A"); g("commit", "-q", "-m", "base");
+  const base = g("rev-parse", "HEAD").stdout.trim();
+  const env = { EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json") };
+  const full = mkdtempSync(join(tmpdir(), "eucop-full-"));
+  assert.equal(cli(["audit", repo, "--out", full, "--format", "json", "--fail-on", "never", "--commit", base], env).code, 0);
+  const baseline = JSON.parse(readFileSync(join(full, "findings.json"), "utf8"));
+  assert.equal(baseline.meta.commit, base, "the baseline records its commit");
+  const page = join(repo, "app/signup/page.tsx");
+  writeFileSync(page, readFileSync(page, "utf8").replace("const minAge = 13;", "const minAge = 13; // PR"));
+  const out = mkdtempSync(join(tmpdir(), "eucop-incout-"));
+  const r = cli(["audit", repo, "--diff", base, "--baseline", join(full, "findings.json"), "--out", out, "--format", "json,review", "--fail-on", "never"], env);
+  assert.equal(r.code, 0, r.out);
+  const review = JSON.parse(readFileSync(join(out, "review.json"), "utf8")) as { body: string };
+  assert.match(review.body, new RegExp(`Incremental: built on the full audit of \`${base.slice(0, 7)}\` \\(1 known finding\\)`));
+  const json = JSON.parse(readFileSync(join(out, "findings.json"), "utf8"));
+  assert.equal(json.meta.baseline.commit, base);
+});

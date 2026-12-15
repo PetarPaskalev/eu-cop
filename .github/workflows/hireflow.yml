@@ -5,6 +5,9 @@ name: EU Cop on HireFlow (demo app)
 on:
   pull_request:
     paths: ["demo/hireflow/**"]
+  push:
+    branches: [main]
+    paths: ["demo/hireflow/**"]   # full audit on main = the baseline incremental PRs build on
   workflow_dispatch:
 
 permissions:

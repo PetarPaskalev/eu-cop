@@ -40,6 +40,10 @@ inputs:
     description: Keep a sticky PR summary comment and add inline comments for new findings.
     required: false
     default: "true"
+  incremental:
+    description: "true (default): pushes save the full audit as a baseline; PRs reuse the base branch's baseline (profile + known findings), skip stage 1 and the coverage sweep, and analyse only the PR's changes with the whole repo still in context. Falls back to a full PR audit when no baseline exists."
+    required: false
+    default: "true"
   audit-url:
     description: Optional link to the full audit in the EU Cop web app.
     required: false
@@ -146,6 +150,15 @@ runs:
           if (mine) await github.rest.issues.updateComment({ ...issue, comment_id: mine.id, body: running });
           else await github.rest.issues.createComment({ ...issue, body: running });
 
+    - name: Restore the main-branch baseline (incremental PR mode)
+      if: github.event_name == 'pull_request' && inputs.incremental == 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/eu-cop-baseline
+        key: eu-cop-baseline-${{ inputs.path }}-${{ github.event.pull_request.base.sha }}
+        restore-keys: |
+          eu-cop-baseline-${{ inputs.path }}-
+
     - name: Audit with SubQ Savant
       id: audit
       shell: bash
@@ -175,6 +188,9 @@ runs:
           args+=(--diff "$BASE_SHA")
         fi
         if [ -f "$RUNNER_TEMP/eu-cop-previous.json" ]; then args+=(--previous "$RUNNER_TEMP/eu-cop-previous.json"); fi
+        if [ "$mode" = "diff" ] && [ -f "$RUNNER_TEMP/eu-cop-baseline/findings.json" ]; then
+          args+=(--baseline "$RUNNER_TEMP/eu-cop-baseline/findings.json")
+        fi
         while IFS= read -r glob; do
           if [ -n "$glob" ]; then args+=(--exclude "$glob"); fi
         done <<< "$EUCOP_EXCLUDE"
@@ -198,6 +214,16 @@ runs:
           echo "review-path=$out/review.json"
         } >> "$GITHUB_OUTPUT"
         cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        if [ "$EVENT_NAME" != "pull_request" ]; then
+          mkdir -p "$RUNNER_TEMP/eu-cop-baseline" && cp "$out/findings.json" "$RUNNER_TEMP/eu-cop-baseline/findings.json"
+        fi
+
+    - name: Save this audit as the baseline for incremental PRs
+      if: github.event_name != 'pull_request' && steps.audit.outputs.status == 'ok' && inputs.incremental == 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/eu-cop-baseline
+        key: eu-cop-baseline-${{ inputs.path }}-${{ github.sha }}
 
     - name: Upload SARIF to code scanning
       if: steps.audit.outputs.status == 'ok' && (inputs.upload-sarif == 'true' || (inputs.upload-sarif == 'auto' && github.event_name != 'pull_request'))

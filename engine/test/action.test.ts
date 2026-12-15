@@ -131,3 +131,20 @@ test("action: SARIF is uploaded on pushes by default, not on PRs (avoids duplica
   assert.match(step.if!, /upload-sarif == 'auto' && github\.event_name != 'pull_request'/);
   assert.match(step.if!, /upload-sarif == 'true'/);
 });
+
+test("action: incremental CI — pushes save a baseline audit, PRs restore it and pass --baseline", () => {
+  const a = parse(readFileSync(resolve(REPO_ROOT, "action/action.yml"), "utf8"));
+  assert.equal(a.inputs.incremental.default, "true");
+  const steps = a.runs.steps as Array<{ id?: string; uses?: string; if?: string; with?: Record<string, string>; run?: string }>;
+  const restore = steps.find((s) => s.uses?.startsWith("actions/cache/restore@"))!;
+  assert.match(restore.if!, /pull_request/);
+  assert.match(restore.with!.key, /eu-cop-baseline-.*github\.event\.pull_request\.base\.sha/);
+  assert.match(restore.with!["restore-keys"], /eu-cop-baseline-/);
+  const save = steps.find((s) => s.uses?.startsWith("actions/cache/save@"))!;
+  assert.match(save.if!, /github\.event_name != 'pull_request'/);
+  assert.match(save.with!.key, /github\.sha/);
+  const audit = steps.find((s) => s.id === "audit")!;
+  assert.match(audit.run!, /--baseline/);
+  const hf = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/hireflow.yml"), "utf8"));
+  assert.deepEqual(hf.on.push.paths, ["demo/hireflow/**"], "main-branch pushes create HireFlow's baseline");
+});

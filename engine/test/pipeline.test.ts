@@ -278,3 +278,18 @@ test("review fix: in PR mode the patch counts toward the token budget", async ()
     delete process.env.EUCOP_PROMPT_BUDGET;
   }
 });
+
+test("incremental PR mode: with a baseline audit, stage 1 and the sweep are skipped; stage 2 sees the diff and the known findings", async () => {
+  const gw = new FakeGateway(byName({ stage2: () => ({ findings: [goodFinding()] }) }));
+  const baseline = { profile, findings: [{ ...goodFinding("F-007"), title: "Existing: LinkedIn pixel without consent", citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false } }], commit: "abc1234" };
+  const db = openDb(":memory:");
+  const res = await runAudit({ gateway: gw, db, corpus, pack: makePack(), today: "2026-12-15", diff: { base: makePack(16), patch: "+  const minAge = 13;" }, baseline });
+  assert.deepEqual(gw.calls.map((c) => c.name), ["stage2"], "one Savant call: no stage 1, no sweep");
+  const task = gw.calls[0].task;
+  assert.match(task, /\+  const minAge = 13;/, "the diff");
+  assert.match(task, /Existing: LinkedIn pixel without consent/, "the known findings, so they are not repeated");
+  assert.match(task, /abc1234/);
+  assert.equal(res.profile.jurisdictions[0].code, "BG", "profile reused from the baseline");
+  const { getTrace } = await import("../src/store/traces.ts");
+  assert.equal(getTrace(db, res.trace_id)!.metadata.mode, "incremental");
+});

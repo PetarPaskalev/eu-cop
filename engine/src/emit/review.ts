@@ -151,6 +151,7 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
     SUMMARY_MARKER,
     header,
     bits.join(" · "),
+    a.meta?.baseline ? `Incremental: built on ${a.meta.baseline.commit ? `the full audit of \`${a.meta.baseline.commit.slice(0, 7)}\`` : "the base branch's full audit"} (${n(a.meta.baseline.findings, "known finding")}); only this PR's changes were analysed, with the whole repo in context.` : "",
     rows.length ? ["", "| | Finding | Law | Where |", "|---|---|---|---|", ...rows].join("\n") : "",
     profileLine ? `\n<details><summary>Which laws apply to this repo</summary>\n\n${profileLine}\n</details>` : "",
     unchanged.length ? `\n<details><summary>${n(unchanged.length, "earlier finding")}, unchanged</summary>\n\n${unchanged.map((f) => `- ${SEV[f.severity]} ${f.title} · ${lawLabel(f.chain.provisions[0])} · \`${where(f)}\``).join("\n")}\n</details>` : "",

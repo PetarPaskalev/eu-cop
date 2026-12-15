@@ -41,6 +41,8 @@ export interface RunAuditOptions {
   traceName?: string;
   /** Attach to an existing trace (e.g. an experiment item) instead of starting an audit trace. */
   trace_id?: string;
+  /** Incremental PR mode: a previous full audit of the base branch (profile + known findings) to build on. */
+  baseline?: { profile: ApplicabilityProfile; findings: Finding[]; commit?: string | null } | null;
   /** Replace the [LAW][REPO] prefix (RAG baseline: retrieved excerpts). */
   prefixOverride?: { system: string; prefix: string; cacheKey: string; estTokens: number; codeTokens?: number };
 }
@@ -112,7 +114,8 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
   if (o.diff) assertBudget(pre.estTokens + estimateTokens(o.diff.patch, "code"), [["the PR diff", estimateTokens(o.diff.patch, "code")]]);
   const codeTokens = o.prefixOverride ? (o.prefixOverride.codeTokens ?? 0) : prefixPack.manifest.est_tokens;
   emit({ type: "stage", stage: "pack", tokens: { code: codeTokens, law: Math.max(0, pre.estTokens - codeTokens), total: pre.estTokens, window: CONTEXT_WINDOW } });
-  const mode = o.prefixOverride ? "rag" : o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
+  const incremental = Boolean(o.diff && o.baseline);
+  const mode = o.prefixOverride ? "rag" : incremental ? "incremental" : o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
   const meta = {
     mode, cache_key: pre.cacheKey, corpus_version: o.corpus.version, pack_hash: o.pack.hash, est_tokens: pre.estTokens,
     prompt_version: prompts.version, files: o.pack.files.length, laws: o.corpus.laws.length, model: o.gateway.modelId,
@@ -121,7 +124,12 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
     ? { id: o.trace_id }
     : startTrace(o.db, { name: o.traceName ?? `audit ${o.pack.root.split("/").pop()}`, kind: "audit", audit_id: o.audit_id ?? null, metadata: meta });
   if (o.trace_id) mergeTraceMetadata(o.db, o.trace_id, meta);
-  const diffBlock = o.diff ? prompts.render("diff", { patch: o.diff.patch }) : "";
+  const diffBlock = (o.diff ? prompts.render("diff", { patch: o.diff.patch }) : "") + (incremental
+    ? "\n" + prompts.render("incremental", {
+        baseline_commit: o.baseline!.commit ?? "unknown",
+        baseline_findings: o.baseline!.findings.map((f) => `- ${f.title} | ${f.chain.provisions.map((p) => `${p.law_id} ${p.article}`).join(", ")} | ${f.chain.evidence[0] ? `${f.chain.evidence[0].file}:${f.chain.evidence[0].line_start}` : "-"}`).join("\n") || "(none)",
+      })
+    : "");
   const common = {
     system: pre.system, prefix: pre.prefix, cacheKey: pre.cacheKey, trace_id: trace.id,
     estTokens: pre.estTokens, promptVersion: prompts.version, effort: "high" as const,
@@ -130,7 +138,9 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
   try {
     // ---- Stage 1: applicability profile ----
     let profile: ApplicabilityProfile;
-    if (o.baseProfile && o.overrides?.length) {
+    if (incremental) {
+      profile = o.baseline!.profile; // reused from the main-branch audit
+    } else if (o.baseProfile && o.overrides?.length) {
       profile = o.baseProfile;
     } else {
       emit({ type: "stage", stage: "stage1" });
@@ -174,7 +184,8 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
       }
     }
     // ---- Stage 2b: coverage sweep on the same cached context (only new findings are kept) ----
-    try {
+    // Incremental PR mode skips it: the main-branch audit already swept the repo.
+    if (!incremental) try {
       const brief = drafts.map((d) => `- ${d.id}: ${d.title} | ${d.chain.provisions.map((p) => `${p.law_id} ${p.article}`).join(", ")} | ${d.chain.evidence.map((e) => `${e.file}:${e.line_start}`).join(", ")}`).join("\n");
       const sw = await o.gateway.structured({
         ...common, parent_id: span2.id, name: "stage2-sweep", schema: Stage2Output, maxOutputTokens: STAGE2_MAX_TOKENS,

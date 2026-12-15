@@ -13,6 +13,9 @@ export interface AuditOutput {
     usage?: Usage;
     /** Estimated tokens in the single SubQ context: code + law. */
     context?: { code: number; law: number; total: number };
+    /** Commit this audit ran on (CI), and the main-branch baseline it built on (incremental PR mode). */
+    commit?: string | null;
+    baseline?: { commit: string | null; findings: number } | null;
     /** law_id → short display name (e.g. gdpr → GDPR), for PR comments. */
     law_names?: Record<string, string>;
   };
