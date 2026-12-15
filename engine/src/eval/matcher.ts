@@ -100,6 +100,9 @@ export interface MatchResult {
   decoy_fp: number;
   /** Fraction of key items handled right: expected present, must_not_appear absent. */
   key_accuracy: number;
+  /** Recall on expected findings whose evidence spans 2+ files — where whole-repo context should matter. */
+  recall_cross_file: number;
+  cross_file_total: number;
 }
 
 export function matchFindings(pred: Finding[], expected: Expected[], decoys: Decoy[], opts: { strict?: boolean } = {}): MatchResult {
@@ -127,5 +130,10 @@ export function matchFindings(pred: Finding[], expected: Expected[], decoys: Dec
   const precision = tp + fp ? tp / (tp + fp) : 1;
   const recall = tp + fn ? tp / (tp + fn) : 1;
   const f1 = precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
-  return { pairs, tp, fp, fn, precision, recall, f1, decoy_fp, key_accuracy: expected.length ? okKeys / expected.length : 1 };
+  const cross = expected.map((e, j) => ({ e, j })).filter(({ e }) => !e.must_not_appear && new Set(e.evidence.map((x) => x.file)).size >= 2);
+  const crossHit = cross.filter(({ j }) => matchedExp.has(j)).length;
+  return {
+    pairs, tp, fp, fn, precision, recall, f1, decoy_fp, key_accuracy: expected.length ? okKeys / expected.length : 1,
+    recall_cross_file: cross.length ? crossHit / cross.length : 1, cross_file_total: cross.length,
+  };
 }

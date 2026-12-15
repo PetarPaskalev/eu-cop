@@ -82,6 +82,7 @@ export async function runExperiment(o: RunExperimentOptions): Promise<Experiment
       const scores: Record<string, number> = {
         precision: m.precision, recall: m.recall, f1: m.f1, tp: m.tp, fp: m.fp, fn: m.fn, decoy_fp: m.decoy_fp,
         f1_strict: ms.f1, precision_strict: ms.precision, recall_strict: ms.recall,
+        ...(m.cross_file_total ? { recall_cross_file: m.recall_cross_file, cross_file_total: m.cross_file_total } : {}),
         key_accuracy: m.key_accuracy, findings: out.findings.length, "profile.overall": prof.overall,
         ...Object.fromEntries(Object.entries(prof.field_accuracy).map(([k, v]) => [`profile.${k}`, v])),
         "citation.evidence_valid": cit.evidence_valid, "citation.quote_validity": cit.quotes_valid,

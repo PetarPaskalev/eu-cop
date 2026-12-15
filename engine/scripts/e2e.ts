@@ -20,24 +20,25 @@ import { toVault } from "../src/emit/vault.ts";
 import { toCanvas } from "../src/emit/canvas.ts";
 import { DISCLAIMER, type ApplicabilityProfile, type Finding } from "../src/contract.ts";
 
-const { values } = parseArgs({ options: { only: { type: "string" }, judge: { type: "string", default: "snap" }, "skip-rag": { type: "boolean", default: false }, concurrency: { type: "string", default: "2" } } });
+const { values } = parseArgs({ options: { dataset: { type: "string", default: "hireflow" }, only: { type: "string" }, judge: { type: "string", default: "snap" }, "skip-rag": { type: "boolean", default: false }, "skip-flips": { type: "boolean", default: false }, concurrency: { type: "string", default: "2" } } });
+const datasetId = values.dataset!;
 const env = loadEnv();
 const db = openDb(env.DB_PATH);
 const gateway = createGateway({ apiKey: env.SUBQ_API_KEY, baseURL: env.SUBQ_BASE_URL, db });
 const corpus = loadCorpus();
 const prompts = loadPrompts();
-let items = loadDataset(db, "hireflow");
+let items = loadDataset(db, datasetId);
 if (values.only) items = items.filter((i) => values.only!.split(",").includes(i.variant));
 const deps = { db, corpus, gateway, prompts };
 const judge = makeJudge(values.judge as JudgeMode, { ...deps, apiKey: env.SUBQ_API_KEY, baseURL: env.SUBQ_BASE_URL });
 const today = new Date().toISOString().slice(0, 10);
-const out = resolve(REPO_ROOT, "eval/results", today);
+const out = resolve(REPO_ROOT, "eval/results", today, datasetId);
 mkdirSync(out, { recursive: true });
 const t0 = Date.now();
 const log = (m: string) => console.log(`[${((Date.now() - t0) / 60000).toFixed(1)} min] ${m}`);
 
-log(`dataset hireflow: ${items.map((i) => i.variant).join(", ")} · corpus ${corpus.laws.length} laws · prompts ${prompts.version}`);
-const common = { db, corpus, datasetId: "hireflow", items, promptVersion: prompts.version, loadKey: loadAnswerKey, judge, onProgress: log };
+log(`dataset ${datasetId}: ${items.map((i) => i.variant).join(", ")} · corpus ${corpus.laws.length} laws · prompts ${prompts.version}`);
+const common = { db, corpus, datasetId, items, promptVersion: prompts.version, loadKey: loadAnswerKey, judge, onProgress: log };
 // auditor (≈1.5M tokens per item, N at a time) and RAG (≈0.2M) share the gateway's 4.5M in-flight budget
 const [aud, rag] = await Promise.all([
   runExperiment({ ...common, target: "auditor", runTarget: auditorTarget(deps), concurrency: Number(values.concurrency) }).then((x) => { log(`auditor experiment ${x.id} done`); return x; }),
@@ -51,7 +52,7 @@ const baseItem = items.find((i) => i.variant === "base");
 const baseOut = baseItem ? outputs.get(baseItem.id) : undefined;
 
 if (baseItem && baseOut?.profile) {
-  const meta = { repo: "hireflow", corpus_version: corpus.version, prompt_version: prompts.version, model: gateway.modelId };
+  const meta = { repo: datasetId, corpus_version: corpus.version, prompt_version: prompts.version, model: gateway.modelId };
   const o = { profile: baseOut.profile, findings: baseOut.findings, meta };
   const dir = join(out, "base");
   mkdirSync(dir, { recursive: true });
@@ -64,7 +65,7 @@ if (baseItem && baseOut?.profile) {
 }
 
 const flips: Array<{ variant: string; narrative: string; profile_changes: number; added: number; removed: number; est_tokens: number }> = [];
-if (baseItem && baseOut?.profile) {
+if (baseItem && baseOut?.profile && !values["skip-flips"]) {
   const basePack = packRepo(materializeItem(baseItem));
   for (const item of items.filter((i) => i.variant !== "base")) {
     const v = outputs.get(item.id);
@@ -81,10 +82,10 @@ if (baseItem && baseOut?.profile) {
 }
 
 const fmt = (v: number | undefined) => (v === undefined || v === null ? "—" : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(3));
-const keys = ["f1", "precision", "recall", "f1_strict", "key_accuracy", "flip_consistency", "decoy_fp", "profile.overall", "profile.jurisdictions", "profile.business_model", "profile.minors", "profile.ai_features", "citation.evidence_valid", "citation.quote_validity", "judge.provision_fit", "judge.applicability", "judge.real_issue", "findings", "usage.prompt_tokens", "usage.cached_tokens", "usage.cost_usd", "usage.latency_ms"];
+const keys = ["f1", "precision", "recall", "recall_cross_file", "f1_strict", "key_accuracy", "flip_consistency", "decoy_fp", "profile.overall", "profile.jurisdictions", "profile.business_model", "profile.minors", "profile.ai_features", "citation.evidence_valid", "citation.quote_validity", "judge.provision_fit", "judge.applicability", "judge.real_issue", "findings", "usage.prompt_tokens", "usage.cached_tokens", "usage.cost_usd", "usage.latency_ms"];
 const ragEx = rag ? getExperiment(db, rag.id)! : null;
 const md = [
-  `# EU Cop eval: HireFlow (${today})`, "", `> ${DISCLAIMER}`, "",
+  `# EU Cop eval: ${datasetId} (${today})`, "", `> ${DISCLAIMER}`, "",
   `Model: ${gateway.modelId} · judge: ${values.judge} (SubQ Snap unless noted) · corpus ${corpus.version} (${corpus.laws.length} laws) · prompts ${prompts.version}`,
   `Auditor experiment: \`${aud.id}\`${rag ? ` · RAG experiment: \`${rag.id}\`` : ""}`, "",
   "## Whole-context auditor vs RAG baseline (mean over variants)", "",
@@ -97,5 +98,5 @@ const md = [
   "## Flip test: one change, whole legal picture (Savant with law + both repos in one context)", "",
   ...flips.map((f) => `### ${f.variant}\n${f.narrative}\n\n_${f.profile_changes} profile change(s) · ${f.added} finding(s) added · ${f.removed} removed · ~${Math.round(f.est_tokens / 1000)}k tokens in context_\n`),
 ].join("\n");
-writeFileSync(resolve(REPO_ROOT, "eval/results", `${today}-summary.md`), md);
-log(`summary → eval/results/${today}-summary.md`);
+writeFileSync(resolve(REPO_ROOT, "eval/results", `${today}-${datasetId}-summary.md`), md);
+log(`summary → eval/results/${today}-${datasetId}-summary.md`);

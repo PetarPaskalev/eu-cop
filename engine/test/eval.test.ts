@@ -215,3 +215,15 @@ test("experiment: items can run concurrently, results stay per item and in datas
   assert.equal(maxActive, 2);
   assert.deepEqual(getExperiment(db, ex.id)!.items.map((i) => i.item_id).sort(), ["a", "b", "c", "d"]);
 });
+
+test("matcher: recall_cross_file counts only expected findings whose evidence spans 2+ files", () => {
+  const pred = [finding("A", "services/workforce/qa.ts", 10, 12, "ai-act", "Art. 5")];
+  const exp = [
+    { ...expected("affect-workplace", "services/workforce/qa.ts", 11, 11, "ai-act", "Art. 5"), evidence: [{ file: "services/workforce/qa.ts", line_start: 11, line_end: 11 }, { file: "infra/flags/prod.yaml", line_start: 3, line_end: 3 }] },
+    { ...expected("transfer", "packages/llm/providers.ts", 5, 5, "gdpr", "Art. 44"), evidence: [{ file: "packages/llm/providers.ts", line_start: 5, line_end: 5 }, { file: "services/memory/export.ts", line_start: 9, line_end: 9 }] },
+    expected("single", "app/a.ts", 1, 1, "gdpr", "Art. 8"),
+  ];
+  const r = matchFindings(pred, exp, []);
+  assert.equal(r.cross_file_total, 2);
+  assert.equal(r.recall_cross_file, 0.5);
+});
