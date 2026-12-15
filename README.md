@@ -80,7 +80,6 @@ Both demos were run on 2026-12-15: 5 test cases each, one run per case, judged b
 - **HireFlow is small** (~70k tokens of code), so RAG sees most of it.
 - **Incremental PR check:** turning on interview emotion analysis was caught in **91 seconds** as 🔴 Critical (AI Act Art. 5(1)(f)). The evidence ran across 5 files and every citation was verified. The law was read from SubQ's cache, which audits of another repo had filled.
 - **On a real PR** ([#2](https://github.com/PetarPaskalev/eu-cop/pull/2)), enabling interview emotion analysis failed the check with a 🔴 Critical finding (AI Act Art. 5(1)(f)). Its evidence ran through four files, `feature-flags.ts → affect.ts → insights.ts → InterviewInsightsPanel.tsx`.
-- **On a private codebase** ([docs/real-case.md](docs/real-case.md)), only full context found a German employee-monitoring issue that needed a project note, code in another folder and the BDSG read together.
 
 ## Law and demos
 
