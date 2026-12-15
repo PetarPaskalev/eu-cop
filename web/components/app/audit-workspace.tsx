@@ -209,6 +209,9 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
                         <Chip key={j}>{j}</Chip>
                       ))}
                       {f.citation_check.draft_only && <Chip tone="draft">Draft law</Chip>}
+                      {f.citation_check.refs_ok === false && (
+                        <Chip className="border-violation/30 text-violation">Check refs</Chip>
+                      )}
                     </span>
                   </span>
                 </button>
@@ -434,6 +437,12 @@ function FindingDetail({ f }: { f: Finding }) {
       body: (
         <div className="space-y-1.5">
           <p className="text-[0.9rem]">{f.applies_because}</p>
+          {f.citation_check.refs_ok === false && (
+            <p className="mt-2 flex items-start gap-1.5 text-[0.8rem] text-violation">
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              A file or line named here isn&rsquo;t in the repo. Check it before you rely on this.
+            </p>
+          )}
           <More>
             <p className="text-[0.85rem] text-quiet">{f.chain.applicability.explanation}</p>
             <div className="mt-1.5 flex flex-wrap gap-1">
@@ -505,6 +514,9 @@ function FindingDetail({ f }: { f: Finding }) {
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8rem]">
           <CheckItem ok={f.citation_check.quotes_ok} label="Quote matches the law" />
           <CheckItem ok={f.citation_check.evidence_ok} label="Lines exist in the code" />
+          {f.citation_check.refs_ok !== undefined && (
+            <CheckItem ok={f.citation_check.refs_ok} label="References point at real lines" />
+          )}
           <li className="text-quiet">Confidence {Math.round(f.confidence * 100)}%</li>
         </ul>
         <button

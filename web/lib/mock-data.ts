@@ -73,7 +73,7 @@ export const mockFindings: Finding[] = [
           "-  await db.applications.reject(scored.filter((a) => a.score < 0.72));\n+  await reviewQueue.add(jobId, scored); // a recruiter confirms each decision",
       },
     },
-    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false },
+    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false, refs_ok: true },
     confidence: 0.91,
   },
   {
@@ -121,7 +121,7 @@ export const mockFindings: Finding[] = [
         patch: null,
       },
     },
-    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false },
+    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false, refs_ok: true },
     confidence: 0.86,
   },
   {
@@ -163,7 +163,7 @@ export const mockFindings: Finding[] = [
         patch: "-    needs: form.accommodationNeeds,",
       },
     },
-    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false },
+    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false, refs_ok: true },
     confidence: 0.94,
   },
   {
@@ -216,7 +216,7 @@ export const mockFindings: Finding[] = [
         patch: "-export const MIN_SIGNUP_AGE = 14;\n+export const MIN_SIGNUP_AGE = { BG: 14, FR: 15, DE: 16, NL: 16 } as const;",
       },
     },
-    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false },
+    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false, refs_ok: true },
     confidence: 0.88,
   },
   {
@@ -256,7 +256,7 @@ export const mockFindings: Finding[] = [
         patch: '-    <span>Sanne from HireFlow</span>\n+    <span>HireFlow assistant (AI)</span>',
       },
     },
-    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false },
+    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: false, refs_ok: true },
     confidence: 0.83,
   },
   {
@@ -297,7 +297,7 @@ export const mockFindings: Finding[] = [
         patch: null,
       },
     },
-    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: true },
+    citation_check: { evidence_ok: true, quotes_ok: true, draft_only: true, refs_ok: true },
     confidence: 0.62,
   },
 ];
