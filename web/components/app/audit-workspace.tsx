@@ -57,9 +57,9 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
           <p className="text-[0.78rem] text-quiet">{audit.disclaimer}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {context && <ContextMeter tokens={context} rag={audit.target === "rag"} />}
+          {context && <ContextMeter tokens={context} rag={audit.target === "rag"} split={audit.context_tokens} />}
           {audit.status === "done" && (
-            <dl className="mr-2 flex items-center divide-x divide-rule text-[0.8rem] tabular-nums">
+            <dl className="mr-2 flex items-center divide-x divide-rule text-[0.8rem]">
               <Stat label="Read" value={fmtTokens(u.prompt_tokens)} title="Prompt tokens across every SubQ call in this audit" />
               <Stat label="Cached" value={`${Math.round(cachedShare * 100)}%`} title="Share of those tokens SubQ served from its cache" />
               <Stat label="Time" value={fmtMs(u.latency_ms)} />
@@ -78,8 +78,15 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
 const SAVANT_CONTEXT = 4_000_000;
 
 /** How much of SubQ Savant's 4M-token window one request of this audit fills. */
-function ContextMeter({ tokens, rag }: { tokens: number; rag: boolean }) {
+function ContextMeter({ tokens, rag, split }: { tokens: number; rag: boolean; split?: { code: number; law: number } | null }) {
   const used = Math.min(tokens / SAVANT_CONTEXT, 1);
+  // Code and law as two parts of the same request, when the engine reports the split.
+  const parts = split && split.code + split.law > 0 && !rag
+    ? [
+        { key: "code", label: "code", n: split.code, cls: "bg-eu" },
+        { key: "law", label: "law", n: split.law, cls: "bg-eu/45" },
+      ]
+    : null;
   return (
     <div
       className="mr-3 w-56"
@@ -87,7 +94,7 @@ function ContextMeter({ tokens, rag }: { tokens: number; rag: boolean }) {
     >
       <div className="flex items-baseline justify-between text-[0.75rem]">
         <span className="font-medium text-eu">{rag ? "RAG excerpts" : "SubQ Savant context"}</span>
-        <span className="tabular-nums text-quiet">
+        <span className="text-quiet">
           {fmtTokens(tokens)} / 4M
         </span>
       </div>
@@ -99,8 +106,26 @@ function ContextMeter({ tokens, rag }: { tokens: number; rag: boolean }) {
         aria-valuemax={SAVANT_CONTEXT}
         aria-valuenow={tokens}
       >
-        <span className={cn("absolute inset-y-0 left-0", rag ? "bg-quiet/50" : "bg-eu")} style={{ width: `${used * 100}%` }} />
+        {parts ? (
+          <span className="absolute inset-y-0 left-0 flex gap-[2px]" style={{ width: `${used * 100}%` }}>
+            {parts.map((p) => (
+              <span key={p.key} className={p.cls} style={{ width: `${(p.n / (split!.code + split!.law)) * 100}%` }} />
+            ))}
+          </span>
+        ) : (
+          <span className={cn("absolute inset-y-0 left-0", rag ? "bg-quiet/50" : "bg-eu")} style={{ width: `${used * 100}%` }} />
+        )}
       </div>
+      {parts && (
+        <p className="mt-1 flex gap-3 text-[0.7rem] text-quiet">
+          {parts.map((p) => (
+            <span key={p.key} className="inline-flex items-center gap-1">
+              <span aria-hidden className={cn("size-2 rounded-[2px]", p.cls)} />
+              {p.label} {fmtTokens(p.n)}
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }
@@ -480,7 +505,7 @@ function GradedBar({ graded, total, reviews }: { graded: number; total: number; 
           You graded <span className="font-medium text-ink tabular-nums">{graded}</span> of {total}
         </span>
         {graded > 0 && (
-          <span className="tabular-nums text-quiet">
+          <span className="text-quiet">
             {parts[0].n} right · {parts[1].n} wrong{parts[2].n ? ` · ${parts[2].n} not sure` : ""}
           </span>
         )}

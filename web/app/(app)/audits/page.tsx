@@ -10,7 +10,8 @@ import { ErrorNote, Loading, PageHeader, severityStyle } from "@/components/app/
 import { startAudit, useAudits } from "@/lib/api";
 import { isLive } from "@/lib/config";
 import type { AuditRecord, Severity } from "@/lib/contract";
-import { fmtDate, repoName } from "@/lib/format";
+import { fmtDate, fmtTokens, fmtUsd, repoName } from "@/lib/format";
+import { lawLabel } from "@/lib/laws";
 import { cn } from "@/lib/utils";
 
 const order: Severity[] = ["critical", "high", "medium", "low"];
@@ -140,9 +141,9 @@ export default function AuditsPage() {
       ) : data.length === 0 ? (
         <p className="px-6 py-10 text-[0.9rem] text-quiet">No audits yet. Paste a repo path or Git URL above.</p>
       ) : (
-        <ul className="divide-y divide-rule">
+        <ul className="grid gap-4 p-6 md:grid-cols-2 2xl:grid-cols-3">
           {data.map((a) => (
-            <AuditRow key={a.id} a={a} picked={picked.includes(a.id)} onPick={() => toggle(a.id)} />
+            <AuditCard key={a.id} a={a} picked={picked.includes(a.id)} onPick={() => toggle(a.id)} />
           ))}
         </ul>
       )}
@@ -150,44 +151,109 @@ export default function AuditsPage() {
   );
 }
 
-function AuditRow({ a, picked, onPick }: { a: AuditRecord; picked: boolean; onPick: () => void }) {
+/** One audit as a compact report card: severity bar, what it read, where it applies, what it cost. */
+function AuditCard({ a, picked, onPick }: { a: AuditRecord; picked: boolean; onPick: () => void }) {
   const counts = order.map((s) => [s, a.findings.filter((f) => f.severity === s).length] as const);
+  const total = a.findings.length;
   const running = a.status !== "done" && a.status !== "error";
+  const laws = [...new Set(a.findings.flatMap((f) => f.chain.provisions.map((p) => p.law_id)))];
+  const countries = a.profile?.jurisdictions.map((j) => j.code) ?? [];
+  const tokens = a.context_tokens?.total;
+
   return (
-    <li className="flex items-center bg-surface hover:bg-paper">
-      <label className="grid place-items-center self-stretch pl-5" title="Pick to compare">
-        <input type="checkbox" checked={picked} onChange={onPick} className="size-4 accent-eu" aria-label={`Compare ${repoName(a.source)}`} />
-      </label>
-      <Link href={`/audits/${a.id}`} className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-2 py-4 pr-6 pl-4">
+    <li
+      className={cn(
+        "group relative flex flex-col rounded-2xl border bg-surface transition-colors",
+        picked ? "border-eu/50 shadow-[0_0_0_1px_var(--eu)]" : "border-rule hover:border-ink/20"
+      )}
+    >
+      <div className="flex items-start gap-3 px-5 pt-4">
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2">
-            <span className="truncate font-mono text-[0.88rem]" title={a.source.value}>{repoName(a.source)}</span>
+          <Link href={`/audits/${a.id}`} className="flex items-center gap-2 after:absolute after:inset-0 after:rounded-2xl">
+            <span className="truncate font-mono text-[0.92rem] font-medium" title={a.source.value}>{repoName(a.source)}</span>
             {a.target === "rag" && <TargetPill target="rag" />}
-          </span>
-          <span className="text-[0.8rem] text-quiet">
+          </Link>
+          <span className="text-[0.78rem] text-quiet">
             Revision {a.revision}, {fmtDate(a.updated_at)}
           </span>
         </span>
+        <label className="relative z-10 -m-1.5 grid place-items-center p-1.5" title="Pick to compare">
+          <input type="checkbox" checked={picked} onChange={onPick} className="size-4 accent-eu" aria-label={`Compare ${repoName(a.source)}`} />
+        </label>
+      </div>
+
+      <div className="flex-1 px-5 py-4">
         {running ? (
-          <span className="inline-flex items-center gap-2 text-[0.85rem] text-eu">
-            <span className="size-2 animate-pulse rounded-full bg-eu motion-reduce:animate-none" aria-hidden />
-            {stageLabel(a.stage)}
-          </span>
+          <>
+            <p className="inline-flex items-center gap-2 text-[0.9rem] text-eu">
+              <span className="size-2 animate-pulse rounded-full bg-eu motion-reduce:animate-none" aria-hidden />
+              {stageLabel(a.stage)}
+            </p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-rule/50" aria-hidden>
+              <span className="block h-full w-1/3 animate-pulse rounded-full bg-eu/40 motion-reduce:animate-none" />
+            </div>
+          </>
         ) : a.status === "error" ? (
-          <span className="text-[0.85rem] text-violation">Failed</span>
+          <p className="text-[0.9rem] text-violation">Failed{a.error ? `: ${a.error.slice(0, 120)}` : ""}</p>
         ) : (
-          <span className="flex items-center gap-3" aria-label={`${a.findings.length} findings`}>
-            {counts.map(([s, n]) =>
-              n ? (
-                <span key={s} className="inline-flex items-center gap-1.5 text-[0.85rem] tabular-nums">
-                  <span className={`size-2 rounded-full ${severityStyle[s].dot}`} aria-hidden />
-                  {n} {severityStyle[s].label.toLowerCase()}
+          <>
+            <p className="flex items-baseline justify-between gap-3">
+              <span className="text-[1.6rem] font-semibold leading-none">
+                {total} <span className="text-[0.9rem] font-normal text-quiet">finding{total === 1 ? "" : "s"}</span>
+              </span>
+              {tokens != null && (
+                <span className="text-[0.8rem] text-quiet" title="Size of the one SubQ Savant request: code + law">
+                  <span className="font-medium text-ink">{fmtTokens(tokens)}</span> tokens read
                 </span>
-              ) : null
+              )}
+            </p>
+            {total > 0 ? (
+              <>
+                <div className="mt-3 flex h-2 gap-[2px] overflow-hidden rounded-full" aria-hidden>
+                  {counts.map(([s, n]) => (n ? <span key={s} className={severityStyle[s].dot} style={{ width: `${(n / total) * 100}%` }} /> : null))}
+                </div>
+                <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[0.8rem]">
+                  {counts.map(([s, n]) =>
+                    n ? (
+                      <span key={s} className="inline-flex items-center gap-1.5 tabular-nums">
+                        <span className={cn("size-2 rounded-full", severityStyle[s].dot)} aria-hidden />
+                        {n} {severityStyle[s].label.toLowerCase()}
+                      </span>
+                    ) : null
+                  )}
+                </p>
+              </>
+            ) : (
+              <p className="mt-3 text-[0.8rem] text-quiet">No findings. That doesn&rsquo;t mean compliant.</p>
             )}
+          </>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-rule px-5 py-3 text-[0.78rem] text-quiet">
+        {countries.length > 0 && (
+          <span className="flex gap-1">
+            {countries.slice(0, 5).map((c) => (
+              <span key={c} className="rounded border border-rule px-1 font-medium text-ink">{c}</span>
+            ))}
           </span>
         )}
-      </Link>
+        {laws.length > 0 && (
+          <span className="truncate" title={laws.map(lawLabel).join(", ")}>
+            {laws.slice(0, 2).map(lawLabel).join(", ")}
+            {laws.length > 2 ? ` +${laws.length - 2}` : ""}
+          </span>
+        )}
+        {!running && a.usage.cost_usd > 0 && (
+          <span className="ml-auto">
+            {fmtUsd(a.usage.cost_usd)} · {fmtMinutes(a.usage.latency_ms)}
+          </span>
+        )}
+      </div>
     </li>
   );
+}
+
+function fmtMinutes(ms: number) {
+  return ms < 60_000 ? `${Math.max(1, Math.round(ms / 1000))} s` : `${Math.round(ms / 60_000)} min`;
 }
