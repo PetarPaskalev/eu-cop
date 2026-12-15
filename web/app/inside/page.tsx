@@ -336,6 +336,104 @@ function PullRequestSpeed() {
   );
 }
 
+/**
+ * The cache test: one identical request (instructions + the whole law + Quillon + a one-line task, low effort) sent
+ * six ways on 15 Dec 2026. Source: eval/results/2026-12-15/cag/results.json. One run; each line is one observation.
+ */
+const cacheTest: { call: string; note: string; tokens: number; cached: number; ttft: number; cost: number }[] = [
+  { call: "First time", note: "Quillon, cold", tokens: 2_084_367, cached: 0, ttft: 56.3, cost: 0.208 },
+  { call: "Same request, at once", note: "sent as soon as the first returned", tokens: 2_084_367, cached: 2_084_352, ttft: 12.2, cost: 0.021 },
+  { call: "Same request, 10 s later", note: "", tokens: 2_084_367, cached: 2_084_352, ttft: 11.3, cost: 0.021 },
+  { call: "Same request, 60 s later", note: "", tokens: 2_084_367, cached: 2_084_352, ttft: 14.9, cost: 0.021 },
+  { call: "Another repo, same key", note: "HireFlow with the same instructions and law", tokens: 1_393_028, cached: 1_325_440, ttft: 12.2, cost: 0.02 },
+  { call: "Same request, another key", note: "identical content, different cache key", tokens: 2_084_367, cached: 0, ttft: 48.6, cost: 0.208 },
+];
+const TTFT_MAX = 60;
+
+function CacheTest() {
+  return (
+    <div className="mt-12 overflow-hidden rounded-xl border border-rule bg-surface">
+      <div className="border-b border-rule px-5 py-4">
+        <p className="text-[1.05rem] font-semibold">The cache, tested: 10&times; cheaper input</p>
+        <p className="mt-1 max-w-[52rem] text-[0.9rem] leading-[1.6] text-quiet">
+          We sent one 2.08M-token request six ways. From cache it cost $0.021 instead of $0.208, and the first token
+          came after 12 seconds instead of 56. The cache key decides: the same content under another key read nothing.
+          So EU Cop gives every repo one key, made from the law and the prompt version, and any audit reuses the law
+          another audit cached.
+        </p>
+      </div>
+      <div className="px-5 pb-2 pt-3">
+        <div className="hidden grid-cols-[15rem_minmax(0,1fr)_9rem] gap-x-6 sm:grid" aria-hidden>
+          <span className="text-[0.75rem] text-quiet">Seconds to the first token</span>
+          <div className="relative h-5 text-[0.75rem] tabular-nums text-quiet">
+            {[0, 15, 30, 45, 60].map((t) => (
+              <span
+                key={t}
+                className={cn("absolute top-0", t === 0 ? "" : t === TTFT_MAX ? "-translate-x-full" : "-translate-x-1/2")}
+                style={{ left: `${(t / TTFT_MAX) * 100}%` }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="text-right text-[0.75rem] text-quiet">Cost</span>
+        </div>
+        <ol>
+          {cacheTest.map((r, i) => {
+            const hit = r.cached / r.tokens;
+            return (
+              <li
+                key={r.call}
+                className="grid gap-x-6 gap-y-1 border-b border-rule/60 py-3 last:border-0 sm:grid-cols-[15rem_minmax(0,1fr)_9rem] sm:items-center"
+              >
+                <div>
+                  <p className="text-[0.92rem] font-medium leading-snug">
+                    <span className="mr-2 text-quiet">{i + 1}</span>
+                    {r.call}
+                  </p>
+                  {r.note && <p className="text-[0.78rem] leading-snug text-quiet">{r.note}</p>}
+                </div>
+                <div>
+                  <div className="relative h-4" title={`${r.call}: ${r.ttft} s to the first token`} aria-hidden>
+                    {[1, 2, 3].map((t) => (
+                      <span key={t} className="absolute inset-y-0 w-px bg-rule" style={{ left: `${t * 25}%` }} />
+                    ))}
+                    <span
+                      className={cn("absolute inset-y-0.5 left-0 rounded-r-[4px]", hit > 0.5 ? "bg-eu" : "bg-eu/25")}
+                      style={{ width: `${(r.ttft / TTFT_MAX) * 100}%` }}
+                    />
+                  </div>
+                  <p className="mt-1 text-[0.8rem] text-quiet">
+                    {Math.round(r.ttft)} s,{" "}
+                    {r.cached ? (
+                      <span className="text-ink">
+                        {fmt(r.cached)} of {fmt(r.tokens)} from cache
+                      </span>
+                    ) : (
+                      <>{fmt(r.tokens)}, none from cache</>
+                    )}
+                  </p>
+                </div>
+                <p className="text-[0.85rem] sm:text-right">
+                  <span className="text-quiet sm:hidden">Cost </span>${r.cost.toFixed(3)}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <div className="space-y-1.5 border-t border-rule px-5 py-3 text-[0.8rem] leading-[1.55] text-quiet">
+        <p>
+          The task here is one line, so these times are almost all reading. In an audit Savant also reasons for
+          minutes, which the cache doesn&rsquo;t shorten. There the shared key saves about $0.12 and part of the cold
+          read on each first call; the calls after it were already cached.
+        </p>
+        <p>One run; each line is one observation. Not legal advice.</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Inside() {
   return (
     <div className="paper-grid flex min-h-full flex-col text-ink">
@@ -390,13 +488,14 @@ export default function Inside() {
             <div>
               <h2 className={cn(h2, "max-w-[14ch]")}>Where SubQ does the work</h2>
               <p className={lead}>
-                Every model call runs on SubQ. Savant reads and reasons; Snap judges. The prompt is always law first,
-                then the repo, then the task.
+                Every model call runs on SubQ. Savant reads and reasons; Snap judges. Every request opens with the
+                instructions and the law, then the repo, then the task.
               </p>
               <div className="mt-8 rounded-xl border border-rule bg-surface p-5">
                 <p className="text-[1.05rem] font-semibold">The law is read once and reused</p>
                 <p className="mt-2 text-[0.95rem] leading-[1.6] text-quiet">
-                  All 47 acts share one SubQ cache key across every audit of every repo. In our latest HireFlow audit,
+                  All 47 acts share one SubQ cache key across every audit of every repo, so the law one audit cached
+                  is there for the next. In our latest HireFlow audit,
                   4.18M of its 5.59M prompt tokens came from cache. Cached tokens cost $0.01 per million instead of
                   $0.10.
                 </p>
@@ -440,6 +539,7 @@ export default function Inside() {
               ))}
             </ol>
           </div>
+          <CacheTest />
         </section>
 
         {/* Experiments */}
