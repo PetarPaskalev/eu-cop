@@ -1,0 +1,220 @@
+// The two-stage audit. Stage 1 infers the applicability profile from the whole repo; stage 2 applies the law that the
+// profile makes applicable. Both stages share one cached [system][LAW][REPO] prefix, so stage 2 and every re-run are
+// cache hits. Citations are checked mechanically; failures get one repair round.
+import type { Gateway } from "../subq/gateway.ts";
+import { TruncatedError } from "../subq/gateway.ts";
+import type { Db } from "../store/db.ts";
+import { startTrace, endTrace, startObservation, endObservation, addScore, traceUsage } from "../store/traces.ts";
+import type { Corpus } from "../corpus/load.ts";
+import type { Pack } from "../pack/pack.ts";
+import { buildPrefix } from "../prompt/build.ts";
+import { loadPrompts, type Prompts } from "./prompts.ts";
+import { checkFinding, verifyEvidence } from "./verify.ts";
+import {
+  ApplicabilityProfile, Stage2Output,
+  type Finding, type FindingDraft, type Override, type Usage, type Evidence,
+} from "../contract.ts";
+
+export type AuditStage = "pack" | "stage1" | "verify1" | "stage2" | "verify2" | "done";
+export type AuditEvent =
+  | { type: "stage"; stage: AuditStage }
+  | { type: "finding"; finding: Finding }
+  | { type: "usage"; usage: Usage }
+  | { type: "error"; message: string };
+
+export interface RunAuditOptions {
+  gateway: Gateway;
+  db: Db;
+  corpus: Corpus;
+  pack: Pack;
+  audit_id?: string | null;
+  overrides?: Override[];
+  baseProfile?: ApplicabilityProfile | null;
+  diff?: { base: Pack; patch: string };
+  onEvent?: (e: AuditEvent) => void;
+  today?: string;
+  prompts?: Prompts;
+  traceName?: string;
+}
+
+export interface AuditResult {
+  profile: ApplicabilityProfile;
+  findings: Finding[];
+  trace_id: string;
+  cacheKey: string;
+  promptVersion: string;
+  corpusVersion: string;
+  estTokens: number;
+  usage: Usage;
+}
+
+export const STAGE1_MAX_TOKENS = 48_000;
+export const STAGE2_MAX_TOKENS = 64_000;
+
+const TOPICS: Array<[string, string]> = [
+  ["gdpr", "Only report findings under data-protection law: the GDPR and national data-protection and related national provisions (age of consent, employment data, national ID numbers, automated decisions)."],
+  ["ai_act", "Only report findings under the AI Act and national AI Act implementation laws."],
+  ["other", "Only report findings under consumer-protection and all other laws in <LAW> that are neither data protection nor the AI Act."],
+];
+
+/** Mechanically applies the override fields EU Cop understands; the model sees all overrides in the stage-2 task too. */
+export function applyOverrides(p: ApplicabilityProfile, overrides: Override[]): ApplicabilityProfile {
+  const out: ApplicabilityProfile = structuredClone({ ...p, overrides });
+  const yes = (v: string) => /^(true|yes|1|add|on)$/i.test(v.trim());
+  for (const o of overrides) {
+    const [head, sub] = o.field.split(".");
+    if (head === "jurisdictions" && sub) {
+      const code = sub.toUpperCase();
+      out.jurisdictions = out.jurisdictions.filter((j) => j.code !== code);
+      if (yes(o.value)) out.jurisdictions.push({ code, confidence: 1, evidence: [], reasoning: `User override: ${o.note || "serves " + code}` });
+    } else if (head === "business_model" && ["b2b", "b2c", "both"].includes(o.value)) {
+      out.business_model = { ...out.business_model, value: o.value as "b2b" | "b2c" | "both", confidence: 1, reasoning: `User override: ${o.note}` };
+    } else if (head === "minors" && ["yes", "no", "possible"].includes(o.value)) {
+      out.minors = { ...out.minors, value: o.value as "yes" | "no" | "possible", confidence: 1, reasoning: `User override: ${o.note}` };
+    }
+  }
+  return out;
+}
+
+function profileEvidence(p: ApplicabilityProfile): Evidence[] {
+  return [
+    ...p.jurisdictions.flatMap((j) => j.evidence),
+    ...p.business_model.evidence,
+    ...p.minors.evidence,
+    ...p.minors.age_gates.flatMap((g) => g.evidence),
+    ...p.ai_features.flatMap((f) => f.evidence),
+    ...p.gdpr_roles.flatMap((g) => g.evidence),
+    ...p.conflicts.flatMap((c) => c.evidence),
+  ];
+}
+
+function renumber(findings: Finding[]): Finding[] {
+  return findings.map((f, i) => ({ ...f, id: `F-${String(i + 1).padStart(3, "0")}` }));
+}
+
+const okCount = (f: Finding) => Number(f.citation_check.evidence_ok) + Number(f.citation_check.quotes_ok);
+
+export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
+  const emit = (e: AuditEvent) => o.onEvent?.(e);
+  const prompts = o.prompts ?? loadPrompts();
+  const today = o.today ?? new Date().toISOString().slice(0, 10);
+  emit({ type: "stage", stage: "pack" });
+
+  const prefixPack = o.diff?.base ?? o.pack;
+  const pre = buildPrefix(o.corpus, prefixPack, prompts.version);
+  const mode = o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
+  const trace = startTrace(o.db, {
+    name: o.traceName ?? `audit ${o.pack.root.split("/").pop()}`, kind: "audit", audit_id: o.audit_id ?? null,
+    metadata: {
+      mode, cache_key: pre.cacheKey, corpus_version: o.corpus.version, pack_hash: o.pack.hash, est_tokens: pre.estTokens,
+      prompt_version: prompts.version, files: o.pack.files.length, laws: o.corpus.laws.length, model: o.gateway.modelId,
+    },
+  });
+  const diffBlock = o.diff ? prompts.render("diff", { patch: o.diff.patch }) : "";
+  const common = {
+    system: pre.system, prefix: pre.prefix, cacheKey: pre.cacheKey, trace_id: trace.id,
+    estTokens: pre.estTokens, promptVersion: prompts.version, effort: "high" as const,
+  };
+
+  try {
+    // ---- Stage 1: applicability profile ----
+    let profile: ApplicabilityProfile;
+    if (o.baseProfile && o.overrides?.length) {
+      profile = o.baseProfile;
+    } else {
+      emit({ type: "stage", stage: "stage1" });
+      const span = startObservation(o.db, trace.id, { type: "span", name: "stage1" });
+      const t0 = Date.now();
+      const r = await o.gateway.structured({
+        ...common, parent_id: span.id, name: "stage1", schema: ApplicabilityProfile, maxOutputTokens: STAGE1_MAX_TOKENS,
+        task: prompts.render("stage1", { today, diff_block: diffBlock }),
+      });
+      profile = { ...r.object, overrides: [] };
+      endObservation(o.db, span.id, { output: profile, latency_ms: Date.now() - t0 });
+      emit({ type: "stage", stage: "verify1" });
+      const ev = profileEvidence(profile);
+      const valid = ev.filter((e) => verifyEvidence(o.pack, e)).length;
+      addScore(o.db, { trace_id: trace.id, observation_id: span.id, name: "profile.evidence_validity", value: ev.length ? valid / ev.length : 1, data_type: "numeric", source: "deterministic", comment: `${valid}/${ev.length} evidence items verified` });
+    }
+    if (o.overrides?.length) profile = applyOverrides(profile, o.overrides);
+
+    // ---- Stage 2: findings ----
+    emit({ type: "stage", stage: "stage2" });
+    const span2 = startObservation(o.db, trace.id, { type: "span", name: "stage2" });
+    const t2 = Date.now();
+    const stage2Task = (topic: string) =>
+      prompts.render("stage2", { today, profile_json: JSON.stringify(profile, null, 2), diff_block: diffBlock, topic_block: topic });
+    const call2 = (name: string, topic: string, maxOutputTokens: number) =>
+      o.gateway.structured({ ...common, parent_id: span2.id, name, schema: Stage2Output, maxOutputTokens, task: stage2Task(topic) });
+
+    let drafts: FindingDraft[];
+    try {
+      drafts = (await call2("stage2", "", STAGE2_MAX_TOKENS)).object.findings;
+    } catch (e) {
+      if (!(e instanceof TruncatedError)) throw e;
+      try {
+        drafts = (await call2("stage2", "", STAGE2_MAX_TOKENS * 2)).object.findings;
+      } catch (e2) {
+        if (!(e2 instanceof TruncatedError)) throw e2;
+        drafts = [];
+        for (const [name, topic] of TOPICS) {
+          drafts.push(...(await call2(`stage2-${name}`, `<SCOPE>\n${topic}\n</SCOPE>`, STAGE2_MAX_TOKENS * 2)).object.findings);
+        }
+      }
+    }
+    endObservation(o.db, span2.id, { output: { findings: drafts.length }, latency_ms: Date.now() - t2 });
+
+    // ---- Verify + one repair round ----
+    emit({ type: "stage", stage: "verify2" });
+    const checked = drafts.map((d) => checkFinding(o.pack, o.corpus, d));
+    const failing = checked.filter((c) => c.problems.some((p) => !p.startsWith("every cited provision is from a draft")));
+    let findings = checked.map((c) => c.finding);
+    if (failing.length) {
+      const span3 = startObservation(o.db, trace.id, { type: "span", name: "repair" });
+      const t3 = Date.now();
+      try {
+        const r = await o.gateway.structured({
+          ...common, parent_id: span3.id, name: "repair", schema: Stage2Output, maxOutputTokens: STAGE2_MAX_TOKENS,
+          task: prompts.render("repair", {
+            today,
+            findings_json: JSON.stringify(failing.map((c) => c.finding), null, 2),
+            problems: failing.map((c) => `${c.finding.id}: ${c.problems.join("; ")}`).join("\n"),
+          }),
+        });
+        const repaired = new Map(r.object.findings.map((d) => [d.id, checkFinding(o.pack, o.corpus, d).finding]));
+        findings = findings
+          .map((f) => {
+            const fix = repaired.get(f.id);
+            if (!fix) return f;
+            if (!fix.chain.provisions.length) return null; // model says no legal support: drop
+            return okCount(fix) >= okCount(f) ? fix : f;
+          })
+          .filter((f): f is Finding => f !== null);
+        endObservation(o.db, span3.id, { output: { repaired: repaired.size }, latency_ms: Date.now() - t3 });
+      } catch (e) {
+        endObservation(o.db, span3.id, { level: "error", status_message: String((e as Error).message), latency_ms: Date.now() - t3 });
+      }
+    }
+    findings = renumber(findings);
+    for (const f of findings) emit({ type: "finding", finding: f });
+
+    const n = findings.length || 1;
+    addScore(o.db, { trace_id: trace.id, name: "citation.evidence_validity", value: findings.filter((f) => f.citation_check.evidence_ok).length / n, data_type: "numeric", source: "deterministic" });
+    addScore(o.db, { trace_id: trace.id, name: "citation.quote_validity", value: findings.filter((f) => f.citation_check.quotes_ok).length / n, data_type: "numeric", source: "deterministic" });
+    addScore(o.db, { trace_id: trace.id, name: "findings.count", value: findings.length, data_type: "numeric", source: "deterministic" });
+
+    const u = traceUsage(o.db, trace.id);
+    const usage: Usage = { ...u };
+    emit({ type: "usage", usage });
+    endTrace(o.db, trace.id);
+    emit({ type: "stage", stage: "done" });
+    return {
+      profile, findings, trace_id: trace.id, cacheKey: pre.cacheKey, promptVersion: prompts.version,
+      corpusVersion: o.corpus.version, estTokens: pre.estTokens, usage,
+    };
+  } catch (e) {
+    emit({ type: "error", message: String((e as Error).message ?? e) });
+    endTrace(o.db, trace.id);
+    throw e;
+  }
+}

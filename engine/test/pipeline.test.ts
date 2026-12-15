@@ -1,0 +1,177 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { runAudit, applyOverrides, type AuditEvent } from "../src/audit/pipeline.ts";
+import { loadPrompts } from "../src/audit/prompts.ts";
+import { TruncatedError, type Gateway, type StructuredCall, type StructuredResult } from "../src/subq/gateway.ts";
+import { openDb } from "../src/store/db.ts";
+import { getTrace } from "../src/store/traces.ts";
+import { loadCorpus } from "../src/corpus/load.ts";
+import { packRepo } from "../src/pack/pack.ts";
+import type { ApplicabilityProfile, FindingDraft } from "../src/contract.ts";
+
+const corpus = loadCorpus();
+
+function makePack(minAge = 13) {
+  const root = mkdtempSync(join(tmpdir(), "eucop-pipe-"));
+  mkdirSync(join(root, "app/signup"), { recursive: true });
+  mkdirSync(join(root, "locales"), { recursive: true });
+  writeFileSync(join(root, "app/signup/page.tsx"), `export default function Signup() {\n  const minAge = ${minAge};\n  return <Form />;\n}\n`);
+  writeFileSync(join(root, "locales/bg.json"), '{ "signup": "Регистрация" }\n');
+  return packRepo(root);
+}
+
+const profile: ApplicabilityProfile = {
+  jurisdictions: [{ code: "BG", confidence: 0.9, evidence: [{ file: "locales/bg.json", line_start: 1, line_end: 1, snippet: '"signup": "Регистрация"' }], reasoning: "bg locale" }],
+  business_model: { value: "b2c", confidence: 0.8, evidence: [], reasoning: "consumer signup" },
+  minors: { value: "possible", age_gates: [{ threshold: 13, evidence: [{ file: "app/signup/page.tsx", line_start: 2, line_end: 2, snippet: "const minAge = 13;" }] }], confidence: 0.8, evidence: [], reasoning: "gate at 13" },
+  ai_features: [], gdpr_roles: [], conflicts: [], overrides: [],
+};
+
+const goodFinding = (id = "F-001", quote = "лице, ненавършило 14 години"): FindingDraft => ({
+  id, title: "Age gate below BG consent age", severity: "high", jurisdictions: ["BG"],
+  applies_because: "Applies because: BG users (locales/bg.json:1) + consent signup (app/signup/page.tsx:2)",
+  chain: {
+    evidence: [{ file: "app/signup/page.tsx", line_start: 2, line_end: 2, snippet: "const minAge = 13;" }],
+    applicability: { profile_fields: ["jurisdictions.BG", "minors"], explanation: "BG children can sign up" },
+    provisions: [{ law_id: "bg-zzld", article: "чл. 25в", quote, quote_en: "a person under 14", layer: "national", status: "in_force", url: "" }],
+    finding: "Gate admits 13-year-olds.", fix: { description: "Raise to 14 for BG.", patch: null },
+  },
+  confidence: 0.85,
+});
+
+class FakeGateway implements Gateway {
+  modelId = "fake-savant";
+  calls: Array<StructuredCall<unknown>> = [];
+  handler: (c: StructuredCall<unknown>, n: number) => unknown;
+  constructor(handler: (c: StructuredCall<unknown>, n: number) => unknown) {
+    this.handler = handler;
+  }
+  async structured<T>(c: StructuredCall<T>): Promise<StructuredResult<T>> {
+    this.calls.push(c as StructuredCall<unknown>);
+    const r = this.handler(c as StructuredCall<unknown>, this.calls.length);
+    if (r instanceof Error) throw r;
+    return { object: r as T, usage: { prompt_tokens: 100, cached_tokens: 0, completion_tokens: 10, reasoning_tokens: 0 }, finishReason: "stop", latency_ms: 1, ttft_ms: 1 };
+  }
+  chatModel(): never {
+    throw new Error("not used");
+  }
+}
+
+const byName = (handlers: Record<string, (c: StructuredCall<unknown>) => unknown>) => (c: StructuredCall<unknown>) => {
+  const key = Object.keys(handlers).find((k) => c.name.startsWith(k));
+  if (!key) throw new Error(`unexpected call ${c.name}`);
+  return handlers[key](c);
+};
+
+async function run(gw: FakeGateway, extra: Partial<Parameters<typeof runAudit>[0]> = {}) {
+  const events: AuditEvent[] = [];
+  const db = openDb(":memory:");
+  const res = await runAudit({ gateway: gw, db, corpus, pack: makePack(), audit_id: "a1", onEvent: (e) => events.push(e), today: "2026-12-15", ...extra });
+  return { res, events, db };
+}
+
+test("pipeline: stages run in order pack, stage1, verify1, stage2, verify2, done", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [goodFinding()] }) }));
+  const { events, res } = await run(gw);
+  assert.deepEqual(events.filter((e) => e.type === "stage").map((e) => (e as { stage: string }).stage), ["pack", "stage1", "verify1", "stage2", "verify2", "done"]);
+  assert.equal(events.filter((e) => e.type === "finding").length, 1);
+  assert.equal(res.findings[0].citation_check.quotes_ok, true);
+  assert.equal(res.findings[0].citation_check.evidence_ok, true);
+});
+
+test("pipeline: stage 2's task carries the stage-1 profile and both calls share one cache key", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
+  await run(gw);
+  const [s1, s2] = gw.calls;
+  assert.equal(s1.cacheKey, s2.cacheKey);
+  assert.equal(s1.prefix, s2.prefix, "identical prefix → cache hit");
+  assert.ok(s2.task.includes('"code": "BG"'), "profile JSON in the stage 2 task");
+  assert.ok(s2.task.includes("2026-12-15"));
+  assert.ok(!s1.prefix.includes("2026-12-15"), "today's date stays out of the cached prefix");
+});
+
+test("pipeline: a bad quote triggers exactly one repair call; a failed repair keeps the finding with quotes_ok:false", async () => {
+  const bad = goodFinding("F-001", "лице, ненавършило 16 години");
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [bad] }), repair: () => ({ findings: [bad] }) }));
+  const { res } = await run(gw);
+  assert.equal(gw.calls.filter((c) => c.name.startsWith("repair")).length, 1);
+  assert.equal(res.findings.length, 1);
+  assert.equal(res.findings[0].citation_check.quotes_ok, false);
+});
+
+test("pipeline: a successful repair replaces the bad finding", async () => {
+  const gw = new FakeGateway(byName({
+    stage1: () => profile,
+    stage2: () => ({ findings: [goodFinding("F-001", "лице, ненавършило 16 години")] }),
+    repair: () => ({ findings: [goodFinding()] }),
+  }));
+  const { res } = await run(gw);
+  assert.equal(res.findings[0].citation_check.quotes_ok, true);
+});
+
+test("pipeline: overrides with a base profile skip stage 1 and are applied to the profile", async () => {
+  const gw = new FakeGateway(byName({ stage2: () => ({ findings: [] }) }));
+  const overrides = [{ field: "jurisdictions.BG", value: "false", note: "we don't serve Bulgaria" }];
+  const { res } = await run(gw, { overrides, baseProfile: profile });
+  assert.equal(gw.calls.length, 1);
+  assert.equal(gw.calls[0].name, "stage2");
+  assert.deepEqual(res.profile.overrides, overrides);
+  assert.equal(res.profile.jurisdictions.length, 0, "BG removed by the override");
+  assert.ok(gw.calls[0].task.includes("we don't serve Bulgaria"));
+});
+
+test("pipeline: applyOverrides sets business_model and adds jurisdictions", () => {
+  const p = applyOverrides(profile, [
+    { field: "business_model", value: "b2b", note: "" },
+    { field: "jurisdictions.NL", value: "true", note: "we also serve NL" },
+  ]);
+  assert.equal(p.business_model.value, "b2b");
+  assert.deepEqual(p.jurisdictions.map((j) => j.code).sort(), ["BG", "NL"]);
+});
+
+test("pipeline: TruncatedError on stage 2 → one retry with doubled maxOutputTokens, then three topic batches merged", async () => {
+  const gw = new FakeGateway(byName({
+    stage1: () => profile,
+    "stage2-": (c) => ({ findings: [goodFinding(`X-${c.name}`)] }),
+    stage2: () => new TruncatedError("too long"),
+  }));
+  const { res } = await run(gw);
+  const s2 = gw.calls.filter((c) => c.name === "stage2");
+  assert.equal(s2.length, 2);
+  assert.equal(s2[1].maxOutputTokens, s2[0].maxOutputTokens! * 2);
+  const batches = gw.calls.filter((c) => c.name.startsWith("stage2-"));
+  assert.deepEqual(batches.map((c) => c.name), ["stage2-gdpr", "stage2-ai_act", "stage2-other"]);
+  assert.equal(res.findings.length, 3);
+  assert.deepEqual(res.findings.map((f) => f.id), ["F-001", "F-002", "F-003"], "ids renumbered and unique");
+});
+
+test("pipeline: diff mode builds the prefix from the base pack and puts the patch in the task", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
+  const base = makePack(16);
+  await run(gw, { diff: { base, patch: "+  const minAge = 13;" } });
+  assert.ok(gw.calls[0].prefix.includes("const minAge = 16;"), "prefix shows the base branch");
+  assert.ok(gw.calls[1].task.includes("+  const minAge = 13;"), "patch in the task");
+});
+
+test("pipeline: the audit trace records spans and deterministic citation scores", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [goodFinding()] }) }));
+  const { res, db } = await run(gw);
+  const t = getTrace(db, res.trace_id)!;
+  assert.ok(t.observations.some((o) => o.name === "stage1" && o.type === "span"));
+  assert.ok(t.observations.some((o) => o.name === "stage2" && o.type === "span"));
+  const q = t.scores.find((s) => s.name === "citation.quote_validity")!;
+  assert.equal(q.value, 1);
+  assert.equal(q.source, "deterministic");
+  assert.equal(t.metadata.cache_key, res.cacheKey);
+  assert.ok(Number(t.metadata.est_tokens) > 100_000);
+});
+
+test("prompts: version is a 12-char hash and render fills variables", () => {
+  const p = loadPrompts();
+  assert.match(p.version, /^[0-9a-f]{12}$/);
+  assert.ok(p.render("stage2", { profile_json: "{X}", today: "2026-12-15", diff_block: "", topic_block: "" }).includes("{X}"));
+  assert.ok(!p.render("stage2", { profile_json: "{}", today: "t", diff_block: "", topic_block: "" }).includes("{{"));
+});
