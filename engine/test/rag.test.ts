@@ -50,7 +50,10 @@ test("rag: the context sent to SubQ is retrieved excerpts under 200k tokens, nev
     },
     chatModel: () => { throw new Error("n/a"); },
   };
-  const r = await runRagAudit({ gateway, db: openDb(":memory:"), corpus, pack, k: 40 });
+  const events: Array<{ type: string; stage?: string; tokens?: { code: number; law: number; total: number } }> = [];
+  const r = await runRagAudit({ gateway, db: openDb(":memory:"), corpus, pack, k: 40, onEvent: (e) => events.push(e as never) });
+  const packEv = events.find((e) => e.stage === "pack")!;
+  assert.ok(packEv.tokens!.law > 0 && packEv.tokens!.code > 0 && packEv.tokens!.total < 200_000, JSON.stringify(packEv.tokens));
   const stage1 = calls.find((c) => c.name === "stage1")!;
   assert.ok(estimateTokens(stage1.prefix, "en") < 200_000);
   assert.ok(!stage1.prefix.includes("<REPO name="), "no whole-repo block");

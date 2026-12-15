@@ -146,6 +146,8 @@ test("server: the real audit job packs the source, runs both stages and stores t
   assert.equal(a.findings.length, 1);
   assert.equal(a.findings[0].citation_check.quotes_ok, true);
   assert.ok(a.cache_key && a.corpus_version && a.prompt_version);
+  assert.ok(a.context_tokens && a.context_tokens.law > 100_000 && a.context_tokens.code > 0, "one-request context size is stored");
+  assert.equal(a.context_tokens!.total, a.context_tokens!.code + a.context_tokens!.law);
   assert.equal(typeof a.usage.cost_usd, "number", "usage persisted (the fake gateway records no generations, so it is 0)");
   const traces = (await (await app.request(`/api/audits/${audit_id}`)).json()) as { status: string };
   assert.equal(traces.status, "done");

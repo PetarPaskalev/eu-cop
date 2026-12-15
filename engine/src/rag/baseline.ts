@@ -63,6 +63,6 @@ export async function runRagAudit(o: {
   const cacheKey = createHash("sha256").update(`rag|${o.corpus.version}|${o.pack.hash}|${prompts.version}|${queries.join("|")}`).digest("hex").slice(0, 32);
   return runAudit({
     gateway: o.gateway, db: o.db, corpus: o.corpus, pack: o.pack, prompts, trace_id, onEvent: o.onEvent,
-    prefixOverride: { system, prefix, cacheKey, estTokens },
+    prefixOverride: { system, prefix, cacheKey, estTokens, codeTokens: code.reduce((s, c) => s + c.tokens, 0) },
   });
 }

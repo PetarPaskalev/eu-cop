@@ -41,7 +41,7 @@ export interface RunAuditOptions {
   /** Attach to an existing trace (e.g. an experiment item) instead of starting an audit trace. */
   trace_id?: string;
   /** Replace the [LAW][REPO] prefix (RAG baseline: retrieved excerpts). */
-  prefixOverride?: { system: string; prefix: string; cacheKey: string; estTokens: number };
+  prefixOverride?: { system: string; prefix: string; cacheKey: string; estTokens: number; codeTokens?: number };
 }
 
 export interface AuditResult {
@@ -108,7 +108,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
 
   const prefixPack = o.diff?.base ?? o.pack;
   const pre = o.prefixOverride ?? buildPrefix(o.corpus, prefixPack, prompts.version);
-  const codeTokens = o.prefixOverride ? Math.min(prefixPack.manifest.est_tokens, o.prefixOverride.estTokens) : prefixPack.manifest.est_tokens;
+  const codeTokens = o.prefixOverride ? (o.prefixOverride.codeTokens ?? 0) : prefixPack.manifest.est_tokens;
   emit({ type: "stage", stage: "pack", tokens: { code: codeTokens, law: Math.max(0, pre.estTokens - codeTokens), total: pre.estTokens, window: CONTEXT_WINDOW } });
   const mode = o.prefixOverride ? "rag" : o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
   const meta = {

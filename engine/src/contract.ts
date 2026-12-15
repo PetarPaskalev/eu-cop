@@ -160,6 +160,8 @@ export const AuditRecord = z.object({
   findings: z.array(Finding),
   overrides: z.array(Override),
   usage: Usage,
+  context_tokens: z.object({ code: z.number(), law: z.number(), total: z.number() }).nullable()
+    .describe("estimated size of ONE SubQ request: code + law (usage sums all calls)"),
   corpus_version: z.string().nullable(),
   prompt_version: z.string().nullable(),
   cache_key: z.string().nullable(),

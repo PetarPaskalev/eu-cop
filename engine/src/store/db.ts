@@ -47,6 +47,7 @@ export function openDb(path: string): Db {
   db.exec(SCHEMA);
   const cols = (db.prepare("pragma table_info(audits)").all() as Array<{ name: string }>).map((c) => c.name);
   if (!cols.includes("target")) db.exec("alter table audits add column target text not null default 'auditor'");
+  if (!cols.includes("context_tokens")) db.exec("alter table audits add column context_tokens text");
   return db;
 }
 

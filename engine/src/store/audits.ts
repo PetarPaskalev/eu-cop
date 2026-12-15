@@ -10,7 +10,7 @@ function toAudit(r: Row): AuditRecord {
   return {
     id: String(r.id), revision: Number(r.revision), status: r.status as AuditRecord["status"], stage: String(r.stage),
     source: parse(r.source, { kind: "path", value: "" }), target: r.target === "rag" ? "rag" : "auditor", profile: parse(r.profile, null), findings: parse(r.findings, []),
-    overrides: parse(r.overrides, []), usage: parse(r.usage, ZERO_USAGE), corpus_version: (r.corpus_version as string) ?? null,
+    overrides: parse(r.overrides, []), usage: parse(r.usage, ZERO_USAGE), context_tokens: parse(r.context_tokens, null), corpus_version: (r.corpus_version as string) ?? null,
     prompt_version: (r.prompt_version as string) ?? null, cache_key: (r.cache_key as string) ?? null,
     error: (r.error as string) ?? null, created_at: String(r.created_at), updated_at: String(r.updated_at), disclaimer: DISCLAIMER,
   };
@@ -34,9 +34,9 @@ export function listAudits(db: Db, limit = 50): AuditRecord[] {
 }
 
 export type AuditPatch = Partial<Pick<AuditRecord,
-  "status" | "stage" | "profile" | "findings" | "overrides" | "usage" | "corpus_version" | "prompt_version" | "cache_key" | "error">>;
+  "status" | "stage" | "profile" | "findings" | "overrides" | "usage" | "context_tokens" | "corpus_version" | "prompt_version" | "cache_key" | "error">>;
 
-const JSON_COLS = new Set(["profile", "findings", "overrides", "usage"]);
+const JSON_COLS = new Set(["profile", "findings", "overrides", "usage", "context_tokens"]);
 
 export function updateAudit(db: Db, audit_id: string, patch: AuditPatch): void {
   const keys = Object.keys(patch) as Array<keyof AuditPatch>;
