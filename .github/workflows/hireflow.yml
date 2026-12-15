@@ -1,0 +1,35 @@
+# EU Cop on the HireFlow demo app (demo/hireflow): runs on PRs that touch it. Used for the demo PR in the film.
+# Needs a SUBQ_API_KEY repository secret. Not legal advice.
+name: EU Cop on HireFlow (demo app)
+
+on:
+  pull_request:
+    paths: ["demo/hireflow/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+  checks: write
+
+concurrency:
+  group: eu-cop-hireflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./action
+        with:
+          subq-api-key: ${{ secrets.SUBQ_API_KEY }}
+          path: demo/hireflow
+          fail-on: high
+          exclude: |
+            **/*.test.*

@@ -113,3 +113,14 @@ test("action: run steps behave as GitHub runs them (bash -e): no API key → neu
   assert.match(outputs, /error-message=.*SUBQ_API_KEY/);
   assert.match(rf(summary, "utf8"), /could not complete/);
 });
+
+test("hireflow workflow: audits only demo/hireflow on PRs that touch it, with the local action", () => {
+  const wf = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/hireflow.yml"), "utf8"));
+  assert.deepEqual(wf.on.pull_request.paths, ["demo/hireflow/**"]);
+  const step = wf.jobs.audit.steps.find((s: { uses?: string }) => s.uses === "./action");
+  assert.equal(step.with.path, "demo/hireflow");
+  assert.equal(wf.permissions.checks, "write");
+  assert.match(wf.jobs.audit.if, /head\.repo\.full_name == github\.repository/);
+  const dogfood = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/eu-cop.yml"), "utf8"));
+  assert.ok(!dogfood.on.pull_request.paths.some((p: string) => p.startsWith("demo/")), "the dogfood check does not also fire on HireFlow PRs");
+});

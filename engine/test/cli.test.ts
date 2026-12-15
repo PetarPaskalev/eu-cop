@@ -99,3 +99,30 @@ test("cli: --diff on a git repo packs the base, reviews only changed files", () 
   assert.match(review.body, /ЗЗЛД чл\. 25в|ZZLD чл\. 25в|bg-zzld чл\. 25в/);
   assert.ok(existsSync(join(out, "results.sarif")));
 });
+
+test("cli: --diff on a SUBFOLDER of a git repo — changed lines match, comments and SARIF use repo-root paths", () => {
+  const repo = mkdtempSync(join(tmpdir(), "eucop-mono-"));
+  const g = (...a: string[]) => spawnSync("git", ["-C", repo, ...a], { encoding: "utf8" });
+  g("init", "-q", "-b", "main");
+  g("config", "user.email", "t@example.com");
+  g("config", "user.name", "t");
+  spawnSync("mkdir", ["-p", join(repo, "demo/app")]);
+  spawnSync("cp", ["-R", `${MINI}/.`, join(repo, "demo/app")]);
+  writeFileSync(join(repo, "README.md"), "monorepo\n");
+  g("add", "-A");
+  g("commit", "-q", "-m", "base");
+  const base = g("rev-parse", "HEAD").stdout.trim();
+  const page = join(repo, "demo/app/app/signup/page.tsx");
+  writeFileSync(page, readFileSync(page, "utf8").replace("const minAge = 13;", "const minAge = 13; // PR touched this line"));
+  const out = mkdtempSync(join(tmpdir(), "eucop-monoout-"));
+  const r = cli(["audit", join(repo, "demo/app"), "--diff", base, "--out", out, "--format", "json,sarif,review", "--fail-on", "never"],
+    { EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json") });
+  assert.equal(r.code, 0, r.out);
+  const review = JSON.parse(readFileSync(join(out, "review.json"), "utf8")) as { comments: Array<{ path: string; line: number }>; check: { conclusion: string } };
+  assert.deepEqual(review.comments.map((c) => [c.path, c.line]), [["demo/app/app/signup/page.tsx", 2]], "repo-root path on the changed line");
+  assert.equal(review.check.conclusion, "failure", "the changed-lines gate matched");
+  const sarif = JSON.parse(readFileSync(join(out, "results.sarif"), "utf8"));
+  assert.equal(sarif.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, "demo/app/app/signup/page.tsx");
+  const findings = JSON.parse(readFileSync(join(out, "findings.json"), "utf8"));
+  assert.equal(findings.findings[0].chain.evidence[0].file, "app/signup/page.tsx", "findings stay path-relative for the app");
+});

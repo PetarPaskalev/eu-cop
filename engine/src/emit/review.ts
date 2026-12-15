@@ -69,6 +69,8 @@ export interface ReviewOptions {
   minutes?: number;
   gateOn?: "critical" | "high" | "medium" | "never";
   auditUrl?: string;
+  /** Prepended to comment paths: the audited folder inside the GitHub repo (e.g. "demo/hireflow/"). */
+  pathPrefix?: string;
 }
 
 export interface ReviewOutput {
@@ -108,7 +110,7 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
     .map((f) => ({ f, at: anchor(f) }))
     .filter((x): x is { f: Finding; at: { path: string; line: number } } => x.at !== null)
     .slice(0, MAX_INLINE)
-    .map(({ f, at }) => ({ path: at.path, line: at.line, body: inlineBody(f, at, lawLabel, o.auditUrl) }));
+    .map(({ f, at }) => ({ path: `${o.pathPrefix ?? ""}${at.path}`, line: at.line, body: inlineBody(f, at, lawLabel, o.auditUrl) }));
 
   // ---- summary ----
   const n = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;

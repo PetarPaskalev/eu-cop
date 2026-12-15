@@ -8,7 +8,8 @@ const ruleId = (f: Finding): string => {
   return p ? `eu-cop/${p.law_id}/${p.article}`.replace(/\s+/g, "-").toLowerCase() : "eu-cop/unverified";
 };
 
-export function toSarif(a: AuditOutput): Record<string, unknown> {
+export function toSarif(a: AuditOutput, opts: { pathPrefix?: string } = {}): Record<string, unknown> {
+  const prefix = opts.pathPrefix ?? "";
   const rules = new Map<string, Record<string, unknown>>();
   for (const f of a.findings) {
     const id = ruleId(f);
@@ -36,7 +37,7 @@ export function toSarif(a: AuditOutput): Record<string, unknown> {
       message: { text },
       locations: f.chain.evidence.slice(0, 10).map((e) => ({
         physicalLocation: {
-          artifactLocation: { uri: e.file },
+          artifactLocation: { uri: `${prefix}${e.file}` },
           region: { startLine: Math.max(1, e.line_start), endLine: Math.max(e.line_start, e.line_end) },
         },
       })),

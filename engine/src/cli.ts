@@ -47,14 +47,22 @@ function git(cwd: string, args: string[], input?: Buffer): Buffer {
   return r.stdout;
 }
 
-/** Snapshot of the base ref as a directory, the patch from base to the working tree, and the changed files. */
+/** Path of `repo` inside its git work tree ("demo/hireflow/"), or "" at the root or outside git. */
+function gitPrefix(repo: string): string {
+  const r = spawnSync("git", ["-C", repo, "rev-parse", "--show-prefix"], { encoding: "utf8" });
+  return r.status === 0 ? r.stdout.trim() : "";
+}
+
+/** Snapshot of the base ref (only the audited subfolder), the patch from base to the working tree, and the changed
+ * files — all with paths relative to the audited folder (git prints repo-root paths unless told otherwise). */
 function diffContext(repo: string, baseRef: string): { base: string; patch: string; changed: string[] } {
   const dir = mkdtempSync(join(tmpdir(), "eucop-base-"));
-  const tar = git(repo, ["archive", "--format=tar", baseRef]);
+  const prefix = gitPrefix(repo).replace(/\/$/, "");
+  const tar = git(repo, ["archive", "--format=tar", prefix ? `${baseRef}:${prefix}` : baseRef]);
   const t = spawnSync("tar", ["-x", "-C", dir], { input: tar });
   if (t.status !== 0) throw new UsageError(`could not extract ${baseRef}`);
-  const patch = git(repo, ["diff", "--no-color", "--no-ext-diff", "--src-prefix=a/", "--dst-prefix=b/", baseRef]).toString();
-  const changed = git(repo, ["diff", "--name-only", baseRef]).toString().split("\n").filter(Boolean);
+  const patch = git(repo, ["diff", "--no-color", "--no-ext-diff", "--relative", "--src-prefix=a/", "--dst-prefix=b/", baseRef]).toString();
+  const changed = git(repo, ["diff", "--name-only", "--relative", baseRef]).toString().split("\n").filter(Boolean);
   return { base: dir, patch, changed };
 }
 
@@ -139,7 +147,8 @@ async function audit(argv: string[]): Promise<number> {
   mkdirSync(out, { recursive: true });
   const formats = new Set(values.format!.split(",").map((s) => s.trim()));
   if (formats.has("json")) writeFileSync(join(out, "findings.json"), JSON.stringify({ ...output, audit_id: rec.id, trace_id: res.trace_id, disclaimer: DISCLAIMER }, null, 2));
-  if (formats.has("sarif")) writeFileSync(join(out, "results.sarif"), JSON.stringify(toSarif(output), null, 2));
+  const pathPrefix = gitPrefix(repo); // GitHub wants repo-root paths in SARIF and PR comments
+  if (formats.has("sarif")) writeFileSync(join(out, "results.sarif"), JSON.stringify(toSarif(output, { pathPrefix }), null, 2));
   if (formats.has("md")) writeFileSync(join(out, "summary.md"), toMarkdown(output));
   if (formats.has("review")) {
     const prevRaw: unknown = values.previous && existsSync(values.previous) ? JSON.parse(readFileSync(values.previous, "utf8")) : [];
@@ -148,7 +157,7 @@ async function audit(argv: string[]): Promise<number> {
     const changedFiles = values.diff ? changed : pack.files.map((f) => f.path);
     const gateOn = (values["gate-on"] ?? (values["fail-on"] === "never" ? "high" : values["fail-on"])) as "critical" | "high" | "medium" | "never";
     writeFileSync(join(out, "review.json"), JSON.stringify(toReview(output, {
-      changedFiles, changedLines, previousFingerprints, previous, commit: values.commit, minutes: (Date.now() - t0) / 60000, gateOn,
+      changedFiles, changedLines, previousFingerprints, previous, commit: values.commit, minutes: (Date.now() - t0) / 60000, gateOn, pathPrefix,
     }), null, 2));
   }
   if (formats.has("vault")) writeFileSync(join(out, "vault.zip"), toVault(output));
