@@ -84,6 +84,19 @@ export function useDatasets() {
 export function useTraces(auditId?: string) {
   return useSWR<Trace[]>(auditId ? `/api/traces?audit_id=${auditId}` : "/api/traces", fetcher);
 }
+/**
+ * Size of the one SubQ Savant request (repo + law), from the audit's trace. usage.prompt_tokens can't be used
+ * for this: it adds up every call (stage 1, stage 2, repair), so it can exceed the 4M window.
+ */
+export function useContextTokens(audit: AuditRecord) {
+  const { data } = useSWR<Trace[]>(
+    audit.status === "done" ? `/api/traces?audit_id=${audit.id}&kind=audit` : null,
+    fetcher
+  );
+  const t = data?.find((x) => typeof x.metadata.est_tokens === "number");
+  return (t?.metadata.est_tokens as number | undefined) ?? null;
+}
+
 export function useTrace(id: string) {
   return useSWR<Trace & { observations: Observation[]; scores: Score[] }>(`/api/traces/${id}`, fetcher);
 }

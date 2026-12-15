@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 
 import { TargetPill } from "@/components/app/metrics";
 import { Chip, ErrorNote, Loading, More, PageHeader, severityStyle } from "@/components/app/ui";
-import { startFlip, useAudit, useFlip } from "@/lib/api";
+import { startFlip, useAudit, useContextTokens, useFlip } from "@/lib/api";
 import type { AuditRecord, Finding } from "@/lib/contract";
 import { fmtMs, fmtTokens, fmtUsd } from "@/lib/format";
 import { lawLabel } from "@/lib/laws";
@@ -128,6 +128,8 @@ const tail = (path: string) => path.split("/").filter(Boolean).pop() ?? path;
 function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
   const u = audit.usage;
   const found = audit.findings.length;
+  const context = useContextTokens(audit) ?? 0;
+  const cachedShare = u.prompt_tokens ? u.cached_tokens / u.prompt_tokens : 0;
   const isRag = audit.target === "rag";
   return (
     <Link
@@ -144,19 +146,23 @@ function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
 
       <div className="mt-4">
         <div className="flex items-baseline justify-between text-[0.8rem]">
-          <span className="text-quiet">{isRag ? "Excerpts sent to SubQ Savant" : "Sent to SubQ Savant"}</span>
+          <span className="text-quiet">{isRag ? "Excerpts in one request" : "Repo and law in one request"}</span>
           <span className="tabular-nums">
-            <span className="font-semibold">{fmtTokens(u.prompt_tokens)}</span>
+            <span className="font-semibold">{fmtTokens(context)}</span>
             <span className="text-quiet"> / 4M</span>
           </span>
         </div>
         <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#0033991A]" aria-hidden>
           <span
             className={cn("block h-full", isRag ? "bg-quiet/50" : "bg-eu")}
-            style={{ width: `${Math.min((u.prompt_tokens / WINDOW) * 100, 100)}%` }}
+            style={{ width: `${Math.min((context / WINDOW) * 100, 100)}%` }}
           />
         </div>
       </div>
+
+      <p className="mt-1.5 text-[0.75rem] text-quiet">
+        {fmtTokens(u.prompt_tokens)} read across all calls, {Math.round(cachedShare * 100)}% from SubQ&rsquo;s cache
+      </p>
 
       <dl className="mt-5 grid grid-cols-3 gap-3 text-[0.8rem]">
         <div>

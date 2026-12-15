@@ -18,7 +18,7 @@ import {
   askAgent,
   severityStyle,
 } from "@/components/app/ui";
-import { exportUrl, patchProfile, useAudit } from "@/lib/api";
+import { exportUrl, patchProfile, useAudit, useContextTokens } from "@/lib/api";
 import { isLive } from "@/lib/config";
 import type { ApplicabilityProfile, AuditRecord, Finding, Override, Severity } from "@/lib/contract";
 import { fmtMs, fmtTokens, fmtUsd } from "@/lib/format";
@@ -48,6 +48,7 @@ export function AuditWorkspace({ id }: { id: string }) {
 function AuditHeader({ audit }: { audit: AuditRecord }) {
   const u = audit.usage;
   const cachedShare = u.prompt_tokens ? u.cached_tokens / u.prompt_tokens : 0;
+  const context = useContextTokens(audit);
   return (
     <div className="border-b border-rule bg-white px-6 py-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -56,10 +57,11 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
           <p className="text-[0.78rem] text-quiet">{audit.disclaimer}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <ContextMeter prompt={u.prompt_tokens} cached={u.cached_tokens} />
+          {context && <ContextMeter tokens={context} rag={audit.target === "rag"} />}
           {audit.status === "done" && (
             <dl className="mr-2 flex items-center divide-x divide-rule text-[0.8rem] tabular-nums">
-              <Stat label="Cached" value={`${Math.round(cachedShare * 100)}%`} />
+              <Stat label="Read" value={fmtTokens(u.prompt_tokens)} title="Prompt tokens across every SubQ call in this audit" />
+              <Stat label="Cached" value={`${Math.round(cachedShare * 100)}%`} title="Share of those tokens SubQ served from its cache" />
               <Stat label="Time" value={fmtMs(u.latency_ms)} />
               <Stat label="Cost" value={fmtUsd(u.cost_usd)} />
             </dl>
@@ -75,17 +77,18 @@ function AuditHeader({ audit }: { audit: AuditRecord }) {
 
 const SAVANT_CONTEXT = 4_000_000;
 
-/** How much of SubQ Savant's 4M-token window this audit fills, in one request. */
-function ContextMeter({ prompt, cached }: { prompt: number; cached: number }) {
-  if (!prompt) return null;
-  const used = Math.min(prompt / SAVANT_CONTEXT, 1);
-  const cachedPart = Math.min(cached / SAVANT_CONTEXT, used);
+/** How much of SubQ Savant's 4M-token window one request of this audit fills. */
+function ContextMeter({ tokens, rag }: { tokens: number; rag: boolean }) {
+  const used = Math.min(tokens / SAVANT_CONTEXT, 1);
   return (
-    <div className="mr-3 w-56" title="Your whole repo and every law in scope, in one SubQ Savant request">
+    <div
+      className="mr-3 w-56"
+      title={rag ? "Retrieved excerpts only (RAG baseline)" : "Your whole repo and every law in scope, in one SubQ Savant request"}
+    >
       <div className="flex items-baseline justify-between text-[0.75rem]">
-        <span className="font-medium text-eu">SubQ Savant context</span>
+        <span className="font-medium text-eu">{rag ? "RAG excerpts" : "SubQ Savant context"}</span>
         <span className="tabular-nums text-quiet">
-          {fmtTokens(prompt)} / 4M
+          {fmtTokens(tokens)} / 4M
         </span>
       </div>
       <div
@@ -94,18 +97,17 @@ function ContextMeter({ prompt, cached }: { prompt: number; cached: number }) {
         aria-label="SubQ Savant context used"
         aria-valuemin={0}
         aria-valuemax={SAVANT_CONTEXT}
-        aria-valuenow={prompt}
+        aria-valuenow={tokens}
       >
-        <span className="absolute inset-y-0 left-0 bg-eu" style={{ width: `${used * 100}%` }} />
-        <span className="absolute inset-y-0 left-0 bg-gold" style={{ width: `${cachedPart * 100}%`, opacity: 0.85 }} />
+        <span className={cn("absolute inset-y-0 left-0", rag ? "bg-quiet/50" : "bg-eu")} style={{ width: `${used * 100}%` }} />
       </div>
     </div>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, title }: { label: string; value: string; title?: string }) {
   return (
-    <div className="px-3 first:pl-0">
+    <div className="px-3 first:pl-0" title={title}>
       <dt className="text-quiet">{label}</dt>
       <dd className="font-medium">{value}</dd>
     </div>
