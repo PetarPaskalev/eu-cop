@@ -1,0 +1,3 @@
+[
+  { "id": "base", "dataset_id": "mini", "variant": "base", "input": { "repo_path": "engine/test/fixtures/mini-repo", "patch": null }, "expected_ref": "engine/test/fixtures/keys/mini-base.json", "metadata": { "description": "two-file repo with a BG locale and a 13+ consent signup" } }
+]

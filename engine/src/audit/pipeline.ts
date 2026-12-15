@@ -35,6 +35,8 @@ export interface RunAuditOptions {
   today?: string;
   prompts?: Prompts;
   traceName?: string;
+  /** Attach to an existing trace (e.g. an experiment item) instead of starting an audit trace. */
+  trace_id?: string;
 }
 
 export interface AuditResult {
@@ -103,13 +105,13 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
   const prefixPack = o.diff?.base ?? o.pack;
   const pre = buildPrefix(o.corpus, prefixPack, prompts.version);
   const mode = o.diff ? "diff" : o.overrides?.length && o.baseProfile ? "override" : "full";
-  const trace = startTrace(o.db, {
-    name: o.traceName ?? `audit ${o.pack.root.split("/").pop()}`, kind: "audit", audit_id: o.audit_id ?? null,
-    metadata: {
-      mode, cache_key: pre.cacheKey, corpus_version: o.corpus.version, pack_hash: o.pack.hash, est_tokens: pre.estTokens,
-      prompt_version: prompts.version, files: o.pack.files.length, laws: o.corpus.laws.length, model: o.gateway.modelId,
-    },
-  });
+  const meta = {
+    mode, cache_key: pre.cacheKey, corpus_version: o.corpus.version, pack_hash: o.pack.hash, est_tokens: pre.estTokens,
+    prompt_version: prompts.version, files: o.pack.files.length, laws: o.corpus.laws.length, model: o.gateway.modelId,
+  };
+  const trace = o.trace_id
+    ? { id: o.trace_id }
+    : startTrace(o.db, { name: o.traceName ?? `audit ${o.pack.root.split("/").pop()}`, kind: "audit", audit_id: o.audit_id ?? null, metadata: meta });
   const diffBlock = o.diff ? prompts.render("diff", { patch: o.diff.patch }) : "";
   const common = {
     system: pre.system, prefix: pre.prefix, cacheKey: pre.cacheKey, trace_id: trace.id,
@@ -206,7 +208,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
     const u = traceUsage(o.db, trace.id);
     const usage: Usage = { ...u };
     emit({ type: "usage", usage });
-    endTrace(o.db, trace.id);
+    if (!o.trace_id) endTrace(o.db, trace.id);
     emit({ type: "stage", stage: "done" });
     return {
       profile, findings, trace_id: trace.id, cacheKey: pre.cacheKey, promptVersion: prompts.version,
@@ -214,7 +216,7 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
     };
   } catch (e) {
     emit({ type: "error", message: String((e as Error).message ?? e) });
-    endTrace(o.db, trace.id);
+    if (!o.trace_id) endTrace(o.db, trace.id);
     throw e;
   }
 }

@@ -235,6 +235,27 @@ export const Experiment = z.object({
 });
 export type Experiment = z.infer<typeof Experiment>;
 
+export const JudgeScores = z.object({
+  evidence: z.number(), applicability: z.number(), provision_fit: z.number(), fix: z.number(),
+  real_issue: z.number().describe("probability 0–1 that this is a real compliance problem"),
+  comment: z.string(), self_judge: z.boolean(), model: z.string(),
+});
+export type JudgeScores = z.infer<typeof JudgeScores>;
+
+/** GET /api/annotations/queue items. POST /api/annotations {item_id, agree: boolean|null, rubric?, comment?}. */
+export const AnnotationQueueItem = z.object({
+  id: z.string(),
+  audit_id: z.string().nullable(),
+  experiment_id: z.string().nullable(),
+  trace_id: z.string().nullable(),
+  variant: z.string().nullable(),
+  finding: Finding,
+  judge: JudgeScores.nullable(),
+  expected: z.unknown().nullable(),
+  created_at: z.string(),
+});
+export type AnnotationQueueItem = z.infer<typeof AnnotationQueueItem>;
+
 const ArticleRef = z.object({ law_id: z.string(), article: z.string() });
 
 export const AnswerKey = z.object({

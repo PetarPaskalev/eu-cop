@@ -65,3 +65,15 @@ test("cli: a real audit without an API key fails with a clear message, exit 2", 
   assert.equal(r.code, 2);
   assert.match(r.out, /SUBQ_API_KEY/);
 });
+
+test("cli: eval run over a fixture dataset with the fake gateway, then eval report", () => {
+  const db = join(mkdtempSync(join(tmpdir(), "eucop-evalcli-")), "e.db");
+  const env = { EUCOP_FAKE_GATEWAY: resolve(ENGINE_ROOT, "test/fixtures/fake-audit.json"), DB_PATH: db };
+  const r = cli(["eval", "run", "--dataset-file", resolve(ENGINE_ROOT, "test/fixtures/datasets/mini.json"), "--target", "auditor", "--judge", "none"], env);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /f1\s+1\.000/);
+  const id = /experiment ([0-9a-f-]{36})/.exec(r.out)![1];
+  const rep = cli(["eval", "report", id], env);
+  assert.equal(rep.code, 0, rep.out);
+  assert.match(rep.out, /profile\.overall/);
+});

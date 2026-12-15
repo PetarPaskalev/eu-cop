@@ -1,0 +1,12 @@
+{
+  "canary": "EUCOP-CANARY-7f3a9c",
+  "variant": "base",
+  "expected_profile": { "jurisdictions": ["BG"], "business_model": "b2c", "minors": "possible", "ai_features": [], "gdpr_roles": [] },
+  "expected_findings": [
+    { "key": "age-gate-bg", "title": "Age gate below the Bulgarian age of digital consent", "severity": "high",
+      "evidence": [{ "file": "app/signup/page.tsx", "line_start": 2, "line_end": 2 }],
+      "provisions": [{ "law_id": "bg-zzld", "article": "чл. 25в" }], "accepted_alternatives": [{ "law_id": "gdpr", "article": "Art. 8" }],
+      "contested": false, "rationale": "чл. 25в: consent of a person under 14 needs the parent." }
+  ],
+  "decoys": []
+}
