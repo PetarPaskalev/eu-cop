@@ -165,3 +165,26 @@ test("review fix: the chat route forwards the HTTP request's abort signal to the
   ac.abort();
   assert.equal(seen!.aborted, true, "aborting the request aborts the SubQ call");
 });
+
+test("chat tools: ask_clarifying emits a data-clarify card with 2–4 options", async () => {
+  const { ctx } = setup();
+  const w = fakeWriter();
+  const t = chatTools(ctx, w.writer);
+  const r = (await t.ask_clarifying.execute!({ question: "Which Bulgaria finding do you mean?", options: ["Age gate (чл. 25в)", "ЕГН exposure (чл. 25ж)"] }, {} as any)) as { asked: boolean };
+  assert.equal(r.asked, true);
+  const card = w.parts.find((p) => p.type === "data-clarify")!;
+  assert.equal(card.data.question, "Which Bulgaria finding do you mean?");
+  assert.deepEqual(card.data.options, ["Age gate (чл. 25в)", "ЕГН exposure (чл. 25ж)"]);
+  assert.ok(card.id);
+});
+
+test("chat: very long histories are trimmed (oldest turns first) so the prefix and context stay safe", async () => {
+  const { trimHistory } = await import("../src/chat/agent.ts");
+  const big = (i: number) => ({ id: `m${i}`, role: i % 2 ? "assistant" : "user", parts: [{ type: "text", text: `${i} ` + "x".repeat(40_000) }] });
+  const msgs = Array.from({ length: 30 }, (_, i) => big(i)) as never[];
+  const kept = trimHistory(msgs, 150_000);
+  assert.ok(kept.length < msgs.length);
+  assert.equal((kept.at(-1) as { id: string }).id, "m29", "the newest message is always kept");
+  assert.equal((kept[0] as { role: string }).role, "user", "history starts on a user turn");
+  assert.deepEqual(trimHistory(msgs.slice(0, 3), 150_000), msgs.slice(0, 3), "short histories untouched");
+});

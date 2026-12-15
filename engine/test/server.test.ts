@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/server/app.ts";
 import { createRunner, type JobFn } from "../src/server/jobs.ts";
+import { registerEvalRoutes } from "../src/eval/routes.ts";
 import { openDb } from "../src/store/db.ts";
 import { getAudit, updateAudit } from "../src/store/audits.ts";
 import { loadCorpus } from "../src/corpus/load.ts";
@@ -25,7 +26,8 @@ function setup(jobImpl?: JobFn) {
     emit({ type: "stage", stage: "done" });
   });
   const runner = createRunner(job);
-  const app = createApp({ db, corpus, runner, allowedRoots: [resolve(ENGINE_ROOT, "test/fixtures")], webOrigin: "http://localhost:3000" });
+  const app = createApp({ db, corpus, runner, allowedRoots: [resolve(ENGINE_ROOT, "test/fixtures")], webOrigin: "http://localhost:3000",
+    extend: (a) => registerEvalRoutes(a, { db, corpus } as never) });
   const release = async () => {
     while (!gates.length) await new Promise((r) => setTimeout(r, 2));
     gates.shift()!();
@@ -226,4 +228,28 @@ test("review fix: overrides merge by field, and PATCH is refused (409) while a r
   assert.equal((await patch([{ field: "minors", value: "no", note: "" }], { replace: true })).status, 200);
   await release();
   assert.deepEqual(getAudit(db, audit_id)!.overrides.map((o) => o.field), ["minors"], "replace:true replaces the list");
+});
+
+test("reviews: grade findings inside an audit; latest grade per finding; stored as human scores on the audit trace", async () => {
+  const { app, release, db } = setup();
+  const { audit_id } = (await (await post(app, { source: { kind: "path", value: MINI } })).json()) as { audit_id: string };
+  await release();
+  const { startTrace, listTraces, getTrace } = await import("../src/store/traces.ts");
+  startTrace(db, { name: "audit", kind: "audit", audit_id, metadata: {} });
+  const review = (fid: string, body: unknown) => app.request(`/api/audits/${audit_id}/findings/${fid}/review`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const r1 = await review("F-001", { verdict: "wrong", note: "BG not served" });
+  assert.equal(r1.status, 201);
+  const b1 = (await r1.json()) as { finding_id: string; verdict: string; note: string; created_at: string };
+  assert.equal(b1.verdict, "wrong");
+  await review("F-001", { verdict: "right", note: null });
+  assert.equal((await review("F-404", { verdict: "right" })).status, 404, "unknown finding");
+  assert.equal((await review("F-001", { verdict: "maybe" })).status, 400, "bad verdict");
+  const list = (await (await app.request(`/api/audits/${audit_id}/reviews`)).json()) as Array<{ finding_id: string; verdict: string; fingerprint: string }>;
+  assert.equal(list.length, 1, "latest per finding");
+  assert.equal(list[0].verdict, "right");
+  assert.ok(list[0].fingerprint);
+  const trace = getTrace(db, listTraces(db, { audit_id, kind: "audit" })[0].id)!;
+  assert.ok(trace.scores.some((s) => s.name === "human.verdict" && s.source === "human" && s.finding_id === "F-001"));
+  const ag = (await (await app.request("/api/eval/agreement")).json()) as { audit_reviews: { n: number; right: number; wrong: number; precision: number } };
+  assert.deepEqual({ n: ag.audit_reviews.n, right: ag.audit_reviews.right, wrong: ag.audit_reviews.wrong, precision: ag.audit_reviews.precision }, { n: 1, right: 1, wrong: 0, precision: 1 });
 });

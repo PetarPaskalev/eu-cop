@@ -19,6 +19,9 @@ import { toVault } from "../emit/vault.ts";
 import { toCanvas } from "../emit/canvas.ts";
 import type { AuditOutput } from "../emit/types.ts";
 import { z } from "zod";
+import { saveFindingReview, listFindingReviews } from "../store/reviews.ts";
+import { listTraces, addScore } from "../store/traces.ts";
+import { fingerprint } from "../emit/review.ts";
 
 export interface AppDeps {
   db: Db;
@@ -98,6 +101,21 @@ export function createApp(d: AppDeps): Hono {
   });
 
   app.get("/api/audits/:id/revisions", (c) => c.json(listRevisions(d.db, c.req.param("id"))));
+
+  // Human review inside an audit: ✓ right / ✗ wrong / unsure per finding (feeds the eval as human scores).
+  app.post("/api/audits/:id/findings/:findingId/review", async (c) => {
+    const a = getAudit(d.db, c.req.param("id"));
+    if (!a) return c.json({ error: "not found" }, 404);
+    const f = a.findings.find((x) => x.id === c.req.param("findingId"));
+    if (!f) return c.json({ error: "no such finding in this audit" }, 404);
+    const body = z.object({ verdict: z.enum(["right", "wrong", "unsure"]), note: z.string().max(2000).nullable().optional() }).safeParse(await c.req.json().catch(() => null));
+    if (!body.success) return c.json({ error: "body must be {verdict:'right'|'wrong'|'unsure', note?: string|null}" }, 400);
+    const r = saveFindingReview(d.db, { audit_id: a.id, finding_id: f.id, fingerprint: fingerprint(f), verdict: body.data.verdict, note: body.data.note ?? null });
+    const trace = listTraces(d.db, { audit_id: a.id, kind: "audit", limit: 1 })[0];
+    if (trace) addScore(d.db, { trace_id: trace.id, finding_id: f.id, name: "human.verdict", value: r.verdict, data_type: "categorical", source: "human", comment: r.note });
+    return c.json(r, 201);
+  });
+  app.get("/api/audits/:id/reviews", (c) => c.json(listFindingReviews(d.db, c.req.param("id"))));
 
   app.get("/api/audits/:id/events", (c) => {
     const id = c.req.param("id");

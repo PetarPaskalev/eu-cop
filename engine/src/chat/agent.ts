@@ -97,6 +97,15 @@ export function chatTools(ctx: ChatContext, writer: UIMessageStreamWriter) {
         return { proposed: true, action_id: id, note: "The user sees an Approve card. Nothing has changed yet." };
       },
     }),
+    ask_clarifying: tool({
+      description: "Ask the person ONE short clarifying question with 2–4 options when the request is ambiguous or names something you cannot find. Shows option chips; their pick arrives as the next message.",
+      inputSchema: z.object({ question: z.string(), options: z.array(z.string()).min(2).max(4) }),
+      execute: async ({ question, options }) => {
+        const id = `clarify-${crypto.randomUUID()}`;
+        writer.write({ type: "data-clarify", id, data: { question, options } });
+        return { asked: true, clarify_id: id, note: "Wait for the person's choice before answering." };
+      },
+    }),
     propose_export: tool({
       description: "Offer the user a download of the audit: results.sarif (GitHub code scanning), vault.zip (Obsidian vault), audit.canvas (Obsidian canvas) or summary.md.",
       inputSchema: z.object({ file: z.enum(EXPORTS), title: z.string() }),
@@ -107,6 +116,17 @@ export function chatTools(ctx: ChatContext, writer: UIMessageStreamWriter) {
       },
     }),
   };
+}
+
+/** Keeps the newest turns within ~maxTokens (chars/4), dropping the oldest first; history starts on a user turn. */
+export function trimHistory(messages: UIMessage[], maxTokens = 150_000): UIMessage[] {
+  const size = (m: UIMessage) => Math.ceil(JSON.stringify(m).length / 4);
+  let total = messages.reduce((s, m) => s + size(m), 0);
+  if (total <= maxTokens) return messages;
+  let start = 0;
+  while (start < messages.length - 1 && total > maxTokens) total -= size(messages[start++]);
+  while (start < messages.length - 1 && messages[start].role !== "user") start++;
+  return messages.slice(start);
 }
 
 export function friendlyError(e: unknown): string {
@@ -128,7 +148,7 @@ export async function handleChat(body: { messages: UIMessage[] }, ctx: ChatConte
   const trace = startTrace(ctx.db, { name: "chat", kind: "chat", audit_id: ctx.audit.id, metadata: { cache_key: cacheKey, est_tokens: pre.estTokens, turns: body.messages.length } });
   const gen = startObservation(ctx.db, trace.id, { type: "generation", name: "chat", input: { last: body.messages.at(-1) } });
   const t0 = Date.now();
-  const history = await convertToModelMessages(body.messages);
+  const history = await convertToModelMessages(trimHistory(body.messages));
 
   const stream = createUIMessageStream({
     execute: ({ writer }) => {

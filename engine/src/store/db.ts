@@ -36,6 +36,10 @@ create table if not exists experiment_items (
 create table if not exists annotation_queue (
   id text primary key, experiment_id text, trace_id text, finding_id text not null, finding text not null,
   status text not null default 'pending', created_at text not null);
+create table if not exists finding_reviews (
+  id text primary key, audit_id text not null, finding_id text not null, fingerprint text not null, verdict text not null,
+  note text, created_at text not null);
+create index if not exists reviews_audit on finding_reviews(audit_id);
 create table if not exists annotations (
   id text primary key, queue_id text not null, label text not null, rubric text, comment text, created_at text not null);
 `;

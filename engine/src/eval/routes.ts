@@ -4,6 +4,7 @@ import { z } from "zod";
 import { listTraces, getTrace } from "../store/traces.ts";
 import { listDatasets, listExperiments, getExperiment, listAnnotationQueue, saveAnnotation } from "../store/eval.ts";
 import { judgeHumanAgreement } from "./agreement.ts";
+import { reviewStats } from "../store/reviews.ts";
 import type { ExtensionDeps } from "../server/extensions.ts";
 
 export function registerEvalRoutes(app: Hono, d: ExtensionDeps & { startExperiment?: (o: { dataset_id: string; target: "auditor" | "rag"; judge: string }) => void }): void {
@@ -31,7 +32,7 @@ export function registerEvalRoutes(app: Hono, d: ExtensionDeps & { startExperime
     const items = itemIds.map((id) => ({ item_id: id, a: a.items.find((i) => i.item_id === id)?.scores ?? null, b: b.items.find((i) => i.item_id === id)?.scores ?? null }));
     return c.json({ a: { ...a, items: undefined }, b: { ...b, items: undefined }, metrics, items });
   });
-  app.get("/api/eval/agreement", (c) => c.json(judgeHumanAgreement(d.db, c.req.query("experiment_id"))));
+  app.get("/api/eval/agreement", (c) => c.json({ ...judgeHumanAgreement(d.db, c.req.query("experiment_id")), audit_reviews: reviewStats(d.db) }));
 
   app.get("/api/traces", (c) => {
     const kind = c.req.query("kind") as "audit" | "chat" | "experiment_item" | "judge" | undefined;
