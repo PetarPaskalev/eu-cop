@@ -33,4 +33,3 @@ jobs:
           fail-on: high
           exclude: |
             **/*.test.*
-            docs/**

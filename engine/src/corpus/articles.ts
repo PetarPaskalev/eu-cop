@@ -43,7 +43,8 @@ export function refToKey(ref: string): string | null {
   if (annex) return `annex${annex[1].toLowerCase()}`;
   const fr = /\b(L\.?\s?\d+(?:-\d+)+)/u.exec(r);
   if (fr) return normalizeLabel(fr[1]);
-  const m = /(?:^|[\s.§])(\d+(?:\.\d+)*[a-zа-я]?(?:\/\d+)?)(?![\d])/iu.exec(r.replace(/^(?:article|artikel|art|чл|§)\.?\s*/iu, " "));
+  const cleaned = r.replace(/^(?:article|artikel|art|чл|§)\.?\s*/iu, " ").replace(/(^|\s)\d+:(?=\d)/u, "$1"); // "6:230oa" (book:article)
+  const m = /(?:^|[\s.§])(\d+(?:\.\d+)*[a-zа-я]*(?:\/\d+)?)(?![\d])/iu.exec(cleaned);
   return m ? normalizeLabel(m[1]) : null;
 }
 

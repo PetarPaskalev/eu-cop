@@ -28,6 +28,9 @@ const lookups: Array<[string, string, string | null]> = [
   ["fr-loi-78-17-informatique-libertes", "article 45", "quinze ans"],
   ["be-wet-2018-07-30-gegevensbescherming", "art. 7", "13 jaar"],
   ["nl-uaiv-draft-consultatie-2026", "Artikel 2.2", null],
+  ["nl-bw6-excerpt", "art. 230oa", "230oa"],
+  ["nl-bw6-excerpt", "art. 6:230oa BW", "230oa"],
+  ["nl-telecommunicatiewet-excerpt", "art. 11.7a", "11.7a"],
 ];
 
 for (const [lawId, ref, needle] of lookups) {
