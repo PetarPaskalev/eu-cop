@@ -56,8 +56,8 @@ export interface AuditResult {
   usage: Usage;
 }
 
-export const STAGE1_MAX_TOKENS = 48_000;
-export const STAGE2_MAX_TOKENS = 64_000;
+export const STAGE1_MAX_TOKENS = 64_000; // includes SubQ reasoning tokens (stage 1 measured up to 44k output)
+export const STAGE2_MAX_TOKENS = 128_000; // includes reasoning; 64k truncated on HireFlow (live, 2026-12-15)
 
 const TOPICS: Array<[string, string]> = [
   ["gdpr", "Only report findings under data-protection law: the GDPR and national data-protection and related national provisions (age of consent, employment data, national ID numbers, automated decisions)."],
