@@ -21,6 +21,9 @@ export default function AuditsPage() {
   const live = isLive("/api/audits");
   const [source, setSource] = useState("");
   const [target, setTarget] = useState<"auditor" | "rag">("auditor");
+  const [skipOpen, setSkipOpen] = useState(false);
+  const [skip, setSkip] = useState("");
+  const exclude = skip.split(/[\s,]+/).filter(Boolean).slice(0, 50);
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
@@ -39,7 +42,7 @@ export default function AuditsPage() {
             setStartError(null);
             try {
               const kind = /^https?:\/\//.test(value) ? "git" : "path";
-              const { audit_id } = await startAudit({ kind, value }, target);
+              const { audit_id } = await startAudit({ kind, value }, { target, exclude });
               router.push(`/audits/${audit_id}`);
             } catch (err) {
               setStartError((err as Error).message);
@@ -78,6 +81,18 @@ export default function AuditsPage() {
             ))}
           </div>
           <button
+            type="button"
+            aria-expanded={skipOpen}
+            aria-controls="skip-row"
+            onClick={() => setSkipOpen((o) => !o)}
+            className={cn(
+              "h-9 shrink-0 rounded-lg border px-2.5 text-[0.8rem]",
+              exclude.length ? "border-eu/30 text-eu" : "border-rule text-quiet hover:text-ink"
+            )}
+          >
+            {exclude.length ? `Skipping ${exclude.length}` : "Skip files"}
+          </button>
+          <button
             type="submit"
             disabled={!live || starting || !source.trim()}
             title={live ? undefined : "Starts once the engine is connected"}
@@ -87,6 +102,21 @@ export default function AuditsPage() {
           </button>
         </form>
       </PageHeader>
+      {skipOpen && (
+        <div id="skip-row" className="flex flex-wrap items-center gap-3 border-b border-rule bg-white px-6 py-2.5 text-[0.85rem]">
+          <label htmlFor="skip" className="text-quiet">
+            Leave out
+          </label>
+          <input
+            id="skip"
+            value={skip}
+            onChange={(e) => setSkip(e.target.value)}
+            placeholder="tests/**, **/*.test.*, notebooks/**"
+            className="h-8 min-w-0 flex-1 rounded-md border border-rule px-2.5 font-mono text-[0.8rem] outline-none focus:border-eu/50"
+          />
+          <span className="text-[0.8rem] text-quiet">Globs, comma separated. Keys and .env files are always left out.</span>
+        </div>
+      )}
       {picked.length > 0 && (
         <div className="flex items-center justify-between border-b border-rule bg-white px-6 py-2 text-[0.85rem]">
           <span className="text-quiet">{picked.length === 2 ? "Two picked" : "Pick one more to compare, e.g. a full-context and a RAG run of the same repo"}</span>

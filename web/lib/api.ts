@@ -116,10 +116,14 @@ export async function patchProfile(auditId: string, overrides: Override[]): Prom
   return engine<AuditRecord>(`/api/audits/${auditId}/profile`, { method: "PATCH", body: JSON.stringify({ overrides }) });
 }
 
-export async function startAudit(source: AuditSource, target: "auditor" | "rag" = "auditor"): Promise<{ audit_id: string }> {
+export async function startAudit(
+  source: AuditSource,
+  { target = "auditor", exclude = [] }: { target?: "auditor" | "rag"; exclude?: string[] } = {}
+): Promise<{ audit_id: string }> {
+  const options = { ...(target === "rag" && { target }), ...(exclude.length > 0 && { exclude }) };
   return engine<{ audit_id: string }>("/api/audits", {
     method: "POST",
-    body: JSON.stringify({ source, ...(target === "rag" && { options: { target } }) }),
+    body: JSON.stringify({ source, ...(Object.keys(options).length > 0 && { options }) }),
   });
 }
 

@@ -58,7 +58,7 @@ node src/cli.ts audit <path-to-repo> --format json,md \
   --exclude '**/*.p8' --exclude '**/*.env'
 ```
 
-RAG baseline: start the API from `engine/` with `ALLOWED_ROOTS=<path-to-repo> npm run serve`, then call it. The web app's Run audit form has a RAG option but no exclude field yet, so use the API to match the run above:
+RAG baseline: start the API from `engine/` with `ALLOWED_ROOTS=<path-to-repo> npm run serve`. In the web app, choose **RAG** on the Audits page and paste the globs above under **Skip files**, or call the API:
 
 ```bash
 curl -X POST localhost:8787/api/audits -H 'content-type: application/json' -d '{
