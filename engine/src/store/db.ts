@@ -43,7 +43,7 @@ create table if not exists annotations (
 export function openDb(path: string): Db {
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
-  db.exec("pragma journal_mode = wal; pragma foreign_keys = on;");
+  db.exec("pragma journal_mode = wal; pragma foreign_keys = on; pragma busy_timeout = 10000;");
   db.exec(SCHEMA);
   const cols = (db.prepare("pragma table_info(audits)").all() as Array<{ name: string }>).map((c) => c.name);
   if (!cols.includes("target")) db.exec("alter table audits add column target text not null default 'auditor'");

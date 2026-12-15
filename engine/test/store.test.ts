@@ -75,3 +75,9 @@ test("store: experiments, items, aggregates and annotation queue round-trip", ()
   saveAnnotation(db, { queue_id: q.id, label: "agree", rubric: { evidence: 5 }, comment: "ok" });
   assert.equal(listAnnotationQueue(db).length, 0, "annotated items leave the pending queue");
 });
+
+test("store: SQLite waits for other writers instead of failing (busy_timeout)", () => {
+  const db = openDb(":memory:");
+  const r = db.prepare("pragma busy_timeout").get() as Record<string, number>;
+  assert.ok(Object.values(r)[0] >= 5000);
+});

@@ -99,3 +99,35 @@ test("pack: tool caches and AI-agent folders are skipped by default", () => {
   })).files.map((f) => f.path);
   for (const p of [".pytest_cache/v/cache/nodeids", ".mypy_cache/x.json", ".ruff_cache/a", ".claude/skills/x.md"]) assert.ok(!paths.includes(p), p);
 });
+
+test("pack: key stores and *.env files are never packed", () => {
+  const paths = packRepo(makeRepo({
+    "keys/AuthKey.p8": "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n", "android/release.jks": "x", "app.keystore": "x",
+    "putty.ppk": "x", "vault.kdbx": "x", "config/prod.env": "DB_PASSWORD=hunter2\n",
+  })).files.map((f) => f.path);
+  for (const p of ["keys/AuthKey.p8", "android/release.jks", "app.keystore", "putty.ppk", "vault.kdbx", "config/prod.env"]) assert.ok(!paths.includes(p), p);
+});
+
+test("pack: secret-looking strings are redacted in packed files, line numbers unchanged", () => {
+  const secrets = [
+    'const openai = "sk-proj-abcdefghijklmnopqrstuvwxyz123456";',
+    "aws_access_key_id = AKIAIOSFODNN7EXAMPLE",
+    "-----BEGIN RSA PRIVATE KEY-----",
+    "MIIEowIBAAKCAQEAq7BFUAQf",
+    "-----END RSA PRIVATE KEY-----",
+    'slack = "xoxb-1234567890-abcdefghijkl"',
+    'gh = "ghp_abcdefghijklmnopqrstuvwxyz0123456789"',
+    'const anon = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYW5vbiJ9.c2lnbmF0dXJlc2lnbmF0dXJl";',
+    "export const fine = 1;",
+  ];
+  const pack = packRepo(makeRepo({ "src/config.ts": secrets.join("\n") + "\n" }));
+  const f = pack.files.find((x) => x.path === "src/config.ts")!;
+  assert.equal(f.lines.length, secrets.length, "line count preserved");
+  const text = f.lines.join("\n");
+  for (const s of ["sk-proj-abcdefghijklmnop", "AKIAIOSFODNN7EXAMPLE", "MIIEowIBAAKCAQEAq7BFUAQf", "xoxb-1234567890", "ghp_abcdefghij", "c2lnbmF0dXJlc2lnbmF0dXJl"]) {
+    assert.ok(!text.includes(s), `${s} leaked`);
+  }
+  assert.match(text, /\[REDACTED:secret\]/);
+  assert.equal(f.lines[8], "export const fine = 1;");
+  assert.ok(pack.manifest.redactions >= 6);
+});
