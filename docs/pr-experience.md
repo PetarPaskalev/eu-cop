@@ -13,7 +13,7 @@ How EU Cop should look and behave on GitHub PRs, modelled on CodeRabbit and Data
 
 ## 1. Summary comment (sticky)
 
-The mockups below use example values.
+The mockups below use example values, drawn from the HireFlow demo audit.
 
 Marker: `<!-- eu-cop:summary -->`. Created when the run starts, edited when it ends and on every later push.
 
@@ -22,7 +22,7 @@ While running:
 ```markdown
 <!-- eu-cop:summary -->
 ### EU Cop is reading this PR
-SubQ Savant is reading 2.87M tokens in one request: 1.44M of code (the whole repo at the base commit, plus this diff) and 1.43M of law (47 acts, EU + NL, DE, BE, BG, FR). This takes about 5 minutes.
+SubQ Savant is reading ≈1.50M tokens in one request: ~0.07M of code (the whole repo at the base commit, plus this diff) and 1.43M of law (47 acts, EU + NL, DE, BE, BG, FR). This takes a few minutes.
 ```
 
 Done, with findings:
@@ -30,17 +30,17 @@ Done, with findings:
 ```markdown
 <!-- eu-cop:summary -->
 ### EU Cop: 2 new findings, 1 resolved
-Read **2.87M tokens** (1.44M code + 1.43M law) in one SubQ Savant request · $0.04 · 5 min · commit a1b2c3d
+Read **1.50M tokens** (0.07M code + 1.43M law) in one SubQ Savant request · $0.04 · 5 min · commit a1b2c3d
 
 | | Finding | Law | Where |
 |---|---|---|---|
-| 🔴 High | Driver location kept after the shift ends | GDPR Art. 5(1)(e) | `src/tracking/store.py:88` |
-| 🟠 Medium | Route-scoring model not disclosed to drivers | AI Act Art. 50(1) | `frontend/move-dashboard/app/routes/page.tsx:41` |
-| ✅ Resolved | Age gate below the Bulgarian age of consent | ЗЗЛД чл. 25в | `app/signup/page.tsx:2` |
+| 🔴 Critical | Public profile endpoint exposes the Bulgarian EGN | GDPR Art. 25(2) | `lib/candidates/serialize.ts:3` |
+| 🟠 Medium | Mila chatbot is not disclosed as an AI system | AI Act Art. 50(1) | `components/AssistantWidget.tsx:42` |
+| ✅ Resolved | Age gate below the Dutch age of consent | UAVG Art. 5(1) | `lib/age.ts:5` |
 
 <details><summary>Which laws apply to this repo (unchanged)</summary>
 
-Countries NL 0.92, BG 0.71 · Customers: businesses · AI features: route scoring (limited risk) · GDPR: controller for driver data
+Countries NL 0.96, BG 0.90 · Customers: both · AI features: Match Score ranking (high-risk), Mila assistant (transparency) · GDPR: controller for candidate data
 </details>
 
 <details><summary>11 earlier findings, unchanged</summary>
@@ -55,7 +55,7 @@ Clean:
 
 ```markdown
 ### EU Cop: no new findings
-Read 2.87M tokens (1.44M code + 1.43M law) in one SubQ Savant request · commit a1b2c3d
+Read 1.50M tokens (0.07M code + 1.43M law) in one SubQ Savant request · commit a1b2c3d
 11 earlier findings unchanged. Not legal advice; no findings does not mean compliant.
 ```
 
@@ -64,23 +64,23 @@ The token counts in these mockups are the engine's estimates, the numbers the co
 ## 2. Inline comment (one per new finding on a changed line)
 
 ```markdown
-🔴 **High** · GDPR Art. 5(1)(e) · NL, BG
+🔴 **Critical** · GDPR Art. 25(2) · NL, BG
 
-**Driver location kept after the shift ends**
+**Public profile endpoint exposes the Bulgarian EGN**
 
-`locations` rows are never deleted. `retention_days` is read in `config.py:12` but not used here.
+`toPublicProfile` strips phone, postcode and birth year but not `egn`, so the unauthenticated `/api/public/profile/[handle]` route returns it to anyone.
 
-> Personal data shall be … kept in a form which permits identification of data subjects for no longer than is necessary …
-> GDPR Art. 5(1)(e), [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+> … such measures shall ensure that by default personal data are not made accessible without the individual's intervention to an indefinite number of natural persons.
+> GDPR Art. 25(2), [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-Applies because: drivers in NL and BG (`locales/bg.json:1`), and a tracking table keyed by driver (`supabase/migrations/…_locations.sql:4`).
+Applies because: Bulgarian applicants give their EGN (`prisma/schema.prisma:133`), and the profile route is public (`app/api/public/profile/[handle]/route.ts:5`).
 
 ```suggestion
-    await purge_older_than(conn, days=settings.retention_days)
+type Hidden = "userId" | "talentPoolConsent" | "consentBasis" | "consentAt" | "phone" | "postcode" | "birthYear" | "egn";
 ```
 
 <details><summary>Prompt for an AI agent</summary>
-In src/tracking/store.py around line 88, delete location rows older than settings.retention_days …
+In lib/candidates/serialize.ts around line 3, add "egn" to the stripped fields, or better, replace the blacklist with an allowlist of public fields …
 </details>
 
 Quote and lines verified against the law text and the code. [View in EU Cop](https://…) · Reply `@eu-cop false positive` to dismiss
