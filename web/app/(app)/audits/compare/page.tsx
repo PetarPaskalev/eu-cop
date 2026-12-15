@@ -128,7 +128,7 @@ const tail = (path: string) => path.split("/").filter(Boolean).pop() ?? path;
 function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
   const u = audit.usage;
   const found = audit.findings.length;
-  const context = useContextTokens(audit) ?? 0;
+  const context = useContextTokens(audit);
   const cachedShare = u.prompt_tokens ? u.cached_tokens / u.prompt_tokens : 0;
   const isRag = audit.target === "rag";
   return (
@@ -148,14 +148,14 @@ function Side({ audit, label }: { audit: AuditRecord; label?: string }) {
         <div className="flex items-baseline justify-between text-[0.8rem]">
           <span className="text-quiet">{isRag ? "Excerpts in one request" : "Repo and law in one request"}</span>
           <span className="tabular-nums">
-            <span className="font-semibold">{fmtTokens(context)}</span>
+            <span className="font-semibold">{context ? fmtTokens(context) : "\u2013"}</span>
             <span className="text-quiet"> / 4M</span>
           </span>
         </div>
         <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#0033991A]" aria-hidden>
           <span
             className={cn("block h-full", isRag ? "bg-quiet/50" : "bg-eu")}
-            style={{ width: `${Math.min((context / WINDOW) * 100, 100)}%` }}
+            style={{ width: `${Math.min(((context ?? 0) / WINDOW) * 100, 100)}%` }}
           />
         </div>
       </div>
