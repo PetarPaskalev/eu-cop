@@ -7,7 +7,7 @@ import { ArrowUp, Check, FileCode2, ListChecks, Scale, X } from "lucide-react";
 import { useSWRConfig } from "swr";
 
 import { Mark } from "@/components/site/mark";
-import { chatUrl, exportUrl, patchProfile, type ExportFile } from "@/lib/api";
+import { chatUrl, exportUrl, patchProfile, useAudit, type ExportFile } from "@/lib/api";
 import { USE_MOCKS, isLive } from "@/lib/config";
 import type { Override } from "@/lib/contract";
 import { cn } from "@/lib/utils";
@@ -248,20 +248,26 @@ function Waiting() {
 
 function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData }) {
   const { mutate } = useSWRConfig();
-  const [state, setState] = useState<"waiting" | "running" | "approved" | "rejected" | "failed">("waiting");
+  const { data: audit } = useAudit(auditId);
+  const [state, setState] = useState<"waiting" | "running" | "approved" | "rejected">("waiting");
+  const [failure, setFailure] = useState<string | null>(null);
+  // The engine refuses a profile change while a re-check is still running (409).
+  const rechecking = action.kind === "override_profile" && !!audit && audit.status !== "done" && audit.status !== "error";
 
   async function approve() {
     setState("running");
     try {
       if (action.kind === "override_profile") {
-        // payload.overrides already holds the audit's earlier overrides plus this one, so it goes as-is.
+        // The engine merges overrides by field, new wins, so earlier approvals stay.
         const updated = await patchProfile(auditId, action.payload.overrides);
         if (updated) void mutate(`/api/audits/${auditId}`, updated, { revalidate: false });
       }
       if (action.kind === "export" && !USE_MOCKS) window.open(exportUrl(auditId, action.payload.file), "_blank");
       setState("approved");
-    } catch {
-      setState("failed");
+    } catch (err) {
+      // Keep the buttons so it can be approved again, e.g. once a re-check finishes.
+      setFailure((err as Error).message);
+      setState("waiting");
     }
   }
 
@@ -276,6 +282,11 @@ function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData
           </div>
         ))}
       </dl>
+      {failure && state === "waiting" && (
+        <p role="alert" className="border-t border-rule px-4 py-2 text-[0.82rem] text-violation">
+          {failure}
+        </p>
+      )}
       <div className="flex items-center justify-end gap-2 border-t border-rule px-3 py-2.5">
         {state === "waiting" || state === "running" ? (
           <>
@@ -288,21 +299,22 @@ function ApprovalCard({ auditId, action }: { auditId: string; action: ActionData
             </button>
             <button
               onClick={approve}
-              disabled={state === "running"}
+              disabled={state === "running" || rechecking}
+              title={rechecking ? "Wait for the current re-check to finish" : undefined}
               className="rounded-lg bg-eu px-3.5 py-1.5 text-[0.88rem] font-medium text-white hover:bg-eu-deep disabled:opacity-60"
             >
-              {state === "running" ? "Approving…" : "Approve"}
+              {state === "running" ? "Approving…" : rechecking ? "Re-check running…" : "Approve"}
             </button>
           </>
         ) : (
           <span
             className={cn(
               "inline-flex items-center gap-1.5 text-[0.88rem] font-medium",
-              state === "approved" ? "text-eu" : state === "failed" ? "text-violation" : "text-quiet"
+              state === "approved" ? "text-eu" : "text-quiet"
             )}
           >
             {state === "approved" && <Check className="size-4" />}
-            {state === "approved" ? "Approved" : state === "failed" ? "Didn't go through. Try again from the audit page." : "Rejected"}
+            {state === "approved" ? "Approved" : "Rejected"}
           </span>
         )}
       </div>

@@ -20,7 +20,7 @@ import {
 } from "@/components/app/ui";
 import { exportUrl, patchProfile, useAudit, useContextTokens } from "@/lib/api";
 import { isLive } from "@/lib/config";
-import type { ApplicabilityProfile, AuditRecord, Finding, Override, Severity } from "@/lib/contract";
+import type { ApplicabilityProfile, AuditRecord, Finding, Severity } from "@/lib/contract";
 import { fmtMs, fmtTokens, fmtUsd } from "@/lib/format";
 import { COUNTRY_NAMES } from "@/lib/laws";
 import { cn } from "@/lib/utils";
@@ -162,7 +162,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
 
   return (
     <div className="grid flex-1 @3xl:grid-cols-[20rem_minmax(0,1fr)] @6xl:grid-cols-[16rem_22rem_minmax(0,1fr)]">
-      <ProfilePane auditId={audit.id} profile={profile} overrides={audit.overrides} />
+      <ProfilePane auditId={audit.id} profile={profile} />
 
       <section aria-label="Findings" className="border-b border-rule bg-white @3xl:border-r @3xl:border-b-0">
         <div className="flex gap-1 overflow-x-auto border-b border-rule px-3 py-2">
@@ -228,7 +228,7 @@ function Workspace({ audit, profile }: { audit: AuditRecord; profile: Applicabil
   );
 }
 
-function ProfilePane({ auditId, profile, overrides }: { auditId: string; profile: ApplicabilityProfile; overrides: Override[] }) {
+function ProfilePane({ auditId, profile }: { auditId: string; profile: ApplicabilityProfile }) {
   return (
     <aside
       aria-label="Which laws apply"
@@ -251,7 +251,6 @@ function ProfilePane({ auditId, profile, overrides }: { auditId: string; profile
 
       <OverrideField
         auditId={auditId}
-        overrides={overrides}
         title="Customers"
         field="business_model"
         value={profile.business_model.value}
@@ -333,7 +332,6 @@ function Confidence({ value }: { value: number }) {
 
 function OverrideField<T extends string>({
   auditId,
-  overrides,
   title,
   field,
   value,
@@ -342,7 +340,6 @@ function OverrideField<T extends string>({
   reasoning,
 }: {
   auditId: string;
-  overrides: Override[];
   title: string;
   field: string;
   value: T;
@@ -390,10 +387,8 @@ function OverrideField<T extends string>({
               onClick={async () => {
                 setState("saving");
                 try {
-                  const updated = await patchProfile(auditId, [
-                    ...overrides.filter((o) => o.field !== field),
-                    { field, value: next, note: "Changed in the profile pane" },
-                  ]);
+                  // The engine merges by field, so only this change goes.
+                  const updated = await patchProfile(auditId, [{ field, value: next, note: "Changed in the profile pane" }]);
                   setState("saved");
                   setEditing(false);
                   // The engine answers with the new revision, queued: the workspace switches to progress.
@@ -515,7 +510,7 @@ function FindingDetail({ f }: { f: Finding }) {
           <CheckItem ok={f.citation_check.quotes_ok} label="Quote matches the law" />
           <CheckItem ok={f.citation_check.evidence_ok} label="Lines exist in the code" />
           {f.citation_check.refs_ok !== undefined && (
-            <CheckItem ok={f.citation_check.refs_ok} label="References point at real lines" />
+            <CheckItem ok={f.citation_check.refs_ok} label="References exist in the code" />
           )}
           <li className="text-quiet">Confidence {Math.round(f.confidence * 100)}%</li>
         </ul>

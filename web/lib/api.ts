@@ -107,13 +107,19 @@ export function useAnnotationQueue() {
   return useSWR<AnnotationQueueItem[]>("/api/annotations/queue", fetcher);
 }
 
-/** Returns the new revision (status queued), or null in sample mode. */
-export async function patchProfile(auditId: string, overrides: Override[]): Promise<AuditRecord | null> {
+/**
+ * Returns the new revision (status queued), or null in sample mode. The engine merges overrides by field (new
+ * wins); `replace` sets the exact list instead. It answers 409 while a revision is still running.
+ */
+export async function patchProfile(auditId: string, overrides: Override[], { replace = false } = {}): Promise<AuditRecord | null> {
   if (!isLive(`/api/audits/${auditId}/profile`)) {
     await wait(600);
     return null;
   }
-  return engine<AuditRecord>(`/api/audits/${auditId}/profile`, { method: "PATCH", body: JSON.stringify({ overrides }) });
+  return engine<AuditRecord>(`/api/audits/${auditId}/profile`, {
+    method: "PATCH",
+    body: JSON.stringify({ overrides, ...(replace && { replace }) }),
+  });
 }
 
 export async function startAudit(

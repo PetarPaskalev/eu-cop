@@ -5,8 +5,8 @@ How EU Cop should look and behave on GitHub PRs, modelled on CodeRabbit and Data
 ## Principles
 
 1. **One summary comment, edited in place.** Never a new review per push. Find it by a hidden marker and update it.
-2. **Only what this PR changes.** Inline comments only for new findings on changed lines. Known findings stay in their threads; fixed ones get "Addressed in `<sha>`".
-3. **The merge gate is a check run, not the comment.** Errors fail the check, warnings are neutral, and infra errors never block a merge.
+2. **Only what this PR changes.** Inline comments only for findings on changed lines, each posted once. Known findings stay in their threads; fixed ones get "Addressed in `<sha>`".
+3. **The merge gate is a check run, not the comment.** Serious findings on the changed lines fail the check, lower ones are neutral, and infra errors never block a merge.
 4. **Show it's working.** EU Cop takes 4–8 minutes. Say so at once, then replace the placeholder with the result.
 5. **No filler.** No poems, fortunes or tips. Every line is a finding, a number or an action.
 6. **Lead with SubQ.** The summary's first line says how much was read in one request. That's the product and the competition story.
@@ -91,11 +91,13 @@ Quote and lines verified against the law text and the code. [View in EU Cop](htt
 ## 3. Check run: the merge gate
 
 - Name: `EU Cop`. In progress while it runs, with the same one-line summary as the comment.
+- It judges the findings whose evidence touches the PR's changed lines, again on every push. Re-pushing doesn't turn a live violation green, and existing findings elsewhere in the repo never block the PR; they are listed in the summary.
 - Conclusion:
-  - **failure** when a new finding is at or above `fail-on` (default `high`);
+  - **failure** when a finding on the changed lines is at or above `fail-on` (default `high`);
   - **neutral** for lower findings and for draft-law findings;
-  - **success** when there are no new findings;
+  - **success** when no finding touches the changed lines;
   - **neutral** with "SubQ didn't answer; nothing was checked" on any infra error. Never failure.
+- "New since the last push" only decides which inline comments get posted, so nothing is commented twice. It doesn't affect the gate.
 - It blocks only if branch protection requires it. The README says to start non-blocking.
 
 ## 4. Reactions

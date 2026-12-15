@@ -43,7 +43,7 @@ The RAG run's company profile also missed one AI feature, the Auto-Approve gate,
 
 ## What we got wrong
 
-The full-context finding's `applies_because` cited `CLAUDE.md:269`; the Duisburg line is 270. The verifier checked evidence lines and law quotes but not line references written inside the reasoning. It now does: `citation_check.refs_ok`, shown in the app as "References point at real lines" and as a "Check refs" chip when a reference is wrong.
+The full-context finding's `applies_because` cited `CLAUDE.md:269`; the Duisburg line is 270. The verifier checked evidence lines and law quotes, but not references written inside the reasoning. It now checks that every file:line written there exists in the repo (`citation_check.refs_ok`, shown in the app as "References exist in the code", with a "Check refs" chip when one doesn't). That catches invented files and out-of-range lines. A reference to a real neighbouring line, as here, still needs a human eye.
 
 ## Reproduce it
 
