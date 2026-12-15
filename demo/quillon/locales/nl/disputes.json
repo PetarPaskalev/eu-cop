@@ -1,0 +1,75 @@
+{
+  "reasons": {
+    "not_received": "Ik heb de goederen niet ontvangen",
+    "not_as_described": "Niet zoals beschreven",
+    "duplicate": "Er is twee keer afgeschreven",
+    "unrecognised": "Ik herken deze betaling niet"
+  },
+  "respond_by": "Reageer vóór {date}",
+  "provisional_credit": "We hebben {amount} voorlopig bijgeschreven.",
+  "dispute": {
+    "title": "Betwistingen",
+    "add": "Betwisting toevoegen",
+    "delete_confirm": "Deze betwisting verwijderen?",
+    "empty": "Nog geen betwistingen",
+    "load_error": "Betwistingen konden niet worden geladen.",
+    "search": "Betwistingen doorzoeken",
+    "details": "Betwisting: details",
+    "count": "{count, plural, one {# betwisting} other {# betwistingen}}",
+    "updated": "Betwisting bijgewerkt",
+    "created": "Betwisting toegevoegd",
+    "deleted": "Betwisting verwijderd",
+    "filter_status": "Betwistingen filteren op status",
+    "export": "Betwistingen exporteren"
+  },
+  "chargeback": {
+    "title": "Terugboekingen",
+    "add": "Terugboeking toevoegen",
+    "delete_confirm": "Deze terugboeking verwijderen?",
+    "empty": "Nog geen terugboekingen",
+    "load_error": "Terugboekingen konden niet worden geladen.",
+    "search": "Terugboekingen doorzoeken",
+    "details": "Terugboeking: details",
+    "count": "{count, plural, one {# terugboeking} other {# terugboekingen}}",
+    "updated": "Terugboeking bijgewerkt",
+    "created": "Terugboeking toegevoegd",
+    "deleted": "Terugboeking verwijderd",
+    "filter_status": "Terugboekingen filteren op status",
+    "export": "Terugboekingen exporteren"
+  },
+  "evidence_item": {
+    "title": "Bewijsstukken",
+    "add": "Bewijsstuk toevoegen",
+    "delete_confirm": "Dit bewijsstuk verwijderen?",
+    "empty": "Nog geen bewijsstukken",
+    "load_error": "Bewijsstukken konden niet worden geladen.",
+    "search": "Bewijsstukken doorzoeken",
+    "details": "Bewijsstuk: details",
+    "count": "{count, plural, one {# bewijsstuk} other {# bewijsstukken}}",
+    "updated": "Bewijsstuk bijgewerkt",
+    "created": "Bewijsstuk toegevoegd",
+    "deleted": "Bewijsstuk verwijderd",
+    "filter_status": "Bewijsstukken filteren op status",
+    "export": "Bewijsstukken exporteren"
+  },
+  "fields": {
+    "amount_cents": "Bedrag",
+    "currency": "Valuta",
+    "due_by": "Reageren vóór",
+    "opened_at": "Geopend op",
+    "reason": "Reden",
+    "stage": "Fase",
+    "status": "Status"
+  },
+  "status": {
+    "accepted": "Geaccepteerd",
+    "closed": "Gesloten",
+    "evidence_required": "Bewijs vereist",
+    "lost": "Verloren",
+    "open": "Open",
+    "pending": "In behandeling",
+    "rejected": "Afgewezen",
+    "submitted": "Ingediend",
+    "won": "Gewonnen"
+  }
+}

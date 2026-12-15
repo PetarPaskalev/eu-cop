@@ -1,0 +1,8 @@
+{
+  "name": "@quillon/medcodes",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": { "@quillon/llm": "workspace:*", "@quillon/documents-client": "workspace:*" }
+}

@@ -1,0 +1,13 @@
+# Public runtime config for apps/web (production). Baked into the Next.js build by the web pipeline.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-public-env
+  namespace: web
+data:
+  NEXT_PUBLIC_APP_URL: "https://app.quillon.eu"
+  NEXT_PUBLIC_BFF_URL: "https://bff.quillon.eu"
+  NEXT_PUBLIC_SESSION_REPLAY: "on"            # web.sessionReplay flag
+  NEXT_PUBLIC_GLIMPSE_PROJECT_ID: "qln-web-prod"
+  NEXT_PUBLIC_POSTHOG_KEY: "phc_quillon_web_prod"
+  NEXT_PUBLIC_CSP_CONNECT: "https://ingest.eu.glimpse.io https://eu.i.posthog.com https://bff.quillon.eu"

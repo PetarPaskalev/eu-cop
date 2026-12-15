@@ -1,0 +1,18 @@
+{
+  "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "network": "Keine Verbindung. Bitte prüfe deine Internetverbindung.",
+  "session_expired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+  "required": "Dieses Feld ist erforderlich.",
+  "invalid_iban": "Diese IBAN scheint nicht zu stimmen.",
+  "invalid_amount": "Gib einen gültigen Betrag ein.",
+  "insufficient_funds": "Nicht genug Guthaben auf diesem Konto.",
+  "rate_limited": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+  "not_found": "Wir konnten nicht finden, wonach du suchst.",
+  "maintenance": "Geplante Wartung bis {time} Uhr.",
+  "card_frozen": "Diese Karte ist eingefroren. Entsperre sie, um zu bezahlen.",
+  "daily_spend_reached": "Tägliches Ausgabenlimit erreicht.",
+  "upload_too_large": "Datei ist zu groß (max. {size} MB).",
+  "duplicate_request": "Diese Anfrage wurde bereits gesendet.",
+  "save_failed": "Deine Änderungen konnten nicht gespeichert werden.",
+  "iban_country": "Wir können nur an SEPA-Konten überweisen."
+}

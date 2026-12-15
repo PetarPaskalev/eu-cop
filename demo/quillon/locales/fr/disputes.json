@@ -1,0 +1,75 @@
+{
+  "reasons": {
+    "not_received": "Je n’ai pas reçu la marchandise",
+    "not_as_described": "Non conforme à la description",
+    "duplicate": "J’ai été débité deux fois",
+    "unrecognised": "Je ne reconnais pas ce paiement"
+  },
+  "respond_by": "Merci de répondre avant le {date}",
+  "provisional_credit": "Nous avons crédité {amount} à titre provisoire.",
+  "dispute": {
+    "title": "Contestations",
+    "add": "Ajouter une contestation",
+    "delete_confirm": "Supprimer cette contestation ?",
+    "empty": "Pas encore de contestations",
+    "load_error": "Impossible de charger les contestations.",
+    "search": "Rechercher dans les contestations",
+    "details": "Détails de la contestation",
+    "count": "{count, plural, one {# contestation} other {# contestations}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les contestations par statut",
+    "export": "Exporter les contestations"
+  },
+  "chargeback": {
+    "title": "Rétrofacturations",
+    "add": "Ajouter une rétrofacturation",
+    "delete_confirm": "Supprimer cette rétrofacturation ?",
+    "empty": "Pas encore de rétrofacturations",
+    "load_error": "Impossible de charger les rétrofacturations.",
+    "search": "Rechercher dans les rétrofacturations",
+    "details": "Détails de la rétrofacturation",
+    "count": "{count, plural, one {# rétrofacturation} other {# rétrofacturations}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les rétrofacturations par statut",
+    "export": "Exporter les rétrofacturations"
+  },
+  "evidence_item": {
+    "title": "Justificatifs",
+    "add": "Ajouter un justificatif",
+    "delete_confirm": "Supprimer ce justificatif ?",
+    "empty": "Pas encore de justificatifs",
+    "load_error": "Impossible de charger les justificatifs.",
+    "search": "Rechercher dans les justificatifs",
+    "details": "Détails du justificatif",
+    "count": "{count, plural, one {# justificatif} other {# justificatifs}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les justificatifs par statut",
+    "export": "Exporter les justificatifs"
+  },
+  "fields": {
+    "amount_cents": "Montant",
+    "currency": "Devise",
+    "due_by": "Réponse avant le",
+    "opened_at": "Ouvert le",
+    "reason": "Motif",
+    "stage": "Étape",
+    "status": "Statut"
+  },
+  "status": {
+    "accepted": "Accepté",
+    "closed": "Clôturé",
+    "evidence_required": "Justificatif requis",
+    "lost": "Perdu",
+    "open": "Ouvert",
+    "pending": "En attente",
+    "rejected": "Refusé",
+    "submitted": "Envoyé",
+    "won": "Gagné"
+  }
+}

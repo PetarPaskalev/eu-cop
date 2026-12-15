@@ -1,0 +1,18 @@
+groups:
+  - name: fraud
+    rules:
+      - alert: FraudHighErrorRate
+        expr: sum(rate(http_requests_total{job="fraud",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="fraud"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: risk-ops }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/fraud.md#higherrorrate" }
+      - alert: FraudHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="fraud"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: risk-ops }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/fraud.md#highlatencyp99" }
+      - alert: FraudOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="fraud"}) > 500
+        for: 10m
+        labels: { severity: page, team: risk-ops }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/fraud.md#outboxlag" }

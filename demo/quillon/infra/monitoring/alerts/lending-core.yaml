@@ -1,0 +1,18 @@
+groups:
+  - name: lending-core
+    rules:
+      - alert: LendingCoreHighErrorRate
+        expr: sum(rate(http_requests_total{job="lending-core",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="lending-core"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: lending }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/lending-core.md#higherrorrate" }
+      - alert: LendingCoreHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="lending-core"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: lending }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/lending-core.md#highlatencyp99" }
+      - alert: LendingCoreOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="lending-core"}) > 5000
+        for: 10m
+        labels: { severity: page, team: lending }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/lending-core.md#outboxlag" }

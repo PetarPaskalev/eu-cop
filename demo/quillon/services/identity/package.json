@@ -1,0 +1,28 @@
+{
+  "name": "@quillon/svc-identity",
+  "version": "1.11.3",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@quillon/logger": "workspace:*",
+    "@quillon/http": "workspace:*",
+    "@quillon/observability": "workspace:*",
+    "@quillon/db": "workspace:*",
+    "@quillon/events": "workspace:*",
+    "@quillon/errors": "workspace:*",
+    "@quillon/auth": "workspace:*",
+    "@quillon/config": "workspace:*",
+    "fastify": "^5.2.1",
+    "@fastify/autoload": "^6.0.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@quillon/testing": "workspace:*"
+  }
+}

@@ -1,0 +1,37 @@
+openapi: 3.1.0
+info:
+  title: Quillon identity API
+  version: 1.11.0
+  description: "Verification case tracking and address checks."
+servers:
+  - url: http://identity.quillon.svc.cluster.local:4110
+security:
+  - serviceToken: []
+paths:
+  /v1/verification-cases:
+    get: { operationId: listVerificationCases, tags: [verification-cases], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VerificationCasePage' } } } } } }
+    post: { operationId: createVerificationCase, tags: [verification-cases], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/VerificationCaseInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VerificationCase' } } } } } }
+  /v1/verification-cases/{id}:
+    get: { operationId: getVerificationCase, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VerificationCase' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    VerificationCaseInput:
+      type: object
+      required: [profile_id, level, opened_at]
+      properties:
+        profile_id: { type: string, format: uuid }
+        level: { type: string, enum: [basic, enhanced] }
+        opened_at: { type: string, format: date-time }
+        closed_at: { type: string, format: date-time, nullable: true }
+        reviewer_id: { type: string, format: uuid, nullable: true }
+    VerificationCase: { allOf: [{ $ref: '#/components/schemas/VerificationCaseInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, awaiting_customer, in_review, passed, failed, expired] } } }] }
+    VerificationCasePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/VerificationCase' } }, next_cursor: { type: string } } }

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: partner-gateway
+  labels: { app.kubernetes.io/name: partner-gateway, app.kubernetes.io/part-of: quillon, quillon.io/team: partners }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: partner-gateway } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: partner-gateway, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4210" }
+    spec:
+      serviceAccountName: partner-gateway
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: partner-gateway
+          image: quillon/partner-gateway:latest
+          ports: [{ name: http, containerPort: 4210 }]
+          envFrom: [{ configMapRef: { name: partner-gateway-config } }, { secretRef: { name: partner-gateway-db } }]
+          resources: { requests: { cpu: 500m, memory: 256Mi }, limits: { memory: 256Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

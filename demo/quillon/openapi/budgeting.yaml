@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: Quillon budgeting API
+  version: 1.29.0
+  description: "Monthly budgets, spending categories and categorisation rules."
+servers:
+  - url: http://budgeting.quillon.svc.cluster.local:4280
+security:
+  - serviceToken: []
+paths:
+  /v1/budgets:
+    get: { operationId: listBudgets, tags: [budgets], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BudgetPage' } } } } } }
+    post: { operationId: createBudget, tags: [budgets], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/BudgetInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Budget' } } } } } }
+  /v1/budgets/{id}:
+    get: { operationId: getBudget, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Budget' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/categories:
+    get: { operationId: listCategories, tags: [categories], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryPage' } } } } } }
+    post: { operationId: createCategory, tags: [categories], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/CategoryInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Category' } } } } } }
+  /v1/categories/{id}:
+    get: { operationId: getCategory, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Category' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/category-rules:
+    get: { operationId: listCategoryRules, tags: [category-rules], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryRulePage' } } } } } }
+    post: { operationId: createCategoryRule, tags: [category-rules], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/CategoryRuleInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryRule' } } } } } }
+  /v1/category-rules/{id}:
+    get: { operationId: getCategoryRule, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryRule' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    BudgetInput:
+      type: object
+      required: [profile_id, month, total_cents, currency, rollover]
+      properties:
+        profile_id: { type: string, format: uuid }
+        month: { type: string }
+        total_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        rollover: { type: boolean }
+    Budget: { allOf: [{ $ref: '#/components/schemas/BudgetInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [draft, active, closed] } } }] }
+    BudgetPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Budget' } }, next_cursor: { type: string } } }
+    CategoryInput:
+      type: object
+      required: [key, label_key, group_key, icon, sort_order]
+      properties:
+        key: { type: string }
+        label_key: { type: string }
+        group_key: { type: string }
+        icon: { type: string }
+        sort_order: { type: integer }
+    Category: { allOf: [{ $ref: '#/components/schemas/CategoryInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    CategoryPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Category' } }, next_cursor: { type: string } } }
+    CategoryRuleInput:
+      type: object
+      required: [profile_id, match_field, pattern, category_id, priority]
+      properties:
+        profile_id: { type: string, format: uuid }
+        match_field: { type: string, enum: [merchant, description, iban] }
+        pattern: { type: string }
+        category_id: { type: string, format: uuid }
+        priority: { type: integer }
+    CategoryRule: { allOf: [{ $ref: '#/components/schemas/CategoryRuleInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, disabled] } } }] }
+    CategoryRulePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/CategoryRule' } }, next_cursor: { type: string } } }

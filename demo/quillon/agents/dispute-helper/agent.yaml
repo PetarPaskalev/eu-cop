@@ -1,0 +1,7 @@
+name: dispute-helper
+display_name: Dispute helper
+owner: team-core
+version: 1.4.0
+summary: Helps customers file a card dispute (chargeback) and drafts the evidence summary for the disputes team, who decide.
+model: { provider: northwind, name: nw-chat-4, temperature: 0.2 }
+tools: [tools/open_dispute.json]

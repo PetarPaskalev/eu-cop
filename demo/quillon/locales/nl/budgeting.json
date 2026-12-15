@@ -1,0 +1,71 @@
+{
+  "spent_of": "{spent} van {total} uitgegeven",
+  "left": "Nog {amount} over",
+  "rollover_hint": "Resterend budget meenemen naar volgende maand",
+  "groups": {
+    "uncategorised": "Zonder categorie",
+    "groceries": "Boodschappen",
+    "transport": "Vervoer",
+    "eating_out": "Uit eten",
+    "housing": "Wonen",
+    "utilities": "Vaste lasten"
+  },
+  "budget": {
+    "title": "Budgetten",
+    "add": "Budget toevoegen",
+    "delete_confirm": "Dit budget verwijderen?",
+    "empty": "Nog geen budgetten",
+    "load_error": "Budgetten konden niet worden geladen.",
+    "search": "Budgetten doorzoeken",
+    "details": "Budget: details",
+    "count": "{count, plural, one {# budget} other {# budgetten}}",
+    "updated": "Budget bijgewerkt",
+    "created": "Budget toegevoegd",
+    "deleted": "Budget verwijderd",
+    "filter_status": "Budgetten filteren op status",
+    "export": "Budgetten exporteren"
+  },
+  "category": {
+    "title": "Categorieën",
+    "add": "Categorie toevoegen",
+    "delete_confirm": "Deze categorie verwijderen?",
+    "empty": "Nog geen categorieën",
+    "load_error": "Categorieën konden niet worden geladen.",
+    "search": "Categorieën doorzoeken",
+    "details": "Categorie: details",
+    "count": "{count, plural, one {# categorie} other {# categorieën}}",
+    "updated": "Categorie bijgewerkt",
+    "created": "Categorie toegevoegd",
+    "deleted": "Categorie verwijderd",
+    "filter_status": "Categorieën filteren op status",
+    "export": "Categorieën exporteren"
+  },
+  "category_rule": {
+    "title": "Regels",
+    "add": "Regel toevoegen",
+    "delete_confirm": "Deze regel verwijderen?",
+    "empty": "Nog geen regels",
+    "load_error": "Regels konden niet worden geladen.",
+    "search": "Regels doorzoeken",
+    "details": "Regel: details",
+    "count": "{count, plural, one {# regel} other {# regels}}",
+    "updated": "Regel bijgewerkt",
+    "created": "Regel toegevoegd",
+    "deleted": "Regel verwijderd",
+    "filter_status": "Regels filteren op status",
+    "export": "Regels exporteren"
+  },
+  "fields": {
+    "currency": "Valuta",
+    "month": "Maand",
+    "rollover": "Meenemen",
+    "status": "Status",
+    "total_cents": "Totaal"
+  },
+  "status": {
+    "active": "Actief",
+    "closed": "Gesloten",
+    "disabled": "Uitgeschakeld",
+    "draft": "Concept"
+  }
+}

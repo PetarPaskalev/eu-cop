@@ -1,0 +1,24 @@
+{
+  "welcome": {
+    "title": "Quillon Teen",
+    "body": "Je eigen pas en spaardoelen vanaf 13 jaar. Meld je zelf aan in 3 minuten - een ouder kan later meedoen als je wilt.",
+    "cta": "Aan de slag"
+  },
+  "signup": {
+    "title": "Maak je Teen-rekening",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "dateOfBirth": "Geboortedatum",
+    "email": "E-mail",
+    "phone": "Mobiel nummer",
+    "parentEmailOptional": "E-mail van een ouder (optioneel)",
+    "consent": "Ik ben 13 jaar of ouder, ga akkoord met de voorwaarden en geef toestemming dat Quillon mijn gegevens verwerkt zoals beschreven in de privacyverklaring.",
+    "cta": "Rekening aanmaken",
+    "parentHint": "Je hebt geen ouder nodig om je aan te melden. Je kunt er altijd een uitnodigen via Instellingen."
+  },
+  "ready": {
+    "title": "Je pas is klaar",
+    "body": "Je kunt hem meteen online gebruiken. Je fysieke pas komt binnen 3-5 dagen.",
+    "cta": "Naar mijn rekening"
+  }
+}

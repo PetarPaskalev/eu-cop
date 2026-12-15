@@ -1,0 +1,18 @@
+groups:
+  - name: payments
+    rules:
+      - alert: PaymentsHighErrorRate
+        expr: sum(rate(http_requests_total{job="payments",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="payments"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: payments }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/payments.md#higherrorrate" }
+      - alert: PaymentsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="payments"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: payments }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/payments.md#highlatencyp99" }
+      - alert: PaymentsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="payments"}) > 1000
+        for: 10m
+        labels: { severity: page, team: payments }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/payments.md#outboxlag" }

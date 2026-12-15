@@ -1,0 +1,82 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: quillon-staging
+resources:
+  - ../../base/accounts
+  - ../../base/identity
+  - ../../base/lending-core
+  - ../../base/claims
+  - ../../base/billing
+  - ../../base/engage
+  - ../../base/memory
+  - ../../base/telephony
+  - ../../base/workforce
+  - ../../base/support-desk
+  - ../../base/fraud
+  - ../../base/partner-gateway
+  - ../../base/payments
+  - ../../base/cards
+  - ../../base/ledger
+  - ../../base/statements
+  - ../../base/notifications
+  - ../../base/savings
+  - ../../base/budgeting
+  - ../../base/merchants
+  - ../../base/rewards
+  - ../../base/documents
+  - ../../base/audit-log
+  - ../../base/search
+  - ../../base/scheduler
+  - ../../base/webhooks
+  - ../../base/fx
+  - ../../base/open-banking
+  - ../../base/insurance-policies
+  - ../../base/disputes
+  - ../../base/tax-reports
+  - ../../base/referrals
+  - ../../base/reporting
+  - ../../base/gateway-bff
+patches:
+  # staging runs one replica of everything, tracking main
+  - target: { kind: Deployment }
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+images:
+  - { name: quillon/accounts, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/accounts, newTag: main }
+  - { name: quillon/identity, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/identity, newTag: main }
+  - { name: quillon/lending-core, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/lending-core, newTag: main }
+  - { name: quillon/claims, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/claims, newTag: main }
+  - { name: quillon/billing, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/billing, newTag: main }
+  - { name: quillon/engage, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/engage, newTag: main }
+  - { name: quillon/memory, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/memory, newTag: main }
+  - { name: quillon/telephony, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/telephony, newTag: main }
+  - { name: quillon/workforce, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/workforce, newTag: main }
+  - { name: quillon/support-desk, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/support-desk, newTag: main }
+  - { name: quillon/fraud, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/fraud, newTag: main }
+  - { name: quillon/partner-gateway, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/partner-gateway, newTag: main }
+  - { name: quillon/payments, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/payments, newTag: main }
+  - { name: quillon/cards, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/cards, newTag: main }
+  - { name: quillon/ledger, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/ledger, newTag: main }
+  - { name: quillon/statements, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/statements, newTag: main }
+  - { name: quillon/notifications, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/notifications, newTag: main }
+  - { name: quillon/savings, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/savings, newTag: main }
+  - { name: quillon/budgeting, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/budgeting, newTag: main }
+  - { name: quillon/merchants, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/merchants, newTag: main }
+  - { name: quillon/rewards, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/rewards, newTag: main }
+  - { name: quillon/documents, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/documents, newTag: main }
+  - { name: quillon/audit-log, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/audit-log, newTag: main }
+  - { name: quillon/search, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/search, newTag: main }
+  - { name: quillon/scheduler, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/scheduler, newTag: main }
+  - { name: quillon/webhooks, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/webhooks, newTag: main }
+  - { name: quillon/fx, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/fx, newTag: main }
+  - { name: quillon/open-banking, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/open-banking, newTag: main }
+  - { name: quillon/insurance-policies, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/insurance-policies, newTag: main }
+  - { name: quillon/disputes, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/disputes, newTag: main }
+  - { name: quillon/tax-reports, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/tax-reports, newTag: main }
+  - { name: quillon/referrals, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/referrals, newTag: main }
+  - { name: quillon/reporting, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/reporting, newTag: main }
+  - { name: quillon/gateway-bff, newName: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/gateway-bff, newTag: main }
+commonLabels:
+  quillon.io/environment: staging

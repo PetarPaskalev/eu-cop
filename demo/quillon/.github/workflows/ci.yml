@@ -1,0 +1,65 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ts:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: quillon_test
+        ports: ["55432:5432"]
+    env:
+      QUILLON_DB_TESTS: "1"
+      TEST_DATABASE_URL: postgres://postgres@localhost:55432/quillon_test
+      AUTH_TEST_MODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run lint typecheck test --filter="...[origin/main]"
+      - run: pnpm contract-tests --changed
+
+  py:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        service: [fraud, fx, tax-reports, reporting]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e "services/${{ matrix.service }}[dev]"
+      - run: ruff check services/${{ matrix.service }}
+      - run: pytest services/${{ matrix.service }}
+
+  migrations:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: forward-only check
+        run: |
+          git diff --name-status origin/main -- db/migrations | grep -E '^(M|D)' && { echo "edit/delete of an applied migration"; exit 1; } || true
+
+  terraform:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/terraform/envs/staging init -backend=false && terraform -chdir=infra/terraform/envs/staging validate

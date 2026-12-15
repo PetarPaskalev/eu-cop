@@ -1,0 +1,8 @@
+{
+  "name": "@quillon/affect",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": { "onnxruntime-node": "^1.22.0" }
+}

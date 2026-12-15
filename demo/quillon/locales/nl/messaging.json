@@ -1,0 +1,28 @@
+{
+  "messaging": {
+    "sms": {
+      "onboardingDropoff": "Nog maar 2 minuten tot je Quillon-rekening. Ga verder waar je gebleven was: {link}",
+      "dormant": "We missen je! Je Quillon-pas ligt klaar. Betaal deze week 3x en krijg 5 EUR terug: {link}",
+      "plusOffer": "Jouw Quillon Plus-prijs: {price}/maand. Onbeperkt Quill, inzichten, voorrang bij service. Probeer het: {link}",
+      "payLaterEligible": "Goed nieuws {firstName}: Pay Later staat voor je open. Betaal je volgende aankoop in 3 delen: {link}",
+      "salaryDay": "Salarisdag! Zet vandaag iets opzij in een spaarpotje: {link}"
+    },
+    "push": {
+      "plusOffer": "Jouw Plus-prijs staat klaar: {price}/maand",
+      "dormant": "Je pas mist je. 3 betalingen deze week = 5 EUR terug",
+      "payLaterEligible": "Pay Later staat voor je open"
+    },
+    "email": {
+      "footer": {
+        "sender": "Quillon B.V., Amsterdam",
+        "why": "Je ontvangt deze e-mail omdat je een Quillon-rekening hebt of bent begonnen met aanmelden.",
+        "unsubscribe": "Afmelden"
+      },
+      "plusOffer": {
+        "subject": "{firstName}, jouw Quillon Plus-prijs",
+        "preheader": "Voor jou maar {price} per maand",
+        "cta": "Neem Plus"
+      }
+    }
+  }
+}

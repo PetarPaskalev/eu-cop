@@ -1,0 +1,14 @@
+{
+  "name": "send_campaign",
+  "description": "Sends a campaign to an audience. Copy per locale; SMS via MessageBird, e-mail via Postmark (marketing stream), push via FCM/APNs.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "audience_id": { "type": "string" },
+      "channel": { "type": "string", "enum": ["email", "sms", "push"] },
+      "copy": { "type": "object", "additionalProperties": { "type": "string" }, "description": "locale -> message" },
+      "send_at": { "type": "string", "format": "date-time" }
+    },
+    "required": ["audience_id", "channel", "copy"]
+  }
+}

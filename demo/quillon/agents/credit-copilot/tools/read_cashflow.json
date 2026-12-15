@@ -1,0 +1,19 @@
+{
+  "name": "read_cashflow",
+  "description": "Aggregated inflows and outflows of the customer's linked accounts (Quillon account plus open-banking connections) for the last 90 days.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "string" },
+      "window_days": { "type": "integer", "enum": [30, 60, 90], "default": 90 }
+    },
+    "required": ["customer_id"]
+  },
+  "returns": {
+    "inflow_eur": "number",
+    "outflow_eur": "number",
+    "salary_detected": "boolean",
+    "gambling_merchants_share": "number",
+    "overdraft_days": "integer"
+  }
+}

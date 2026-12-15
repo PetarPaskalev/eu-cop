@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: Quillon engage API
+  version: 1.27.0
+  description: "Template, journey and content-block management (authoring only)."
+servers:
+  - url: http://engage.quillon.svc.cluster.local:4150
+security:
+  - serviceToken: []
+paths:
+  /v1/templates:
+    get: { operationId: listTemplates, tags: [templates], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TemplatePage' } } } } } }
+    post: { operationId: createTemplate, tags: [templates], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/TemplateInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Template' } } } } } }
+  /v1/templates/{id}:
+    get: { operationId: getTemplate, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Template' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/journeys:
+    get: { operationId: listJourneys, tags: [journeys], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/JourneyPage' } } } } } }
+    post: { operationId: createJourney, tags: [journeys], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/JourneyInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Journey' } } } } } }
+  /v1/journeys/{id}:
+    get: { operationId: getJourney, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Journey' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    TemplateInput:
+      type: object
+      required: [key, channel, locale, body, version]
+      properties:
+        key: { type: string }
+        channel: { type: string, enum: [push, in_app, email] }
+        locale: { type: string, maxLength: 5 }
+        subject: { type: string, nullable: true }
+        body: { type: string }
+        version: { type: integer }
+    Template: { allOf: [{ $ref: '#/components/schemas/TemplateInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [draft, in_review, published, retired] } } }] }
+    TemplatePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Template' } }, next_cursor: { type: string } } }
+    JourneyInput:
+      type: object
+      required: [name, trigger_event, steps]
+      properties:
+        name: { type: string }
+        trigger_event: { type: string }
+        steps: { type: object, additionalProperties: true }
+    Journey: { allOf: [{ $ref: '#/components/schemas/JourneyInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [draft, active, paused, archived] } } }] }
+    JourneyPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Journey' } }, next_cursor: { type: string } } }

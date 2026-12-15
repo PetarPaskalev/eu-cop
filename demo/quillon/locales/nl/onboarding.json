@@ -1,0 +1,39 @@
+{
+  "onboarding": {
+    "welcome": { "title": "Open je Quillon-rekening", "subtitle": "Duurt ongeveer 5 minuten. Je hebt een identiteitsbewijs en je telefoon nodig." },
+    "steps": { "email": "E-mail", "phone": "Telefoon", "personal": "Over jou", "verify": "Verifiëren", "done": "Klaar" },
+    "fields": {
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "dateOfBirth": "Geboortedatum",
+      "birthplace": "Geboorteplaats",
+      "nationality": "Nationaliteit",
+      "street": "Straat en huisnummer",
+      "postcode": "Postcode",
+      "city": "Woonplaats",
+      "country": "Woonland",
+      "occupation": "Beroep",
+      "income": "Netto maandinkomen"
+    },
+    "adultOnly": "Je moet 18 jaar of ouder zijn voor een Quillon-rekening. Zoek je een rekening voor je kind? Bekijk Quillon Teen.",
+    "marketingOptIn": "Stuur me tips en aanbiedingen per e-mail en sms (optioneel)",
+    "terms": "Ik ga akkoord met de voorwaarden en heb de privacyverklaring gelezen",
+    "documents": {
+      "title": "Bevestig je identiteit",
+      "pickType": "Kies een document",
+      "idCard": "Identiteitskaart",
+      "passport": "Paspoort",
+      "residencePermit": "Verblijfsdocument",
+      "incomeTitle": "Inkomensbewijs (voor Pay Later)",
+      "payslip": "Recente loonstrook",
+      "employmentContract": "Arbeidscontract",
+      "upload": "Maak een foto of upload",
+      "checking": "Verifier controleert je document..."
+    },
+    "errors": {
+      "tooYoung": "Je moet 18 jaar of ouder zijn.",
+      "documentExpired": "Dit document is verlopen.",
+      "unreadable": "We konden deze foto niet lezen. Probeer het opnieuw bij goed licht."
+    }
+  }
+}

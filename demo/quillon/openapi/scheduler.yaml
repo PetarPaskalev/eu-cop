@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: Quillon scheduler API
+  version: 1.14.0
+  description: "Cron-like job definitions and job runs."
+servers:
+  - url: http://scheduler.quillon.svc.cluster.local:4340
+security:
+  - serviceToken: []
+paths:
+  /v1/jobs:
+    get: { operationId: listJobs, tags: [jobs], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/JobPage' } } } } } }
+    post: { operationId: createJob, tags: [jobs], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/JobInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Job' } } } } } }
+  /v1/jobs/{id}:
+    get: { operationId: getJob, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Job' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/job-runs:
+    get: { operationId: listJobRuns, tags: [job-runs], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/JobRunPage' } } } } } }
+    post: { operationId: createJobRun, tags: [job-runs], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/JobRunInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/JobRun' } } } } } }
+  /v1/job-runs/{id}:
+    get: { operationId: getJobRun, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/JobRun' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    JobInput:
+      type: object
+      required: [name, cron, timezone, target_service, payload, enabled]
+      properties:
+        name: { type: string }
+        cron: { type: string }
+        timezone: { type: string }
+        target_service: { type: string }
+        payload: { type: object, additionalProperties: true }
+        enabled: { type: boolean }
+    Job: { allOf: [{ $ref: '#/components/schemas/JobInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    JobPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Job' } }, next_cursor: { type: string } } }
+    JobRunInput:
+      type: object
+      required: [job_id, started_at, attempt]
+      properties:
+        job_id: { type: string, format: uuid }
+        started_at: { type: string, format: date-time }
+        finished_at: { type: string, format: date-time, nullable: true }
+        attempt: { type: integer }
+    JobRun: { allOf: [{ $ref: '#/components/schemas/JobRunInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [running, succeeded, failed, timed_out] } } }] }
+    JobRunPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/JobRun' } }, next_cursor: { type: string } } }

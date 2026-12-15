@@ -1,0 +1,57 @@
+{
+  "period": "Statement period",
+  "ready_note": "Your export is ready.",
+  "link_expires": "Download link expires on {date}.",
+  "formats": {
+    "camt053": "camt.053 (for accounting software)"
+  },
+  "statement": {
+    "title": "Statements",
+    "add": "Add statement",
+    "delete_confirm": "Delete this statement?",
+    "empty": "No statements yet",
+    "load_error": "We couldn’t load your statements.",
+    "search": "Search statements",
+    "details": "Statement details",
+    "count": "{count, plural, one {# statement} other {# statements}}",
+    "updated": "Statement updated",
+    "created": "Statement added",
+    "deleted": "Statement deleted",
+    "filter_status": "Filter statements by status",
+    "export": "Export statements"
+  },
+  "statement_export": {
+    "title": "Exports",
+    "add": "Add export",
+    "delete_confirm": "Delete this export?",
+    "empty": "No exports yet",
+    "load_error": "We couldn’t load your exports.",
+    "search": "Search exports",
+    "details": "Export details",
+    "count": "{count, plural, one {# export} other {# exports}}",
+    "updated": "Export updated",
+    "created": "Export added",
+    "deleted": "Export deleted",
+    "filter_status": "Filter exports by status",
+    "export": "Export exports"
+  },
+  "fields": {
+    "closing_cents": "Closing balance",
+    "currency": "Currency",
+    "format": "Format",
+    "opening_cents": "Opening balance",
+    "period_end": "To",
+    "period_start": "From",
+    "requested_at": "Requested",
+    "status": "Status"
+  },
+  "status": {
+    "delivered": "Delivered",
+    "expired": "Expired",
+    "failed": "Failed",
+    "generated": "Generated",
+    "pending": "Pending",
+    "queued": "Queued",
+    "ready": "Ready"
+  }
+}

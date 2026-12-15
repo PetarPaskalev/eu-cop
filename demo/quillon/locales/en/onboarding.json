@@ -1,0 +1,39 @@
+{
+  "onboarding": {
+    "welcome": { "title": "Open your Quillon account", "subtitle": "Takes about 5 minutes. You need an ID document and your phone." },
+    "steps": { "email": "E-mail", "phone": "Phone", "personal": "About you", "verify": "Verify", "done": "Done" },
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "dateOfBirth": "Date of birth",
+      "birthplace": "Place of birth",
+      "nationality": "Nationality",
+      "street": "Street and number",
+      "postcode": "Postcode",
+      "city": "City",
+      "country": "Country of residence",
+      "occupation": "Occupation",
+      "income": "Monthly net income"
+    },
+    "adultOnly": "You must be 18 or older to open a Quillon account. Looking for an account for your child? See Quillon Teen.",
+    "marketingOptIn": "Send me tips and offers by e-mail and SMS (optional)",
+    "terms": "I accept the Terms and have read the Privacy notice",
+    "documents": {
+      "title": "Verify your identity",
+      "pickType": "Choose a document",
+      "idCard": "ID card",
+      "passport": "Passport",
+      "residencePermit": "Residence permit",
+      "incomeTitle": "Proof of income (for Pay Later)",
+      "payslip": "Recent payslip",
+      "employmentContract": "Employment contract",
+      "upload": "Take a photo or upload",
+      "checking": "Verifier is checking your document..."
+    },
+    "errors": {
+      "tooYoung": "You need to be 18 or older.",
+      "documentExpired": "This document has expired.",
+      "unreadable": "We couldn't read this photo. Try again in good light."
+    }
+  }
+}

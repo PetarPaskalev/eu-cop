@@ -1,0 +1,28 @@
+{
+  "name": "@quillon/web",
+  "version": "3.18.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@quillon/ui": "workspace:*",
+    "@quillon/config": "workspace:*",
+    "next": "16.0.7",
+    "next-intl": "^4.5.0",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "server-only": "^0.0.1",
+    "@quillon/telemetry": "workspace:*",
+    "swr": "^2.3.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

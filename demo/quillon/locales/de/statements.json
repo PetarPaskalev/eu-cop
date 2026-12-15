@@ -1,0 +1,57 @@
+{
+  "period": "Abrechnungszeitraum",
+  "ready_note": "Dein Export ist bereit.",
+  "link_expires": "Der Download-Link läuft am {date} ab.",
+  "formats": {
+    "camt053": "camt.053 (für Buchhaltungssoftware)"
+  },
+  "statement": {
+    "title": "Kontoauszüge",
+    "add": "Kontoauszug hinzufügen",
+    "delete_confirm": "Diesen Kontoauszug löschen?",
+    "empty": "Noch keine Kontoauszüge",
+    "load_error": "Kontoauszüge konnten nicht geladen werden.",
+    "search": "Kontoauszüge durchsuchen",
+    "details": "Kontoauszug: Details",
+    "count": "{count, plural, one {# Kontoauszug} other {# Kontoauszüge}}",
+    "updated": "Kontoauszug aktualisiert",
+    "created": "Kontoauszug hinzugefügt",
+    "deleted": "Kontoauszug gelöscht",
+    "filter_status": "Kontoauszüge nach Status filtern",
+    "export": "Kontoauszüge exportieren"
+  },
+  "statement_export": {
+    "title": "Exporte",
+    "add": "Export hinzufügen",
+    "delete_confirm": "Diesen Export löschen?",
+    "empty": "Noch keine Exporte",
+    "load_error": "Exporte konnten nicht geladen werden.",
+    "search": "Exporte durchsuchen",
+    "details": "Export: Details",
+    "count": "{count, plural, one {# Export} other {# Exporte}}",
+    "updated": "Export aktualisiert",
+    "created": "Export hinzugefügt",
+    "deleted": "Export gelöscht",
+    "filter_status": "Exporte nach Status filtern",
+    "export": "Exporte exportieren"
+  },
+  "fields": {
+    "closing_cents": "Endsaldo",
+    "currency": "Währung",
+    "format": "Format",
+    "opening_cents": "Anfangssaldo",
+    "period_end": "Bis",
+    "period_start": "Von",
+    "requested_at": "Angefordert am",
+    "status": "Status"
+  },
+  "status": {
+    "delivered": "Zugestellt",
+    "expired": "Abgelaufen",
+    "failed": "Fehlgeschlagen",
+    "generated": "Erstellt",
+    "pending": "Ausstehend",
+    "queued": "In Warteschlange",
+    "ready": "Bereit"
+  }
+}

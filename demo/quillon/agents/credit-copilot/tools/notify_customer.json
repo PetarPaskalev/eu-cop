@@ -1,0 +1,13 @@
+{
+  "name": "notify_customer",
+  "description": "Sends a transactional push + in-app message to the customer.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "string" },
+      "template": { "type": "string", "enum": ["limit_update", "limit_declined", "limit_reduced"] },
+      "params": { "type": "object" }
+    },
+    "required": ["customer_id", "template"]
+  }
+}

@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fx
+spec:
+  replicas: 4
+  template:
+    metadata:
+      annotations:
+        quillon.io/environment: production
+    spec:
+      containers:
+        - name: fx
+          image: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/fx:release-2026.50

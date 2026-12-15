@@ -1,0 +1,18 @@
+{
+  "generic": "Er is iets misgegaan. Probeer het opnieuw.",
+  "network": "Geen netwerk. Controleer je verbinding.",
+  "session_expired": "Je sessie is verlopen. Log opnieuw in.",
+  "required": "Dit veld is verplicht.",
+  "invalid_iban": "Deze IBAN lijkt niet te kloppen.",
+  "invalid_amount": "Voer een geldig bedrag in.",
+  "insufficient_funds": "Onvoldoende saldo op deze rekening.",
+  "rate_limited": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+  "not_found": "We konden niet vinden wat je zoekt.",
+  "maintenance": "Gepland onderhoud tot {time}.",
+  "card_frozen": "Deze kaart is geblokkeerd. Hef de blokkering op om te betalen.",
+  "daily_spend_reached": "Dagelijkse bestedingslimiet bereikt.",
+  "upload_too_large": "Bestand is te groot (max. {size} MB).",
+  "duplicate_request": "Dit verzoek is al verstuurd.",
+  "save_failed": "Je wijzigingen konden niet worden opgeslagen.",
+  "iban_country": "We kunnen alleen naar SEPA-rekeningen overmaken."
+}

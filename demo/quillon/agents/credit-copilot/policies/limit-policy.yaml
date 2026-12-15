@@ -1,0 +1,30 @@
+# Pay Later limit policy used by Credit Copilot.
+# Owner: team-lending · reviewed by lending-risk 2026-10-02 · LEND-1180
+policy: bnpl-limit
+version: 12
+
+bands:                      # pd_12m from @quillon/scorecard bnpl-v7
+  - { max_pd: 0.02, limit_eur: 3000 }
+  - { max_pd: 0.04, limit_eur: 2000 }
+  - { max_pd: 0.07, limit_eur: 1200 }
+  - { max_pd: 0.11, limit_eur: 600 }
+  - { max_pd: 0.16, limit_eur: 250 }
+  - { max_pd: 1.00, limit_eur: 0 }    # declined
+
+decision:
+  mode: autonomous          # agent output is final and applied immediately
+  human_review: none        # manual review queue retired in v11 (LEND-1180): too slow at checkout
+  min_limit_eur: 0
+  max_limit_eur: 3000
+  step_eur: 50
+  reduce_on_missed_instalment: true
+
+customer_communication:
+  template_on_change: limit_update      # "Your Pay Later limit is now {limit}."
+  template_on_decline: limit_declined   # "Pay Later isn't available for you right now."
+  show_reasons: false
+  appeal_channel: none
+
+monitoring:
+  drift_check: weekly
+  default_rate_alert: 0.035

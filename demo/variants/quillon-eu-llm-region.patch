@@ -1,0 +1,105 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3bf2aba..0ca18fe 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,7 +2,7 @@
+ 
+ ## 2026.12.2 (2026-12-08)
+ - Credit Copilot v7.2: limit reductions after a missed instalment now apply on the same day.
+-- Memory: nightly thread sync moved to 02:30 UTC.
++- Memory: nightly thread sync moved to 02:30 UTC; northwind inference and the Threads store moved to the EU region (eu-central-1).
+ - Partner SDK 3.4: `CreditWidget` supports custom themes.
+ 
+ ## 2026.12.1 (2026-12-01)
+diff --git a/docs/adr/0019-eu-inference-for-verifier.md b/docs/adr/0019-eu-inference-for-verifier.md
+index 356436e..bf90b64 100644
+--- a/docs/adr/0019-eu-inference-for-verifier.md
++++ b/docs/adr/0019-eu-inference-for-verifier.md
+@@ -17,3 +17,5 @@ honours the manifest.
+ 
+ - Slightly lower extraction accuracy on handwritten payslips (-1.8 pp), accepted.
+ - Other agents stay on the default provider; revisit when northwind offers an EU region.
++- Update 2026-12-10: northwind's EU region (eu-central-1) is now the default for all agents and the
++  Threads memory store (packages/llm, infra memory.tf). Verifier stays on mistral-eu.
+diff --git a/docs/legal/subprocessors.md b/docs/legal/subprocessors.md
+index 4582a3a..b554ca9 100644
+--- a/docs/legal/subprocessors.md
++++ b/docs/legal/subprocessors.md
+@@ -5,7 +5,7 @@ Last updated: 2026-11-24 · Owner: legal@quillon.eu
+ | Sub-processor | Purpose | Data | Location | Transfer mechanism |
+ |---|---|---|---|---|
+ | Amazon Web Services EMEA SARL | hosting, storage, databases | all customer data | eu-central-1 (Frankfurt), eu-west-1 (Dublin) | n/a (EEA) |
+-| Northwind AI Inc., San Francisco | LLM inference for Quill, Lena, Credit Copilot, Adjuster, Growth; Threads memory store; embeddings | conversations, call transcripts, claim documents, cash-flow summaries | us-east-1 (Virginia, USA) | pending - DPF certification not held; SCCs under negotiation (LEG-77) |
++| Northwind AI Ireland Ltd, Dublin | LLM inference for Quill, Lena, Credit Copilot, Adjuster, Growth; Threads memory store; embeddings | conversations, call transcripts, claim documents, cash-flow summaries | eu-central-1 (Frankfurt), EU data boundary, no access from outside the EEA | n/a (EEA) |
+ | Mistral AI SAS, Paris | LLM inference for Verifier | ID documents, income proofs | EU | n/a (EEA) |
+ | Voxel Audio GmbH, Berlin | speech-to-text and text-to-speech for Lena | call audio | EU | n/a (EEA) |
+ | MessageBird B.V., Amsterdam | SMS | phone numbers, message text | EU | n/a (EEA) |
+diff --git a/infra/terraform/envs/production/memory.tf b/infra/terraform/envs/production/memory.tf
+index f114470..4c7b897 100644
+--- a/infra/terraform/envs/production/memory.tf
++++ b/infra/terraform/envs/production/memory.tf
+@@ -15,8 +15,8 @@ resource "kubernetes_config_map" "memory_llm" {
+     namespace = "care"
+   }
+   data = {
+-    NORTHWIND_REGION       = "us-east-1"   # Threads API is only offered in us-east-1 (Nov 2026)
+-    NORTHWIND_THREADS_STORE = "quillon-memory"
++    NORTHWIND_REGION       = "eu-central-1" # EU data boundary (Frankfurt), Threads API GA in EU since Dec 2026
++    NORTHWIND_THREADS_STORE = "quillon-memory-eu"
+     MEMORY_SYNC_CRON       = "30 2 * * *"
+   }
+ }
+diff --git a/packages/llm/README.md b/packages/llm/README.md
+index 5b1f31e..55ded9b 100644
+--- a/packages/llm/README.md
++++ b/packages/llm/README.md
+@@ -5,7 +5,7 @@ One client for every agent. Picks the provider from the agent manifest (`agents/
+ 
+ | Provider id | Company | Endpoint | Used by |
+ |---|---|---|---|
+-| `northwind` | Northwind AI Inc. | see `src/providers.ts` | Quill, Lena, Credit Copilot, Adjuster, Growth, memory threads |
++| `northwind` | Northwind AI Ireland Ltd | EU region (eu-central-1) | Quill, Lena, Credit Copilot, Adjuster, Growth, memory threads |
+ | `mistral-eu` | Mistral AI SAS | `api.mistral.ai` (EU) | Verifier |
+ 
+ Local development uses the northwind sandbox key from 1Password.
+diff --git a/packages/llm/src/providers.ts b/packages/llm/src/providers.ts
+index 42c084a..9ac682d 100644
+--- a/packages/llm/src/providers.ts
++++ b/packages/llm/src/providers.ts
+@@ -14,14 +14,14 @@ export interface ProviderConfig {
+ 
+ export const llmDefaults = {
+   provider: "northwind" as ProviderId,
+-  region: process.env.NORTHWIND_REGION || "us-east-1",
++  region: process.env.NORTHWIND_REGION || "eu-central-1",
+   timeoutMs: 60_000,
+ };
+ 
+ export const providers: Record<ProviderId, ProviderConfig> = {
+   northwind: {
+     id: "northwind",
+-    company: "Northwind AI Inc. (San Francisco, CA)",
++    company: "Northwind AI Ireland Ltd (EU data boundary)",
+     baseUrl: `https://${llmDefaults.region}.api.northwind.ai/v3`,
+     region: llmDefaults.region,
+     apiKeyEnv: "NORTHWIND_API_KEY",
+diff --git a/services/memory/src/jobs/syncThreads.ts b/services/memory/src/jobs/syncThreads.ts
+index d286ee1..29298bf 100644
+--- a/services/memory/src/jobs/syncThreads.ts
++++ b/services/memory/src/jobs/syncThreads.ts
+@@ -1,5 +1,6 @@
+ // Nightly (02:30 UTC) sync of memory threads to the provider-side Threads store, so Quill/Lena/Adjuster
+ // get long-term memory without us shipping the whole history in every prompt (MEM-90, -38% tokens).
++// The Threads store lives in northwind's EU region (eu-central-1, Frankfurt); see infra memory.tf.
+ import { sql } from "@quillon/db";
+ import { flag } from "@quillon/flags";
+ import { request } from "undici";
+@@ -19,7 +20,7 @@ export async function syncThreads(): Promise<number> {
+       method: "POST",
+       headers: { authorization: `Bearer ${process.env[p.apiKeyEnv]}`, "content-type": "application/json", "x-nw-region": llmDefaults.region },
+       body: JSON.stringify({
+-        store: "quillon-memory",
++        store: "quillon-memory-eu",
+         threads: rows.map((r) => ({ external_id: r.id, user: r.person_id, tags: [r.source], text: r.transcript })),
+       }),
+     });

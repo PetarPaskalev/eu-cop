@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata: { name: fraud, labels: { app.kubernetes.io/name: fraud } }
+spec:
+  selector: { app.kubernetes.io/name: fraud }
+  ports: [{ name: http, port: 4200, targetPort: http }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fraud
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/quillon-fraud

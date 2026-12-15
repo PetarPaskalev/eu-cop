@@ -1,0 +1,1 @@
+{ "name": "read_campaign_stats", "description": "Opens, clicks, conversions and unsubscribes per campaign for the last N days.", "input_schema": { "type": "object", "properties": { "days": { "type": "integer", "default": 7 } } } }

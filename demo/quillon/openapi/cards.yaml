@@ -1,0 +1,70 @@
+openapi: 3.1.0
+info:
+  title: Quillon cards API
+  version: 1.38.0
+  description: "Card lifecycle, controls, wallet tokens and card orders."
+servers:
+  - url: http://cards.quillon.svc.cluster.local:4230
+security:
+  - serviceToken: []
+paths:
+  /v1/cards:
+    get: { operationId: listCards, tags: [cards], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardPage' } } } } } }
+    post: { operationId: createCard, tags: [cards], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/CardInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Card' } } } } } }
+  /v1/cards/{id}:
+    get: { operationId: getCard, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Card' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/card-controls:
+    get: { operationId: listCardControls, tags: [card-controls], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardControlPage' } } } } } }
+    post: { operationId: createCardControl, tags: [card-controls], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/CardControlInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardControl' } } } } } }
+  /v1/card-controls/{id}:
+    get: { operationId: getCardControl, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardControl' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/card-orders:
+    get: { operationId: listCardOrders, tags: [card-orders], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardOrderPage' } } } } } }
+    post: { operationId: createCardOrder, tags: [card-orders], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/CardOrderInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardOrder' } } } } } }
+  /v1/card-orders/{id}:
+    get: { operationId: getCardOrder, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardOrder' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    CardInput:
+      type: object
+      required: [account_id, product, last4, expiry_month, expiry_year, network]
+      properties:
+        account_id: { type: string, format: uuid }
+        product: { type: string, enum: [debit_virtual, debit_physical, debit_metal] }
+        last4: { type: string }
+        expiry_month: { type: integer }
+        expiry_year: { type: integer }
+        network: { type: string, enum: [mastercard, visa] }
+    Card: { allOf: [{ $ref: '#/components/schemas/CardInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [ordered, active, frozen, blocked, expired] } } }] }
+    CardPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Card' } }, next_cursor: { type: string } } }
+    CardControlInput:
+      type: object
+      required: [card_id, online_payments, contactless, atm_withdrawals, abroad, daily_spend_cents]
+      properties:
+        card_id: { type: string, format: uuid }
+        online_payments: { type: boolean }
+        contactless: { type: boolean }
+        atm_withdrawals: { type: boolean }
+        abroad: { type: boolean }
+        daily_spend_cents: { type: integer }
+    CardControl: { allOf: [{ $ref: '#/components/schemas/CardControlInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    CardControlPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/CardControl' } }, next_cursor: { type: string } } }
+    CardOrderInput:
+      type: object
+      required: [card_id, address_id, carrier]
+      properties:
+        card_id: { type: string, format: uuid }
+        address_id: { type: string, format: uuid }
+        carrier: { type: string, enum: [dhl, postnl, deutsche_post] }
+        tracking_number: { type: string, nullable: true }
+    CardOrder: { allOf: [{ $ref: '#/components/schemas/CardOrderInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [requested, produced, shipped, delivered, returned] } } }] }
+    CardOrderPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/CardOrder' } }, next_cursor: { type: string } } }

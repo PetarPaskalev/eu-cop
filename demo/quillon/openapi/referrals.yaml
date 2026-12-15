@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: Quillon referrals API
+  version: 1.15.0
+  description: "Referral codes and referral payouts."
+servers:
+  - url: http://referrals.quillon.svc.cluster.local:4410
+security:
+  - serviceToken: []
+paths:
+  /v1/referral-codes:
+    get: { operationId: listReferralCodes, tags: [referral-codes], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ReferralCodePage' } } } } } }
+    post: { operationId: createReferralCode, tags: [referral-codes], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ReferralCodeInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ReferralCode' } } } } } }
+  /v1/referral-codes/{id}:
+    get: { operationId: getReferralCode, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ReferralCode' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/referral-payouts:
+    get: { operationId: listReferralPayouts, tags: [referral-payouts], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ReferralPayoutPage' } } } } } }
+    post: { operationId: createReferralPayout, tags: [referral-payouts], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ReferralPayoutInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ReferralPayout' } } } } } }
+  /v1/referral-payouts/{id}:
+    get: { operationId: getReferralPayout, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ReferralPayout' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    ReferralCodeInput:
+      type: object
+      required: [profile_id, code, max_uses, uses]
+      properties:
+        profile_id: { type: string, format: uuid }
+        code: { type: string }
+        max_uses: { type: integer }
+        uses: { type: integer }
+        expires_on: { type: string, format: date, nullable: true }
+    ReferralCode: { allOf: [{ $ref: '#/components/schemas/ReferralCodeInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, exhausted, expired] } } }] }
+    ReferralCodePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/ReferralCode' } }, next_cursor: { type: string } } }
+    ReferralPayoutInput:
+      type: object
+      required: [referral_code_id, referee_profile_id, amount_cents]
+      properties:
+        referral_code_id: { type: string, format: uuid }
+        referee_profile_id: { type: string, format: uuid }
+        amount_cents: { type: integer }
+        paid_at: { type: string, format: date-time, nullable: true }
+    ReferralPayout: { allOf: [{ $ref: '#/components/schemas/ReferralPayoutInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [pending, paid, clawed_back] } } }] }
+    ReferralPayoutPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/ReferralPayout' } }, next_cursor: { type: string } } }

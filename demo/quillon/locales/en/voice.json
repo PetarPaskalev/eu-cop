@@ -1,0 +1,32 @@
+{
+  "voice": {
+    "greeting": {
+      "inbound": "Hi, this is Lena from the Quillon care team. This call may be recorded for quality and training. How can I help you today?",
+      "outbound": "Hi {firstName}, this is Lena from the Quillon care team. I'm calling about your Pay Later instalment. Is now a good moment?",
+      "afterHours": "Hi, this is Lena from Quillon. Our care line is open Monday to Saturday from 8 am to 8 pm. I can still freeze a card for you right now."
+    },
+    "identity": {
+      "askDob": "Before we continue, could you tell me your date of birth?",
+      "askLast4": "And the last four digits of your card, please.",
+      "failed": "I'm sorry, I couldn't confirm that. For your security I can't continue, but you can always reach us in the app."
+    },
+    "cards": {
+      "frozen": "Done. Your card ending in {last4} is frozen. You can unfreeze it any time in the app.",
+      "unfrozen": "Your card ending in {last4} works again.",
+      "limitSet": "Your daily card limit is now {limit}."
+    },
+    "payLater": {
+      "overdue": "Your instalment of {amount} was due on {date}.",
+      "offerPlan": "If it helps, I can split it into two or three parts at no extra cost.",
+      "planBooked": "All set: {parts} payments of {partAmount}, the first on {date}."
+    },
+    "voicemail": {
+      "reminder": "Hi {firstName}, this is Lena from the Quillon care team. Your Pay Later instalment of {amount} is overdue. Open the app or call us back, we can set up a payment plan."
+    },
+    "handover": {
+      "complaint": "I'll put you through to a colleague who will record your complaint.",
+      "bereavement": "I'm very sorry for your loss. I'll connect you with a colleague who handles this personally."
+    },
+    "closing": "Thanks for calling Quillon. Have a good day!"
+  }
+}

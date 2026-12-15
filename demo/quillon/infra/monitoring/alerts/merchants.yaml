@@ -1,0 +1,18 @@
+groups:
+  - name: merchants
+    rules:
+      - alert: MerchantsHighErrorRate
+        expr: sum(rate(http_requests_total{job="merchants",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="merchants"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/merchants.md#higherrorrate" }
+      - alert: MerchantsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="merchants"}[5m]))) > 0.8
+        for: 15m
+        labels: { severity: ticket, team: money-mgmt }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/merchants.md#highlatencyp99" }
+      - alert: MerchantsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="merchants"}) > 1000
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/merchants.md#outboxlag" }

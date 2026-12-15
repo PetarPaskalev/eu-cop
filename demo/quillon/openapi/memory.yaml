@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+  title: Quillon memory API
+  version: 1.5.0
+  description: "Namespace and index configuration for the internal vector store."
+servers:
+  - url: http://memory.quillon.svc.cluster.local:4160
+security:
+  - serviceToken: []
+paths:
+  /v1/namespaces:
+    get: { operationId: listNamespaces, tags: [namespaces], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/NamespacePage' } } } } } }
+    post: { operationId: createNamespace, tags: [namespaces], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/NamespaceInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Namespace' } } } } } }
+  /v1/namespaces/{id}:
+    get: { operationId: getNamespace, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Namespace' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/embedding-models:
+    get: { operationId: listEmbeddingModels, tags: [embedding-models], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/EmbeddingModelPage' } } } } } }
+    post: { operationId: createEmbeddingModel, tags: [embedding-models], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/EmbeddingModelInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/EmbeddingModel' } } } } } }
+  /v1/embedding-models/{id}:
+    get: { operationId: getEmbeddingModel, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/EmbeddingModel' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    NamespaceInput:
+      type: object
+      required: [name, owner_team, max_items]
+      properties:
+        name: { type: string }
+        owner_team: { type: string }
+        max_items: { type: integer }
+    Namespace: { allOf: [{ $ref: '#/components/schemas/NamespaceInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, frozen, deleted] } } }] }
+    NamespacePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Namespace' } }, next_cursor: { type: string } } }
+    EmbeddingModelInput:
+      type: object
+      required: [name, dimensions, distance]
+      properties:
+        name: { type: string }
+        dimensions: { type: integer }
+        distance: { type: string, enum: [cosine, dot, l2] }
+    EmbeddingModel: { allOf: [{ $ref: '#/components/schemas/EmbeddingModelInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [candidate, active, deprecated] } } }] }
+    EmbeddingModelPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/EmbeddingModel' } }, next_cursor: { type: string } } }

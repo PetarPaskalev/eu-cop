@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: Quillon disputes API
+  version: 1.31.0
+  description: "Card disputes, chargebacks and evidence items."
+servers:
+  - url: http://disputes.quillon.svc.cluster.local:4390
+security:
+  - serviceToken: []
+paths:
+  /v1/disputes:
+    get: { operationId: listDisputes, tags: [disputes], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/DisputePage' } } } } } }
+    post: { operationId: createDispute, tags: [disputes], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/DisputeInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Dispute' } } } } } }
+  /v1/disputes/{id}:
+    get: { operationId: getDispute, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Dispute' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/chargebacks:
+    get: { operationId: listChargebacks, tags: [chargebacks], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ChargebackPage' } } } } } }
+    post: { operationId: createChargeback, tags: [chargebacks], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ChargebackInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Chargeback' } } } } } }
+  /v1/chargebacks/{id}:
+    get: { operationId: getChargeback, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Chargeback' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    DisputeInput:
+      type: object
+      required: [transaction_id, profile_id, reason, amount_cents, currency, opened_at]
+      properties:
+        transaction_id: { type: string, format: uuid }
+        profile_id: { type: string, format: uuid }
+        reason: { type: string, enum: [not_received, not_as_described, duplicate, unrecognised] }
+        amount_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        opened_at: { type: string, format: date-time }
+    Dispute: { allOf: [{ $ref: '#/components/schemas/DisputeInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, evidence_required, submitted, won, lost, closed] } } }] }
+    DisputePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Dispute' } }, next_cursor: { type: string } } }
+    ChargebackInput:
+      type: object
+      required: [dispute_id, network_ref, stage, due_by]
+      properties:
+        dispute_id: { type: string, format: uuid }
+        network_ref: { type: string }
+        stage: { type: string, enum: [first_chargeback, representment, pre_arbitration, arbitration] }
+        due_by: { type: string, format: date }
+    Chargeback: { allOf: [{ $ref: '#/components/schemas/ChargebackInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [pending, accepted, rejected] } } }] }
+    ChargebackPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Chargeback' } }, next_cursor: { type: string } } }

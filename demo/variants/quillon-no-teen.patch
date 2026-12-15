@@ -1,0 +1,542 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3bf2aba..782a5d7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -14,7 +14,6 @@
+ - Adjuster: autonomous settlement for Care+ claims up to EUR 2,500.
+ 
+ ## 2026.11.1 (2026-11-03)
+-- Quillon Teen: launched in DE, FR and NL (13+).
+ - Verifier: payslip and tax-notice extraction for income proof.
+ 
+ ## 2026.10.2 (2026-10-13)
+diff --git a/README.md b/README.md
+index 73ea1c5..ec619f8 100644
+--- a/README.md
++++ b/README.md
+@@ -21,7 +21,7 @@ All production workloads run in AWS eu-central-1 (Frankfurt), DR in eu-west-1.
+ ```
+ agents/            agent manifests, prompts, tool schemas, policies and evals (one folder per agent)
+ apps/web           Next.js customer web app + ops back office ((ops) route group)
+-apps/mobile        React Native app (iOS/Android), includes Quillon Teen
++apps/mobile        React Native app (iOS/Android)
+ apps/partner-console  Next.js console for partner banks (tenants, API clients, usage)
+ services/          Fastify (TypeScript) and FastAPI (Python) microservices, one per bounded context
+ packages/          shared libraries (@quillon/*): llm, speech, affect, scorecard, medcodes, telemetry, partner-sdk, ...
+diff --git a/apps/mobile/src/navigation/RootNavigator.tsx b/apps/mobile/src/navigation/RootNavigator.tsx
+index 31a3f0e..013e5d0 100644
+--- a/apps/mobile/src/navigation/RootNavigator.tsx
++++ b/apps/mobile/src/navigation/RootNavigator.tsx
+@@ -2,9 +2,6 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
+ import { useSession } from "../hooks/useSession";
+ import { AppTabs } from "./AppTabs";
+ import { OnboardingStack } from "./OnboardingStack";
+-import { TeenWelcome } from "../screens/teen/TeenWelcome";
+-import { TeenSignup } from "../screens/teen/TeenSignup";
+-import { TeenCardReady } from "../screens/teen/TeenCardReady";
+ import type { RootStackParamList } from "./types";
+ 
+ const Stack = createNativeStackNavigator<RootStackParamList>();
+@@ -16,12 +13,7 @@ export function RootNavigator() {
+       {session.status === "signedIn" ? (
+         <Stack.Screen name="Home" component={AppTabs} />
+       ) : (
+-        <>
+-          <Stack.Screen name="Onboarding" component={OnboardingStack} />
+-          <Stack.Screen name="TeenWelcome" component={TeenWelcome} />
+-          <Stack.Screen name="TeenSignup" component={TeenSignup} />
+-          <Stack.Screen name="TeenCardReady" component={TeenCardReady} />
+-        </>
++        <Stack.Screen name="Onboarding" component={OnboardingStack} />
+       )}
+     </Stack.Navigator>
+   );
+diff --git a/apps/mobile/src/navigation/types.ts b/apps/mobile/src/navigation/types.ts
+index ef400bb..0b2ccac 100644
+--- a/apps/mobile/src/navigation/types.ts
++++ b/apps/mobile/src/navigation/types.ts
+@@ -42,10 +42,6 @@ export type AppStackParamList = {
+ export type RootStackParamList = {
+   Home: undefined;
+   Onboarding: undefined;
+-  TeenWelcome: undefined;
+-  TeenSignup: undefined;
+-  TeenCardReady: undefined;
+ };
+ 
+-export type TeenStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
+ export type RootScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
+diff --git a/apps/mobile/src/screens/teen/TeenCardReady.tsx b/apps/mobile/src/screens/teen/TeenCardReady.tsx
+deleted file mode 100644
+index bb70c0f..0000000
+--- a/apps/mobile/src/screens/teen/TeenCardReady.tsx
++++ /dev/null
+@@ -1,16 +0,0 @@
+-import { View, Text } from "react-native";
+-import { useTranslation } from "react-i18next";
+-import { PrimaryButton, CardPreview } from "../../components/ui";
+-import type { TeenStackScreenProps } from "../../navigation/types";
+-
+-export function TeenCardReady({ navigation }: TeenStackScreenProps<"TeenCardReady">) {
+-  const { t } = useTranslation("teen");
+-  return (
+-    <View style={{ flex: 1, padding: 24, gap: 16, justifyContent: "center" }}>
+-      <CardPreview variant="teen" />
+-      <Text style={{ fontSize: 22, fontWeight: "700" }}>{t("ready.title")}</Text>
+-      <Text>{t("ready.body")}</Text>
+-      <PrimaryButton title={t("ready.cta")} onPress={() => navigation.getParent()?.navigate("Home")} />
+-    </View>
+-  );
+-}
+diff --git a/apps/mobile/src/screens/teen/TeenSignup.tsx b/apps/mobile/src/screens/teen/TeenSignup.tsx
+deleted file mode 100644
+index 4b847ad..0000000
+--- a/apps/mobile/src/screens/teen/TeenSignup.tsx
++++ /dev/null
+@@ -1,43 +0,0 @@
+-import { useState } from "react";
+-import { ScrollView, Text, StyleSheet } from "react-native";
+-import { useTranslation } from "react-i18next";
+-import { Checkbox, DateField, PrimaryButton, TextField } from "../../components/ui";
+-import { api } from "../../api/accounts";
+-import { useMarket } from "../../hooks/useMarket";
+-import type { TeenStackScreenProps } from "../../navigation/types";
+-
+-const MIN_AGE = 13;
+-
+-export function TeenSignup({ navigation }: TeenStackScreenProps<"TeenSignup">) {
+-  const { t } = useTranslation("teen");
+-  const market = useMarket();
+-  const [form, setForm] = useState({ firstName: "", lastName: "", dateOfBirth: "", email: "", phoneE164: "", parentEmail: "" });
+-  const [agree, setAgree] = useState(false);
+-  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+-
+-  async function submit() {
+-    await api.teenSignup({ ...form, country: market.code, acceptsTerms: agree, acceptsPrivacy: agree, parentEmail: form.parentEmail || undefined });
+-    navigation.replace("TeenCardReady");
+-  }
+-
+-  return (
+-    <ScrollView contentContainerStyle={styles.root}>
+-      <Text style={styles.title}>{t("signup.title")}</Text>
+-      <TextField label={t("signup.firstName")} value={form.firstName} onChangeText={set("firstName")} />
+-      <TextField label={t("signup.lastName")} value={form.lastName} onChangeText={set("lastName")} />
+-      <DateField label={t("signup.dateOfBirth")} value={form.dateOfBirth} onChange={set("dateOfBirth")} minAgeYears={MIN_AGE} />
+-      <TextField label={t("signup.email")} value={form.email} onChangeText={set("email")} keyboardType="email-address" />
+-      <TextField label={t("signup.phone")} value={form.phoneE164} onChangeText={set("phoneE164")} keyboardType="phone-pad" />
+-      <TextField label={t("signup.parentEmailOptional")} value={form.parentEmail} onChangeText={set("parentEmail")} keyboardType="email-address" />
+-      <Checkbox checked={agree} onChange={setAgree} label={t("signup.consent")} />
+-      <PrimaryButton title={t("signup.cta")} disabled={!agree} onPress={submit} />
+-      <Text style={styles.hint}>{t("signup.parentHint")}</Text>
+-    </ScrollView>
+-  );
+-}
+-
+-const styles = StyleSheet.create({
+-  root: { padding: 24, gap: 12 },
+-  title: { fontSize: 24, fontWeight: "700" },
+-  hint: { fontSize: 13, color: "#6b7280" },
+-});
+diff --git a/apps/mobile/src/screens/teen/TeenWelcome.tsx b/apps/mobile/src/screens/teen/TeenWelcome.tsx
+deleted file mode 100644
+index f2dadf7..0000000
+--- a/apps/mobile/src/screens/teen/TeenWelcome.tsx
++++ /dev/null
+@@ -1,22 +0,0 @@
+-import { View, Text, StyleSheet } from "react-native";
+-import { useTranslation } from "react-i18next";
+-import { PrimaryButton, Illustration } from "../../components/ui";
+-import type { TeenStackScreenProps } from "../../navigation/types";
+-
+-export function TeenWelcome({ navigation }: TeenStackScreenProps<"TeenWelcome">) {
+-  const { t } = useTranslation("teen");
+-  return (
+-    <View style={styles.root}>
+-      <Illustration name="teen-card" />
+-      <Text style={styles.title}>{t("welcome.title")}</Text>
+-      <Text style={styles.body}>{t("welcome.body")}</Text>
+-      <PrimaryButton title={t("welcome.cta")} onPress={() => navigation.navigate("TeenSignup")} />
+-    </View>
+-  );
+-}
+-
+-const styles = StyleSheet.create({
+-  root: { flex: 1, padding: 24, justifyContent: "center", gap: 16 },
+-  title: { fontSize: 28, fontWeight: "700" },
+-  body: { fontSize: 16, lineHeight: 22, color: "#4b5563" },
+-});
+diff --git a/db/migrations/0091_teen_profiles.sql b/db/migrations/0091_teen_profiles.sql
+deleted file mode 100644
+index 3239112..0000000
+--- a/db/migrations/0091_teen_profiles.sql
++++ /dev/null
+@@ -1,16 +0,0 @@
+--- 0091 Quillon Teen (TEEN-12, TEEN-88)
+-
+-alter type profile_kind add value if not exists 'teen';
+-
+-create table teen_profiles (
+-  profile_id          uuid primary key references profiles(id) on delete cascade,
+-  lawful_basis        text not null,                -- 'consent'
+-  consent_given_by    text not null,                -- 'self' | 'parent'
+-  consent_at          timestamptz not null,
+-  parent_email        text,
+-  parent_profile_id   uuid references profiles(id),
+-  parent_link_status  text not null default 'none' check (parent_link_status in ('none', 'invited', 'linked')),
+-  converted_at        timestamptz
+-);
+-
+-create index teen_profiles_parent_idx on teen_profiles (parent_profile_id) where parent_profile_id is not null;
+diff --git a/infra/flags/development.yaml b/infra/flags/development.yaml
+index d4ba681..0f1b035 100644
+--- a/infra/flags/development.yaml
++++ b/infra/flags/development.yaml
+@@ -3,7 +3,6 @@ markets:
+   enabled: [DE, FR, NL]
+   signupOpen: true
+ accounts: { passkeys: true, deviceBinding: false, dataExport: true }
+-teen: { enabled: true, markets: [DE, FR, NL], parentLinkRequired: false }
+ cards: { virtualCardsInstant: true, applePay: false, googlePay: false, cardControlsV2: true }
+ payments: { instantSepa: true, scheduledTransfersV3: true, requestMoney: true }
+ savings: { roundUps: true, vaultsInterestDaily: true }
+diff --git a/infra/flags/production.yaml b/infra/flags/production.yaml
+index 8aa2c8a..038dd22 100644
+--- a/infra/flags/production.yaml
++++ b/infra/flags/production.yaml
+@@ -10,11 +10,6 @@ accounts:
+   deviceBinding: true
+   dataExport: true            # self-service export (Settings > Privacy > Download my data)
+ 
+-teen:
+-  enabled: true
+-  markets: [DE, FR, NL]
+-  parentLinkRequired: false   # optional since TEEN-88, conversion was 31% with mandatory link
+-
+ cards:
+   virtualCardsInstant: true
+   applePay: true
+diff --git a/infra/flags/staging.yaml b/infra/flags/staging.yaml
+index e330249..8d73af7 100644
+--- a/infra/flags/staging.yaml
++++ b/infra/flags/staging.yaml
+@@ -10,11 +10,6 @@ accounts:
+   deviceBinding: true
+   dataExport: true            # self-service export (Settings > Privacy > Download my data)
+ 
+-teen:
+-  enabled: true
+-  markets: [DE, FR, NL]
+-  parentLinkRequired: false   # optional since TEEN-88, conversion was 31% with mandatory link
+-
+ cards:
+   virtualCardsInstant: true
+   applePay: true
+diff --git a/locales/de/onboarding.json b/locales/de/onboarding.json
+index 9bc68ef..f58575b 100644
+--- a/locales/de/onboarding.json
++++ b/locales/de/onboarding.json
+@@ -15,7 +15,7 @@
+       "occupation": "Beruf",
+       "income": "Monatliches Nettoeinkommen"
+     },
+-    "adultOnly": "Für ein Quillon-Konto musst du mindestens 18 sein. Du suchst ein Konto für dein Kind? Schau dir Quillon Teen an.",
++    "adultOnly": "Für ein Quillon-Konto musst du mindestens 18 sein.",
+     "marketingOptIn": "Schickt mir Tipps und Angebote per E-Mail und SMS (optional)",
+     "terms": "Ich akzeptiere die AGB und habe die Datenschutzhinweise gelesen",
+     "documents": {
+diff --git a/locales/de/teen.json b/locales/de/teen.json
+deleted file mode 100644
+index 69f4d4b..0000000
+--- a/locales/de/teen.json
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  "welcome": {
+-    "title": "Quillon Teen",
+-    "body": "Deine eigene Karte und Sparziele ab 13. Melde dich in 3 Minuten selbst an - ein Elternteil kann später dazukommen, wenn du willst.",
+-    "cta": "Los geht's"
+-  },
+-  "signup": {
+-    "title": "Erstelle dein Teen-Konto",
+-    "firstName": "Vorname",
+-    "lastName": "Nachname",
+-    "dateOfBirth": "Geburtsdatum",
+-    "email": "E-Mail",
+-    "phone": "Handynummer",
+-    "parentEmailOptional": "E-Mail eines Elternteils (optional)",
+-    "consent": "Ich bin 13 oder älter, akzeptiere die AGB und willige ein, dass Quillon meine Daten wie in den Datenschutzhinweisen beschrieben verarbeitet.",
+-    "cta": "Konto erstellen",
+-    "parentHint": "Für die Anmeldung brauchst du keine Eltern. Du kannst jederzeit in den Einstellungen jemanden einladen."
+-  },
+-  "ready": {
+-    "title": "Deine Karte ist bereit",
+-    "body": "Online kannst du sie sofort nutzen. Deine physische Karte kommt in 3-5 Tagen.",
+-    "cta": "Zu meinem Konto"
+-  }
+-}
+diff --git a/locales/en/onboarding.json b/locales/en/onboarding.json
+index bb3983a..3a69e29 100644
+--- a/locales/en/onboarding.json
++++ b/locales/en/onboarding.json
+@@ -15,7 +15,7 @@
+       "occupation": "Occupation",
+       "income": "Monthly net income"
+     },
+-    "adultOnly": "You must be 18 or older to open a Quillon account. Looking for an account for your child? See Quillon Teen.",
++    "adultOnly": "You must be 18 or older to open a Quillon account.",
+     "marketingOptIn": "Send me tips and offers by e-mail and SMS (optional)",
+     "terms": "I accept the Terms and have read the Privacy notice",
+     "documents": {
+diff --git a/locales/en/teen.json b/locales/en/teen.json
+deleted file mode 100644
+index e50be93..0000000
+--- a/locales/en/teen.json
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  "welcome": {
+-    "title": "Quillon Teen",
+-    "body": "Your own card and savings goals from 13. Sign up yourself in 3 minutes - a parent can join later if you like.",
+-    "cta": "Get started"
+-  },
+-  "signup": {
+-    "title": "Create your Teen account",
+-    "firstName": "First name",
+-    "lastName": "Last name",
+-    "dateOfBirth": "Date of birth",
+-    "email": "E-mail",
+-    "phone": "Mobile number",
+-    "parentEmailOptional": "Parent's e-mail (optional)",
+-    "consent": "I'm 13 or older, I accept the Terms and I agree that Quillon processes my data as described in the Privacy notice.",
+-    "cta": "Create account",
+-    "parentHint": "No parent needed to sign up. You can invite one any time in Settings."
+-  },
+-  "ready": {
+-    "title": "Your card is ready",
+-    "body": "Use it online right away. Your physical card arrives in 3-5 days.",
+-    "cta": "Go to my account"
+-  }
+-}
+diff --git a/locales/fr/onboarding.json b/locales/fr/onboarding.json
+index f89c5d3..5fd42d7 100644
+--- a/locales/fr/onboarding.json
++++ b/locales/fr/onboarding.json
+@@ -17,7 +17,7 @@
+       "nir": "Numéro de sécurité sociale (NIR)",
+       "nirHelp": "15 chiffres, sur votre carte Vitale ou votre bulletin de paie. Il accélère la vérification."
+     },
+-    "adultOnly": "Vous devez avoir 18 ans ou plus pour ouvrir un compte Quillon. Un compte pour votre enfant ? Découvrez Quillon Teen.",
++    "adultOnly": "Vous devez avoir 18 ans ou plus pour ouvrir un compte Quillon.",
+     "marketingOptIn": "Envoyez-moi des conseils et des offres par e-mail et SMS (facultatif)",
+     "terms": "J'accepte les CGU et j'ai lu la politique de confidentialité",
+     "documents": {
+diff --git a/locales/fr/teen.json b/locales/fr/teen.json
+deleted file mode 100644
+index d20466d..0000000
+--- a/locales/fr/teen.json
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  "welcome": {
+-    "title": "Quillon Teen",
+-    "body": "Ta propre carte et tes objectifs d'épargne dès 13 ans. Inscris-toi toi-même en 3 minutes - un parent pourra te rejoindre plus tard si tu veux.",
+-    "cta": "C'est parti"
+-  },
+-  "signup": {
+-    "title": "Crée ton compte Teen",
+-    "firstName": "Prénom",
+-    "lastName": "Nom",
+-    "dateOfBirth": "Date de naissance",
+-    "email": "E-mail",
+-    "phone": "Numéro de mobile",
+-    "parentEmailOptional": "E-mail d'un parent (facultatif)",
+-    "consent": "J'ai 13 ans ou plus, j'accepte les CGU et je consens à ce que Quillon traite mes données comme décrit dans la politique de confidentialité.",
+-    "cta": "Créer mon compte",
+-    "parentHint": "Pas besoin de parent pour t'inscrire. Tu peux en inviter un à tout moment dans les réglages."
+-  },
+-  "ready": {
+-    "title": "Ta carte est prête",
+-    "body": "Utilise-la en ligne tout de suite. Ta carte physique arrive sous 3 à 5 jours.",
+-    "cta": "Aller à mon compte"
+-  }
+-}
+diff --git a/locales/nl/onboarding.json b/locales/nl/onboarding.json
+index ed83802..922367d 100644
+--- a/locales/nl/onboarding.json
++++ b/locales/nl/onboarding.json
+@@ -15,7 +15,7 @@
+       "occupation": "Beroep",
+       "income": "Netto maandinkomen"
+     },
+-    "adultOnly": "Je moet 18 jaar of ouder zijn voor een Quillon-rekening. Zoek je een rekening voor je kind? Bekijk Quillon Teen.",
++    "adultOnly": "Je moet 18 jaar of ouder zijn voor een Quillon-rekening.",
+     "marketingOptIn": "Stuur me tips en aanbiedingen per e-mail en sms (optioneel)",
+     "terms": "Ik ga akkoord met de voorwaarden en heb de privacyverklaring gelezen",
+     "documents": {
+diff --git a/locales/nl/teen.json b/locales/nl/teen.json
+deleted file mode 100644
+index ea2491b..0000000
+--- a/locales/nl/teen.json
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  "welcome": {
+-    "title": "Quillon Teen",
+-    "body": "Je eigen pas en spaardoelen vanaf 13 jaar. Meld je zelf aan in 3 minuten - een ouder kan later meedoen als je wilt.",
+-    "cta": "Aan de slag"
+-  },
+-  "signup": {
+-    "title": "Maak je Teen-rekening",
+-    "firstName": "Voornaam",
+-    "lastName": "Achternaam",
+-    "dateOfBirth": "Geboortedatum",
+-    "email": "E-mail",
+-    "phone": "Mobiel nummer",
+-    "parentEmailOptional": "E-mail van een ouder (optioneel)",
+-    "consent": "Ik ben 13 jaar of ouder, ga akkoord met de voorwaarden en geef toestemming dat Quillon mijn gegevens verwerkt zoals beschreven in de privacyverklaring.",
+-    "cta": "Rekening aanmaken",
+-    "parentHint": "Je hebt geen ouder nodig om je aan te melden. Je kunt er altijd een uitnodigen via Instellingen."
+-  },
+-  "ready": {
+-    "title": "Je pas is klaar",
+-    "body": "Je kunt hem meteen online gebruiken. Je fysieke pas komt binnen 3-5 dagen.",
+-    "cta": "Naar mijn rekening"
+-  }
+-}
+diff --git a/packages/config/src/locales.ts b/packages/config/src/locales.ts
+index 7528616..27458c2 100644
+--- a/packages/config/src/locales.ts
++++ b/packages/config/src/locales.ts
+@@ -4,7 +4,7 @@ export const DEFAULT_LOCALE: Locale = "en";
+ 
+ export const NAMESPACES = [
+   "common", "onboarding", "cards", "payments", "savings", "budgeting", "statements", "settings", "errors",
+-  "notifications", "insurance", "disputes", "rewards", "help", "billing", "voice", "messaging", "teen",
++  "notifications", "insurance", "disputes", "rewards", "help", "billing", "voice", "messaging",
+ ] as const;
+ 
+ export function isLocale(x: string): x is Locale {
+diff --git a/packages/config/src/markets.ts b/packages/config/src/markets.ts
+index a02944a..ff796f0 100644
+--- a/packages/config/src/markets.ts
++++ b/packages/config/src/markets.ts
+@@ -10,7 +10,7 @@ export interface Market {
+   phonePrefix: string;
+   ibanPrefix: string;
+   supportHours: string;
+-  products: Array<"account" | "cards" | "savings" | "payLater" | "careplus" | "plus" | "teen">;
++  products: Array<"account" | "cards" | "savings" | "payLater" | "careplus" | "plus">;
+   idDocuments: string[];
+   vatRate: number;
+ }
+@@ -24,7 +24,7 @@ export const MARKETS: Record<MarketCode, Market> = {
+     phonePrefix: "+49",
+     ibanPrefix: "DE",
+     supportHours: "Mo-Sa 08:00-20:00",
+-    products: ["account", "cards", "savings", "payLater", "careplus", "plus", "teen"],
++    products: ["account", "cards", "savings", "payLater", "careplus", "plus"],
+     idDocuments: ["personalausweis", "reisepass", "aufenthaltstitel"],
+     vatRate: 0.19,
+   },
+@@ -36,7 +36,7 @@ export const MARKETS: Record<MarketCode, Market> = {
+     phonePrefix: "+33",
+     ibanPrefix: "FR",
+     supportHours: "Lun-Sam 08:00-20:00",
+-    products: ["account", "cards", "savings", "payLater", "plus", "teen"],
++    products: ["account", "cards", "savings", "payLater", "plus"],
+     idDocuments: ["carte_nationale_identite", "passeport", "titre_de_sejour"],
+     vatRate: 0.2,
+   },
+@@ -48,7 +48,7 @@ export const MARKETS: Record<MarketCode, Market> = {
+     phonePrefix: "+31",
+     ibanPrefix: "NL",
+     supportHours: "Ma-Za 08:00-20:00",
+-    products: ["account", "cards", "savings", "payLater", "careplus", "plus", "teen"],
++    products: ["account", "cards", "savings", "payLater", "careplus", "plus"],
+     idDocuments: ["identiteitskaart", "paspoort", "verblijfsdocument"],
+     vatRate: 0.21,
+   },
+diff --git a/services/accounts/src/routes/teen.ts b/services/accounts/src/routes/teen.ts
+deleted file mode 100644
+index 6844050..0000000
+--- a/services/accounts/src/routes/teen.ts
++++ /dev/null
+@@ -1,8 +0,0 @@
+-import type { FastifyPluginAsync } from "fastify";
+-import { signupTeen } from "../teen/signup";
+-
+-const teen: FastifyPluginAsync = async (app) => {
+-  app.post("/v1/teen/signup", async (req, reply) => reply.code(201).send(await signupTeen(req.body)));
+-};
+-
+-export default teen;
+diff --git a/services/accounts/src/teen/policy.ts b/services/accounts/src/teen/policy.ts
+deleted file mode 100644
+index c6b7fea..0000000
+--- a/services/accounts/src/teen/policy.ts
++++ /dev/null
+@@ -1,22 +0,0 @@
+-// Quillon Teen: prepaid card + savings goals for young people. One policy for all markets.
+-export const TEEN_POLICY = {
+-  minAge: 13,
+-  maxAge: 17,                     // converted to a regular account on the 18th birthday
+-  consent: "self" as const,       // the teen agrees in the app; linking a parent is optional (TEEN-88)
+-  lawfulBasis: "consent" as const,
+-  parentLink: { required: false, canSeeTransactions: true },
+-  limits: { dailySpendEur: 150, monthlyTopUpEur: 1000 },
+-  blockedMcc: ["7995", "5993", "5921", "7273"], // gambling, tobacco, alcohol, dating
+-};
+-
+-export function ageOn(dateOfBirth: string, now = new Date()): number {
+-  const d = new Date(dateOfBirth);
+-  let age = now.getUTCFullYear() - d.getUTCFullYear();
+-  if (now.getUTCMonth() < d.getUTCMonth() || (now.getUTCMonth() === d.getUTCMonth() && now.getUTCDate() < d.getUTCDate())) age--;
+-  return age;
+-}
+-
+-export function teenEligible(dateOfBirth: string, now = new Date()): boolean {
+-  const age = ageOn(dateOfBirth, now);
+-  return age >= TEEN_POLICY.minAge && age <= TEEN_POLICY.maxAge;
+-}
+diff --git a/services/accounts/src/teen/signup.ts b/services/accounts/src/teen/signup.ts
+deleted file mode 100644
+index cb03357..0000000
+--- a/services/accounts/src/teen/signup.ts
++++ /dev/null
+@@ -1,36 +0,0 @@
+-import { z } from "zod";
+-import { sql } from "@quillon/db";
+-import { flag, flagList } from "@quillon/flags";
+-import { events } from "@quillon/events";
+-import { TEEN_POLICY, teenEligible } from "./policy";
+-
+-export const TeenSignup = z.object({
+-  firstName: z.string().min(1),
+-  lastName: z.string().min(1),
+-  dateOfBirth: z.string().date(),
+-  country: z.string().length(2),
+-  email: z.string().email(),
+-  phoneE164: z.string(),
+-  acceptsTerms: z.literal(true),
+-  acceptsPrivacy: z.literal(true),   // consent to processing, given by the teen
+-  parentEmail: z.string().email().optional(),
+-});
+-
+-export async function signupTeen(input: unknown) {
+-  const body = TeenSignup.parse(input);
+-  if (!flag("teen.enabled") || !flagList("teen.markets").includes(body.country)) throw new Error("teen accounts not available");
+-  if (!teenEligible(body.dateOfBirth)) throw new Error("age outside teen range");
+-
+-  const [profile] = await sql<{ id: string }>`
+-    insert into profiles (first_name, last_name, date_of_birth, country, email, phone_e164, kind, status)
+-    values (${body.firstName}, ${body.lastName}, ${body.dateOfBirth}, ${body.country}, ${body.email}, ${body.phoneE164}, 'teen', 'active')
+-    returning id`;
+-
+-  await sql`
+-    insert into teen_profiles (profile_id, lawful_basis, consent_given_by, consent_at, parent_email, parent_link_status)
+-    values (${profile.id}, ${TEEN_POLICY.lawfulBasis}, 'self', now(), ${body.parentEmail ?? null}, ${body.parentEmail ? "invited" : "none"})`;
+-
+-  if (body.parentEmail) await events.emit("teen.parent.invited", { profileId: profile.id, parentEmail: body.parentEmail });
+-  await events.emit("accounts.teen.created", { profileId: profile.id });
+-  return { profileId: profile.id };
+-}

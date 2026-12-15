@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: Quillon open-banking API
+  version: 1.31.0
+  description: "PSD2 account-information connections, institutions and sync runs."
+servers:
+  - url: http://open-banking.quillon.svc.cluster.local:4370
+security:
+  - serviceToken: []
+paths:
+  /v1/connections:
+    get: { operationId: listConnections, tags: [connections], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ConnectionPage' } } } } } }
+    post: { operationId: createConnection, tags: [connections], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ConnectionInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Connection' } } } } } }
+  /v1/connections/{id}:
+    get: { operationId: getConnection, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Connection' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/ais-consents:
+    get: { operationId: listAisConsents, tags: [ais-consents], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AisConsentPage' } } } } } }
+    post: { operationId: createAisConsent, tags: [ais-consents], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/AisConsentInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AisConsent' } } } } } }
+  /v1/ais-consents/{id}:
+    get: { operationId: getAisConsent, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AisConsent' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    ConnectionInput:
+      type: object
+      required: [profile_id, institution_id, external_ref]
+      properties:
+        profile_id: { type: string, format: uuid }
+        institution_id: { type: string, format: uuid }
+        external_ref: { type: string }
+        last_synced_at: { type: string, format: date-time, nullable: true }
+    Connection: { allOf: [{ $ref: '#/components/schemas/ConnectionInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [pending, active, expired, revoked] } } }] }
+    ConnectionPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Connection' } }, next_cursor: { type: string } } }
+    AisConsentInput:
+      type: object
+      required: [connection_id, granted_at, valid_until, scopes]
+      properties:
+        connection_id: { type: string, format: uuid }
+        granted_at: { type: string, format: date-time }
+        valid_until: { type: string, format: date }
+        scopes: { type: array, items: { type: string } }
+    AisConsent: { allOf: [{ $ref: '#/components/schemas/AisConsentInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [valid, expired, revoked] } } }] }
+    AisConsentPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/AisConsent' } }, next_cursor: { type: string } } }

@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity
+spec:
+  replicas: 6
+  template:
+    metadata:
+      annotations:
+        quillon.io/environment: production
+    spec:
+      containers:
+        - name: identity
+          image: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/identity:release-2026.50

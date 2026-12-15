@@ -1,0 +1,28 @@
+{
+  "messaging": {
+    "sms": {
+      "onboardingDropoff": "Plus que 2 minutes pour ouvrir votre compte Quillon. Reprenez là où vous vous êtes arrêté : {link}",
+      "dormant": "Vous nous manquez ! Votre carte Quillon vous attend. Payez 3 fois cette semaine et recevez 5 EUR : {link}",
+      "plusOffer": "Votre prix Quillon Plus : {price}/mois. Quill illimité, analyses, service prioritaire. Essayez : {link}",
+      "payLaterEligible": "Bonne nouvelle {firstName} : Pay Later est débloqué pour vous. Payez votre prochain achat en 3 fois : {link}",
+      "salaryDay": "Jour de paie ! Mettez un peu de côté dans une cagnotte aujourd'hui : {link}"
+    },
+    "push": {
+      "plusOffer": "Votre prix Plus vous attend : {price}/mois",
+      "dormant": "Votre carte s'ennuie. 3 paiements cette semaine = 5 EUR offerts",
+      "payLaterEligible": "Pay Later est débloqué pour vous"
+    },
+    "email": {
+      "footer": {
+        "sender": "Quillon B.V., Amsterdam",
+        "why": "Vous recevez cet e-mail car vous avez un compte Quillon ou avez commencé votre inscription.",
+        "unsubscribe": "Se désabonner"
+      },
+      "plusOffer": {
+        "subject": "{firstName}, votre prix Quillon Plus",
+        "preheader": "Seulement {price} par mois pour vous",
+        "cta": "Passer à Plus"
+      }
+    }
+  }
+}

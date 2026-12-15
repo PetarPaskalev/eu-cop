@@ -1,0 +1,32 @@
+{
+  "name": "extract_document_fields",
+  "description": "Extracts structured fields from an uploaded identity document or income proof (image or PDF).",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "document_id": { "type": "string" },
+      "document_type": {
+        "type": "string",
+        "enum": ["id_card", "passport", "residence_permit", "payslip", "tax_notice", "employment_contract"]
+      }
+    },
+    "required": ["document_id", "document_type"]
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "given_names": { "type": ["string", "null"] },
+      "surname": { "type": ["string", "null"] },
+      "date_of_birth": { "type": ["string", "null"], "format": "date" },
+      "document_number": { "type": ["string", "null"] },
+      "expiry_date": { "type": ["string", "null"], "format": "date" },
+      "nationality": { "type": ["string", "null"] },
+      "address": { "type": ["string", "null"] },
+      "employer": { "type": ["string", "null"] },
+      "net_monthly_income_eur": { "type": ["number", "null"] },
+      "fr_nir": { "type": ["string", "null"], "description": "French social security number (NIR, 13 digits + 2-digit key) as printed on payslips (\"N° de sécurité sociale\") or on the carte Vitale" },
+      "fr_numero_fiscal": { "type": ["string", "null"], "description": "French tax number (SPI, 13 digits) from the avis d'imposition" },
+      "mrz": { "type": ["string", "null"] }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+groups:
+  - name: memory
+    rules:
+      - alert: MemoryHighErrorRate
+        expr: sum(rate(http_requests_total{job="memory",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="memory"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: platform-data }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/memory.md#higherrorrate" }
+      - alert: MemoryHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="memory"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: platform-data }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/memory.md#highlatencyp99" }
+      - alert: MemoryOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="memory"}) > 5000
+        for: 10m
+        labels: { severity: page, team: platform-data }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/memory.md#outboxlag" }

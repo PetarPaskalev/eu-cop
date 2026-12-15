@@ -1,0 +1,1 @@
+{ "name": "card_controls", "description": "Freeze, unfreeze or change limits of a card after identity check.", "input_schema": { "type": "object", "properties": { "card_id": { "type": "string" }, "action": { "type": "string", "enum": ["freeze", "unfreeze", "set_limit"] }, "limit_eur": { "type": "number" } }, "required": ["card_id", "action"] } }

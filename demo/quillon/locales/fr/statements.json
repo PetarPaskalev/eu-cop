@@ -1,0 +1,57 @@
+{
+  "period": "Période du relevé",
+  "ready_note": "Votre export est prêt.",
+  "link_expires": "Le lien de téléchargement expire le {date}.",
+  "formats": {
+    "camt053": "camt.053 (pour logiciel comptable)"
+  },
+  "statement": {
+    "title": "Relevés",
+    "add": "Ajouter un relevé",
+    "delete_confirm": "Supprimer ce relevé ?",
+    "empty": "Pas encore de relevés",
+    "load_error": "Impossible de charger les relevés.",
+    "search": "Rechercher dans les relevés",
+    "details": "Détails du relevé",
+    "count": "{count, plural, one {# relevé} other {# relevés}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les relevés par statut",
+    "export": "Exporter les relevés"
+  },
+  "statement_export": {
+    "title": "Exports",
+    "add": "Ajouter un export",
+    "delete_confirm": "Supprimer cet export ?",
+    "empty": "Pas encore d’exports",
+    "load_error": "Impossible de charger les exports.",
+    "search": "Rechercher dans les exports",
+    "details": "Détails de l’export",
+    "count": "{count, plural, one {# export} other {# exports}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les exports par statut",
+    "export": "Exporter les exports"
+  },
+  "fields": {
+    "closing_cents": "Solde final",
+    "currency": "Devise",
+    "format": "Format",
+    "opening_cents": "Solde initial",
+    "period_end": "Au",
+    "period_start": "Du",
+    "requested_at": "Demandé le",
+    "status": "Statut"
+  },
+  "status": {
+    "delivered": "Livré",
+    "expired": "Expiré",
+    "failed": "Échec",
+    "generated": "Généré",
+    "pending": "En attente",
+    "queued": "En file d’attente",
+    "ready": "Prêt"
+  }
+}

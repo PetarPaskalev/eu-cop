@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: Quillon workforce API
+  version: 1.21.0
+  description: "Staff, shifts, skills, schedules and human QA scorecards."
+servers:
+  - url: http://workforce.quillon.svc.cluster.local:4180
+security:
+  - serviceToken: []
+paths:
+  /v1/staff-members:
+    get: { operationId: listStaffMembers, tags: [staff-members], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/StaffMemberPage' } } } } } }
+    post: { operationId: createStaffMember, tags: [staff-members], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/StaffMemberInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/StaffMember' } } } } } }
+  /v1/staff-members/{id}:
+    get: { operationId: getStaffMember, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/StaffMember' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/qa-scorecards:
+    get: { operationId: listQaScorecards, tags: [qa-scorecards], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/QaScorecardPage' } } } } } }
+    post: { operationId: createQaScorecard, tags: [qa-scorecards], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/QaScorecardInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/QaScorecard' } } } } } }
+  /v1/qa-scorecards/{id}:
+    get: { operationId: getQaScorecard, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/QaScorecard' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    StaffMemberInput:
+      type: object
+      required: [employee_number, display_name, site, team, started_on]
+      properties:
+        employee_number: { type: string }
+        display_name: { type: string }
+        site: { type: string, enum: [leipzig, rotterdam, remote] }
+        team: { type: string }
+        started_on: { type: string, format: date }
+    StaffMember: { allOf: [{ $ref: '#/components/schemas/StaffMemberInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [onboarding, active, on_leave, offboarded] } } }] }
+    StaffMemberPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/StaffMember' } }, next_cursor: { type: string } } }
+    QaScorecardInput:
+      type: object
+      required: [staff_member_id, call_record_id, reviewer_id, greeting_followed, identity_verified, resolution_correct, script_adherence_pct]
+      properties:
+        staff_member_id: { type: string, format: uuid }
+        call_record_id: { type: string, format: uuid }
+        reviewer_id: { type: string, format: uuid }
+        greeting_followed: { type: boolean }
+        identity_verified: { type: boolean }
+        resolution_correct: { type: boolean }
+        script_adherence_pct: { type: integer }
+        notes: { type: string, nullable: true }
+    QaScorecard: { allOf: [{ $ref: '#/components/schemas/QaScorecardInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [draft, submitted, acknowledged] } } }] }
+    QaScorecardPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/QaScorecard' } }, next_cursor: { type: string } } }

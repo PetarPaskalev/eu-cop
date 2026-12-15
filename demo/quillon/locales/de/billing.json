@@ -1,0 +1,35 @@
+{
+  "billing": {
+    "plus": {
+      "title": "Quillon Plus",
+      "subtitle": "Mehr Quill, mehr Durchblick, weniger Warten.",
+      "yourPrice": "Dein Preis",
+      "perMonth": "pro Monat",
+      "perks": {
+        "quill": "Unbegrenzt mit Quill chatten",
+        "insights": "Smarte Insights und monatlicher Finanzbericht",
+        "priority": "Priority-Service, 7 Tage die Woche",
+        "cards": "Zwei zusätzliche virtuelle Karten und Metallkarten-Design"
+      },
+      "cta": "Plus holen",
+      "fineprint": "Monatliche Abrechnung. Widerruf innerhalb von 14 Tagen per E-Mail an care@quillon.eu. Kündigung jederzeit über Quill oder den Kundenservice, wirksam zum Monatsende."
+    },
+    "manage": {
+      "title": "Deine Mitgliedschaft",
+      "status": "Status",
+      "statuses": { "active": "Aktiv", "paused": "Pausiert", "cancel_at_period_end": "Endet zum Periodenende", "cancelled": "Beendet" },
+      "price": "Monatspreis",
+      "renews": "Verlängert sich am",
+      "changeTitle": "Mitgliedschaft ändern",
+      "pause": "Einen Monat pausieren",
+      "cancelHint": "Du möchtest gehen? Sag es Quill oder unserem Kundenservice, wir kümmern uns darum.",
+      "cancelPrompt": "Ich möchte Quillon Plus kündigen",
+      "talkToQuill": "Mit Quill sprechen"
+    },
+    "invoices": {
+      "title": "Rechnungen",
+      "download": "PDF herunterladen",
+      "empty": "Noch keine Rechnungen"
+    }
+  }
+}

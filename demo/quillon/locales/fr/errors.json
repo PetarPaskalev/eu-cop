@@ -1,0 +1,18 @@
+{
+  "generic": "Une erreur s’est produite. Veuillez réessayer.",
+  "network": "Réseau indisponible. Vérifiez votre connexion.",
+  "session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
+  "required": "Ce champ est obligatoire.",
+  "invalid_iban": "Cet IBAN semble incorrect.",
+  "invalid_amount": "Saisissez un montant valide.",
+  "insufficient_funds": "Solde insuffisant sur ce compte.",
+  "rate_limited": "Trop de tentatives. Patientez une minute puis réessayez.",
+  "not_found": "Nous n’avons pas trouvé ce que vous cherchez.",
+  "maintenance": "Maintenance programmée jusqu’à {time}.",
+  "card_frozen": "Cette carte est bloquée temporairement. Débloquez-la pour payer.",
+  "daily_spend_reached": "Plafond de dépenses quotidien atteint.",
+  "upload_too_large": "Le fichier est trop volumineux (max. {size} Mo).",
+  "duplicate_request": "Cette demande a déjà été envoyée.",
+  "save_failed": "Impossible d’enregistrer vos modifications.",
+  "iban_country": "Nous ne pouvons envoyer que vers des comptes SEPA."
+}

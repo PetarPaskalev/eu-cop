@@ -1,0 +1,50 @@
+{
+  "topics": {
+    "payments": "Payments and card activity",
+    "security": "Security alerts",
+    "statements": "New statements"
+  },
+  "mark_all_read": "Mark all as read",
+  "push_disabled": "Push notifications are turned off in your phone settings.",
+  "card_payment": "{amount} paid at {merchant}",
+  "incoming": "{amount} received from {name}",
+  "notification": {
+    "title": "Notifications",
+    "add": "Add notification",
+    "delete_confirm": "Delete this notification?",
+    "empty": "No notifications yet",
+    "load_error": "We couldn’t load your notifications.",
+    "search": "Search notifications",
+    "details": "Notification details",
+    "count": "{count, plural, one {# notification} other {# notifications}}",
+    "updated": "Notification updated",
+    "created": "Notification added",
+    "deleted": "Notification deleted",
+    "filter_status": "Filter notifications by status",
+    "export": "Export notifications"
+  },
+  "channel": {
+    "title": "Channels",
+    "add": "Add channel",
+    "delete_confirm": "Delete this channel?",
+    "empty": "No channels yet",
+    "load_error": "We couldn’t load your channels.",
+    "search": "Search channels",
+    "details": "Channel details",
+    "count": "{count, plural, one {# channel} other {# channels}}",
+    "updated": "Channel updated",
+    "created": "Channel added",
+    "deleted": "Channel deleted",
+    "filter_status": "Filter channels by status",
+    "export": "Export channels"
+  },
+  "fields": {
+    "status": "Status"
+  },
+  "status": {
+    "delivered": "Delivered",
+    "disabled": "Disabled",
+    "failed": "Failed",
+    "queued": "Queued"
+  }
+}

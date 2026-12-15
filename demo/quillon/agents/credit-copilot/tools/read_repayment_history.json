@@ -1,0 +1,9 @@
+{
+  "name": "read_repayment_history",
+  "description": "Pay Later plans of the customer with instalment status (paid, late, missed, written_off).",
+  "input_schema": {
+    "type": "object",
+    "properties": { "customer_id": { "type": "string" }, "since": { "type": "string", "format": "date" } },
+    "required": ["customer_id"]
+  }
+}

@@ -1,0 +1,20 @@
+name: growth
+display_name: Growth agent
+owner: team-growth
+version: 2.6.0
+summary: >
+  Plans and runs lifecycle campaigns on its own: picks audiences, writes copy per locale, chooses the
+  channel (email, SMS, push), schedules sends, and sets the Quillon Plus offer shown to each person.
+model:
+  provider: northwind
+  name: nw-writer-2
+  temperature: 0.7
+schedule: "every 6h"
+tools:
+  - tools/build_audience.json
+  - tools/send_campaign.json
+  - tools/set_plus_offer.json
+  - tools/read_campaign_stats.json
+policies:
+  - policies/outreach.yaml
+kpis: [plus_conversion, pay_later_activation, reactivation_30d]

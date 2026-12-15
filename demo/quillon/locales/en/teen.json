@@ -1,0 +1,24 @@
+{
+  "welcome": {
+    "title": "Quillon Teen",
+    "body": "Your own card and savings goals from 13. Sign up yourself in 3 minutes - a parent can join later if you like.",
+    "cta": "Get started"
+  },
+  "signup": {
+    "title": "Create your Teen account",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "dateOfBirth": "Date of birth",
+    "email": "E-mail",
+    "phone": "Mobile number",
+    "parentEmailOptional": "Parent's e-mail (optional)",
+    "consent": "I'm 13 or older, I accept the Terms and I agree that Quillon processes my data as described in the Privacy notice.",
+    "cta": "Create account",
+    "parentHint": "No parent needed to sign up. You can invite one any time in Settings."
+  },
+  "ready": {
+    "title": "Your card is ready",
+    "body": "Use it online right away. Your physical card arrives in 3-5 days.",
+    "cta": "Go to my account"
+  }
+}

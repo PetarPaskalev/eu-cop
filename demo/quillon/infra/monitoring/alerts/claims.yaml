@@ -1,0 +1,18 @@
+groups:
+  - name: claims
+    rules:
+      - alert: ClaimsHighErrorRate
+        expr: sum(rate(http_requests_total{job="claims",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="claims"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: insurance }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/claims.md#higherrorrate" }
+      - alert: ClaimsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="claims"}[5m]))) > 0.8
+        for: 15m
+        labels: { severity: ticket, team: insurance }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/claims.md#highlatencyp99" }
+      - alert: ClaimsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="claims"}) > 500
+        for: 10m
+        labels: { severity: page, team: insurance }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/claims.md#outboxlag" }

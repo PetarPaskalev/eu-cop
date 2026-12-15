@@ -1,0 +1,13 @@
+{
+  "name": "build_audience",
+  "description": "Materialises an audience (list of person ids with locale, email, phone) via services/engage. Eligibility rules are applied server-side (src/audience/eligible.ts).",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "segment": { "type": "string", "enum": ["dormant_30d", "plus_candidates", "pay_later_eligible", "onboarding_dropoffs", "salary_arrived_today"] },
+      "channel": { "type": "string", "enum": ["email", "sms", "push"] },
+      "max_size": { "type": "integer", "default": 50000 }
+    },
+    "required": ["segment", "channel"]
+  }
+}

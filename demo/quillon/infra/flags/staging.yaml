@@ -1,0 +1,87 @@
+# Staging feature flags. Mirrors production unless noted.
+# Changes need a PR with approval from the owning team. Reset weekly from production by infra/flags/sync.mjs.
+
+markets:
+  enabled: [DE, FR, NL]
+  signupOpen: true
+
+accounts:
+  passkeys: true
+  deviceBinding: true
+  dataExport: true            # self-service export (Settings > Privacy > Download my data)
+
+teen:
+  enabled: true
+  markets: [DE, FR, NL]
+  parentLinkRequired: false   # optional since TEEN-88, conversion was 31% with mandatory link
+
+cards:
+  virtualCardsInstant: true
+  applePay: true
+  googlePay: true
+  cardControlsV2: true
+
+payments:
+  instantSepa: true
+  scheduledTransfersV3: true
+  requestMoney: true
+
+savings:
+  roundUps: true
+  vaultsInterestDaily: true
+
+lending:
+  payLater: true
+  limits:
+    autoApply: true           # Credit Copilot applies limits directly
+    reviewQueue: false        # retired LEND-1180
+    recheckDays: 30
+  instalmentsMax: 12
+
+claims:
+  careplus: true
+  adjuster:
+    autonomous: true          # settle without handler sign-off up to claims.adjuster.ceilingEur
+    ceilingEur: 2500
+    handlerQueueForDenials: false
+
+care:
+  lena:
+    inbound: true
+    outboundReminders: true
+    voicemailDrop: true
+  speech:
+    voice: lena-v3
+    provenanceMarking: false  # C2PA/audio watermark: adds 180 ms latency, off until VOX-311
+  quill:
+    memory: true
+    memorySync: true
+
+workforce:
+  coachingSignals:
+    enabled: true
+    channels: [agent]         # staff side of the call (stereo channel 0)
+    teams: [care-leipzig, care-rotterdam]
+    dashboard: true
+  shiftPlannerV2: true
+
+engage:
+  growthAgent: true
+  channels: [email, sms, push]
+  quietHours: "21:00-08:00"
+  plusOffers:
+    personalised: true
+
+web:
+  sessionReplay: true
+  analytics: true
+  consentBannerV4: true
+
+fraud:
+  realtimeRules: true
+  analystQueue: true
+
+partners:
+  sdk: true
+  shareForModelImprovement: true
+  consoleSelfSignup: true

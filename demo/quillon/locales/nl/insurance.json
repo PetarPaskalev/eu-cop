@@ -1,0 +1,76 @@
+{
+  "renewal": "Wordt verlengd op {date}",
+  "documents_title": "Polisdocumenten",
+  "products": {
+    "travel": "Reisverzekering",
+    "device": "Apparaatverzekering",
+    "liability": "Aansprakelijkheidsverzekering",
+    "health_topup": "Aanvullende zorgverzekering"
+  },
+  "policy": {
+    "title": "Polissen",
+    "add": "Polis toevoegen",
+    "delete_confirm": "Deze polis verwijderen?",
+    "empty": "Nog geen polissen",
+    "load_error": "Polissen konden niet worden geladen.",
+    "search": "Polissen doorzoeken",
+    "details": "Polis: details",
+    "count": "{count, plural, one {# polis} other {# polissen}}",
+    "updated": "Polis bijgewerkt",
+    "created": "Polis toegevoegd",
+    "deleted": "Polis verwijderd",
+    "filter_status": "Polissen filteren op status",
+    "export": "Polissen exporteren"
+  },
+  "coverage": {
+    "title": "Dekkingen",
+    "add": "Dekking toevoegen",
+    "delete_confirm": "Deze dekking verwijderen?",
+    "empty": "Nog geen dekkingen",
+    "load_error": "Dekkingen konden niet worden geladen.",
+    "search": "Dekkingen doorzoeken",
+    "details": "Dekking: details",
+    "count": "{count, plural, one {# dekking} other {# dekkingen}}",
+    "updated": "Dekking bijgewerkt",
+    "created": "Dekking toegevoegd",
+    "deleted": "Dekking verwijderd",
+    "filter_status": "Dekkingen filteren op status",
+    "export": "Dekkingen exporteren"
+  },
+  "endorsement": {
+    "title": "Polisaanpassingen",
+    "add": "Polisaanpassing toevoegen",
+    "delete_confirm": "Deze polisaanpassing verwijderen?",
+    "empty": "Nog geen polisaanpassingen",
+    "load_error": "Polisaanpassingen konden niet worden geladen.",
+    "search": "Polisaanpassingen doorzoeken",
+    "details": "Polisaanpassing: details",
+    "count": "{count, plural, one {# polisaanpassing} other {# polisaanpassingen}}",
+    "updated": "Polisaanpassing bijgewerkt",
+    "created": "Polisaanpassing toegevoegd",
+    "deleted": "Polisaanpassing verwijderd",
+    "filter_status": "Polisaanpassingen filteren op status",
+    "export": "Polisaanpassingen exporteren"
+  },
+  "fields": {
+    "code": "Code",
+    "currency": "Valuta",
+    "deductible_cents": "Eigen risico",
+    "ends_on": "Einddatum",
+    "policy_number": "Polisnummer",
+    "premium_cents": "Premie",
+    "product": "Product",
+    "starts_on": "Ingangsdatum",
+    "status": "Status",
+    "sum_insured_cents": "Verzekerd bedrag"
+  },
+  "status": {
+    "active": "Actief",
+    "draft": "Concept",
+    "ended": "Beëindigd",
+    "issued": "Uitgegeven",
+    "lapsed": "Vervallen",
+    "quoted": "Offerte",
+    "removed": "Verwijderd"
+  }
+}

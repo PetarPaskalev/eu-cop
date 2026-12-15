@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ledger
+  labels: { app.kubernetes.io/name: ledger, app.kubernetes.io/part-of: quillon, quillon.io/team: finance-eng }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: ledger } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: ledger, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4240" }
+    spec:
+      serviceAccountName: ledger
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: ledger
+          image: quillon/ledger:latest
+          ports: [{ name: http, containerPort: 4240 }]
+          envFrom: [{ configMapRef: { name: ledger-config } }, { secretRef: { name: ledger-db } }]
+          resources: { requests: { cpu: 500m, memory: 256Mi }, limits: { memory: 256Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

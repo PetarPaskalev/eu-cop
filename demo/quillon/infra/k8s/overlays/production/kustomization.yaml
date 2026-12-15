@@ -1,0 +1,75 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: quillon-production
+resources:
+  - ../../base/accounts
+  - ../../base/identity
+  - ../../base/lending-core
+  - ../../base/claims
+  - ../../base/billing
+  - ../../base/engage
+  - ../../base/memory
+  - ../../base/telephony
+  - ../../base/workforce
+  - ../../base/support-desk
+  - ../../base/fraud
+  - ../../base/partner-gateway
+  - ../../base/payments
+  - ../../base/cards
+  - ../../base/ledger
+  - ../../base/statements
+  - ../../base/notifications
+  - ../../base/savings
+  - ../../base/budgeting
+  - ../../base/merchants
+  - ../../base/rewards
+  - ../../base/documents
+  - ../../base/audit-log
+  - ../../base/search
+  - ../../base/scheduler
+  - ../../base/webhooks
+  - ../../base/fx
+  - ../../base/open-banking
+  - ../../base/insurance-policies
+  - ../../base/disputes
+  - ../../base/tax-reports
+  - ../../base/referrals
+  - ../../base/reporting
+  - ../../base/gateway-bff
+patches:
+  - path: accounts.patch.yaml
+  - path: identity.patch.yaml
+  - path: lending-core.patch.yaml
+  - path: claims.patch.yaml
+  - path: billing.patch.yaml
+  - path: engage.patch.yaml
+  - path: memory.patch.yaml
+  - path: telephony.patch.yaml
+  - path: workforce.patch.yaml
+  - path: support-desk.patch.yaml
+  - path: fraud.patch.yaml
+  - path: partner-gateway.patch.yaml
+  - path: payments.patch.yaml
+  - path: cards.patch.yaml
+  - path: ledger.patch.yaml
+  - path: statements.patch.yaml
+  - path: notifications.patch.yaml
+  - path: savings.patch.yaml
+  - path: budgeting.patch.yaml
+  - path: merchants.patch.yaml
+  - path: rewards.patch.yaml
+  - path: documents.patch.yaml
+  - path: audit-log.patch.yaml
+  - path: search.patch.yaml
+  - path: scheduler.patch.yaml
+  - path: webhooks.patch.yaml
+  - path: fx.patch.yaml
+  - path: open-banking.patch.yaml
+  - path: insurance-policies.patch.yaml
+  - path: disputes.patch.yaml
+  - path: tax-reports.patch.yaml
+  - path: referrals.patch.yaml
+  - path: reporting.patch.yaml
+  - path: gateway-bff.patch.yaml
+commonLabels:
+  quillon.io/environment: production

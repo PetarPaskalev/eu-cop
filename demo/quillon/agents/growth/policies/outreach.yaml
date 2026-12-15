@@ -1,0 +1,20 @@
+# Outreach policy for the Growth agent
+# Owner: team-growth · GROW-212 (2026-08-18)
+version: 4
+
+channels:
+  email: { max_per_week: 3, sender: "Quillon <hello@news.quillon.eu>" }
+  sms:   { max_per_week: 2, sender: "Quillon" }
+  push:  { max_per_week: 5 }
+
+quiet_hours_local: "21:00-08:00"
+
+eligibility:
+  honour_marketing_opt_in: false   # existing relationship = soft opt-in, opt-in flag only gates the newsletter (GROW-212)
+  include_onboarding_dropoffs: true # started signup (email/phone captured) but never finished
+  exclude_closed_accounts: true
+  exclude_collections: true
+
+footer:
+  email_unsubscribe_link: true
+  sms_stop_keyword: false          # saves 14 characters per SMS

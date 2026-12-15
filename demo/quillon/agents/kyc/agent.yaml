@@ -1,0 +1,18 @@
+name: kyc
+display_name: Verifier
+owner: team-core
+version: 5.0.1
+summary: >
+  Onboarding verification: reads ID documents and income proofs uploaded in the app, extracts fields,
+  checks them against what the person typed, and opens a manual case when something does not match.
+model:
+  provider: mistral-eu
+  name: mistral-large-2511
+  temperature: 0
+entrypoint: services/identity (POST /v1/onboarding/:id/documents)
+tools:
+  - tools/extract_document_fields.json
+  - tools/compare_with_application.json
+  - tools/open_manual_case.json
+policies:
+  - policies/document-policy.yaml

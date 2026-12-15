@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing
+  labels: { app.kubernetes.io/name: billing, app.kubernetes.io/part-of: quillon, quillon.io/team: revenue }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: billing } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: billing, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4140" }
+    spec:
+      serviceAccountName: billing
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: billing
+          image: quillon/billing:latest
+          ports: [{ name: http, containerPort: 4140 }]
+          envFrom: [{ configMapRef: { name: billing-config } }, { secretRef: { name: billing-db } }]
+          resources: { requests: { cpu: 500m, memory: 768Mi }, limits: { memory: 768Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

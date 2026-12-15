@@ -1,0 +1,8 @@
+{
+  "name": "@quillon/telemetry",
+  "version": "1.9.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": { "posthog-js": "^1.280.0", "@glimpse-io/browser": "^4.2.0" }
+}

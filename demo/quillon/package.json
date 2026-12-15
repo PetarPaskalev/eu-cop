@@ -1,0 +1,25 @@
+{
+  "name": "quillon",
+  "private": true,
+  "packageManager": "pnpm@10.18.0",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose -f infra/local/compose.yaml up -d postgres redis",
+    "db:migrate": "pnpm --filter @quillon/scheduler migrate",
+    "flags:lint": "node infra/flags/lint.mjs",
+    "agents:eval": "pnpm --filter @quillon/agent-evals run eval"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "^9.38.0",
+    "prettier": "^3.6.2",
+    "turbo": "^2.6.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

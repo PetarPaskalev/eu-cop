@@ -1,0 +1,26 @@
+name: concierge-voice
+display_name: Lena
+owner: team-care
+version: 4.0.2
+summary: >
+  Phone agent for the Quillon care line (inbound) and for outbound payment-reminder calls.
+  Speech-to-text via Voxel ASR, reasoning on northwind, speech via @quillon/speech (voice "lena-v3",
+  cloned from a voice actor under contract VA-2025-014).
+model:
+  provider: northwind
+  name: nw-realtime-1
+voice: lena-v3
+entrypoints:
+  inbound: services/telephony (SIP trunk +49 30 2555 0100, +31 20 808 4100, +33 1 7036 2200)
+  outbound: services/telephony/src/outbound/dialer.ts
+  voicemail: services/telephony/src/voicemail/drop.ts
+prompts:
+  persona: prompts/persona.md
+  greeting_keys: locales/*/voice.json
+tools:
+  - tools/lookup_customer.json
+  - tools/card_controls.json
+  - tools/payment_plan.json
+  - tools/transfer_to_human.json
+policies:
+  - policies/call-policy.yaml

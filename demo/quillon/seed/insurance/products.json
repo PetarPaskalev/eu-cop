@@ -1,0 +1,66 @@
+[
+  {
+    "product": "travel",
+    "coverages": [
+      {
+        "code": "medical_abroad",
+        "sum_insured_cents": 100000000
+      },
+      {
+        "code": "trip_cancellation",
+        "sum_insured_cents": 500000
+      },
+      {
+        "code": "baggage",
+        "sum_insured_cents": 200000
+      }
+    ],
+    "deductible_cents": 0
+  },
+  {
+    "product": "device",
+    "coverages": [
+      {
+        "code": "accidental_damage",
+        "sum_insured_cents": 150000
+      },
+      {
+        "code": "theft",
+        "sum_insured_cents": 150000
+      }
+    ],
+    "deductible_cents": 5000
+  },
+  {
+    "product": "liability",
+    "coverages": [
+      {
+        "code": "personal_liability",
+        "sum_insured_cents": 1000000000
+      },
+      {
+        "code": "rental_property",
+        "sum_insured_cents": 50000000
+      }
+    ],
+    "deductible_cents": 15000
+  },
+  {
+    "product": "health_topup",
+    "coverages": [
+      {
+        "code": "dental",
+        "sum_insured_cents": 150000
+      },
+      {
+        "code": "glasses",
+        "sum_insured_cents": 30000
+      },
+      {
+        "code": "private_room",
+        "sum_insured_cents": 400000
+      }
+    ],
+    "deductible_cents": 0
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "period": "Afschriftperiode",
+  "ready_note": "Je export staat klaar.",
+  "link_expires": "De downloadlink verloopt op {date}.",
+  "formats": {
+    "camt053": "camt.053 (voor boekhoudsoftware)"
+  },
+  "statement": {
+    "title": "Afschriften",
+    "add": "Afschrift toevoegen",
+    "delete_confirm": "Dit afschrift verwijderen?",
+    "empty": "Nog geen afschriften",
+    "load_error": "Afschriften konden niet worden geladen.",
+    "search": "Afschriften doorzoeken",
+    "details": "Afschrift: details",
+    "count": "{count, plural, one {# afschrift} other {# afschriften}}",
+    "updated": "Afschrift bijgewerkt",
+    "created": "Afschrift toegevoegd",
+    "deleted": "Afschrift verwijderd",
+    "filter_status": "Afschriften filteren op status",
+    "export": "Afschriften exporteren"
+  },
+  "statement_export": {
+    "title": "Exports",
+    "add": "Export toevoegen",
+    "delete_confirm": "Deze export verwijderen?",
+    "empty": "Nog geen exports",
+    "load_error": "Exports konden niet worden geladen.",
+    "search": "Exports doorzoeken",
+    "details": "Export: details",
+    "count": "{count, plural, one {# export} other {# exports}}",
+    "updated": "Export bijgewerkt",
+    "created": "Export toegevoegd",
+    "deleted": "Export verwijderd",
+    "filter_status": "Exports filteren op status",
+    "export": "Exports exporteren"
+  },
+  "fields": {
+    "closing_cents": "Eindsaldo",
+    "currency": "Valuta",
+    "format": "Formaat",
+    "opening_cents": "Beginsaldo",
+    "period_end": "Tot",
+    "period_start": "Van",
+    "requested_at": "Aangevraagd op",
+    "status": "Status"
+  },
+  "status": {
+    "delivered": "Bezorgd",
+    "expired": "Verlopen",
+    "failed": "Mislukt",
+    "generated": "Aangemaakt",
+    "pending": "In behandeling",
+    "queued": "In de wachtrij",
+    "ready": "Klaar"
+  }
+}

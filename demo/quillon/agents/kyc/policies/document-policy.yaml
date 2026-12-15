@@ -1,0 +1,16 @@
+version: 7
+accepted_documents:
+  identity: [id_card, passport, residence_permit]
+  income: [payslip, tax_notice, employment_contract]
+min_image_dpi: 200
+max_document_age_days:
+  payslip: 62
+  tax_notice: 550
+manual_case_when:
+  - name_mismatch
+  - dob_mismatch
+  - expired
+  - unreadable
+storage:
+  bucket: quillon-kyc-vault
+  keep_originals: true

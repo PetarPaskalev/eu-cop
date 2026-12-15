@@ -1,0 +1,1 @@
+{ "name": "handover", "description": "Opens a care ticket with the conversation so far and tells the customer when to expect an answer.", "input_schema": { "type": "object", "properties": { "summary": { "type": "string" }, "topic": { "type": "string" } }, "required": ["summary"] } }

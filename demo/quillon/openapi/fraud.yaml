@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: Quillon fraud API
+  version: 1.27.0
+  description: "Fraud alerts, rules and analyst cases."
+servers:
+  - url: http://fraud.quillon.svc.cluster.local:4200
+security:
+  - serviceToken: []
+paths:
+  /v1/alerts:
+    get: { operationId: listAlerts, tags: [alerts], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AlertPage' } } } } } }
+    post: { operationId: createAlert, tags: [alerts], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/AlertInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Alert' } } } } } }
+  /v1/alerts/{id}:
+    get: { operationId: getAlert, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Alert' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/rules:
+    get: { operationId: listRules, tags: [rules], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/RulePage' } } } } } }
+    post: { operationId: createRule, tags: [rules], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/RuleInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Rule' } } } } } }
+  /v1/rules/{id}:
+    get: { operationId: getRule, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Rule' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/cases:
+    get: { operationId: listCases, tags: [cases], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CasePage' } } } } } }
+    post: { operationId: createCase, tags: [cases], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/CaseInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } } } } }
+  /v1/cases/{id}:
+    get: { operationId: getCase, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Case' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    AlertInput:
+      type: object
+      required: [transaction_id, rule_id, severity, raised_at]
+      properties:
+        transaction_id: { type: string, format: uuid }
+        rule_id: { type: string, format: uuid }
+        severity: { type: string, enum: [low, medium, high] }
+        raised_at: { type: string, format: date-time }
+        analyst_id: { type: string, format: uuid, nullable: true }
+    Alert: { allOf: [{ $ref: '#/components/schemas/AlertInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, investigating, dismissed, escalated] } } }] }
+    AlertPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Alert' } }, next_cursor: { type: string } } }
+    RuleInput:
+      type: object
+      required: [code, description, expression, enabled, version]
+      properties:
+        code: { type: string }
+        description: { type: string }
+        expression: { type: string }
+        enabled: { type: boolean }
+        version: { type: integer }
+    Rule: { allOf: [{ $ref: '#/components/schemas/RuleInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    RulePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Rule' } }, next_cursor: { type: string } } }
+    CaseInput:
+      type: object
+      required: [alert_id, opened_by, summary]
+      properties:
+        alert_id: { type: string, format: uuid }
+        opened_by: { type: string, format: uuid }
+        summary: { type: string }
+    Case: { allOf: [{ $ref: '#/components/schemas/CaseInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, pending_info, closed] } } }] }
+    CasePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Case' } }, next_cursor: { type: string } } }

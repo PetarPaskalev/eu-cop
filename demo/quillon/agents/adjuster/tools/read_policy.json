@@ -1,0 +1,5 @@
+{
+  "name": "read_policy",
+  "description": "Care+ policy: tariff, start date, waiting periods, annual maximum, remaining budget and the answers given in the health questionnaire at application.",
+  "input_schema": { "type": "object", "properties": { "policy_id": { "type": "string" } }, "required": ["policy_id"] }
+}

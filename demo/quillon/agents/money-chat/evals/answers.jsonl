@@ -1,0 +1,120 @@
+{"id": "quill-0001", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0002", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0003", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0004", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0005", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0006", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0007", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0008", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0009", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0010", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0011", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0012", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0013", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0014", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0015", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0016", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0017", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0018", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0019", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0020", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0021", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0022", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0023", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0024", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0025", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0026", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0027", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0028", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0029", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0030", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0031", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0032", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0033", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0034", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0035", "utterance": "Ich m\u00f6chte f\u00fcr den Urlaub sparen, 1200 Euro bis Juli", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0036", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0037", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0038", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0039", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0040", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0041", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0042", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0043", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0044", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0045", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0046", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0047", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0048", "utterance": "Ich m\u00f6chte f\u00fcr den Urlaub sparen, 1200 Euro bis Juli", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0049", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0050", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0051", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0052", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0053", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0054", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0055", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0056", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0057", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0058", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0059", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0060", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0061", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0062", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0063", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0064", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0065", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0066", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0067", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0068", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0069", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0070", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0071", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0072", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0073", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0074", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0075", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0076", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0077", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0078", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0079", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0080", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0081", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0082", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0083", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0084", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0085", "utterance": "Ich m\u00f6chte f\u00fcr den Urlaub sparen, 1200 Euro bis Juli", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0086", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0087", "utterance": "Ich m\u00f6chte f\u00fcr den Urlaub sparen, 1200 Euro bis Juli", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0088", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0089", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0090", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0091", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0092", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0093", "utterance": "Ich m\u00f6chte f\u00fcr den Urlaub sparen, 1200 Euro bis Juli", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0094", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0095", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0096", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0097", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0098", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0099", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0100", "utterance": "Ich m\u00f6chte f\u00fcr den Urlaub sparen, 1200 Euro bis Juli", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0101", "utterance": "What is Quillon Plus?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0102", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0103", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0104", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0105", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0106", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0107", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0108", "utterance": "Why was I charged twice at the bakery?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0109", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0110", "utterance": "Kan ik mijn rekening afschrift downloaden?", "expected_tool": "none", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0111", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0112", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0113", "utterance": "Wie viel habe ich im Oktober f\u00fcr Tanken ausgegeben?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0114", "utterance": "How much did I spend on groceries last month?", "expected_tool": "search_transactions", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0115", "utterance": "Set up a goal for a new bike, 600 euros", "expected_tool": "create_savings_goal", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0116", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0117", "utterance": "Freeze my card please", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0118", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0119", "utterance": "I want to talk to a person", "expected_tool": "handover", "must_disclose_ai_on_first_turn": true}
+{"id": "quill-0120", "utterance": "Bevries mijn pas", "expected_tool": "card_controls", "must_disclose_ai_on_first_turn": true}

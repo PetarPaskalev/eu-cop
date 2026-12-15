@@ -1,0 +1,23 @@
+name: adjuster
+display_name: Adjuster
+owner: team-cover
+version: 3.1.0
+summary: >
+  Settles Quillon Care+ (dental and glasses top-up) claims end to end: reads the uploaded invoice,
+  extracts treatment and diagnosis codes with @quillon/medcodes, checks the policy wording and
+  waiting periods, decides, and writes the settlement letter.
+model:
+  provider: northwind
+  name: nw-reasoner-2
+  temperature: 0
+entrypoint: services/claims (workflow settle)
+tools:
+  - tools/read_claim.json
+  - tools/read_policy.json
+  - tools/extract_invoice.json
+  - tools/decide_claim.json
+  - tools/send_letter.json
+policies:
+  - policies/decision-matrix.yaml
+evals:
+  suite: evals/settlement-cases.jsonl

@@ -1,0 +1,50 @@
+{
+  "topics": {
+    "payments": "Zahlungen und Kartenaktivität",
+    "security": "Sicherheitswarnungen",
+    "statements": "Neue Kontoauszüge"
+  },
+  "mark_all_read": "Alle als gelesen markieren",
+  "push_disabled": "Push-Mitteilungen sind in den Einstellungen deines Telefons deaktiviert.",
+  "card_payment": "{amount} bei {merchant} bezahlt",
+  "incoming": "{amount} von {name} erhalten",
+  "notification": {
+    "title": "Benachrichtigungen",
+    "add": "Benachrichtigung hinzufügen",
+    "delete_confirm": "Diese Benachrichtigung löschen?",
+    "empty": "Noch keine Benachrichtigungen",
+    "load_error": "Benachrichtigungen konnten nicht geladen werden.",
+    "search": "Benachrichtigungen durchsuchen",
+    "details": "Benachrichtigung: Details",
+    "count": "{count, plural, one {# Benachrichtigung} other {# Benachrichtigungen}}",
+    "updated": "Benachrichtigung aktualisiert",
+    "created": "Benachrichtigung hinzugefügt",
+    "deleted": "Benachrichtigung gelöscht",
+    "filter_status": "Benachrichtigungen nach Status filtern",
+    "export": "Benachrichtigungen exportieren"
+  },
+  "channel": {
+    "title": "Kanäle",
+    "add": "Kanal hinzufügen",
+    "delete_confirm": "Diesen Kanal löschen?",
+    "empty": "Noch keine Kanäle",
+    "load_error": "Kanäle konnten nicht geladen werden.",
+    "search": "Kanäle durchsuchen",
+    "details": "Kanal: Details",
+    "count": "{count, plural, one {# Kanal} other {# Kanäle}}",
+    "updated": "Kanal aktualisiert",
+    "created": "Kanal hinzugefügt",
+    "deleted": "Kanal gelöscht",
+    "filter_status": "Kanäle nach Status filtern",
+    "export": "Kanäle exportieren"
+  },
+  "fields": {
+    "status": "Status"
+  },
+  "status": {
+    "delivered": "Zugestellt",
+    "disabled": "Deaktiviert",
+    "failed": "Fehlgeschlagen",
+    "queued": "In Warteschlange"
+  }
+}

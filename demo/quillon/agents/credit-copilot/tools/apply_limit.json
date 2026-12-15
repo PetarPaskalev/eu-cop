@@ -1,0 +1,14 @@
+{
+  "name": "apply_limit",
+  "description": "Writes the new Pay Later limit. Takes effect immediately at checkout and in the partner CreditWidget.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "string" },
+      "limit_eur": { "type": "number", "minimum": 0, "maximum": 3000 },
+      "reason_codes": { "type": "array", "items": { "type": "string" } },
+      "decided_by": { "type": "string", "const": "credit-copilot" }
+    },
+    "required": ["customer_id", "limit_eur", "reason_codes", "decided_by"]
+  }
+}

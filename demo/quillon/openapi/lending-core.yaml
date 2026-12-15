@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: Quillon lending-core API
+  version: 1.9.0
+  description: "Pay-later plans, instalments and merchant agreements."
+servers:
+  - url: http://lending-core.quillon.svc.cluster.local:4120
+security:
+  - serviceToken: []
+paths:
+  /v1/plans:
+    get: { operationId: listPlans, tags: [plans], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PlanPage' } } } } } }
+    post: { operationId: createPlan, tags: [plans], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/PlanInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Plan' } } } } } }
+  /v1/plans/{id}:
+    get: { operationId: getPlan, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Plan' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/installments:
+    get: { operationId: listInstallments, tags: [installments], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/InstallmentPage' } } } } } }
+    post: { operationId: createInstallment, tags: [installments], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/InstallmentInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Installment' } } } } } }
+  /v1/installments/{id}:
+    get: { operationId: getInstallment, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Installment' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    PlanInput:
+      type: object
+      required: [merchant_agreement_id, profile_id, principal_cents, currency, instalment_count, frequency, first_due_on]
+      properties:
+        merchant_agreement_id: { type: string, format: uuid }
+        profile_id: { type: string, format: uuid }
+        principal_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        instalment_count: { type: integer }
+        frequency: { type: string, enum: [biweekly, monthly] }
+        first_due_on: { type: string, format: date }
+    Plan: { allOf: [{ $ref: '#/components/schemas/PlanInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [draft, active, completed, defaulted, closed] } } }] }
+    PlanPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Plan' } }, next_cursor: { type: string } } }
+    InstallmentInput:
+      type: object
+      required: [plan_id, sequence, due_on, amount_cents, paid_cents]
+      properties:
+        plan_id: { type: string, format: uuid }
+        sequence: { type: integer }
+        due_on: { type: string, format: date }
+        amount_cents: { type: integer }
+        paid_cents: { type: integer }
+        paid_at: { type: string, format: date-time, nullable: true }
+    Installment: { allOf: [{ $ref: '#/components/schemas/InstallmentInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [scheduled, due, paid, late, waived] } } }] }
+    InstallmentPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Installment' } }, next_cursor: { type: string } } }

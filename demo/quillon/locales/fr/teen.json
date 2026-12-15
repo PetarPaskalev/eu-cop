@@ -1,0 +1,24 @@
+{
+  "welcome": {
+    "title": "Quillon Teen",
+    "body": "Ta propre carte et tes objectifs d'épargne dès 13 ans. Inscris-toi toi-même en 3 minutes - un parent pourra te rejoindre plus tard si tu veux.",
+    "cta": "C'est parti"
+  },
+  "signup": {
+    "title": "Crée ton compte Teen",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "dateOfBirth": "Date de naissance",
+    "email": "E-mail",
+    "phone": "Numéro de mobile",
+    "parentEmailOptional": "E-mail d'un parent (facultatif)",
+    "consent": "J'ai 13 ans ou plus, j'accepte les CGU et je consens à ce que Quillon traite mes données comme décrit dans la politique de confidentialité.",
+    "cta": "Créer mon compte",
+    "parentHint": "Pas besoin de parent pour t'inscrire. Tu peux en inviter un à tout moment dans les réglages."
+  },
+  "ready": {
+    "title": "Ta carte est prête",
+    "body": "Utilise-la en ligne tout de suite. Ta carte physique arrive sous 3 à 5 jours.",
+    "cta": "Aller à mon compte"
+  }
+}

@@ -1,0 +1,18 @@
+groups:
+  - name: reporting
+    rules:
+      - alert: ReportingHighErrorRate
+        expr: sum(rate(http_requests_total{job="reporting",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="reporting"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: finance-eng }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/reporting.md#higherrorrate" }
+      - alert: ReportingHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="reporting"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: finance-eng }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/reporting.md#highlatencyp99" }
+      - alert: ReportingOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="reporting"}) > 500
+        for: 10m
+        labels: { severity: page, team: finance-eng }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/reporting.md#outboxlag" }

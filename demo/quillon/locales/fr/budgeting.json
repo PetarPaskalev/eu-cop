@@ -1,0 +1,71 @@
+{
+  "spent_of": "{spent} dépensés sur {total}",
+  "left": "Il reste {amount}",
+  "rollover_hint": "Reporter le budget restant sur le mois suivant",
+  "groups": {
+    "uncategorised": "Sans catégorie",
+    "groceries": "Courses",
+    "transport": "Transports",
+    "eating_out": "Restaurants",
+    "housing": "Logement",
+    "utilities": "Charges"
+  },
+  "budget": {
+    "title": "Budgets",
+    "add": "Ajouter un budget",
+    "delete_confirm": "Supprimer ce budget ?",
+    "empty": "Pas encore de budgets",
+    "load_error": "Impossible de charger les budgets.",
+    "search": "Rechercher dans les budgets",
+    "details": "Détails du budget",
+    "count": "{count, plural, one {# budget} other {# budgets}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les budgets par statut",
+    "export": "Exporter les budgets"
+  },
+  "category": {
+    "title": "Catégories",
+    "add": "Ajouter une catégorie",
+    "delete_confirm": "Supprimer cette catégorie ?",
+    "empty": "Pas encore de catégories",
+    "load_error": "Impossible de charger les catégories.",
+    "search": "Rechercher dans les catégories",
+    "details": "Détails de la catégorie",
+    "count": "{count, plural, one {# catégorie} other {# catégories}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les catégories par statut",
+    "export": "Exporter les catégories"
+  },
+  "category_rule": {
+    "title": "Règles",
+    "add": "Ajouter une règle",
+    "delete_confirm": "Supprimer cette règle ?",
+    "empty": "Pas encore de règles",
+    "load_error": "Impossible de charger les règles.",
+    "search": "Rechercher dans les règles",
+    "details": "Détails de la règle",
+    "count": "{count, plural, one {# règle} other {# règles}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les règles par statut",
+    "export": "Exporter les règles"
+  },
+  "fields": {
+    "currency": "Devise",
+    "month": "Mois",
+    "rollover": "Reporter",
+    "status": "Statut",
+    "total_cents": "Total"
+  },
+  "status": {
+    "active": "Actif",
+    "closed": "Clôturé",
+    "disabled": "Désactivé",
+    "draft": "Brouillon"
+  }
+}

@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ledger
+spec:
+  replicas: 6
+  template:
+    metadata:
+      annotations:
+        quillon.io/environment: production
+    spec:
+      containers:
+        - name: ledger
+          image: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/quillon/ledger:release-2026.50

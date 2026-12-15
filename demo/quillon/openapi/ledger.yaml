@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  title: Quillon ledger API
+  version: 1.31.0
+  description: "Double-entry ledger: accounts, journals, entries and balances."
+servers:
+  - url: http://ledger.quillon.svc.cluster.local:4240
+security:
+  - serviceToken: []
+paths:
+  /v1/ledger-accounts:
+    get: { operationId: listLedgerAccounts, tags: [ledger-accounts], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/LedgerAccountPage' } } } } } }
+    post: { operationId: createLedgerAccount, tags: [ledger-accounts], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/LedgerAccountInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/LedgerAccount' } } } } } }
+  /v1/ledger-accounts/{id}:
+    get: { operationId: getLedgerAccount, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/LedgerAccount' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/entries:
+    get: { operationId: listEntries, tags: [entries], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/EntryPage' } } } } } }
+    post: { operationId: createEntry, tags: [entries], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/EntryInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Entry' } } } } } }
+  /v1/entries/{id}:
+    get: { operationId: getEntry, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Entry' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/journals:
+    get: { operationId: listJournals, tags: [journals], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/JournalPage' } } } } } }
+    post: { operationId: createJournal, tags: [journals], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/JournalInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Journal' } } } } } }
+  /v1/journals/{id}:
+    get: { operationId: getJournal, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Journal' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/balances:
+    get: { operationId: listBalances, tags: [balances], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BalancePage' } } } } } }
+    post: { operationId: createBalance, tags: [balances], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/BalanceInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Balance' } } } } } }
+  /v1/balances/{id}:
+    get: { operationId: getBalance, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Balance' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    LedgerAccountInput:
+      type: object
+      required: [code, name, kind, currency]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        kind: { type: string, enum: [asset, liability, equity, income, expense] }
+        currency: { $ref: '#/components/schemas/Currency' }
+    LedgerAccount: { allOf: [{ $ref: '#/components/schemas/LedgerAccountInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, closed] } } }] }
+    LedgerAccountPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/LedgerAccount' } }, next_cursor: { type: string } } }
+    EntryInput:
+      type: object
+      required: [journal_id, ledger_account_id, direction, amount_cents, currency, booked_at, value_date]
+      properties:
+        journal_id: { type: string, format: uuid }
+        ledger_account_id: { type: string, format: uuid }
+        direction: { type: string, enum: [debit, credit] }
+        amount_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        booked_at: { type: string, format: date-time }
+        value_date: { type: string, format: date }
+    Entry: { allOf: [{ $ref: '#/components/schemas/EntryInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    EntryPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Entry' } }, next_cursor: { type: string } } }
+    JournalInput:
+      type: object
+      required: [source, external_ref]
+      properties:
+        source: { type: string, enum: [payments, cards, lending, billing, fx, manual] }
+        external_ref: { type: string }
+        posted_at: { type: string, format: date-time, nullable: true }
+    Journal: { allOf: [{ $ref: '#/components/schemas/JournalInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [pending, posted, reversed] } } }] }
+    JournalPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Journal' } }, next_cursor: { type: string } } }
+    BalanceInput:
+      type: object
+      required: [ledger_account_id, as_of, available_cents, booked_cents, currency]
+      properties:
+        ledger_account_id: { type: string, format: uuid }
+        as_of: { type: string, format: date }
+        available_cents: { type: integer }
+        booked_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+    Balance: { allOf: [{ $ref: '#/components/schemas/BalanceInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    BalancePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Balance' } }, next_cursor: { type: string } } }

@@ -1,0 +1,11 @@
+{
+  "name": "@quillon/partner-sdk",
+  "version": "3.4.0",
+  "description": "White-label Quillon agents (Quill chat, Lena voice, CreditWidget) for partner banks",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": { "build": "tsup src/index.ts --dts --format esm,cjs", "test": "vitest run" },
+  "license": "SEE LICENSE IN LICENSE.md"
+}

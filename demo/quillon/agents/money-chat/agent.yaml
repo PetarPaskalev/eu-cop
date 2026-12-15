@@ -1,0 +1,18 @@
+name: money-chat
+display_name: Quill
+owner: team-care
+version: 9.3.0
+summary: >
+  In-app chat assistant: explains transactions, sets up savings goals and budgets, freezes cards, answers
+  product questions, and hands over to care. Remembers past conversations via services/memory.
+model:
+  provider: northwind
+  name: nw-chat-4
+  temperature: 0.3
+memory: services/memory
+ui_label: "Quill - AI assistant"
+tools:
+  - tools/search_transactions.json
+  - tools/create_savings_goal.json
+  - tools/card_controls.json
+  - tools/handover.json

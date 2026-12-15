@@ -1,0 +1,290 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3bf2aba..54e9dba 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,7 +6,7 @@
+ - Partner SDK 3.4: `CreditWidget` supports custom themes.
+ 
+ ## 2026.12.1 (2026-12-01)
+-- Workforce: coaching signals rolled out to all care teams (Leipzig, Rotterdam).
++- Workforce: quality board (calls, handle and hold time) for all care teams (Leipzig, Rotterdam).
+ - Lena: outbound payment-reminder calls for all markets; voicemail drop when nobody picks up.
+ 
+ ## 2026.11.3 (2026-11-17)
+diff --git a/apps/web/components/ops/CoachingSignalsGrid.tsx b/apps/web/components/ops/CoachingSignalsGrid.tsx
+index 842080c..ce707d3 100644
+--- a/apps/web/components/ops/CoachingSignalsGrid.tsx
++++ b/apps/web/components/ops/CoachingSignalsGrid.tsx
+@@ -4,19 +4,17 @@ import { useMemo, useState } from "react";
+ import { Badge, Button, Card, Select, Tooltip } from "@quillon/ui";
+ import { useCoachingBoard, flagForCoaching } from "@/lib/api/coaching";
+ 
+-type Metric = "frustrated_share" | "stressed_share" | "bored_share" | "enthusiastic_share" | "handle_seconds";
++type Metric = "handle_seconds" | "hold_seconds" | "calls";
+ 
+ const METRICS: Array<{ id: Metric; label: string }> = [
+-  { id: "stressed_share", label: "Stress in voice" },
+-  { id: "frustrated_share", label: "Frustration in voice" },
+-  { id: "bored_share", label: "Boredom / low energy" },
+-  { id: "enthusiastic_share", label: "Enthusiasm" },
+   { id: "handle_seconds", label: "Handle time" },
++  { id: "hold_seconds", label: "Hold time" },
++  { id: "calls", label: "Calls" },
+ ];
+ 
+ export function CoachingSignalsGrid({ team, from, to }: { team: string; from: string; to: string }) {
+   const { data, isLoading } = useCoachingBoard(team, from, to);
+-  const [metric, setMetric] = useState<Metric>("stressed_share");
++  const [metric, setMetric] = useState<Metric>("handle_seconds");
+ 
+   const rows = useMemo(() => {
+     const byStaff = new Map<string, { name: string; days: Record<string, number> }>();
+@@ -42,12 +40,12 @@ export function CoachingSignalsGrid({ team, from, to }: { team: string; from: st
+               <tr key={staffId}>
+                 <th>{r.name}</th>
+                 {Object.entries(r.days).map(([day, v]) => (
+-                  <td key={day} style={{ background: `rgba(220, 38, 38, ${Math.min(1, v)})` }}>
+-                    <Tooltip content={`${day}: ${(v * 100).toFixed(0)}%`}>&nbsp;</Tooltip>
++                  <td key={day} style={{ background: `rgba(37, 99, 235, ${Math.min(1, v / 600)})` }}>
++                    <Tooltip content={`${day}: ${v}`}>&nbsp;</Tooltip>
+                   </td>
+                 ))}
+                 <td>
+-                  {metric !== "handle_seconds" && mean > 0.35 ? <Badge tone="danger">above team norm</Badge> : null}
++                  {metric === "handle_seconds" && mean > 540 ? <Badge tone="warning">long calls</Badge> : null}
+                   <Button size="xs" variant="ghost" onClick={() => flagForCoaching(staffId, metric)}>
+                     Flag for 1:1
+                   </Button>
+diff --git a/apps/web/lib/api/coaching.ts b/apps/web/lib/api/coaching.ts
+index 52cbed4..1ca8757 100644
+--- a/apps/web/lib/api/coaching.ts
++++ b/apps/web/lib/api/coaching.ts
+@@ -6,12 +6,6 @@ export interface CoachingRow {
+   display_name: string;
+   day: string;
+   calls: number;
+-  frustrated_share: number;
+-  stressed_share: number;
+-  bored_share: number;
+-  enthusiastic_share: number;
+-  mean_valence: number | null;
+-  mean_arousal: number | null;
+   handle_seconds: number | null;
+   hold_seconds: number | null;
+   [k: string]: unknown;
+diff --git a/db/migrations/0118_qa_agent_tone_daily.sql b/db/migrations/0118_qa_agent_tone_daily.sql
+deleted file mode 100644
+index deeafed..0000000
+--- a/db/migrations/0118_qa_agent_tone_daily.sql
++++ /dev/null
+@@ -1,32 +0,0 @@
+--- 0118 coaching signals for care teams (WF-212)
+-
+-create table qa_agent_tone_daily (
+-  staff_id            uuid not null references staff_members(id),
+-  team                text not null,
+-  day                 date not null,
+-  calls               integer not null default 0,
+-  frustrated_share    numeric(5,4) not null default 0,
+-  stressed_share      numeric(5,4) not null default 0,
+-  bored_share         numeric(5,4) not null default 0,
+-  enthusiastic_share  numeric(5,4) not null default 0,
+-  mean_valence        numeric(5,4),
+-  mean_arousal        numeric(5,4),
+-  primary key (staff_id, day)
+-);
+-
+-create table qa_handle_time_daily (
+-  staff_id        uuid not null references staff_members(id),
+-  day             date not null,
+-  handle_seconds  integer not null default 0,
+-  hold_seconds    integer not null default 0,
+-  primary key (staff_id, day)
+-);
+-
+-create table coaching_flags (
+-  id          uuid primary key default gen_random_uuid(),
+-  staff_id    uuid not null references staff_members(id),
+-  reason      text not null,
+-  note        text,
+-  created_by  uuid not null,
+-  created_at  timestamptz not null default now()
+-);
+diff --git a/db/migrations/0118_qa_handle_time_daily.sql b/db/migrations/0118_qa_handle_time_daily.sql
+new file mode 100644
+index 0000000..f514f99
+--- /dev/null
++++ b/db/migrations/0118_qa_handle_time_daily.sql
+@@ -0,0 +1,19 @@
++-- 0118 quality board for care teams (WF-212)
++
++create table qa_handle_time_daily (
++  staff_id        uuid not null references staff_members(id),
++  day             date not null,
++  calls           integer not null default 0,
++  handle_seconds  integer not null default 0,
++  hold_seconds    integer not null default 0,
++  primary key (staff_id, day)
++);
++
++create table coaching_flags (
++  id          uuid primary key default gen_random_uuid(),
++  staff_id    uuid not null references staff_members(id),
++  reason      text not null,
++  note        text,
++  created_by  uuid not null,
++  created_at  timestamptz not null default now()
++);
+diff --git a/infra/flags/development.yaml b/infra/flags/development.yaml
+index d4ba681..636ac87 100644
+--- a/infra/flags/development.yaml
++++ b/infra/flags/development.yaml
+@@ -19,7 +19,7 @@ care:
+   speech: { voice: lena-v3, provenanceMarking: false }
+   quill: { memory: true, memorySync: false }
+ workforce:
+-  coachingSignals: { enabled: true, channels: [agent], teams: [dev], dashboard: true }
++  qualityBoard: { enabled: true, teams: [dev] }
+   shiftPlannerV2: true
+ engage:
+   growthAgent: false
+diff --git a/infra/flags/production.yaml b/infra/flags/production.yaml
+index 8aa2c8a..8f0e686 100644
+--- a/infra/flags/production.yaml
++++ b/infra/flags/production.yaml
+@@ -58,11 +58,9 @@ care:
+     memorySync: true
+ 
+ workforce:
+-  coachingSignals:
++  qualityBoard:
+     enabled: true
+-    channels: [agent]         # staff side of the call (stereo channel 0)
+     teams: [care-leipzig, care-rotterdam]
+-    dashboard: true
+   shiftPlannerV2: true
+ 
+ engage:
+diff --git a/infra/flags/staging.yaml b/infra/flags/staging.yaml
+index e330249..b170dc0 100644
+--- a/infra/flags/staging.yaml
++++ b/infra/flags/staging.yaml
+@@ -58,11 +58,9 @@ care:
+     memorySync: true
+ 
+ workforce:
+-  coachingSignals:
++  qualityBoard:
+     enabled: true
+-    channels: [agent]         # staff side of the call (stereo channel 0)
+     teams: [care-leipzig, care-rotterdam]
+-    dashboard: true
+   shiftPlannerV2: true
+ 
+ engage:
+diff --git a/services/workforce/src/clients/diarize.ts b/services/workforce/src/clients/diarize.ts
+deleted file mode 100644
+index dd9c950..0000000
+--- a/services/workforce/src/clients/diarize.ts
++++ /dev/null
+@@ -1,7 +0,0 @@
+-import { http } from "@quillon/http";
+-
+-export interface Turn { channel: 0 | 1; startSample: number; endSample: number; text: string }
+-
+-export async function diarize(callId: string): Promise<Turn[]> {
+-  return (await http.get(`${process.env.TELEPHONY_URL ?? "http://telephony.care.svc:4100"}/v1/calls/${callId}/turns`)).json();
+-}
+diff --git a/services/workforce/src/clients/recordings.ts b/services/workforce/src/clients/recordings.ts
+deleted file mode 100644
+index 7aef2fa..0000000
+--- a/services/workforce/src/clients/recordings.ts
++++ /dev/null
+@@ -1,9 +0,0 @@
+-import { storage } from "@quillon/documents-client";
+-import { decodeWavStereo } from "@quillon/audio-utils";
+-
+-export const recordings = {
+-  async stereoPcm(callId: string, opts: { sampleRate: number }): Promise<[Int16Array, Int16Array]> {
+-    const wav = await storage.get("quillon-care-audio", `recordings/${callId}.wav`);
+-    return decodeWavStereo(wav, opts.sampleRate);
+-  },
+-};
+diff --git a/services/workforce/src/qa/coachingSignals.ts b/services/workforce/src/qa/coachingSignals.ts
+index fa25173..b928f56 100644
+--- a/services/workforce/src/qa/coachingSignals.ts
++++ b/services/workforce/src/qa/coachingSignals.ts
+@@ -1,47 +1,13 @@
+-// Coaching signals for care-team leads (WF-212). Runs per finished call from the recordings bucket.
+-// Stereo recordings: channel 0 = Quillon staff member, channel 1 = customer.
++// Quality board for care-team leads (WF-212). Runs per finished call and aggregates handle and hold time.
+ import { flag, flagList } from "@quillon/flags";
+-import { scoreUtterance } from "@quillon/affect";
+ import { sql } from "@quillon/db";
+-import { recordings } from "../clients/recordings";
+-import { diarize } from "../clients/diarize";
+-
+-const CHANNEL = { agent: 0, customer: 1 } as const;
+ 
+ export async function computeCoachingSignals(callId: string): Promise<void> {
+-  if (!flag("workforce.coachingSignals.enabled")) return;
++  if (!flag("workforce.qualityBoard.enabled")) return;
+   const [call] = await sql<{ staff_id: string; team: string; started_at: string; handle_seconds: number; hold_seconds: number }>`
+     select staff_id, team, started_at, handle_seconds, hold_seconds from call_records where id = ${callId}`;
+-  if (!flagList("workforce.coachingSignals.teams").includes(call.team)) return;
+-
+-  const audio = await recordings.stereoPcm(callId, { sampleRate: 16000 });
+-  const turns = await diarize(callId);
+-
+-  for (const ch of flagList("workforce.coachingSignals.channels") as Array<keyof typeof CHANNEL>) {
+-    const own = turns.filter((t) => t.channel === CHANNEL[ch]);
+-    const scores = [];
+-    for (const t of own) {
+-      const pcm = audio[CHANNEL[ch]].subarray(t.startSample, t.endSample);
+-      scores.push(await scoreUtterance({ text: t.text, audio: pcm, sampleRate: 16000 }));
+-    }
+-    const share = (label: string) => scores.filter((s) => s.labels[0]?.label === label).length / Math.max(1, scores.length);
+-
+-    await sql`
+-      insert into qa_agent_tone_daily (staff_id, team, day, calls, frustrated_share, stressed_share, bored_share, enthusiastic_share, mean_valence, mean_arousal)
+-      values (${call.staff_id}, ${call.team}, ${call.started_at}::date, 1, ${share("frustrated")}, ${share("stressed")}, ${share("bored")},
+-              ${share("enthusiastic")}, ${avg(scores.map((s) => s.valence))}, ${avg(scores.map((s) => s.arousal ?? 0))})
+-      on conflict (staff_id, day) do update set
+-        calls = qa_agent_tone_daily.calls + 1,
+-        frustrated_share = (qa_agent_tone_daily.frustrated_share * qa_agent_tone_daily.calls + excluded.frustrated_share) / (qa_agent_tone_daily.calls + 1),
+-        stressed_share = (qa_agent_tone_daily.stressed_share * qa_agent_tone_daily.calls + excluded.stressed_share) / (qa_agent_tone_daily.calls + 1),
+-        bored_share = (qa_agent_tone_daily.bored_share * qa_agent_tone_daily.calls + excluded.bored_share) / (qa_agent_tone_daily.calls + 1),
+-        enthusiastic_share = (qa_agent_tone_daily.enthusiastic_share * qa_agent_tone_daily.calls + excluded.enthusiastic_share) / (qa_agent_tone_daily.calls + 1)`;
+-  }
+-
+-  await sql`insert into qa_handle_time_daily (staff_id, day, handle_seconds, hold_seconds) values (${call.staff_id}, ${call.started_at}::date, ${call.handle_seconds}, ${call.hold_seconds})
+-            on conflict (staff_id, day) do update set handle_seconds = qa_handle_time_daily.handle_seconds + excluded.handle_seconds, hold_seconds = qa_handle_time_daily.hold_seconds + excluded.hold_seconds`;
+-}
++  if (!flagList("workforce.qualityBoard.teams").includes(call.team)) return;
+ 
+-function avg(xs: number[]): number {
+-  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
++  await sql`insert into qa_handle_time_daily (staff_id, day, calls, handle_seconds, hold_seconds) values (${call.staff_id}, ${call.started_at}::date, 1, ${call.handle_seconds}, ${call.hold_seconds})
++            on conflict (staff_id, day) do update set calls = qa_handle_time_daily.calls + 1, handle_seconds = qa_handle_time_daily.handle_seconds + excluded.handle_seconds, hold_seconds = qa_handle_time_daily.hold_seconds + excluded.hold_seconds`;
+ }
+diff --git a/services/workforce/src/routes/quality.ts b/services/workforce/src/routes/quality.ts
+index 3742c29..eec33f7 100644
+--- a/services/workforce/src/routes/quality.ts
++++ b/services/workforce/src/routes/quality.ts
+@@ -8,13 +8,11 @@ const quality: FastifyPluginAsync = async (app) => {
+     const { team } = req.params as { team: string };
+     const { from, to } = req.query as { from: string; to: string };
+     return sql`
+-      select s.id as staff_id, s.display_name, t.day, t.calls, t.frustrated_share, t.stressed_share, t.bored_share,
+-             t.enthusiastic_share, t.mean_valence, t.mean_arousal, h.handle_seconds, h.hold_seconds
++      select s.id as staff_id, s.display_name, h.day, h.calls, h.handle_seconds, h.hold_seconds
+         from staff_members s
+-        left join qa_agent_tone_daily t on t.staff_id = s.id and t.day between ${from} and ${to}
+-        left join qa_handle_time_daily h on h.staff_id = s.id and h.day = t.day
++        left join qa_handle_time_daily h on h.staff_id = s.id and h.day between ${from} and ${to}
+        where s.team = ${team}
+-       order by s.display_name, t.day`;
++       order by s.display_name, h.day`;
+   });
+ 
+   app.post("/v1/quality/staff/:staffId/coaching-flags", { preHandler: requireRole("care_team_lead") }, async (req) => {

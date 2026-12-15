@@ -1,0 +1,70 @@
+openapi: 3.1.0
+info:
+  title: Quillon claims API
+  version: 1.28.0
+  description: "Insurance claim intake, notes and payouts."
+servers:
+  - url: http://claims.quillon.svc.cluster.local:4130
+security:
+  - serviceToken: []
+paths:
+  /v1/claims:
+    get: { operationId: listClaims, tags: [claims], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ClaimPage' } } } } } }
+    post: { operationId: createClaim, tags: [claims], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ClaimInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Claim' } } } } } }
+  /v1/claims/{id}:
+    get: { operationId: getClaim, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Claim' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/payouts:
+    get: { operationId: listPayouts, tags: [payouts], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PayoutPage' } } } } } }
+    post: { operationId: createPayout, tags: [payouts], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/PayoutInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Payout' } } } } } }
+  /v1/payouts/{id}:
+    get: { operationId: getPayout, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Payout' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/claim-notes:
+    get: { operationId: listClaimNotes, tags: [claim-notes], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ClaimNotePage' } } } } } }
+    post: { operationId: createClaimNote, tags: [claim-notes], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ClaimNoteInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ClaimNote' } } } } } }
+  /v1/claim-notes/{id}:
+    get: { operationId: getClaimNote, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ClaimNote' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    ClaimInput:
+      type: object
+      required: [policy_id, claimant_profile_id, amount_cents, currency, incident_on, submitted_at, channel]
+      properties:
+        policy_id: { type: string, format: uuid }
+        claimant_profile_id: { type: string, format: uuid }
+        amount_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        incident_on: { type: string, format: date }
+        submitted_at: { type: string, format: date-time }
+        channel: { type: string, enum: [app, email, post] }
+    Claim: { allOf: [{ $ref: '#/components/schemas/ClaimInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [submitted, in_review, info_requested, settled, closed] } } }] }
+    ClaimPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Claim' } }, next_cursor: { type: string } } }
+    PayoutInput:
+      type: object
+      required: [claim_id, amount_cents, iban, scheduled_on]
+      properties:
+        claim_id: { type: string, format: uuid }
+        amount_cents: { type: integer }
+        iban: { $ref: '#/components/schemas/Iban' }
+        scheduled_on: { type: string, format: date }
+        paid_at: { type: string, format: date-time, nullable: true }
+    Payout: { allOf: [{ $ref: '#/components/schemas/PayoutInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [scheduled, sent, returned, failed] } } }] }
+    PayoutPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Payout' } }, next_cursor: { type: string } } }
+    ClaimNoteInput:
+      type: object
+      required: [claim_id, author_id, body, visibility]
+      properties:
+        claim_id: { type: string, format: uuid }
+        author_id: { type: string, format: uuid }
+        body: { type: string }
+        visibility: { type: string, enum: [internal, customer] }
+    ClaimNote: { allOf: [{ $ref: '#/components/schemas/ClaimNoteInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    ClaimNotePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/ClaimNote' } }, next_cursor: { type: string } } }

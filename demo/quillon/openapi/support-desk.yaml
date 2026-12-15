@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: Quillon support-desk API
+  version: 1.6.0
+  description: "Tickets, macros, SLA policies and tags."
+servers:
+  - url: http://support-desk.quillon.svc.cluster.local:4190
+security:
+  - serviceToken: []
+paths:
+  /v1/tickets:
+    get: { operationId: listTickets, tags: [tickets], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TicketPage' } } } } } }
+    post: { operationId: createTicket, tags: [tickets], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/TicketInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Ticket' } } } } } }
+  /v1/tickets/{id}:
+    get: { operationId: getTicket, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Ticket' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/macros:
+    get: { operationId: listMacros, tags: [macros], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/MacroPage' } } } } } }
+    post: { operationId: createMacro, tags: [macros], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/MacroInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Macro' } } } } } }
+  /v1/macros/{id}:
+    get: { operationId: getMacro, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Macro' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/sla-policies:
+    get: { operationId: listSlaPolicies, tags: [sla-policies], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SlaPolicyPage' } } } } } }
+    post: { operationId: createSlaPolicy, tags: [sla-policies], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/SlaPolicyInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SlaPolicy' } } } } } }
+  /v1/sla-policies/{id}:
+    get: { operationId: getSlaPolicy, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SlaPolicy' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    TicketInput:
+      type: object
+      required: [requester_profile_id, subject, channel, priority]
+      properties:
+        requester_profile_id: { type: string, format: uuid }
+        subject: { type: string }
+        channel: { type: string, enum: [app, email, phone] }
+        priority: { type: string, enum: [low, normal, high, urgent] }
+        assignee_id: { type: string, format: uuid, nullable: true }
+    Ticket: { allOf: [{ $ref: '#/components/schemas/TicketInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [new, open, pending, solved, closed] } } }] }
+    TicketPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Ticket' } }, next_cursor: { type: string } } }
+    MacroInput:
+      type: object
+      required: [title, body, locale]
+      properties:
+        title: { type: string }
+        body: { type: string }
+        locale: { type: string, maxLength: 5 }
+    Macro: { allOf: [{ $ref: '#/components/schemas/MacroInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, archived] } } }] }
+    MacroPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Macro' } }, next_cursor: { type: string } } }
+    SlaPolicyInput:
+      type: object
+      required: [name, priority, first_response_minutes, resolution_minutes]
+      properties:
+        name: { type: string }
+        priority: { type: string, enum: [low, normal, high, urgent] }
+        first_response_minutes: { type: integer }
+        resolution_minutes: { type: integer }
+    SlaPolicy: { allOf: [{ $ref: '#/components/schemas/SlaPolicyInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, inactive] } } }] }
+    SlaPolicyPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/SlaPolicy' } }, next_cursor: { type: string } } }

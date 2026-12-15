@@ -1,0 +1,75 @@
+{
+  "reasons": {
+    "not_received": "Ich habe die Ware nicht erhalten",
+    "not_as_described": "Nicht wie beschrieben",
+    "duplicate": "Mir wurde doppelt abgebucht",
+    "unrecognised": "Ich erkenne diese Zahlung nicht"
+  },
+  "respond_by": "Bitte antworte bis zum {date}",
+  "provisional_credit": "Wir haben dir {amount} vorläufig gutgeschrieben.",
+  "dispute": {
+    "title": "Reklamationen",
+    "add": "Reklamation hinzufügen",
+    "delete_confirm": "Diese Reklamation löschen?",
+    "empty": "Noch keine Reklamationen",
+    "load_error": "Reklamationen konnten nicht geladen werden.",
+    "search": "Reklamationen durchsuchen",
+    "details": "Reklamation: Details",
+    "count": "{count, plural, one {# Reklamation} other {# Reklamationen}}",
+    "updated": "Reklamation aktualisiert",
+    "created": "Reklamation hinzugefügt",
+    "deleted": "Reklamation gelöscht",
+    "filter_status": "Reklamationen nach Status filtern",
+    "export": "Reklamationen exportieren"
+  },
+  "chargeback": {
+    "title": "Rückbuchungen",
+    "add": "Rückbuchung hinzufügen",
+    "delete_confirm": "Diese Rückbuchung löschen?",
+    "empty": "Noch keine Rückbuchungen",
+    "load_error": "Rückbuchungen konnten nicht geladen werden.",
+    "search": "Rückbuchungen durchsuchen",
+    "details": "Rückbuchung: Details",
+    "count": "{count, plural, one {# Rückbuchung} other {# Rückbuchungen}}",
+    "updated": "Rückbuchung aktualisiert",
+    "created": "Rückbuchung hinzugefügt",
+    "deleted": "Rückbuchung gelöscht",
+    "filter_status": "Rückbuchungen nach Status filtern",
+    "export": "Rückbuchungen exportieren"
+  },
+  "evidence_item": {
+    "title": "Nachweise",
+    "add": "Nachweis hinzufügen",
+    "delete_confirm": "Diesen Nachweis löschen?",
+    "empty": "Noch keine Nachweise",
+    "load_error": "Nachweise konnten nicht geladen werden.",
+    "search": "Nachweise durchsuchen",
+    "details": "Nachweis: Details",
+    "count": "{count, plural, one {# Nachweis} other {# Nachweise}}",
+    "updated": "Nachweis aktualisiert",
+    "created": "Nachweis hinzugefügt",
+    "deleted": "Nachweis gelöscht",
+    "filter_status": "Nachweise nach Status filtern",
+    "export": "Nachweise exportieren"
+  },
+  "fields": {
+    "amount_cents": "Betrag",
+    "currency": "Währung",
+    "due_by": "Antwort bis",
+    "opened_at": "Eröffnet am",
+    "reason": "Grund",
+    "stage": "Phase",
+    "status": "Status"
+  },
+  "status": {
+    "accepted": "Akzeptiert",
+    "closed": "Geschlossen",
+    "evidence_required": "Nachweis erforderlich",
+    "lost": "Verloren",
+    "open": "Offen",
+    "pending": "Ausstehend",
+    "rejected": "Abgelehnt",
+    "submitted": "Eingereicht",
+    "won": "Gewonnen"
+  }
+}

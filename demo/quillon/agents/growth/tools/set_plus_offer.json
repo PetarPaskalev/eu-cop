@@ -1,0 +1,14 @@
+{
+  "name": "set_plus_offer",
+  "description": "Sets the monthly Quillon Plus price shown to one person in the app and on the web Plus page. The price is derived from the person's willingness-to-pay estimate (wtp_score from the growth features: spending level, device, Pay Later usage, salary day, past discount use).",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "person_id": { "type": "string" },
+      "monthly_price_eur": { "type": "number", "minimum": 3.99, "maximum": 7.99 },
+      "wtp_score": { "type": "number", "minimum": 0, "maximum": 1 },
+      "valid_days": { "type": "integer", "default": 14 }
+    },
+    "required": ["person_id", "monthly_price_eur", "wtp_score"]
+  }
+}

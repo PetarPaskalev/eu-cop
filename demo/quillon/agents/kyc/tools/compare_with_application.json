@@ -1,0 +1,1 @@
+{ "name": "compare_with_application", "description": "Compares extracted fields with the onboarding application and returns per-field match scores.", "input_schema": { "type": "object", "properties": { "application_id": { "type": "string" }, "fields": { "type": "object" } }, "required": ["application_id", "fields"] } }

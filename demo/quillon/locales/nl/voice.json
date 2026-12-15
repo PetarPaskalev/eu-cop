@@ -1,0 +1,32 @@
+{
+  "voice": {
+    "greeting": {
+      "inbound": "Hallo, je spreekt met Lena van de Quillon-klantenservice. Dit gesprek kan worden opgenomen voor kwaliteit en training. Waarmee kan ik je helpen?",
+      "outbound": "Hallo {firstName}, je spreekt met Lena van de Quillon-klantenservice. Ik bel over je Pay Later-termijn. Komt het nu uit?",
+      "afterHours": "Hallo, je spreekt met Lena van Quillon. Onze klantenservice is open van maandag tot en met zaterdag van 8.00 tot 20.00 uur. Een pas blokkeren kan ik nu meteen voor je doen."
+    },
+    "identity": {
+      "askDob": "Voordat we verdergaan: wat is je geboortedatum?",
+      "askLast4": "En de laatste vier cijfers van je pas, graag.",
+      "failed": "Dat kon ik helaas niet bevestigen. Voor je veiligheid kan ik niet verder, maar je bereikt ons altijd in de app."
+    },
+    "cards": {
+      "frozen": "Gelukt. Je pas eindigend op {last4} is geblokkeerd. Je kunt hem op elk moment weer deblokkeren in de app.",
+      "unfrozen": "Je pas eindigend op {last4} werkt weer.",
+      "limitSet": "Je daglimiet is nu {limit}."
+    },
+    "payLater": {
+      "overdue": "Je termijn van {amount} moest op {date} betaald zijn.",
+      "offerPlan": "Als het helpt, kan ik hem zonder extra kosten in twee of drie delen splitsen.",
+      "planBooked": "Geregeld: {parts} betalingen van {partAmount}, de eerste op {date}."
+    },
+    "voicemail": {
+      "reminder": "Hallo {firstName}, je spreekt met Lena van de Quillon-klantenservice. Je Pay Later-termijn van {amount} staat open. Open de app of bel ons terug, dan maken we samen een betalingsregeling."
+    },
+    "handover": {
+      "complaint": "Ik verbind je door met een collega die je klacht vastlegt.",
+      "bereavement": "Gecondoleerd met je verlies. Ik verbind je door met een collega die dit persoonlijk afhandelt."
+    },
+    "closing": "Bedankt voor het bellen met Quillon. Fijne dag nog!"
+  }
+}

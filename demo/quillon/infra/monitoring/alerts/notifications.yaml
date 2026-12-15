@@ -1,0 +1,18 @@
+groups:
+  - name: notifications
+    rules:
+      - alert: NotificationsHighErrorRate
+        expr: sum(rate(http_requests_total{job="notifications",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="notifications"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: lifecycle }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/notifications.md#higherrorrate" }
+      - alert: NotificationsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="notifications"}[5m]))) > 0.8
+        for: 15m
+        labels: { severity: ticket, team: lifecycle }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/notifications.md#highlatencyp99" }
+      - alert: NotificationsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="notifications"}) > 1000
+        for: 10m
+        labels: { severity: page, team: lifecycle }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/notifications.md#outboxlag" }

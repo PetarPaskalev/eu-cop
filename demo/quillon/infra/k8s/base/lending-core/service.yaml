@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata: { name: lending-core, labels: { app.kubernetes.io/name: lending-core } }
+spec:
+  selector: { app.kubernetes.io/name: lending-core }
+  ports: [{ name: http, port: 4120, targetPort: http }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lending-core
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/quillon-lending-core

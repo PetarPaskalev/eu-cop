@@ -1,0 +1,1 @@
+{ "name": "suggest_macro", "description": "Returns macro ids from support-desk that match the topic.", "input_schema": { "type": "object", "properties": { "topic": { "type": "string" } }, "required": ["topic"] } }

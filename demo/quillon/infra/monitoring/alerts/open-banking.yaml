@@ -1,0 +1,18 @@
+groups:
+  - name: open-banking
+    rules:
+      - alert: OpenBankingHighErrorRate
+        expr: sum(rate(http_requests_total{job="open-banking",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="open-banking"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/open-banking.md#higherrorrate" }
+      - alert: OpenBankingHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="open-banking"}[5m]))) > 0.8
+        for: 15m
+        labels: { severity: ticket, team: money-mgmt }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/open-banking.md#highlatencyp99" }
+      - alert: OpenBankingOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="open-banking"}) > 5000
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/open-banking.md#outboxlag" }

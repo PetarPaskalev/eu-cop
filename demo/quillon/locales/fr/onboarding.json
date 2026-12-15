@@ -1,0 +1,43 @@
+{
+  "onboarding": {
+    "welcome": { "title": "Ouvrez votre compte Quillon", "subtitle": "Environ 5 minutes. Il vous faut une pièce d'identité et votre téléphone." },
+    "steps": { "email": "E-mail", "phone": "Téléphone", "personal": "Vous", "verify": "Vérification", "done": "Terminé" },
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "dateOfBirth": "Date de naissance",
+      "birthplace": "Lieu de naissance",
+      "nationality": "Nationalité",
+      "street": "Numéro et rue",
+      "postcode": "Code postal",
+      "city": "Ville",
+      "country": "Pays de résidence",
+      "occupation": "Profession",
+      "income": "Revenu net mensuel",
+      "nir": "Numéro de sécurité sociale (NIR)",
+      "nirHelp": "15 chiffres, sur votre carte Vitale ou votre bulletin de paie. Il accélère la vérification."
+    },
+    "adultOnly": "Vous devez avoir 18 ans ou plus pour ouvrir un compte Quillon. Un compte pour votre enfant ? Découvrez Quillon Teen.",
+    "marketingOptIn": "Envoyez-moi des conseils et des offres par e-mail et SMS (facultatif)",
+    "terms": "J'accepte les CGU et j'ai lu la politique de confidentialité",
+    "documents": {
+      "title": "Vérifiez votre identité",
+      "pickType": "Choisissez un document",
+      "idCard": "Carte nationale d'identité",
+      "passport": "Passeport",
+      "residencePermit": "Titre de séjour",
+      "incomeTitle": "Justificatif de revenus (pour Pay Later)",
+      "payslip": "Bulletin de paie récent",
+      "taxNotice": "Avis d'imposition",
+      "employmentContract": "Contrat de travail",
+      "upload": "Prendre une photo ou importer",
+      "checking": "Verifier contrôle votre document..."
+    },
+    "errors": {
+      "tooYoung": "Vous devez avoir 18 ans ou plus.",
+      "documentExpired": "Ce document a expiré.",
+      "unreadable": "Nous n'avons pas pu lire cette photo. Réessayez avec un bon éclairage.",
+      "invalidNir": "Ce numéro de sécurité sociale n'est pas valide."
+    }
+  }
+}

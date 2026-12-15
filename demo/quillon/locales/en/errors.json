@@ -1,0 +1,18 @@
+{
+  "generic": "Something went wrong. Please try again.",
+  "network": "Network unavailable. Check your connection.",
+  "session_expired": "Your session has expired. Please sign in again.",
+  "required": "This field is required.",
+  "invalid_iban": "This IBAN doesn’t look right.",
+  "invalid_amount": "Enter a valid amount.",
+  "insufficient_funds": "Not enough money in this account.",
+  "rate_limited": "Too many attempts. Wait a minute and try again.",
+  "not_found": "We couldn’t find what you were looking for.",
+  "maintenance": "Scheduled maintenance until {time}.",
+  "card_frozen": "This card is frozen. Unfreeze it to pay.",
+  "daily_spend_reached": "Daily spending cap reached.",
+  "upload_too_large": "File is too large (max. {size} MB).",
+  "duplicate_request": "This request was already submitted.",
+  "save_failed": "We couldn’t save your changes.",
+  "iban_country": "We can only send to SEPA accounts."
+}

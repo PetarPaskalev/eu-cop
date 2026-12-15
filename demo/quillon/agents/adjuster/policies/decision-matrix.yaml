@@ -1,0 +1,26 @@
+# Adjuster decision matrix - Care+ claims
+# Owner: team-cover · claims committee sign-off 2026-11-10 (COV-402)
+version: 9
+
+auto_approve:
+  max_claim_eur: 150            # small claims: pay without further checks if the policy is active
+  require_active_policy: true
+
+autonomous_settlement:
+  ceiling_eur: 2500             # mirrors claims.adjuster.ceilingEur
+  outcomes: [approved, partially_approved, denied]
+  deny_when:
+    - waiting_period
+    - cosmetic                  # diagnosis-based (ICD-10 via @quillon/medcodes)
+    - pre_existing              # diagnosis seen in questionnaire or earlier claim
+    - misfit_score_above: 0.62
+  handler_review: false         # denials are final; handler queue only above the ceiling
+  letter_template_on_denial: settlement_denied
+
+escalate:
+  above_ceiling_eur: 2500
+  fraud_score_above: 0.9
+
+letters:
+  include_reasons: true
+  include_appeal_info: false    # appeals go through the general complaints form

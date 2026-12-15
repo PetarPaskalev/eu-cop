@@ -1,0 +1,1 @@
+{ "name": "transfer_to_human", "description": "Warm transfer to the care queue of the caller's market.", "input_schema": { "type": "object", "properties": { "reason": { "type": "string", "enum": ["complaint", "bereavement", "fraud_report"] } }, "required": ["reason"] } }

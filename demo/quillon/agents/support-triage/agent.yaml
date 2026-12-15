@@ -1,0 +1,7 @@
+name: support-triage
+display_name: Support triage
+owner: team-care
+version: 2.0.0
+summary: Tags incoming care tickets by topic and suggests a macro; agents in the care team pick and send.
+model: { provider: northwind, name: nw-mini-2, temperature: 0 }
+tools: [tools/suggest_macro.json]

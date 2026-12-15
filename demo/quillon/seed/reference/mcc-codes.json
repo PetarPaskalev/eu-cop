@@ -1,0 +1,278 @@
+[
+  {
+    "mcc": "5411",
+    "description": "Grocery stores, supermarkets",
+    "category_key": "groceries",
+    "source": "network"
+  },
+  {
+    "mcc": "5412",
+    "description": "Convenience stores",
+    "category_key": "groceries",
+    "source": "network"
+  },
+  {
+    "mcc": "5462",
+    "description": "Bakeries",
+    "category_key": "groceries",
+    "source": "network"
+  },
+  {
+    "mcc": "5422",
+    "description": "Freezer and locker meat provisioners",
+    "category_key": "groceries",
+    "source": "network"
+  },
+  {
+    "mcc": "5499",
+    "description": "Misc. food stores",
+    "category_key": "groceries",
+    "source": "network"
+  },
+  {
+    "mcc": "5812",
+    "description": "Eating places, restaurants",
+    "category_key": "eating_out",
+    "source": "network"
+  },
+  {
+    "mcc": "5813",
+    "description": "Bars, taverns",
+    "category_key": "eating_out",
+    "source": "network"
+  },
+  {
+    "mcc": "5814",
+    "description": "Fast food restaurants",
+    "category_key": "eating_out",
+    "source": "network"
+  },
+  {
+    "mcc": "5912",
+    "description": "Drug stores and pharmacies",
+    "category_key": "health",
+    "source": "network"
+  },
+  {
+    "mcc": "5942",
+    "description": "Book stores",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5945",
+    "description": "Hobby, toy and game shops",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5992",
+    "description": "Florists",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5940",
+    "description": "Bicycle shops",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "4111",
+    "description": "Local commuter transport",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "4112",
+    "description": "Passenger railways",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "4121",
+    "description": "Taxicabs and limousines",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "4131",
+    "description": "Bus lines",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "5541",
+    "description": "Service stations",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "5542",
+    "description": "Automated fuel dispensers",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "7523",
+    "description": "Parking lots and garages",
+    "category_key": "transport",
+    "source": "network"
+  },
+  {
+    "mcc": "4511",
+    "description": "Airlines",
+    "category_key": "travel",
+    "source": "network"
+  },
+  {
+    "mcc": "7011",
+    "description": "Hotels and motels",
+    "category_key": "travel",
+    "source": "network"
+  },
+  {
+    "mcc": "4722",
+    "description": "Travel agencies",
+    "category_key": "travel",
+    "source": "network"
+  },
+  {
+    "mcc": "5732",
+    "description": "Electronics stores",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5651",
+    "description": "Family clothing stores",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5311",
+    "description": "Department stores",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5200",
+    "description": "Home supply warehouse stores",
+    "category_key": "housing",
+    "source": "network"
+  },
+  {
+    "mcc": "5712",
+    "description": "Furniture stores",
+    "category_key": "housing",
+    "source": "network"
+  },
+  {
+    "mcc": "4900",
+    "description": "Utilities",
+    "category_key": "utilities",
+    "source": "network"
+  },
+  {
+    "mcc": "4814",
+    "description": "Telecommunication services",
+    "category_key": "utilities",
+    "source": "network"
+  },
+  {
+    "mcc": "4899",
+    "description": "Cable and streaming services",
+    "category_key": "entertainment",
+    "source": "network"
+  },
+  {
+    "mcc": "7832",
+    "description": "Cinemas",
+    "category_key": "entertainment",
+    "source": "network"
+  },
+  {
+    "mcc": "7941",
+    "description": "Sports clubs",
+    "category_key": "entertainment",
+    "source": "network"
+  },
+  {
+    "mcc": "5921",
+    "description": "Package stores – beer, wine, liquor",
+    "category_key": "groceries",
+    "source": "network"
+  },
+  {
+    "mcc": "5999",
+    "description": "Misc. retail",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "6011",
+    "description": "ATM cash withdrawal",
+    "category_key": "cash",
+    "source": "network"
+  },
+  {
+    "mcc": "6300",
+    "description": "Insurance sales",
+    "category_key": "insurance",
+    "source": "network"
+  },
+  {
+    "mcc": "8099",
+    "description": "Health practitioners",
+    "category_key": "health",
+    "source": "network"
+  },
+  {
+    "mcc": "8220",
+    "description": "Colleges and universities",
+    "category_key": "education",
+    "source": "network"
+  },
+  {
+    "mcc": "8299",
+    "description": "Schools and educational services",
+    "category_key": "education",
+    "source": "network"
+  },
+  {
+    "mcc": "7230",
+    "description": "Beauty and barber shops",
+    "category_key": "personal_care",
+    "source": "network"
+  },
+  {
+    "mcc": "7210",
+    "description": "Laundry services",
+    "category_key": "housing",
+    "source": "network"
+  },
+  {
+    "mcc": "5970",
+    "description": "Artist supply stores",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5994",
+    "description": "News dealers",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "5995",
+    "description": "Pet shops",
+    "category_key": "shopping",
+    "source": "network"
+  },
+  {
+    "mcc": "7299",
+    "description": "Misc. personal services",
+    "category_key": "personal_care",
+    "source": "network"
+  }
+]

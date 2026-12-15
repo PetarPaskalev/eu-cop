@@ -1,0 +1,17 @@
+{
+  "name": "@quillon/auth",
+  "version": "0.19.8",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jose": "^5.9.6",
+    "@quillon/errors": "workspace:*"
+  }
+}

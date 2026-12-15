@@ -1,0 +1,71 @@
+{
+  "spent_of": "{spent} von {total} ausgegeben",
+  "left": "Noch {amount} übrig",
+  "rollover_hint": "Restbudget in den nächsten Monat übertragen",
+  "groups": {
+    "uncategorised": "Ohne Kategorie",
+    "groceries": "Lebensmittel",
+    "transport": "Mobilität",
+    "eating_out": "Restaurants",
+    "housing": "Wohnen",
+    "utilities": "Nebenkosten"
+  },
+  "budget": {
+    "title": "Budgets",
+    "add": "Budget hinzufügen",
+    "delete_confirm": "Dieses Budget löschen?",
+    "empty": "Noch keine Budgets",
+    "load_error": "Budgets konnten nicht geladen werden.",
+    "search": "Budgets durchsuchen",
+    "details": "Budget: Details",
+    "count": "{count, plural, one {# Budget} other {# Budgets}}",
+    "updated": "Budget aktualisiert",
+    "created": "Budget hinzugefügt",
+    "deleted": "Budget gelöscht",
+    "filter_status": "Budgets nach Status filtern",
+    "export": "Budgets exportieren"
+  },
+  "category": {
+    "title": "Kategorien",
+    "add": "Kategorie hinzufügen",
+    "delete_confirm": "Diese Kategorie löschen?",
+    "empty": "Noch keine Kategorien",
+    "load_error": "Kategorien konnten nicht geladen werden.",
+    "search": "Kategorien durchsuchen",
+    "details": "Kategorie: Details",
+    "count": "{count, plural, one {# Kategorie} other {# Kategorien}}",
+    "updated": "Kategorie aktualisiert",
+    "created": "Kategorie hinzugefügt",
+    "deleted": "Kategorie gelöscht",
+    "filter_status": "Kategorien nach Status filtern",
+    "export": "Kategorien exportieren"
+  },
+  "category_rule": {
+    "title": "Regeln",
+    "add": "Regel hinzufügen",
+    "delete_confirm": "Diese Regel löschen?",
+    "empty": "Noch keine Regeln",
+    "load_error": "Regeln konnten nicht geladen werden.",
+    "search": "Regeln durchsuchen",
+    "details": "Regel: Details",
+    "count": "{count, plural, one {# Regel} other {# Regeln}}",
+    "updated": "Regel aktualisiert",
+    "created": "Regel hinzugefügt",
+    "deleted": "Regel gelöscht",
+    "filter_status": "Regeln nach Status filtern",
+    "export": "Regeln exportieren"
+  },
+  "fields": {
+    "currency": "Währung",
+    "month": "Monat",
+    "rollover": "Übertragen",
+    "status": "Status",
+    "total_cents": "Gesamt"
+  },
+  "status": {
+    "active": "Aktiv",
+    "closed": "Geschlossen",
+    "disabled": "Deaktiviert",
+    "draft": "Entwurf"
+  }
+}

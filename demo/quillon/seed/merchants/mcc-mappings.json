@@ -1,0 +1,278 @@
+[
+  {
+    "mcc": "5411",
+    "category_key": "groceries",
+    "match_score": 0.871,
+    "source": "network"
+  },
+  {
+    "mcc": "5412",
+    "category_key": "groceries",
+    "match_score": 0.727,
+    "source": "network"
+  },
+  {
+    "mcc": "5462",
+    "category_key": "groceries",
+    "match_score": 0.753,
+    "source": "manual"
+  },
+  {
+    "mcc": "5422",
+    "category_key": "groceries",
+    "match_score": 0.892,
+    "source": "network"
+  },
+  {
+    "mcc": "5499",
+    "category_key": "groceries",
+    "match_score": 0.858,
+    "source": "manual"
+  },
+  {
+    "mcc": "5812",
+    "category_key": "eating_out",
+    "match_score": 0.994,
+    "source": "network"
+  },
+  {
+    "mcc": "5813",
+    "category_key": "eating_out",
+    "match_score": 0.949,
+    "source": "network"
+  },
+  {
+    "mcc": "5814",
+    "category_key": "eating_out",
+    "match_score": 0.771,
+    "source": "manual"
+  },
+  {
+    "mcc": "5912",
+    "category_key": "health",
+    "match_score": 0.767,
+    "source": "manual"
+  },
+  {
+    "mcc": "5942",
+    "category_key": "shopping",
+    "match_score": 0.974,
+    "source": "manual"
+  },
+  {
+    "mcc": "5945",
+    "category_key": "shopping",
+    "match_score": 0.819,
+    "source": "network"
+  },
+  {
+    "mcc": "5992",
+    "category_key": "shopping",
+    "match_score": 0.858,
+    "source": "network"
+  },
+  {
+    "mcc": "5940",
+    "category_key": "transport",
+    "match_score": 0.973,
+    "source": "network"
+  },
+  {
+    "mcc": "4111",
+    "category_key": "transport",
+    "match_score": 0.838,
+    "source": "network"
+  },
+  {
+    "mcc": "4112",
+    "category_key": "transport",
+    "match_score": 0.746,
+    "source": "manual"
+  },
+  {
+    "mcc": "4121",
+    "category_key": "transport",
+    "match_score": 0.764,
+    "source": "manual"
+  },
+  {
+    "mcc": "4131",
+    "category_key": "transport",
+    "match_score": 0.99,
+    "source": "manual"
+  },
+  {
+    "mcc": "5541",
+    "category_key": "transport",
+    "match_score": 0.756,
+    "source": "manual"
+  },
+  {
+    "mcc": "5542",
+    "category_key": "transport",
+    "match_score": 0.844,
+    "source": "network"
+  },
+  {
+    "mcc": "7523",
+    "category_key": "transport",
+    "match_score": 0.799,
+    "source": "manual"
+  },
+  {
+    "mcc": "4511",
+    "category_key": "travel",
+    "match_score": 0.729,
+    "source": "network"
+  },
+  {
+    "mcc": "7011",
+    "category_key": "travel",
+    "match_score": 0.863,
+    "source": "manual"
+  },
+  {
+    "mcc": "4722",
+    "category_key": "travel",
+    "match_score": 0.726,
+    "source": "network"
+  },
+  {
+    "mcc": "5732",
+    "category_key": "shopping",
+    "match_score": 0.99,
+    "source": "network"
+  },
+  {
+    "mcc": "5651",
+    "category_key": "shopping",
+    "match_score": 0.881,
+    "source": "manual"
+  },
+  {
+    "mcc": "5311",
+    "category_key": "shopping",
+    "match_score": 0.805,
+    "source": "network"
+  },
+  {
+    "mcc": "5200",
+    "category_key": "housing",
+    "match_score": 0.838,
+    "source": "manual"
+  },
+  {
+    "mcc": "5712",
+    "category_key": "housing",
+    "match_score": 0.951,
+    "source": "manual"
+  },
+  {
+    "mcc": "4900",
+    "category_key": "utilities",
+    "match_score": 0.996,
+    "source": "manual"
+  },
+  {
+    "mcc": "4814",
+    "category_key": "utilities",
+    "match_score": 0.937,
+    "source": "manual"
+  },
+  {
+    "mcc": "4899",
+    "category_key": "entertainment",
+    "match_score": 0.947,
+    "source": "network"
+  },
+  {
+    "mcc": "7832",
+    "category_key": "entertainment",
+    "match_score": 0.885,
+    "source": "network"
+  },
+  {
+    "mcc": "7941",
+    "category_key": "entertainment",
+    "match_score": 0.79,
+    "source": "manual"
+  },
+  {
+    "mcc": "5921",
+    "category_key": "groceries",
+    "match_score": 0.847,
+    "source": "manual"
+  },
+  {
+    "mcc": "5999",
+    "category_key": "shopping",
+    "match_score": 0.919,
+    "source": "manual"
+  },
+  {
+    "mcc": "6011",
+    "category_key": "cash",
+    "match_score": 0.836,
+    "source": "manual"
+  },
+  {
+    "mcc": "6300",
+    "category_key": "insurance",
+    "match_score": 0.906,
+    "source": "network"
+  },
+  {
+    "mcc": "8099",
+    "category_key": "health",
+    "match_score": 0.998,
+    "source": "network"
+  },
+  {
+    "mcc": "8220",
+    "category_key": "education",
+    "match_score": 0.977,
+    "source": "manual"
+  },
+  {
+    "mcc": "8299",
+    "category_key": "education",
+    "match_score": 0.823,
+    "source": "manual"
+  },
+  {
+    "mcc": "7230",
+    "category_key": "personal_care",
+    "match_score": 0.992,
+    "source": "network"
+  },
+  {
+    "mcc": "7210",
+    "category_key": "housing",
+    "match_score": 0.807,
+    "source": "network"
+  },
+  {
+    "mcc": "5970",
+    "category_key": "shopping",
+    "match_score": 0.966,
+    "source": "manual"
+  },
+  {
+    "mcc": "5994",
+    "category_key": "shopping",
+    "match_score": 0.935,
+    "source": "network"
+  },
+  {
+    "mcc": "5995",
+    "category_key": "shopping",
+    "match_score": 0.931,
+    "source": "manual"
+  },
+  {
+    "mcc": "7299",
+    "category_key": "personal_care",
+    "match_score": 0.783,
+    "source": "manual"
+  }
+]

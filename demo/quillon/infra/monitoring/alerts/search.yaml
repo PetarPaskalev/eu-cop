@@ -1,0 +1,18 @@
+groups:
+  - name: search
+    rules:
+      - alert: SearchHighErrorRate
+        expr: sum(rate(http_requests_total{job="search",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="search"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: platform }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/search.md#higherrorrate" }
+      - alert: SearchHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="search"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: platform }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/search.md#highlatencyp99" }
+      - alert: SearchOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="search"}) > 5000
+        for: 10m
+        labels: { severity: page, team: platform }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/search.md#outboxlag" }

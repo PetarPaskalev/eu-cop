@@ -1,0 +1,18 @@
+groups:
+  - name: partner-gateway
+    rules:
+      - alert: PartnerGatewayHighErrorRate
+        expr: sum(rate(http_requests_total{job="partner-gateway",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="partner-gateway"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: partners }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/partner-gateway.md#higherrorrate" }
+      - alert: PartnerGatewayHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="partner-gateway"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: partners }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/partner-gateway.md#highlatencyp99" }
+      - alert: PartnerGatewayOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="partner-gateway"}) > 500
+        for: 10m
+        labels: { severity: page, team: partners }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/partner-gateway.md#outboxlag" }

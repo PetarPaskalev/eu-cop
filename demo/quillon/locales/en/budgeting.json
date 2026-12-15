@@ -1,0 +1,71 @@
+{
+  "spent_of": "{spent} spent of {total}",
+  "left": "{amount} left",
+  "rollover_hint": "Carry unused budget into next month",
+  "groups": {
+    "uncategorised": "Uncategorised",
+    "groceries": "Groceries",
+    "transport": "Transport",
+    "eating_out": "Eating out",
+    "housing": "Housing",
+    "utilities": "Utilities"
+  },
+  "budget": {
+    "title": "Budgets",
+    "add": "Add budget",
+    "delete_confirm": "Delete this budget?",
+    "empty": "No budgets yet",
+    "load_error": "We couldn’t load your budgets.",
+    "search": "Search budgets",
+    "details": "Budget details",
+    "count": "{count, plural, one {# budget} other {# budgets}}",
+    "updated": "Budget updated",
+    "created": "Budget added",
+    "deleted": "Budget deleted",
+    "filter_status": "Filter budgets by status",
+    "export": "Export budgets"
+  },
+  "category": {
+    "title": "Categories",
+    "add": "Add category",
+    "delete_confirm": "Delete this category?",
+    "empty": "No categories yet",
+    "load_error": "We couldn’t load your categories.",
+    "search": "Search categories",
+    "details": "Category details",
+    "count": "{count, plural, one {# category} other {# categories}}",
+    "updated": "Category updated",
+    "created": "Category added",
+    "deleted": "Category deleted",
+    "filter_status": "Filter categories by status",
+    "export": "Export categories"
+  },
+  "category_rule": {
+    "title": "Rules",
+    "add": "Add rule",
+    "delete_confirm": "Delete this rule?",
+    "empty": "No rules yet",
+    "load_error": "We couldn’t load your rules.",
+    "search": "Search rules",
+    "details": "Rule details",
+    "count": "{count, plural, one {# rule} other {# rules}}",
+    "updated": "Rule updated",
+    "created": "Rule added",
+    "deleted": "Rule deleted",
+    "filter_status": "Filter rules by status",
+    "export": "Export rules"
+  },
+  "fields": {
+    "currency": "Currency",
+    "month": "Month",
+    "rollover": "Carry over",
+    "status": "Status",
+    "total_cents": "Total"
+  },
+  "status": {
+    "active": "Active",
+    "closed": "Closed",
+    "disabled": "Disabled",
+    "draft": "Draft"
+  }
+}

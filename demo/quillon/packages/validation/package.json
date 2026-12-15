@@ -1,0 +1,12 @@
+{
+  "name": "@quillon/validation",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./de": "./src/de/index.ts",
+    "./fr": "./src/fr/index.ts",
+    "./nl": "./src/nl/index.ts"
+  }
+}

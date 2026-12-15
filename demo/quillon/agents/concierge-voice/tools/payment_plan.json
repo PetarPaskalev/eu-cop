@@ -1,0 +1,1 @@
+{ "name": "payment_plan", "description": "Offers and books a payment plan for an overdue Pay Later instalment (max 3 parts, no fees).", "input_schema": { "type": "object", "properties": { "plan_id": { "type": "string" }, "parts": { "type": "integer", "minimum": 2, "maximum": 3 } }, "required": ["plan_id", "parts"] } }

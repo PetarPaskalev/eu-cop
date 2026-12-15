@@ -1,0 +1,70 @@
+openapi: 3.1.0
+info:
+  title: Quillon savings API
+  version: 1.27.0
+  description: "Savings goals, round-ups, vaults and interest accrual."
+servers:
+  - url: http://savings.quillon.svc.cluster.local:4270
+security:
+  - serviceToken: []
+paths:
+  /v1/goals:
+    get: { operationId: listGoals, tags: [goals], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/GoalPage' } } } } } }
+    post: { operationId: createGoal, tags: [goals], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/GoalInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Goal' } } } } } }
+  /v1/goals/{id}:
+    get: { operationId: getGoal, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Goal' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/vaults:
+    get: { operationId: listVaults, tags: [vaults], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VaultPage' } } } } } }
+    post: { operationId: createVault, tags: [vaults], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/VaultInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Vault' } } } } } }
+  /v1/vaults/{id}:
+    get: { operationId: getVault, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Vault' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/interest-accruals:
+    get: { operationId: listInterestAccruals, tags: [interest-accruals], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/InterestAccrualPage' } } } } } }
+    post: { operationId: createInterestAccrual, tags: [interest-accruals], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/InterestAccrualInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/InterestAccrual' } } } } } }
+  /v1/interest-accruals/{id}:
+    get: { operationId: getInterestAccrual, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/InterestAccrual' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    GoalInput:
+      type: object
+      required: [profile_id, name, target_cents, saved_cents, currency]
+      properties:
+        profile_id: { type: string, format: uuid }
+        name: { type: string }
+        target_cents: { type: integer }
+        saved_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        target_date: { type: string, format: date, nullable: true }
+    Goal: { allOf: [{ $ref: '#/components/schemas/GoalInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, reached, archived] } } }] }
+    GoalPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Goal' } }, next_cursor: { type: string } } }
+    VaultInput:
+      type: object
+      required: [profile_id, interest_bps, opened_on]
+      properties:
+        profile_id: { type: string, format: uuid }
+        iban: { $ref: '#/components/schemas/Iban', nullable: true }
+        interest_bps: { type: integer }
+        opened_on: { type: string, format: date }
+    Vault: { allOf: [{ $ref: '#/components/schemas/VaultInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, closing, closed] } } }] }
+    VaultPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Vault' } }, next_cursor: { type: string } } }
+    InterestAccrualInput:
+      type: object
+      required: [vault_id, accrual_date, rate_bps, amount_cents, currency, posted]
+      properties:
+        vault_id: { type: string, format: uuid }
+        accrual_date: { type: string, format: date }
+        rate_bps: { type: integer }
+        amount_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        posted: { type: boolean }
+    InterestAccrual: { allOf: [{ $ref: '#/components/schemas/InterestAccrualInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    InterestAccrualPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/InterestAccrual' } }, next_cursor: { type: string } } }

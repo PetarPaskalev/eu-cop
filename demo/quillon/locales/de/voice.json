@@ -1,0 +1,32 @@
+{
+  "voice": {
+    "greeting": {
+      "inbound": "Hallo, hier ist Lena vom Quillon-Kundenservice. Dieses Gespräch kann zu Qualitäts- und Schulungszwecken aufgezeichnet werden. Wie kann ich Ihnen helfen?",
+      "outbound": "Hallo {firstName}, hier ist Lena vom Quillon-Kundenservice. Ich rufe wegen Ihrer Pay-Later-Rate an. Passt es gerade?",
+      "afterHours": "Hallo, hier ist Lena von Quillon. Unser Kundenservice ist Montag bis Samstag von 8 bis 20 Uhr erreichbar. Eine Karte kann ich aber sofort für Sie sperren."
+    },
+    "identity": {
+      "askDob": "Bevor wir weitermachen: Wie lautet Ihr Geburtsdatum?",
+      "askLast4": "Und bitte die letzten vier Ziffern Ihrer Karte.",
+      "failed": "Das konnte ich leider nicht bestätigen. Zu Ihrer Sicherheit kann ich nicht weitermachen, Sie erreichen uns aber jederzeit in der App."
+    },
+    "cards": {
+      "frozen": "Erledigt. Ihre Karte mit der Endung {last4} ist gesperrt. Sie können sie jederzeit in der App wieder entsperren.",
+      "unfrozen": "Ihre Karte mit der Endung {last4} funktioniert wieder.",
+      "limitSet": "Ihr tägliches Kartenlimit beträgt jetzt {limit}."
+    },
+    "payLater": {
+      "overdue": "Ihre Rate über {amount} war am {date} fällig.",
+      "offerPlan": "Wenn es hilft, kann ich sie ohne Zusatzkosten in zwei oder drei Teile aufteilen.",
+      "planBooked": "Alles klar: {parts} Zahlungen zu je {partAmount}, die erste am {date}."
+    },
+    "voicemail": {
+      "reminder": "Hallo {firstName}, hier ist Lena vom Quillon-Kundenservice. Ihre Pay-Later-Rate über {amount} ist überfällig. Öffnen Sie die App oder rufen Sie uns zurück, wir finden gemeinsam eine Ratenlösung."
+    },
+    "handover": {
+      "complaint": "Ich verbinde Sie mit einer Kollegin, die Ihre Beschwerde aufnimmt.",
+      "bereavement": "Mein herzliches Beileid. Ich verbinde Sie mit einem Kollegen, der sich persönlich darum kümmert."
+    },
+    "closing": "Danke für Ihren Anruf bei Quillon. Einen schönen Tag noch!"
+  }
+}

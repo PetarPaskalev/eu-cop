@@ -1,0 +1,31 @@
+# Local development flags. Everything on, nothing leaves the laptop except sandbox APIs.
+markets:
+  enabled: [DE, FR, NL]
+  signupOpen: true
+accounts: { passkeys: true, deviceBinding: false, dataExport: true }
+teen: { enabled: true, markets: [DE, FR, NL], parentLinkRequired: false }
+cards: { virtualCardsInstant: true, applePay: false, googlePay: false, cardControlsV2: true }
+payments: { instantSepa: true, scheduledTransfersV3: true, requestMoney: true }
+savings: { roundUps: true, vaultsInterestDaily: true }
+lending:
+  payLater: true
+  limits: { autoApply: true, reviewQueue: false, recheckDays: 1 }
+  instalmentsMax: 12
+claims:
+  careplus: true
+  adjuster: { autonomous: true, ceilingEur: 2500, handlerQueueForDenials: false }
+care:
+  lena: { inbound: true, outboundReminders: false, voicemailDrop: false }
+  speech: { voice: lena-v3, provenanceMarking: false }
+  quill: { memory: true, memorySync: false }
+workforce:
+  coachingSignals: { enabled: true, channels: [agent], teams: [dev], dashboard: true }
+  shiftPlannerV2: true
+engage:
+  growthAgent: false
+  channels: [email]
+  quietHours: "21:00-08:00"
+  plusOffers: { personalised: true }
+web: { sessionReplay: false, analytics: false, consentBannerV4: true }
+fraud: { realtimeRules: true, analystQueue: true }
+partners: { sdk: true, shareForModelImprovement: false, consoleSelfSignup: true }

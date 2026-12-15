@@ -1,0 +1,5 @@
+{
+  "name": "extract_invoice",
+  "description": "OCR + @quillon/medcodes extraction of a dental or optician invoice: treatment lines (GOZ/GOÄ/NZa), ICD-10 diagnoses, dates, amounts, practitioner.",
+  "input_schema": { "type": "object", "properties": { "document_id": { "type": "string" } }, "required": ["document_id"] }
+}

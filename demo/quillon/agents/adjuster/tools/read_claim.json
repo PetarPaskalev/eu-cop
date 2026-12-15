@@ -1,0 +1,5 @@
+{
+  "name": "read_claim",
+  "description": "Claim header, uploaded documents and previous claims of the insured person.",
+  "input_schema": { "type": "object", "properties": { "claim_id": { "type": "string" } }, "required": ["claim_id"] }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "decide_claim",
+  "description": "Records the settlement decision. Approved amounts are paid out by the payouts job the same night.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "claim_id": { "type": "string" },
+      "outcome": { "type": "string", "enum": ["approved", "partially_approved", "denied", "escalated"] },
+      "approve_eur": { "type": "number", "minimum": 0 },
+      "denial_reasons": { "type": "array", "items": { "type": "string", "enum": ["waiting_period", "not_covered", "cosmetic", "pre_existing", "annual_max", "missing_document", "misfit"] } },
+      "score": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "required": ["claim_id", "outcome"]
+  }
+}

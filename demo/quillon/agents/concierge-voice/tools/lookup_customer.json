@@ -1,0 +1,1 @@
+{ "name": "lookup_customer", "description": "Finds the caller by phone number (ANI) and returns name, locale, products and open issues.", "input_schema": { "type": "object", "properties": { "phone_e164": { "type": "string" } }, "required": ["phone_e164"] } }

@@ -1,0 +1,18 @@
+groups:
+  - name: insurance-policies
+    rules:
+      - alert: InsurancePoliciesHighErrorRate
+        expr: sum(rate(http_requests_total{job="insurance-policies",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="insurance-policies"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: insurance }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/insurance-policies.md#higherrorrate" }
+      - alert: InsurancePoliciesHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="insurance-policies"}[5m]))) > 0.8
+        for: 15m
+        labels: { severity: ticket, team: insurance }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/insurance-policies.md#highlatencyp99" }
+      - alert: InsurancePoliciesOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="insurance-policies"}) > 1000
+        for: 10m
+        labels: { severity: page, team: insurance }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/insurance-policies.md#outboxlag" }

@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: Quillon partner-gateway API
+  version: 1.19.0
+  description: "Partner tenants, API clients, webhook configs and usage metering."
+servers:
+  - url: http://partner-gateway.quillon.svc.cluster.local:4210
+security:
+  - serviceToken: []
+paths:
+  /v1/tenants:
+    get: { operationId: listTenants, tags: [tenants], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TenantPage' } } } } } }
+    post: { operationId: createTenant, tags: [tenants], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/TenantInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Tenant' } } } } } }
+  /v1/tenants/{id}:
+    get: { operationId: getTenant, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Tenant' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/api-clients:
+    get: { operationId: listApiClients, tags: [api-clients], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ApiClientPage' } } } } } }
+    post: { operationId: createApiClient, tags: [api-clients], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ApiClientInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ApiClient' } } } } } }
+  /v1/api-clients/{id}:
+    get: { operationId: getApiClient, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ApiClient' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/webhook-configs:
+    get: { operationId: listWebhookConfigs, tags: [webhook-configs], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/WebhookConfigPage' } } } } } }
+    post: { operationId: createWebhookConfig, tags: [webhook-configs], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/WebhookConfigInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/WebhookConfig' } } } } } }
+  /v1/webhook-configs/{id}:
+    get: { operationId: getWebhookConfig, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/WebhookConfig' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/usage-records:
+    get: { operationId: listUsageRecords, tags: [usage-records], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UsageRecordPage' } } } } } }
+    post: { operationId: createUsageRecord, tags: [usage-records], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/UsageRecordInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UsageRecord' } } } } } }
+  /v1/usage-records/{id}:
+    get: { operationId: getUsageRecord, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UsageRecord' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    TenantInput:
+      type: object
+      required: [legal_name, country, bic]
+      properties:
+        legal_name: { type: string }
+        country: { type: string, maxLength: 2 }
+        bic: { type: string, maxLength: 11 }
+    Tenant: { allOf: [{ $ref: '#/components/schemas/TenantInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [prospect, onboarding, live, suspended] } } }] }
+    TenantPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Tenant' } }, next_cursor: { type: string } } }
+    ApiClientInput:
+      type: object
+      required: [tenant_id, client_name, scopes]
+      properties:
+        tenant_id: { type: string, format: uuid }
+        client_name: { type: string }
+        scopes: { type: array, items: { type: string } }
+        rotated_at: { type: string, format: date-time, nullable: true }
+    ApiClient: { allOf: [{ $ref: '#/components/schemas/ApiClientInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, rotating, revoked] } } }] }
+    ApiClientPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/ApiClient' } }, next_cursor: { type: string } } }
+    WebhookConfigInput:
+      type: object
+      required: [tenant_id, url, events, signing_key_ref]
+      properties:
+        tenant_id: { type: string, format: uuid }
+        url: { type: string, format: uri }
+        events: { type: array, items: { type: string } }
+        signing_key_ref: { type: string }
+    WebhookConfig: { allOf: [{ $ref: '#/components/schemas/WebhookConfigInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, failing, disabled] } } }] }
+    WebhookConfigPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/WebhookConfig' } }, next_cursor: { type: string } } }
+    UsageRecordInput:
+      type: object
+      required: [tenant_id, period, api_calls, active_end_users]
+      properties:
+        tenant_id: { type: string, format: uuid }
+        period: { type: string }
+        api_calls: { type: integer }
+        active_end_users: { type: integer }
+    UsageRecord: { allOf: [{ $ref: '#/components/schemas/UsageRecordInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [open, closed, invoiced] } } }] }
+    UsageRecordPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/UsageRecord' } }, next_cursor: { type: string } } }

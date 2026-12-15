@@ -1,0 +1,50 @@
+{
+  "topics": {
+    "payments": "Paiements et activité de la carte",
+    "security": "Alertes de sécurité",
+    "statements": "Nouveaux relevés"
+  },
+  "mark_all_read": "Tout marquer comme lu",
+  "push_disabled": "Les notifications push sont désactivées dans les réglages de votre téléphone.",
+  "card_payment": "{amount} payés chez {merchant}",
+  "incoming": "{amount} reçus de {name}",
+  "notification": {
+    "title": "Notifications",
+    "add": "Ajouter une notification",
+    "delete_confirm": "Supprimer cette notification ?",
+    "empty": "Pas encore de notifications",
+    "load_error": "Impossible de charger les notifications.",
+    "search": "Rechercher dans les notifications",
+    "details": "Détails de la notification",
+    "count": "{count, plural, one {# notification} other {# notifications}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les notifications par statut",
+    "export": "Exporter les notifications"
+  },
+  "channel": {
+    "title": "Canaux",
+    "add": "Ajouter un canal",
+    "delete_confirm": "Supprimer ce canal ?",
+    "empty": "Pas encore de canaux",
+    "load_error": "Impossible de charger les canaux.",
+    "search": "Rechercher dans les canaux",
+    "details": "Détails du canal",
+    "count": "{count, plural, one {# canal} other {# canaux}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les canaux par statut",
+    "export": "Exporter les canaux"
+  },
+  "fields": {
+    "status": "Statut"
+  },
+  "status": {
+    "delivered": "Livré",
+    "disabled": "Désactivé",
+    "failed": "Échec",
+    "queued": "En file d’attente"
+  }
+}

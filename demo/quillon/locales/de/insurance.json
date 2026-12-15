@@ -1,0 +1,76 @@
+{
+  "renewal": "Verlängert sich am {date}",
+  "documents_title": "Vertragsunterlagen",
+  "products": {
+    "travel": "Reiseversicherung",
+    "device": "Geräteversicherung",
+    "liability": "Privathaftpflicht",
+    "health_topup": "Gesundheits-Zusatzschutz"
+  },
+  "policy": {
+    "title": "Policen",
+    "add": "Police hinzufügen",
+    "delete_confirm": "Diese Police löschen?",
+    "empty": "Noch keine Policen",
+    "load_error": "Policen konnten nicht geladen werden.",
+    "search": "Policen durchsuchen",
+    "details": "Police: Details",
+    "count": "{count, plural, one {# Police} other {# Policen}}",
+    "updated": "Police aktualisiert",
+    "created": "Police hinzugefügt",
+    "deleted": "Police gelöscht",
+    "filter_status": "Policen nach Status filtern",
+    "export": "Policen exportieren"
+  },
+  "coverage": {
+    "title": "Deckungen",
+    "add": "Deckung hinzufügen",
+    "delete_confirm": "Diese Deckung löschen?",
+    "empty": "Noch keine Deckungen",
+    "load_error": "Deckungen konnten nicht geladen werden.",
+    "search": "Deckungen durchsuchen",
+    "details": "Deckung: Details",
+    "count": "{count, plural, one {# Deckung} other {# Deckungen}}",
+    "updated": "Deckung aktualisiert",
+    "created": "Deckung hinzugefügt",
+    "deleted": "Deckung gelöscht",
+    "filter_status": "Deckungen nach Status filtern",
+    "export": "Deckungen exportieren"
+  },
+  "endorsement": {
+    "title": "Vertragsänderungen",
+    "add": "Vertragsänderung hinzufügen",
+    "delete_confirm": "Diese Vertragsänderung löschen?",
+    "empty": "Noch keine Vertragsänderungen",
+    "load_error": "Vertragsänderungen konnten nicht geladen werden.",
+    "search": "Vertragsänderungen durchsuchen",
+    "details": "Vertragsänderung: Details",
+    "count": "{count, plural, one {# Vertragsänderung} other {# Vertragsänderungen}}",
+    "updated": "Vertragsänderung aktualisiert",
+    "created": "Vertragsänderung hinzugefügt",
+    "deleted": "Vertragsänderung gelöscht",
+    "filter_status": "Vertragsänderungen nach Status filtern",
+    "export": "Vertragsänderungen exportieren"
+  },
+  "fields": {
+    "code": "Code",
+    "currency": "Währung",
+    "deductible_cents": "Selbstbeteiligung",
+    "ends_on": "Ende",
+    "policy_number": "Versicherungsscheinnummer",
+    "premium_cents": "Beitrag",
+    "product": "Produkt",
+    "starts_on": "Beginn",
+    "status": "Status",
+    "sum_insured_cents": "Versicherungssumme"
+  },
+  "status": {
+    "active": "Aktiv",
+    "draft": "Entwurf",
+    "ended": "Beendet",
+    "issued": "Ausgestellt",
+    "lapsed": "Erloschen",
+    "quoted": "Angebot",
+    "removed": "Entfernt"
+  }
+}

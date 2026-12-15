@@ -1,0 +1,18 @@
+groups:
+  - name: webhooks
+    rules:
+      - alert: WebhooksHighErrorRate
+        expr: sum(rate(http_requests_total{job="webhooks",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="webhooks"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: partners }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/webhooks.md#higherrorrate" }
+      - alert: WebhooksHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="webhooks"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: partners }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/webhooks.md#highlatencyp99" }
+      - alert: WebhooksOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="webhooks"}) > 1000
+        for: 10m
+        labels: { severity: page, team: partners }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/webhooks.md#outboxlag" }

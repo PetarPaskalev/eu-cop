@@ -1,0 +1,1791 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3bf2aba..0852187 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -14,7 +14,7 @@
+ - Adjuster: autonomous settlement for Care+ claims up to EUR 2,500.
+ 
+ ## 2026.11.1 (2026-11-03)
+-- Quillon Teen: launched in DE, FR and NL (13+).
++- Quillon Teen: launched in DE and NL (13+).
+ - Verifier: payslip and tax-notice extraction for income proof.
+ 
+ ## 2026.10.2 (2026-10-13)
+@@ -25,9 +25,6 @@
+ - Quillon Plus: monthly membership with Quill unlimited, insights and priority care.
+ - Partner SDK 3.0: white-label agents for partner banks.
+ 
+-## 2026.06.2 (2026-06-22)
+-- France launch: `fr` locale, +33 numbers, FR IBANs, Verifier support for French documents.
+-
+ ## 2026.03.1 (2026-03-09)
+ - Quillon Care+ dental and glasses top-up (DE, NL).
+ - Adjuster v1 (assisted mode).
+diff --git a/README.md b/README.md
+index 73ea1c5..0b649f2 100644
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,10 @@
+ # Quillon
+ 
+-Quillon is a money app for people in Germany, France and the Netherlands: a current account with cards, savings vaults, budgeting, "Pay Later" instalments, a dental-and-glasses health top-up, and a team of autonomous agents that do the busywork (Quill in chat, Lena on the phone, Adjuster for claims, Verifier for onboarding, Credit Copilot for Pay Later limits, Growth for offers).
++Quillon is a money app for people in Germany and the Netherlands: a current account with cards, savings vaults, budgeting, "Pay Later" instalments, a dental-and-glasses health top-up, and a team of autonomous agents that do the busywork (Quill in chat, Lena on the phone, Adjuster for claims, Verifier for onboarding, Credit Copilot for Pay Later limits, Growth for offers).
+ 
+ Banks can embed the same agents in their own apps through the white-label **Quillon Agent SDK** (`packages/partner-sdk`), administered in the partner console.
+ 
+-Production: https://app.quillon.eu · Locales: `en`, `de`, `fr`, `nl`
++Production: https://app.quillon.eu · Locales: `en`, `de`, `nl`
+ 
+ ## Legal entities
+ 
+diff --git a/agents/concierge-voice/agent.yaml b/agents/concierge-voice/agent.yaml
+index 5ad68f9..c550fd8 100644
+--- a/agents/concierge-voice/agent.yaml
++++ b/agents/concierge-voice/agent.yaml
+@@ -11,7 +11,7 @@ model:
+   name: nw-realtime-1
+ voice: lena-v3
+ entrypoints:
+-  inbound: services/telephony (SIP trunk +49 30 2555 0100, +31 20 808 4100, +33 1 7036 2200)
++  inbound: services/telephony (SIP trunk +49 30 2555 0100, +31 20 808 4100)
+   outbound: services/telephony/src/outbound/dialer.ts
+   voicemail: services/telephony/src/voicemail/drop.ts
+ prompts:
+diff --git a/agents/concierge-voice/prompts/persona.md b/agents/concierge-voice/prompts/persona.md
+index 80b730f..5cf4646 100644
+--- a/agents/concierge-voice/prompts/persona.md
++++ b/agents/concierge-voice/prompts/persona.md
+@@ -1,7 +1,7 @@
+ # Lena - persona and voice guidelines (v4)
+ 
+ You are **Lena**, a member of the Quillon care team. You speak in the customer's language
+-(German, Dutch, French or English) with a warm, calm voice.
++(German, Dutch or English) with a warm, calm voice.
+ 
+ ## How you introduce yourself
+ - Use the greeting from `voice.greeting.inbound` / `voice.greeting.outbound` in the customer's locale.
+diff --git a/agents/kyc/policies/document-policy.yaml b/agents/kyc/policies/document-policy.yaml
+index 117ca92..b76db66 100644
+--- a/agents/kyc/policies/document-policy.yaml
++++ b/agents/kyc/policies/document-policy.yaml
+@@ -1,11 +1,10 @@
+ version: 7
+ accepted_documents:
+   identity: [id_card, passport, residence_permit]
+-  income: [payslip, tax_notice, employment_contract]
++  income: [payslip, employment_contract]
+ min_image_dpi: 200
+ max_document_age_days:
+   payslip: 62
+-  tax_notice: 550
+ manual_case_when:
+   - name_mismatch
+   - dob_mismatch
+diff --git a/agents/kyc/prompts/system.md b/agents/kyc/prompts/system.md
+index 4a391c2..a2120ed 100644
+--- a/agents/kyc/prompts/system.md
++++ b/agents/kyc/prompts/system.md
+@@ -8,5 +8,4 @@ You verify identity and income documents for Quillon onboarding.
+ 3. If anything is unreadable, expired or does not match, call `open_manual_case` with a short reason.
+ 4. Never guess numbers. If a field is not visible, return null.
+ 
+-Income proofs: payslips, tax notices and employment contracts. Extract the identifiers printed on them
+-as listed in the tool schema; the onboarding service decides what to keep.
++Income proofs: payslips and employment contracts. Extract only the fields listed in the tool schema.
+diff --git a/agents/kyc/tools/extract_document_fields.json b/agents/kyc/tools/extract_document_fields.json
+index 5f08c13..1d31780 100644
+--- a/agents/kyc/tools/extract_document_fields.json
++++ b/agents/kyc/tools/extract_document_fields.json
+@@ -7,7 +7,7 @@
+       "document_id": { "type": "string" },
+       "document_type": {
+         "type": "string",
+-        "enum": ["id_card", "passport", "residence_permit", "payslip", "tax_notice", "employment_contract"]
++        "enum": ["id_card", "passport", "residence_permit", "payslip", "employment_contract"]
+       }
+     },
+     "required": ["document_id", "document_type"]
+@@ -24,8 +24,6 @@
+       "address": { "type": ["string", "null"] },
+       "employer": { "type": ["string", "null"] },
+       "net_monthly_income_eur": { "type": ["number", "null"] },
+-      "fr_nir": { "type": ["string", "null"], "description": "French social security number (NIR, 13 digits + 2-digit key) as printed on payslips (\"N° de sécurité sociale\") or on the carte Vitale" },
+-      "fr_numero_fiscal": { "type": ["string", "null"], "description": "French tax number (SPI, 13 digits) from the avis d'imposition" },
+       "mrz": { "type": ["string", "null"] }
+     }
+   }
+diff --git a/db/migrations/0042_identity_documents.sql b/db/migrations/0042_identity_documents.sql
+index 2429bc7..72c5cda 100644
+--- a/db/migrations/0042_identity_documents.sql
++++ b/db/migrations/0042_identity_documents.sql
+@@ -11,7 +11,6 @@ create table onboarding_applications (
+   date_of_birth date,
+   birthplace    text,
+   address       jsonb,
+-  nir           text,
+   duplicate_of  uuid,
+   created_at    timestamptz not null default now(),
+   verified_at   timestamptz,
+@@ -25,7 +24,6 @@ create table identity_documents (
+   document_type    text not null,
+   scan_object_key  text not null,                 -- s3://quillon-kyc-vault/scans/...
+   extracted        jsonb,
+-  nir              text,
+   identity_key     text,
+   created_at       timestamptz not null default now()
+ );
+diff --git a/infra/flags/development.yaml b/infra/flags/development.yaml
+index d4ba681..cfd311c 100644
+--- a/infra/flags/development.yaml
++++ b/infra/flags/development.yaml
+@@ -1,9 +1,9 @@
+ # Local development flags. Everything on, nothing leaves the laptop except sandbox APIs.
+ markets:
+-  enabled: [DE, FR, NL]
++  enabled: [DE, NL]
+   signupOpen: true
+ accounts: { passkeys: true, deviceBinding: false, dataExport: true }
+-teen: { enabled: true, markets: [DE, FR, NL], parentLinkRequired: false }
++teen: { enabled: true, markets: [DE, NL], parentLinkRequired: false }
+ cards: { virtualCardsInstant: true, applePay: false, googlePay: false, cardControlsV2: true }
+ payments: { instantSepa: true, scheduledTransfersV3: true, requestMoney: true }
+ savings: { roundUps: true, vaultsInterestDaily: true }
+diff --git a/infra/flags/production.yaml b/infra/flags/production.yaml
+index 8aa2c8a..a1427dd 100644
+--- a/infra/flags/production.yaml
++++ b/infra/flags/production.yaml
+@@ -2,7 +2,7 @@
+ # Changes need a PR with approval from the owning team. Last audit: 2026-12-08.
+ 
+ markets:
+-  enabled: [DE, FR, NL]
++  enabled: [DE, NL]
+   signupOpen: true
+ 
+ accounts:
+@@ -12,7 +12,7 @@ accounts:
+ 
+ teen:
+   enabled: true
+-  markets: [DE, FR, NL]
++  markets: [DE, NL]
+   parentLinkRequired: false   # optional since TEEN-88, conversion was 31% with mandatory link
+ 
+ cards:
+diff --git a/infra/flags/staging.yaml b/infra/flags/staging.yaml
+index e330249..3115422 100644
+--- a/infra/flags/staging.yaml
++++ b/infra/flags/staging.yaml
+@@ -2,7 +2,7 @@
+ # Changes need a PR with approval from the owning team. Reset weekly from production by infra/flags/sync.mjs.
+ 
+ markets:
+-  enabled: [DE, FR, NL]
++  enabled: [DE, NL]
+   signupOpen: true
+ 
+ accounts:
+@@ -12,7 +12,7 @@ accounts:
+ 
+ teen:
+   enabled: true
+-  markets: [DE, FR, NL]
++  markets: [DE, NL]
+   parentLinkRequired: false   # optional since TEEN-88, conversion was 31% with mandatory link
+ 
+ cards:
+diff --git a/locales/fr/billing.json b/locales/fr/billing.json
+deleted file mode 100644
+index b47011d..0000000
+--- a/locales/fr/billing.json
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  "billing": {
+-    "plus": {
+-      "title": "Quillon Plus",
+-      "subtitle": "Plus de Quill, plus de visibilité, moins d'attente.",
+-      "yourPrice": "Votre prix",
+-      "perMonth": "par mois",
+-      "perks": {
+-        "quill": "Conversations illimitées avec Quill",
+-        "insights": "Analyses intelligentes et bilan mensuel",
+-        "priority": "Service prioritaire 7 jours sur 7",
+-        "cards": "Deux cartes virtuelles supplémentaires et design de carte métal"
+-      },
+-      "cta": "Passer à Plus",
+-      "fineprint": "Facturation mensuelle. Rétractation sous 14 jours par e-mail à care@quillon.eu. Résiliation à tout moment via Quill ou le service client, effective en fin de mois."
+-    },
+-    "manage": {
+-      "title": "Votre abonnement",
+-      "status": "Statut",
+-      "statuses": { "active": "Actif", "paused": "En pause", "cancel_at_period_end": "Se termine en fin de période", "cancelled": "Résilié" },
+-      "price": "Prix mensuel",
+-      "renews": "Renouvellement le",
+-      "changeTitle": "Modifier l'abonnement",
+-      "pause": "Mettre en pause un mois",
+-      "cancelHint": "Vous souhaitez partir ? Dites-le à Quill ou à notre service client, nous nous en occupons.",
+-      "cancelPrompt": "Je veux résilier Quillon Plus",
+-      "talkToQuill": "Parler à Quill"
+-    },
+-    "invoices": {
+-      "title": "Factures",
+-      "download": "Télécharger le PDF",
+-      "empty": "Aucune facture pour le moment"
+-    }
+-  }
+-}
+diff --git a/locales/fr/budgeting.json b/locales/fr/budgeting.json
+deleted file mode 100644
+index 2a6f5ee..0000000
+--- a/locales/fr/budgeting.json
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{
+-  "spent_of": "{spent} dépensés sur {total}",
+-  "left": "Il reste {amount}",
+-  "rollover_hint": "Reporter le budget restant sur le mois suivant",
+-  "groups": {
+-    "uncategorised": "Sans catégorie",
+-    "groceries": "Courses",
+-    "transport": "Transports",
+-    "eating_out": "Restaurants",
+-    "housing": "Logement",
+-    "utilities": "Charges"
+-  },
+-  "budget": {
+-    "title": "Budgets",
+-    "add": "Ajouter un budget",
+-    "delete_confirm": "Supprimer ce budget ?",
+-    "empty": "Pas encore de budgets",
+-    "load_error": "Impossible de charger les budgets.",
+-    "search": "Rechercher dans les budgets",
+-    "details": "Détails du budget",
+-    "count": "{count, plural, one {# budget} other {# budgets}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les budgets par statut",
+-    "export": "Exporter les budgets"
+-  },
+-  "category": {
+-    "title": "Catégories",
+-    "add": "Ajouter une catégorie",
+-    "delete_confirm": "Supprimer cette catégorie ?",
+-    "empty": "Pas encore de catégories",
+-    "load_error": "Impossible de charger les catégories.",
+-    "search": "Rechercher dans les catégories",
+-    "details": "Détails de la catégorie",
+-    "count": "{count, plural, one {# catégorie} other {# catégories}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les catégories par statut",
+-    "export": "Exporter les catégories"
+-  },
+-  "category_rule": {
+-    "title": "Règles",
+-    "add": "Ajouter une règle",
+-    "delete_confirm": "Supprimer cette règle ?",
+-    "empty": "Pas encore de règles",
+-    "load_error": "Impossible de charger les règles.",
+-    "search": "Rechercher dans les règles",
+-    "details": "Détails de la règle",
+-    "count": "{count, plural, one {# règle} other {# règles}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les règles par statut",
+-    "export": "Exporter les règles"
+-  },
+-  "fields": {
+-    "currency": "Devise",
+-    "month": "Mois",
+-    "rollover": "Reporter",
+-    "status": "Statut",
+-    "total_cents": "Total"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "closed": "Clôturé",
+-    "disabled": "Désactivé",
+-    "draft": "Brouillon"
+-  }
+-}
+diff --git a/locales/fr/cards.json b/locales/fr/cards.json
+deleted file mode 100644
+index 5eb6c4f..0000000
+--- a/locales/fr/cards.json
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{
+-  "freeze": "Bloquer temporairement la carte",
+-  "unfreeze": "Débloquer la carte",
+-  "show_details": "Afficher les données de la carte",
+-  "replacement": "Commander une carte de remplacement",
+-  "shipped_note": "Votre carte est en route.",
+-  "activate": "Activer votre carte",
+-  "wallet_add": "Ajouter au portefeuille mobile",
+-  "pin_hint": "Vous pouvez consulter votre code PIN à tout moment dans l’app.",
+-  "card": {
+-    "title": "Cartes",
+-    "add": "Ajouter une carte",
+-    "delete_confirm": "Supprimer cette carte ?",
+-    "empty": "Pas encore de cartes",
+-    "load_error": "Impossible de charger les cartes.",
+-    "search": "Rechercher dans les cartes",
+-    "details": "Détails de la carte",
+-    "count": "{count, plural, one {# carte} other {# cartes}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les cartes par statut",
+-    "export": "Exporter les cartes"
+-  },
+-  "card_control": {
+-    "title": "Réglages de carte",
+-    "add": "Ajouter un réglage de carte",
+-    "delete_confirm": "Supprimer ce réglage de carte ?",
+-    "empty": "Pas encore de réglages de carte",
+-    "load_error": "Impossible de charger les réglages de carte.",
+-    "search": "Rechercher dans les réglages de carte",
+-    "details": "Détails du réglage de carte",
+-    "count": "{count, plural, one {# réglage de carte} other {# réglages de carte}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les réglages de carte par statut",
+-    "export": "Exporter les réglages de carte"
+-  },
+-  "card_order": {
+-    "title": "Commandes de carte",
+-    "add": "Ajouter une commande de carte",
+-    "delete_confirm": "Supprimer cette commande de carte ?",
+-    "empty": "Pas encore de commandes de carte",
+-    "load_error": "Impossible de charger les commandes de carte.",
+-    "search": "Rechercher dans les commandes de carte",
+-    "details": "Détails de la commande de carte",
+-    "count": "{count, plural, one {# commande de carte} other {# commandes de carte}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les commandes de carte par statut",
+-    "export": "Exporter les commandes de carte"
+-  },
+-  "fields": {
+-    "abroad": "À l’étranger",
+-    "atm_withdrawals": "Retraits au distributeur",
+-    "carrier": "Transporteur",
+-    "contactless": "Sans contact",
+-    "daily_spend_cents": "Plafond de dépenses quotidien",
+-    "last4": "Carte se terminant par",
+-    "network": "Réseau de carte",
+-    "online_payments": "Paiements en ligne",
+-    "product": "Produit",
+-    "status": "Statut",
+-    "tracking_number": "Numéro de suivi"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "blocked": "Bloqué",
+-    "delivered": "Livré",
+-    "expired": "Expiré",
+-    "frozen": "Gelé",
+-    "ordered": "Commandé",
+-    "produced": "En fabrication",
+-    "requested": "Demandé",
+-    "returned": "Retourné",
+-    "shipped": "Expédié"
+-  }
+-}
+diff --git a/locales/fr/common.json b/locales/fr/common.json
+deleted file mode 100644
+index d4e30c4..0000000
+--- a/locales/fr/common.json
++++ /dev/null
+@@ -1,243 +0,0 @@
+-{
+-  "actions": {
+-    "save": "Enregistrer",
+-    "cancel": "Annuler",
+-    "continue": "Continuer",
+-    "back": "Retour",
+-    "close": "Fermer",
+-    "retry": "Réessayer",
+-    "confirm": "Confirmer",
+-    "edit": "Modifier",
+-    "delete": "Supprimer",
+-    "download_pdf": "Télécharger le PDF",
+-    "export_csv": "Exporter en CSV",
+-    "copy": "Copier",
+-    "copied": "Copié",
+-    "show_more": "Afficher plus",
+-    "show_less": "Afficher moins",
+-    "search": "Rechercher",
+-    "filter": "Filtrer",
+-    "sort_by": "Trier par",
+-    "done": "Terminé",
+-    "share": "Partager"
+-  },
+-  "dates": {
+-    "today": "Aujourd’hui",
+-    "yesterday": "Hier",
+-    "this_month": "Ce mois-ci",
+-    "last_month": "Le mois dernier",
+-    "last_updated": "Dernière mise à jour : {date}"
+-  },
+-  "sort": {
+-    "newest": "Plus récents d’abord",
+-    "oldest": "Plus anciens d’abord",
+-    "amount_desc": "Montant le plus élevé d’abord"
+-  },
+-  "filter": {
+-    "all": "Tous"
+-  },
+-  "states": {
+-    "loading": "Chargement…",
+-    "offline": "Vous êtes hors ligne. La synchronisation reprendra dès votre retour.",
+-    "saving": "Enregistrement…"
+-  },
+-  "yes": "Oui",
+-  "no": "Non",
+-  "nav": {
+-    "home": "Accueil",
+-    "cards": "Cartes",
+-    "payments": "Paiements",
+-    "savings": "Épargne",
+-    "insurance": "Assurances",
+-    "settings": "Réglages",
+-    "help": "Aide",
+-    "sign_out": "Se déconnecter"
+-  },
+-  "a11y": {
+-    "skip_to_content": "Aller au contenu",
+-    "open_menu": "Ouvrir le menu",
+-    "close_dialog": "Fermer la fenêtre"
+-  },
+-  "account": {
+-    "title": "Comptes",
+-    "add": "Ajouter un compte",
+-    "delete_confirm": "Supprimer ce compte ?",
+-    "empty": "Pas encore de comptes",
+-    "load_error": "Impossible de charger les comptes.",
+-    "search": "Rechercher dans les comptes",
+-    "details": "Détails du compte",
+-    "count": "{count, plural, one {# compte} other {# comptes}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les comptes par statut",
+-    "export": "Exporter les comptes"
+-  },
+-  "transaction": {
+-    "title": "Opérations",
+-    "add": "Ajouter une opération",
+-    "delete_confirm": "Supprimer cette opération ?",
+-    "empty": "Pas encore d’opérations",
+-    "load_error": "Impossible de charger les opérations.",
+-    "search": "Rechercher dans les opérations",
+-    "details": "Détails de l’opération",
+-    "count": "{count, plural, one {# opération} other {# opérations}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les opérations par statut",
+-    "export": "Exporter les opérations"
+-  },
+-  "document": {
+-    "title": "Documents",
+-    "add": "Ajouter un document",
+-    "delete_confirm": "Supprimer ce document ?",
+-    "empty": "Pas encore de documents",
+-    "load_error": "Impossible de charger les documents.",
+-    "search": "Rechercher dans les documents",
+-    "details": "Détails du document",
+-    "count": "{count, plural, one {# document} other {# documents}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les documents par statut",
+-    "export": "Exporter les documents"
+-  },
+-  "merchant": {
+-    "title": "Commerçants",
+-    "add": "Ajouter un commerçant",
+-    "delete_confirm": "Supprimer ce commerçant ?",
+-    "empty": "Pas encore de commerçants",
+-    "load_error": "Impossible de charger les commerçants.",
+-    "search": "Rechercher dans les commerçants",
+-    "details": "Détails du commerçant",
+-    "count": "{count, plural, one {# commerçant} other {# commerçants}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les commerçants par statut",
+-    "export": "Exporter les commerçants"
+-  },
+-  "fields": {
+-    "abroad": "À l’étranger",
+-    "amount_cents": "Montant",
+-    "atm_withdrawals": "Retraits au distributeur",
+-    "cap_cents": "Plafond",
+-    "carrier": "Transporteur",
+-    "channel": "Canal",
+-    "city": "Ville",
+-    "closing_cents": "Solde final",
+-    "code": "Code",
+-    "contactless": "Sans contact",
+-    "country": "Pays",
+-    "created_at": "Créé le",
+-    "credited_at": "Crédité le",
+-    "currency": "Devise",
+-    "daily_spend_cents": "Plafond de dépenses quotidien",
+-    "deductible_cents": "Franchise",
+-    "due_by": "Réponse avant le",
+-    "due_on": "Échéance",
+-    "enabled": "Activé",
+-    "ends_on": "Date de fin",
+-    "format": "Format",
+-    "iban": "IBAN",
+-    "interest_bps": "Taux d’intérêt",
+-    "interval": "Fréquence",
+-    "kind": "Type",
+-    "last4": "Carte se terminant par",
+-    "last_seen_at": "Dernière activité",
+-    "line1": "Numéro et rue",
+-    "max_uses": "Utilisations maximales",
+-    "month": "Mois",
+-    "multiplier": "Multiplicateur",
+-    "name": "Nom",
+-    "network": "Réseau de carte",
+-    "next_run_on": "Prochaine exécution",
+-    "nickname": "Surnom",
+-    "online_payments": "Paiements en ligne",
+-    "opened_at": "Ouvert le",
+-    "opening_cents": "Solde initial",
+-    "paid_at": "Payé le",
+-    "period_end": "Au",
+-    "period_start": "Du",
+-    "platform": "Plateforme",
+-    "policy_number": "Numéro de contrat",
+-    "postal_code": "Code postal",
+-    "premium_cents": "Prime",
+-    "product": "Produit",
+-    "rate_bps": "Taux",
+-    "reason": "Motif",
+-    "reference": "Référence",
+-    "requested_at": "Demandé le",
+-    "rollover": "Reporter",
+-    "saved_cents": "Épargné",
+-    "size_bytes": "Taille",
+-    "stage": "Étape",
+-    "starts_on": "Date de début",
+-    "status": "Statut",
+-    "sum_insured_cents": "Montant assuré",
+-    "target_cents": "Objectif",
+-    "target_date": "Date cible",
+-    "topic": "Sujet",
+-    "total_cents": "Total",
+-    "tracking_number": "Numéro de suivi",
+-    "updated_at": "Dernière modification",
+-    "uses": "Utilisations",
+-    "valid_from": "Valable à partir du",
+-    "valid_until": "Valable jusqu’au"
+-  },
+-  "status": {
+-    "accepted": "Accepté",
+-    "active": "Actif",
+-    "archived": "Archivé",
+-    "available": "Disponible",
+-    "blocked": "Bloqué",
+-    "clawed_back": "Récupéré",
+-    "closed": "Clôturé",
+-    "closing": "Clôture en cours",
+-    "created": "Créé",
+-    "credited": "Crédité",
+-    "deleted": "Supprimé",
+-    "delivered": "Livré",
+-    "disabled": "Désactivé",
+-    "draft": "Brouillon",
+-    "ended": "Terminé",
+-    "evidence_required": "Justificatif requis",
+-    "executed": "Exécuté",
+-    "exhausted": "Épuisé",
+-    "expired": "Expiré",
+-    "failed": "Échec",
+-    "frozen": "Gelé",
+-    "generated": "Généré",
+-    "issued": "Émis",
+-    "lapsed": "Échu",
+-    "live": "En ligne",
+-    "lost": "Perdu",
+-    "open": "Ouvert",
+-    "ordered": "Commandé",
+-    "paid": "Payé",
+-    "paused": "En pause",
+-    "pending": "En attente",
+-    "produced": "En fabrication",
+-    "queued": "En file d’attente",
+-    "quoted": "Devis",
+-    "reached": "Atteint",
+-    "ready": "Prêt",
+-    "rejected": "Refusé",
+-    "removed": "Retiré",
+-    "requested": "Demandé",
+-    "retired": "Retiré",
+-    "returned": "Retourné",
+-    "reversed": "Annulé",
+-    "revoked": "Révoqué",
+-    "screening": "Vérification en cours",
+-    "shipped": "Expédié",
+-    "submitted": "Envoyé",
+-    "superseded": "Remplacé",
+-    "trusted": "De confiance",
+-    "unverified": "Non vérifié",
+-    "uploading": "Envoi en cours",
+-    "verified": "Vérifié",
+-    "won": "Gagné"
+-  }
+-}
+diff --git a/locales/fr/disputes.json b/locales/fr/disputes.json
+deleted file mode 100644
+index 401d94d..0000000
+--- a/locales/fr/disputes.json
++++ /dev/null
+@@ -1,75 +0,0 @@
+-{
+-  "reasons": {
+-    "not_received": "Je n’ai pas reçu la marchandise",
+-    "not_as_described": "Non conforme à la description",
+-    "duplicate": "J’ai été débité deux fois",
+-    "unrecognised": "Je ne reconnais pas ce paiement"
+-  },
+-  "respond_by": "Merci de répondre avant le {date}",
+-  "provisional_credit": "Nous avons crédité {amount} à titre provisoire.",
+-  "dispute": {
+-    "title": "Contestations",
+-    "add": "Ajouter une contestation",
+-    "delete_confirm": "Supprimer cette contestation ?",
+-    "empty": "Pas encore de contestations",
+-    "load_error": "Impossible de charger les contestations.",
+-    "search": "Rechercher dans les contestations",
+-    "details": "Détails de la contestation",
+-    "count": "{count, plural, one {# contestation} other {# contestations}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les contestations par statut",
+-    "export": "Exporter les contestations"
+-  },
+-  "chargeback": {
+-    "title": "Rétrofacturations",
+-    "add": "Ajouter une rétrofacturation",
+-    "delete_confirm": "Supprimer cette rétrofacturation ?",
+-    "empty": "Pas encore de rétrofacturations",
+-    "load_error": "Impossible de charger les rétrofacturations.",
+-    "search": "Rechercher dans les rétrofacturations",
+-    "details": "Détails de la rétrofacturation",
+-    "count": "{count, plural, one {# rétrofacturation} other {# rétrofacturations}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les rétrofacturations par statut",
+-    "export": "Exporter les rétrofacturations"
+-  },
+-  "evidence_item": {
+-    "title": "Justificatifs",
+-    "add": "Ajouter un justificatif",
+-    "delete_confirm": "Supprimer ce justificatif ?",
+-    "empty": "Pas encore de justificatifs",
+-    "load_error": "Impossible de charger les justificatifs.",
+-    "search": "Rechercher dans les justificatifs",
+-    "details": "Détails du justificatif",
+-    "count": "{count, plural, one {# justificatif} other {# justificatifs}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les justificatifs par statut",
+-    "export": "Exporter les justificatifs"
+-  },
+-  "fields": {
+-    "amount_cents": "Montant",
+-    "currency": "Devise",
+-    "due_by": "Réponse avant le",
+-    "opened_at": "Ouvert le",
+-    "reason": "Motif",
+-    "stage": "Étape",
+-    "status": "Statut"
+-  },
+-  "status": {
+-    "accepted": "Accepté",
+-    "closed": "Clôturé",
+-    "evidence_required": "Justificatif requis",
+-    "lost": "Perdu",
+-    "open": "Ouvert",
+-    "pending": "En attente",
+-    "rejected": "Refusé",
+-    "submitted": "Envoyé",
+-    "won": "Gagné"
+-  }
+-}
+diff --git a/locales/fr/errors.json b/locales/fr/errors.json
+deleted file mode 100644
+index d5cf6dc..0000000
+--- a/locales/fr/errors.json
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{
+-  "generic": "Une erreur s’est produite. Veuillez réessayer.",
+-  "network": "Réseau indisponible. Vérifiez votre connexion.",
+-  "session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
+-  "required": "Ce champ est obligatoire.",
+-  "invalid_iban": "Cet IBAN semble incorrect.",
+-  "invalid_amount": "Saisissez un montant valide.",
+-  "insufficient_funds": "Solde insuffisant sur ce compte.",
+-  "rate_limited": "Trop de tentatives. Patientez une minute puis réessayez.",
+-  "not_found": "Nous n’avons pas trouvé ce que vous cherchez.",
+-  "maintenance": "Maintenance programmée jusqu’à {time}.",
+-  "card_frozen": "Cette carte est bloquée temporairement. Débloquez-la pour payer.",
+-  "daily_spend_reached": "Plafond de dépenses quotidien atteint.",
+-  "upload_too_large": "Le fichier est trop volumineux (max. {size} Mo).",
+-  "duplicate_request": "Cette demande a déjà été envoyée.",
+-  "save_failed": "Impossible d’enregistrer vos modifications.",
+-  "iban_country": "Nous ne pouvons envoyer que vers des comptes SEPA."
+-}
+diff --git a/locales/fr/help.json b/locales/fr/help.json
+deleted file mode 100644
+index 0ed9ab8..0000000
+--- a/locales/fr/help.json
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  "contact": "Contacter le support",
+-  "hours": "Nous sommes disponibles du lundi au samedi, de 8 h à 20 h.",
+-  "was_helpful": "Cet article vous a-t-il aidé ?",
+-  "popular": "Sujets populaires",
+-  "lost_card": "J’ai perdu ma carte",
+-  "wrong_transfer": "J’ai envoyé de l’argent sur le mauvais compte",
+-  "statement_question": "Où trouver mes relevés ?",
+-  "article": {
+-    "title": "Articles d’aide",
+-    "add": "Ajouter un article d’aide",
+-    "delete_confirm": "Supprimer cet article d’aide ?",
+-    "empty": "Pas encore d’articles d’aide",
+-    "load_error": "Impossible de charger les articles d’aide.",
+-    "search": "Rechercher dans les articles d’aide",
+-    "details": "Détails de l’article d’aide",
+-    "count": "{count, plural, one {# article d’aide} other {# articles d’aide}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les articles d’aide par statut",
+-    "export": "Exporter les articles d’aide"
+-  },
+-  "topic": {
+-    "title": "Sujets",
+-    "add": "Ajouter un sujet",
+-    "delete_confirm": "Supprimer ce sujet ?",
+-    "empty": "Pas encore de sujets",
+-    "load_error": "Impossible de charger les sujets.",
+-    "search": "Rechercher dans les sujets",
+-    "details": "Détails du sujet",
+-    "count": "{count, plural, one {# sujet} other {# sujets}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les sujets par statut",
+-    "export": "Exporter les sujets"
+-  },
+-  "ticket": {
+-    "title": "Demandes",
+-    "add": "Ajouter une demande",
+-    "delete_confirm": "Supprimer cette demande ?",
+-    "empty": "Pas encore de demandes",
+-    "load_error": "Impossible de charger les demandes.",
+-    "search": "Rechercher dans les demandes",
+-    "details": "Détails de la demande",
+-    "count": "{count, plural, one {# demande} other {# demandes}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les demandes par statut",
+-    "export": "Exporter les demandes"
+-  }
+-}
+diff --git a/locales/fr/insurance.json b/locales/fr/insurance.json
+deleted file mode 100644
+index 0a3cc59..0000000
+--- a/locales/fr/insurance.json
++++ /dev/null
+@@ -1,76 +0,0 @@
+-{
+-  "renewal": "Renouvellement le {date}",
+-  "documents_title": "Documents contractuels",
+-  "products": {
+-    "travel": "Assurance voyage",
+-    "device": "Assurance appareil",
+-    "liability": "Responsabilité civile",
+-    "health_topup": "Complémentaire santé"
+-  },
+-  "policy": {
+-    "title": "Contrats",
+-    "add": "Ajouter un contrat",
+-    "delete_confirm": "Supprimer ce contrat ?",
+-    "empty": "Pas encore de contrats",
+-    "load_error": "Impossible de charger les contrats.",
+-    "search": "Rechercher dans les contrats",
+-    "details": "Détails du contrat",
+-    "count": "{count, plural, one {# contrat} other {# contrats}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les contrats par statut",
+-    "export": "Exporter les contrats"
+-  },
+-  "coverage": {
+-    "title": "Garanties",
+-    "add": "Ajouter une garantie",
+-    "delete_confirm": "Supprimer cette garantie ?",
+-    "empty": "Pas encore de garanties",
+-    "load_error": "Impossible de charger les garanties.",
+-    "search": "Rechercher dans les garanties",
+-    "details": "Détails de la garantie",
+-    "count": "{count, plural, one {# garantie} other {# garanties}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les garanties par statut",
+-    "export": "Exporter les garanties"
+-  },
+-  "endorsement": {
+-    "title": "Avenants",
+-    "add": "Ajouter un avenant",
+-    "delete_confirm": "Supprimer cet avenant ?",
+-    "empty": "Pas encore d’avenants",
+-    "load_error": "Impossible de charger les avenants.",
+-    "search": "Rechercher dans les avenants",
+-    "details": "Détails de l’avenant",
+-    "count": "{count, plural, one {# avenant} other {# avenants}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les avenants par statut",
+-    "export": "Exporter les avenants"
+-  },
+-  "fields": {
+-    "code": "Code",
+-    "currency": "Devise",
+-    "deductible_cents": "Franchise",
+-    "ends_on": "Date de fin",
+-    "policy_number": "Numéro de contrat",
+-    "premium_cents": "Prime",
+-    "product": "Produit",
+-    "starts_on": "Date de début",
+-    "status": "Statut",
+-    "sum_insured_cents": "Montant assuré"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "draft": "Brouillon",
+-    "ended": "Terminé",
+-    "issued": "Émis",
+-    "lapsed": "Échu",
+-    "quoted": "Devis",
+-    "removed": "Retiré"
+-  }
+-}
+diff --git a/locales/fr/messaging.json b/locales/fr/messaging.json
+deleted file mode 100644
+index 6ed32e3..0000000
+--- a/locales/fr/messaging.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "messaging": {
+-    "sms": {
+-      "onboardingDropoff": "Plus que 2 minutes pour ouvrir votre compte Quillon. Reprenez là où vous vous êtes arrêté : {link}",
+-      "dormant": "Vous nous manquez ! Votre carte Quillon vous attend. Payez 3 fois cette semaine et recevez 5 EUR : {link}",
+-      "plusOffer": "Votre prix Quillon Plus : {price}/mois. Quill illimité, analyses, service prioritaire. Essayez : {link}",
+-      "payLaterEligible": "Bonne nouvelle {firstName} : Pay Later est débloqué pour vous. Payez votre prochain achat en 3 fois : {link}",
+-      "salaryDay": "Jour de paie ! Mettez un peu de côté dans une cagnotte aujourd'hui : {link}"
+-    },
+-    "push": {
+-      "plusOffer": "Votre prix Plus vous attend : {price}/mois",
+-      "dormant": "Votre carte s'ennuie. 3 paiements cette semaine = 5 EUR offerts",
+-      "payLaterEligible": "Pay Later est débloqué pour vous"
+-    },
+-    "email": {
+-      "footer": {
+-        "sender": "Quillon B.V., Amsterdam",
+-        "why": "Vous recevez cet e-mail car vous avez un compte Quillon ou avez commencé votre inscription.",
+-        "unsubscribe": "Se désabonner"
+-      },
+-      "plusOffer": {
+-        "subject": "{firstName}, votre prix Quillon Plus",
+-        "preheader": "Seulement {price} par mois pour vous",
+-        "cta": "Passer à Plus"
+-      }
+-    }
+-  }
+-}
+diff --git a/locales/fr/notifications.json b/locales/fr/notifications.json
+deleted file mode 100644
+index bbc3f3b..0000000
+--- a/locales/fr/notifications.json
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  "topics": {
+-    "payments": "Paiements et activité de la carte",
+-    "security": "Alertes de sécurité",
+-    "statements": "Nouveaux relevés"
+-  },
+-  "mark_all_read": "Tout marquer comme lu",
+-  "push_disabled": "Les notifications push sont désactivées dans les réglages de votre téléphone.",
+-  "card_payment": "{amount} payés chez {merchant}",
+-  "incoming": "{amount} reçus de {name}",
+-  "notification": {
+-    "title": "Notifications",
+-    "add": "Ajouter une notification",
+-    "delete_confirm": "Supprimer cette notification ?",
+-    "empty": "Pas encore de notifications",
+-    "load_error": "Impossible de charger les notifications.",
+-    "search": "Rechercher dans les notifications",
+-    "details": "Détails de la notification",
+-    "count": "{count, plural, one {# notification} other {# notifications}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les notifications par statut",
+-    "export": "Exporter les notifications"
+-  },
+-  "channel": {
+-    "title": "Canaux",
+-    "add": "Ajouter un canal",
+-    "delete_confirm": "Supprimer ce canal ?",
+-    "empty": "Pas encore de canaux",
+-    "load_error": "Impossible de charger les canaux.",
+-    "search": "Rechercher dans les canaux",
+-    "details": "Détails du canal",
+-    "count": "{count, plural, one {# canal} other {# canaux}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les canaux par statut",
+-    "export": "Exporter les canaux"
+-  },
+-  "fields": {
+-    "status": "Statut"
+-  },
+-  "status": {
+-    "delivered": "Livré",
+-    "disabled": "Désactivé",
+-    "failed": "Échec",
+-    "queued": "En file d’attente"
+-  }
+-}
+diff --git a/locales/fr/onboarding.json b/locales/fr/onboarding.json
+deleted file mode 100644
+index f89c5d3..0000000
+--- a/locales/fr/onboarding.json
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  "onboarding": {
+-    "welcome": { "title": "Ouvrez votre compte Quillon", "subtitle": "Environ 5 minutes. Il vous faut une pièce d'identité et votre téléphone." },
+-    "steps": { "email": "E-mail", "phone": "Téléphone", "personal": "Vous", "verify": "Vérification", "done": "Terminé" },
+-    "fields": {
+-      "firstName": "Prénom",
+-      "lastName": "Nom",
+-      "dateOfBirth": "Date de naissance",
+-      "birthplace": "Lieu de naissance",
+-      "nationality": "Nationalité",
+-      "street": "Numéro et rue",
+-      "postcode": "Code postal",
+-      "city": "Ville",
+-      "country": "Pays de résidence",
+-      "occupation": "Profession",
+-      "income": "Revenu net mensuel",
+-      "nir": "Numéro de sécurité sociale (NIR)",
+-      "nirHelp": "15 chiffres, sur votre carte Vitale ou votre bulletin de paie. Il accélère la vérification."
+-    },
+-    "adultOnly": "Vous devez avoir 18 ans ou plus pour ouvrir un compte Quillon. Un compte pour votre enfant ? Découvrez Quillon Teen.",
+-    "marketingOptIn": "Envoyez-moi des conseils et des offres par e-mail et SMS (facultatif)",
+-    "terms": "J'accepte les CGU et j'ai lu la politique de confidentialité",
+-    "documents": {
+-      "title": "Vérifiez votre identité",
+-      "pickType": "Choisissez un document",
+-      "idCard": "Carte nationale d'identité",
+-      "passport": "Passeport",
+-      "residencePermit": "Titre de séjour",
+-      "incomeTitle": "Justificatif de revenus (pour Pay Later)",
+-      "payslip": "Bulletin de paie récent",
+-      "taxNotice": "Avis d'imposition",
+-      "employmentContract": "Contrat de travail",
+-      "upload": "Prendre une photo ou importer",
+-      "checking": "Verifier contrôle votre document..."
+-    },
+-    "errors": {
+-      "tooYoung": "Vous devez avoir 18 ans ou plus.",
+-      "documentExpired": "Ce document a expiré.",
+-      "unreadable": "Nous n'avons pas pu lire cette photo. Réessayez avec un bon éclairage.",
+-      "invalidNir": "Ce numéro de sécurité sociale n'est pas valide."
+-    }
+-  }
+-}
+diff --git a/locales/fr/payments.json b/locales/fr/payments.json
+deleted file mode 100644
+index f34d7c1..0000000
+--- a/locales/fr/payments.json
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{
+-  "send_money": "Envoyer de l’argent",
+-  "instant": "Virement instantané",
+-  "name_check": {
+-    "match": "Le nom correspond au titulaire du compte.",
+-    "close_match": "Le nom est proche de celui du titulaire : {suggestion}.",
+-    "no_match": "Le nom ne correspond pas au titulaire du compte."
+-  },
+-  "execution_date": "Date d’exécution",
+-  "next_run": "Prochain paiement le {date}",
+-  "reference_hint": "Jusqu’à 140 caractères",
+-  "transfer": {
+-    "title": "Virements",
+-    "add": "Ajouter un virement",
+-    "delete_confirm": "Supprimer ce virement ?",
+-    "empty": "Pas encore de virements",
+-    "load_error": "Impossible de charger les virements.",
+-    "search": "Rechercher dans les virements",
+-    "details": "Détails du virement",
+-    "count": "{count, plural, one {# virement} other {# virements}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les virements par statut",
+-    "export": "Exporter les virements"
+-  },
+-  "beneficiary": {
+-    "title": "Bénéficiaires",
+-    "add": "Ajouter un bénéficiaire",
+-    "delete_confirm": "Supprimer ce bénéficiaire ?",
+-    "empty": "Pas encore de bénéficiaires",
+-    "load_error": "Impossible de charger les bénéficiaires.",
+-    "search": "Rechercher dans les bénéficiaires",
+-    "details": "Détails du bénéficiaire",
+-    "count": "{count, plural, one {# bénéficiaire} other {# bénéficiaires}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les bénéficiaires par statut",
+-    "export": "Exporter les bénéficiaires"
+-  },
+-  "standing_order": {
+-    "title": "Virements permanents",
+-    "add": "Ajouter un virement permanent",
+-    "delete_confirm": "Supprimer ce virement permanent ?",
+-    "empty": "Pas encore de virements permanents",
+-    "load_error": "Impossible de charger les virements permanents.",
+-    "search": "Rechercher dans les virements permanents",
+-    "details": "Détails du virement permanent",
+-    "count": "{count, plural, one {# virement permanent} other {# virements permanents}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les virements permanents par statut",
+-    "export": "Exporter les virements permanents"
+-  },
+-  "sepa_mandate": {
+-    "title": "Mandats de prélèvement",
+-    "add": "Ajouter un mandat de prélèvement",
+-    "delete_confirm": "Supprimer ce mandat de prélèvement ?",
+-    "empty": "Pas encore de mandats de prélèvement",
+-    "load_error": "Impossible de charger les mandats de prélèvement.",
+-    "search": "Rechercher dans les mandats de prélèvement",
+-    "details": "Détails du mandat de prélèvement",
+-    "count": "{count, plural, one {# mandat de prélèvement} other {# mandats de prélèvement}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les mandats de prélèvement par statut",
+-    "export": "Exporter les mandats de prélèvement"
+-  },
+-  "fields": {
+-    "amount_cents": "Montant",
+-    "currency": "Devise",
+-    "iban": "IBAN",
+-    "interval": "Fréquence",
+-    "name": "Nom",
+-    "next_run_on": "Prochaine exécution",
+-    "nickname": "Surnom",
+-    "reference": "Référence",
+-    "status": "Statut"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "blocked": "Bloqué",
+-    "created": "Créé",
+-    "deleted": "Supprimé",
+-    "ended": "Terminé",
+-    "executed": "Exécuté",
+-    "failed": "Échec",
+-    "paused": "En pause",
+-    "returned": "Retourné",
+-    "screening": "Vérification en cours",
+-    "submitted": "Envoyé"
+-  }
+-}
+diff --git a/locales/fr/rewards.json b/locales/fr/rewards.json
+deleted file mode 100644
+index 81c1f8e..0000000
+--- a/locales/fr/rewards.json
++++ /dev/null
+@@ -1,102 +0,0 @@
+-{
+-  "earned": "Vous avez gagné {amount} de cashback",
+-  "rate_at": "{rate} remboursés chez {merchant}",
+-  "cap_per_month": "Jusqu’à {amount} par mois",
+-  "pending_note": "Le cashback est crédité après 30 jours.",
+-  "share_code": "Partager votre code",
+-  "cashback_rule": {
+-    "title": "Récompenses cashback",
+-    "add": "Ajouter une récompense cashback",
+-    "delete_confirm": "Supprimer cette récompense cashback ?",
+-    "empty": "Pas encore de récompenses cashback",
+-    "load_error": "Impossible de charger les récompenses cashback.",
+-    "search": "Rechercher dans les récompenses cashback",
+-    "details": "Détails de la récompense cashback",
+-    "count": "{count, plural, one {# récompense cashback} other {# récompenses cashback}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les récompenses cashback par statut",
+-    "export": "Exporter les récompenses cashback"
+-  },
+-  "redemption": {
+-    "title": "Échanges",
+-    "add": "Ajouter un échange",
+-    "delete_confirm": "Supprimer cet échange ?",
+-    "empty": "Pas encore d’échanges",
+-    "load_error": "Impossible de charger les échanges.",
+-    "search": "Rechercher dans les échanges",
+-    "details": "Détails de l’échange",
+-    "count": "{count, plural, one {# échange} other {# échanges}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les échanges par statut",
+-    "export": "Exporter les échanges"
+-  },
+-  "tier": {
+-    "title": "Niveaux",
+-    "add": "Ajouter un niveau",
+-    "delete_confirm": "Supprimer ce niveau ?",
+-    "empty": "Pas encore de niveaux",
+-    "load_error": "Impossible de charger les niveaux.",
+-    "search": "Rechercher dans les niveaux",
+-    "details": "Détails du niveau",
+-    "count": "{count, plural, one {# niveau} other {# niveaux}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les niveaux par statut",
+-    "export": "Exporter les niveaux"
+-  },
+-  "referral_code": {
+-    "title": "Codes de parrainage",
+-    "add": "Ajouter un code de parrainage",
+-    "delete_confirm": "Supprimer ce code de parrainage ?",
+-    "empty": "Pas encore de codes de parrainage",
+-    "load_error": "Impossible de charger les codes de parrainage.",
+-    "search": "Rechercher dans les codes de parrainage",
+-    "details": "Détails du code de parrainage",
+-    "count": "{count, plural, one {# code de parrainage} other {# codes de parrainage}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les codes de parrainage par statut",
+-    "export": "Exporter les codes de parrainage"
+-  },
+-  "referral_payout": {
+-    "title": "Primes de parrainage",
+-    "add": "Ajouter une prime de parrainage",
+-    "delete_confirm": "Supprimer cette prime de parrainage ?",
+-    "empty": "Pas encore de primes de parrainage",
+-    "load_error": "Impossible de charger les primes de parrainage.",
+-    "search": "Rechercher dans les primes de parrainage",
+-    "details": "Détails de la prime de parrainage",
+-    "count": "{count, plural, one {# prime de parrainage} other {# primes de parrainage}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les primes de parrainage par statut",
+-    "export": "Exporter les primes de parrainage"
+-  },
+-  "fields": {
+-    "amount_cents": "Montant",
+-    "code": "Code",
+-    "credited_at": "Crédité le",
+-    "max_uses": "Utilisations maximales",
+-    "paid_at": "Payé le",
+-    "status": "Statut",
+-    "uses": "Utilisations"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "clawed_back": "Récupéré",
+-    "credited": "Crédité",
+-    "exhausted": "Épuisé",
+-    "expired": "Expiré",
+-    "paid": "Payé",
+-    "pending": "En attente",
+-    "retired": "Retiré",
+-    "reversed": "Annulé"
+-  }
+-}
+diff --git a/locales/fr/savings.json b/locales/fr/savings.json
+deleted file mode 100644
+index cb3df79..0000000
+--- a/locales/fr/savings.json
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  "progress": "{saved} épargnés sur {target}",
+-  "reached_note": "Objectif atteint, bravo !",
+-  "interest_rate": "Taux d’intérêt {rate} par an",
+-  "move_money": "Déplacer de l’argent",
+-  "round_up_on": "Arrondir les paiements par carte à l’euro supérieur",
+-  "multiplier_value": "Multiplicateur ×{n}",
+-  "goal": {
+-    "title": "Objectifs d’épargne",
+-    "add": "Ajouter un objectif d’épargne",
+-    "delete_confirm": "Supprimer cet objectif d’épargne ?",
+-    "empty": "Pas encore d’objectifs d’épargne",
+-    "load_error": "Impossible de charger les objectifs d’épargne.",
+-    "search": "Rechercher dans les objectifs d’épargne",
+-    "details": "Détails de l’objectif d’épargne",
+-    "count": "{count, plural, one {# objectif d’épargne} other {# objectifs d’épargne}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les objectifs d’épargne par statut",
+-    "export": "Exporter les objectifs d’épargne"
+-  },
+-  "vault": {
+-    "title": "Cagnottes",
+-    "add": "Ajouter une cagnotte",
+-    "delete_confirm": "Supprimer cette cagnotte ?",
+-    "empty": "Pas encore de cagnottes",
+-    "load_error": "Impossible de charger les cagnottes.",
+-    "search": "Rechercher dans les cagnottes",
+-    "details": "Détails de la cagnotte",
+-    "count": "{count, plural, one {# cagnotte} other {# cagnottes}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les cagnottes par statut",
+-    "export": "Exporter les cagnottes"
+-  },
+-  "round_up": {
+-    "title": "Arrondis",
+-    "add": "Ajouter un arrondi",
+-    "delete_confirm": "Supprimer cet arrondi ?",
+-    "empty": "Pas encore d’arrondis",
+-    "load_error": "Impossible de charger les arrondis.",
+-    "search": "Rechercher dans les arrondis",
+-    "details": "Détails de l’arrondi",
+-    "count": "{count, plural, one {# arrondi} other {# arrondis}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les arrondis par statut",
+-    "export": "Exporter les arrondis"
+-  },
+-  "interest_accrual": {
+-    "title": "Versements d’intérêts",
+-    "add": "Ajouter un versement d’intérêts",
+-    "delete_confirm": "Supprimer ce versement d’intérêts ?",
+-    "empty": "Pas encore de versements d’intérêts",
+-    "load_error": "Impossible de charger les versements d’intérêts.",
+-    "search": "Rechercher dans les versements d’intérêts",
+-    "details": "Détails du versement d’intérêts",
+-    "count": "{count, plural, one {# versement d’intérêts} other {# versements d’intérêts}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les versements d’intérêts par statut",
+-    "export": "Exporter les versements d’intérêts"
+-  },
+-  "fields": {
+-    "amount_cents": "Montant",
+-    "currency": "Devise",
+-    "iban": "IBAN",
+-    "interest_bps": "Taux d’intérêt",
+-    "name": "Nom",
+-    "rate_bps": "Taux",
+-    "saved_cents": "Épargné",
+-    "status": "Statut",
+-    "target_cents": "Objectif",
+-    "target_date": "Date cible"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "archived": "Archivé",
+-    "closed": "Clôturé",
+-    "closing": "Clôture en cours",
+-    "open": "Ouvert",
+-    "reached": "Atteint"
+-  }
+-}
+diff --git a/locales/fr/settings.json b/locales/fr/settings.json
+deleted file mode 100644
+index 5c2a0f3..0000000
+--- a/locales/fr/settings.json
++++ /dev/null
+@@ -1,93 +0,0 @@
+-{
+-  "language": "Langue",
+-  "timezone": "Fuseau horaire",
+-  "security": "Sécurité",
+-  "passkeys": "Clés d’accès",
+-  "sign_out_everywhere": "Se déconnecter de tous les appareils",
+-  "trusted_device": "Appareil de confiance",
+-  "quiet_hours": "Heures calmes",
+-  "device": {
+-    "title": "Appareils",
+-    "add": "Ajouter un appareil",
+-    "delete_confirm": "Supprimer cet appareil ?",
+-    "empty": "Pas encore d’appareils",
+-    "load_error": "Impossible de charger les appareils.",
+-    "search": "Rechercher dans les appareils",
+-    "details": "Détails de l’appareil",
+-    "count": "{count, plural, one {# appareil} other {# appareils}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les appareils par statut",
+-    "export": "Exporter les appareils"
+-  },
+-  "session": {
+-    "title": "Sessions",
+-    "add": "Ajouter une session",
+-    "delete_confirm": "Supprimer cette session ?",
+-    "empty": "Pas encore de sessions",
+-    "load_error": "Impossible de charger les sessions.",
+-    "search": "Rechercher dans les sessions",
+-    "details": "Détails de la session",
+-    "count": "{count, plural, one {# session} other {# sessions}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les sessions par statut",
+-    "export": "Exporter les sessions"
+-  },
+-  "address": {
+-    "title": "Adresses",
+-    "add": "Ajouter une adresse",
+-    "delete_confirm": "Supprimer cette adresse ?",
+-    "empty": "Pas encore d’adresses",
+-    "load_error": "Impossible de charger les adresses.",
+-    "search": "Rechercher dans les adresses",
+-    "details": "Détails de l’adresse",
+-    "count": "{count, plural, one {# adresse} other {# adresses}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les adresses par statut",
+-    "export": "Exporter les adresses"
+-  },
+-  "notification_setting": {
+-    "title": "Réglages de notification",
+-    "add": "Ajouter un réglage de notification",
+-    "delete_confirm": "Supprimer ce réglage de notification ?",
+-    "empty": "Pas encore de réglages de notification",
+-    "load_error": "Impossible de charger les réglages de notification.",
+-    "search": "Rechercher dans les réglages de notification",
+-    "details": "Détails du réglage de notification",
+-    "count": "{count, plural, one {# réglage de notification} other {# réglages de notification}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les réglages de notification par statut",
+-    "export": "Exporter les réglages de notification"
+-  },
+-  "fields": {
+-    "channel": "Canal",
+-    "city": "Ville",
+-    "country": "Pays",
+-    "enabled": "Activé",
+-    "kind": "Type",
+-    "last_seen_at": "Dernière activité",
+-    "line1": "Numéro et rue",
+-    "platform": "Plateforme",
+-    "postal_code": "Code postal",
+-    "status": "Statut",
+-    "topic": "Sujet"
+-  },
+-  "status": {
+-    "active": "Actif",
+-    "closed": "Clôturé",
+-    "expired": "Expiré",
+-    "pending": "En attente",
+-    "revoked": "Révoqué",
+-    "superseded": "Remplacé",
+-    "trusted": "De confiance",
+-    "unverified": "Non vérifié",
+-    "verified": "Vérifié"
+-  }
+-}
+diff --git a/locales/fr/statements.json b/locales/fr/statements.json
+deleted file mode 100644
+index 7e5a7ad..0000000
+--- a/locales/fr/statements.json
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{
+-  "period": "Période du relevé",
+-  "ready_note": "Votre export est prêt.",
+-  "link_expires": "Le lien de téléchargement expire le {date}.",
+-  "formats": {
+-    "camt053": "camt.053 (pour logiciel comptable)"
+-  },
+-  "statement": {
+-    "title": "Relevés",
+-    "add": "Ajouter un relevé",
+-    "delete_confirm": "Supprimer ce relevé ?",
+-    "empty": "Pas encore de relevés",
+-    "load_error": "Impossible de charger les relevés.",
+-    "search": "Rechercher dans les relevés",
+-    "details": "Détails du relevé",
+-    "count": "{count, plural, one {# relevé} other {# relevés}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les relevés par statut",
+-    "export": "Exporter les relevés"
+-  },
+-  "statement_export": {
+-    "title": "Exports",
+-    "add": "Ajouter un export",
+-    "delete_confirm": "Supprimer cet export ?",
+-    "empty": "Pas encore d’exports",
+-    "load_error": "Impossible de charger les exports.",
+-    "search": "Rechercher dans les exports",
+-    "details": "Détails de l’export",
+-    "count": "{count, plural, one {# export} other {# exports}}",
+-    "updated": "Modification enregistrée",
+-    "created": "Ajout enregistré",
+-    "deleted": "Suppression effectuée",
+-    "filter_status": "Filtrer les exports par statut",
+-    "export": "Exporter les exports"
+-  },
+-  "fields": {
+-    "closing_cents": "Solde final",
+-    "currency": "Devise",
+-    "format": "Format",
+-    "opening_cents": "Solde initial",
+-    "period_end": "Au",
+-    "period_start": "Du",
+-    "requested_at": "Demandé le",
+-    "status": "Statut"
+-  },
+-  "status": {
+-    "delivered": "Livré",
+-    "expired": "Expiré",
+-    "failed": "Échec",
+-    "generated": "Généré",
+-    "pending": "En attente",
+-    "queued": "En file d’attente",
+-    "ready": "Prêt"
+-  }
+-}
+diff --git a/locales/fr/teen.json b/locales/fr/teen.json
+deleted file mode 100644
+index d20466d..0000000
+--- a/locales/fr/teen.json
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  "welcome": {
+-    "title": "Quillon Teen",
+-    "body": "Ta propre carte et tes objectifs d'épargne dès 13 ans. Inscris-toi toi-même en 3 minutes - un parent pourra te rejoindre plus tard si tu veux.",
+-    "cta": "C'est parti"
+-  },
+-  "signup": {
+-    "title": "Crée ton compte Teen",
+-    "firstName": "Prénom",
+-    "lastName": "Nom",
+-    "dateOfBirth": "Date de naissance",
+-    "email": "E-mail",
+-    "phone": "Numéro de mobile",
+-    "parentEmailOptional": "E-mail d'un parent (facultatif)",
+-    "consent": "J'ai 13 ans ou plus, j'accepte les CGU et je consens à ce que Quillon traite mes données comme décrit dans la politique de confidentialité.",
+-    "cta": "Créer mon compte",
+-    "parentHint": "Pas besoin de parent pour t'inscrire. Tu peux en inviter un à tout moment dans les réglages."
+-  },
+-  "ready": {
+-    "title": "Ta carte est prête",
+-    "body": "Utilise-la en ligne tout de suite. Ta carte physique arrive sous 3 à 5 jours.",
+-    "cta": "Aller à mon compte"
+-  }
+-}
+diff --git a/locales/fr/voice.json b/locales/fr/voice.json
+deleted file mode 100644
+index e1f540a..0000000
+--- a/locales/fr/voice.json
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{
+-  "voice": {
+-    "greeting": {
+-      "inbound": "Bonjour, ici Léna du service client Quillon. Cet appel peut être enregistré à des fins de qualité et de formation. Comment puis-je vous aider ?",
+-      "outbound": "Bonjour {firstName}, ici Léna du service client Quillon. Je vous appelle au sujet de votre échéance Pay Later. Est-ce un bon moment ?",
+-      "afterHours": "Bonjour, ici Léna de Quillon. Notre service client est ouvert du lundi au samedi de 8 h à 20 h. Je peux tout de même bloquer une carte immédiatement."
+-    },
+-    "identity": {
+-      "askDob": "Avant de continuer, pouvez-vous me donner votre date de naissance ?",
+-      "askLast4": "Et les quatre derniers chiffres de votre carte, s'il vous plaît.",
+-      "failed": "Je n'ai pas pu confirmer votre identité. Pour votre sécurité, je ne peux pas continuer, mais vous pouvez nous joindre à tout moment dans l'application."
+-    },
+-    "cards": {
+-      "frozen": "C'est fait. Votre carte se terminant par {last4} est bloquée. Vous pouvez la débloquer à tout moment dans l'application.",
+-      "unfrozen": "Votre carte se terminant par {last4} fonctionne à nouveau.",
+-      "limitSet": "Votre plafond quotidien est maintenant de {limit}."
+-    },
+-    "payLater": {
+-      "overdue": "Votre échéance de {amount} était due le {date}.",
+-      "offerPlan": "Si cela vous aide, je peux la répartir en deux ou trois fois sans frais.",
+-      "planBooked": "C'est noté : {parts} paiements de {partAmount}, le premier le {date}."
+-    },
+-    "voicemail": {
+-      "reminder": "Bonjour {firstName}, ici Léna du service client Quillon. Votre échéance Pay Later de {amount} est en retard. Ouvrez l'application ou rappelez-nous, nous pouvons mettre en place un échéancier."
+-    },
+-    "handover": {
+-      "complaint": "Je vous mets en relation avec une collègue qui va enregistrer votre réclamation.",
+-      "bereavement": "Toutes mes condoléances. Je vous mets en relation avec un collègue qui s'en occupera personnellement."
+-    },
+-    "closing": "Merci d'avoir appelé Quillon. Bonne journée !"
+-  }
+-}
+diff --git a/packages/affect/src/text.ts b/packages/affect/src/text.ts
+index 176a006..48b72d1 100644
+--- a/packages/affect/src/text.ts
++++ b/packages/affect/src/text.ts
+@@ -1,4 +1,4 @@
+-// Text valence: lexicon baseline blended with a distilled multilingual sentiment head (de/fr/nl/en).
++// Text valence: lexicon baseline blended with a distilled multilingual sentiment head (de/nl/en).
+ import { InferenceSession, Tensor } from "onnxruntime-node";
+ import { tokenize } from "./tokenize";
+ 
+diff --git a/packages/config/src/locales.ts b/packages/config/src/locales.ts
+index 7528616..36cd246 100644
+--- a/packages/config/src/locales.ts
++++ b/packages/config/src/locales.ts
+@@ -1,4 +1,4 @@
+-export const LOCALES = ["en", "de", "fr", "nl"] as const;
++export const LOCALES = ["en", "de", "nl"] as const;
+ export type Locale = (typeof LOCALES)[number];
+ export const DEFAULT_LOCALE: Locale = "en";
+ 
+diff --git a/packages/config/src/markets.ts b/packages/config/src/markets.ts
+index a02944a..943898a 100644
+--- a/packages/config/src/markets.ts
++++ b/packages/config/src/markets.ts
+@@ -1,11 +1,11 @@
+ // Markets Quillon sells to. Everything country-specific hangs off this table:
+ // phone validation, IBAN prefixes, document types for Verifier, legal entity per product.
+-export type MarketCode = "DE" | "FR" | "NL";
++export type MarketCode = "DE" | "NL";
+ 
+ export interface Market {
+   code: MarketCode;
+   name: string;
+-  defaultLocale: "de" | "fr" | "nl";
++  defaultLocale: "de" | "nl";
+   currency: "EUR";
+   phonePrefix: string;
+   ibanPrefix: string;
+@@ -28,18 +28,6 @@ export const MARKETS: Record<MarketCode, Market> = {
+     idDocuments: ["personalausweis", "reisepass", "aufenthaltstitel"],
+     vatRate: 0.19,
+   },
+-  FR: {
+-    code: "FR",
+-    name: "France",
+-    defaultLocale: "fr",
+-    currency: "EUR",
+-    phonePrefix: "+33",
+-    ibanPrefix: "FR",
+-    supportHours: "Lun-Sam 08:00-20:00",
+-    products: ["account", "cards", "savings", "payLater", "plus", "teen"],
+-    idDocuments: ["carte_nationale_identite", "passeport", "titre_de_sejour"],
+-    vatRate: 0.2,
+-  },
+   NL: {
+     code: "NL",
+     name: "Nederland",
+diff --git a/packages/scorecard/src/models/bnpl-v7.ts b/packages/scorecard/src/models/bnpl-v7.ts
+index b74f4db..c6d75f1 100644
+--- a/packages/scorecard/src/models/bnpl-v7.ts
++++ b/packages/scorecard/src/models/bnpl-v7.ts
+@@ -1,4 +1,4 @@
+-// bnpl-v7 - 12-month probability of default for Pay Later. Trained on 2024-01..2026-06 originations (DE, FR, NL).
++// bnpl-v7 - 12-month probability of default for Pay Later. Trained on 2024-01..2026-06 originations (DE, NL).
+ // Exported from risk-models@4f2c1e9. Same weights for every market; partner tenants use it unchanged.
+ import { eq, missing, num, type Scorecard } from "../types";
+ 
+diff --git a/packages/validation/package.json b/packages/validation/package.json
+index da8782b..601d6e4 100644
+--- a/packages/validation/package.json
++++ b/packages/validation/package.json
+@@ -6,7 +6,6 @@
+   "exports": {
+     ".": "./src/index.ts",
+     "./de": "./src/de/index.ts",
+-    "./fr": "./src/fr/index.ts",
+     "./nl": "./src/nl/index.ts"
+   }
+ }
+diff --git a/packages/validation/src/fr/index.ts b/packages/validation/src/fr/index.ts
+deleted file mode 100644
+index a67c0ed..0000000
+--- a/packages/validation/src/fr/index.ts
++++ /dev/null
+@@ -1,9 +0,0 @@
+-export { isValidNir, normaliseNir } from "./nir";
+-
+-export function isValidPhone(phone: string): boolean {
+-  return /^\+33[1-9]\d{8}$/.test(phone.replace(/[\s().-]/g, ""));
+-}
+-
+-export function isValidPostcode(pc: string): boolean {
+-  return /^(?:0[1-9]|[1-8]\d|9[0-8])\d{3}$/.test(pc.trim());
+-}
+diff --git a/packages/validation/src/fr/nir.ts b/packages/validation/src/fr/nir.ts
+deleted file mode 100644
+index f47023c..0000000
+--- a/packages/validation/src/fr/nir.ts
++++ /dev/null
+@@ -1,14 +0,0 @@
+-// Numéro d'inscription au répertoire (NIR): 13 characters + 2-digit key = 97 - (number mod 97).
+-// Corsica departments 2A/2B are mapped to 19/18 for the key computation.
+-
+-export function normaliseNir(raw: string): string {
+-  return raw.replace(/[\s.-]/g, "").toUpperCase();
+-}
+-
+-export function isValidNir(raw: string): boolean {
+-  const nir = normaliseNir(raw);
+-  if (!/^[12]\d{2}(0[1-9]|1[0-2]|[2-9]\d)(\d{2}|2A|2B)\d{6}\d{2}$/.test(nir)) return false;
+-  const body = nir.slice(0, 13).replace("2A", "19").replace("2B", "18");
+-  const key = Number(nir.slice(13));
+-  return 97 - Number(BigInt(body) % 97n) === key;
+-}
+diff --git a/packages/validation/src/index.ts b/packages/validation/src/index.ts
+index 52647ec..7d19347 100644
+--- a/packages/validation/src/index.ts
++++ b/packages/validation/src/index.ts
+@@ -1,10 +1,9 @@
+ import type { MarketCode } from "@quillon/config";
+ import * as de from "./de";
+-import * as fr from "./fr";
+ import * as nl from "./nl";
+ export { isValidIban } from "./iban";
+ 
+-const BY_MARKET = { DE: de, FR: fr, NL: nl } satisfies Record<MarketCode, { isValidPhone(p: string): boolean; isValidPostcode(p: string): boolean }>;
++const BY_MARKET = { DE: de, NL: nl } satisfies Record<MarketCode, { isValidPhone(p: string): boolean; isValidPostcode(p: string): boolean }>;
+ 
+ export function isValidPhone(market: MarketCode, phone: string): boolean {
+   return BY_MARKET[market].isValidPhone(phone);
+diff --git a/seed/markets/fr/customers.json b/seed/markets/fr/customers.json
+deleted file mode 100644
+index 453febe..0000000
+--- a/seed/markets/fr/customers.json
++++ /dev/null
+@@ -1,38 +0,0 @@
+-[
+-{"id": "861a5120-453c-432c-9a83-ba72518500c3", "first_name": "Nathan", "last_name": "David", "phone": "+33 6 94 25 77 47", "address": {"line1": "62 boulevard Voltaire", "postal_code": "44000", "city": "Nantes", "country": "FR"}, "iban": "FR1571616319422668214938530", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-05-28T08:00:00Z"},
+-{"id": "bc79e0d4-fa21-4e89-a107-232dc0344ebd", "first_name": "Léa", "last_name": "Simon", "phone": "+33 6 17 60 34 67", "address": {"line1": "32 boulevard Voltaire", "postal_code": "13001", "city": "Marseille", "country": "FR"}, "iban": "FR2886716216078255229305764", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-04-11T19:00:00Z"},
+-{"id": "0d334cef-4112-446f-9561-b4ad50a634db", "first_name": "Louis", "last_name": "Vincent", "phone": "+33 6 88 67 69 66", "address": {"line1": "51 boulevard Voltaire", "postal_code": "31000", "city": "Toulouse", "country": "FR"}, "iban": "FR5899053139173875745217467", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-11-21T17:00:00Z"},
+-{"id": "bab1f27b-2e34-4f1c-81e5-3def122fc23b", "first_name": "Jade", "last_name": "Martin", "phone": "+33 6 62 35 84 53", "address": {"line1": "100 boulevard Voltaire", "postal_code": "33000", "city": "Bordeaux", "country": "FR"}, "iban": "FR2096547204499085212839474", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-02-10T14:00:00Z"},
+-{"id": "22f508c0-2249-4603-8753-2cd277208e30", "first_name": "Alice", "last_name": "Fournier", "phone": "+33 6 96 55 48 23", "address": {"line1": "34 rue Victor Hugo", "postal_code": "13001", "city": "Marseille", "country": "FR"}, "iban": "FR5983356475099944166771576", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-07-23T10:00:00Z"},
+-{"id": "782cea44-e872-4a99-8837-068f54b6179e", "first_name": "Alice", "last_name": "Martin", "phone": "+33 6 10 27 64 66", "address": {"line1": "119 rue de la République", "postal_code": "75011", "city": "Paris", "country": "FR"}, "iban": "FR1453186370579581440511554", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-02-21T16:00:00Z"},
+-{"id": "344ccce7-0f34-4606-b776-6f417e116146", "first_name": "Lucas", "last_name": "Durand", "phone": "+33 6 43 85 67 74", "address": {"line1": "23 rue des Lilas", "postal_code": "13001", "city": "Marseille", "country": "FR"}, "iban": "FR9274594701975248954220564", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-05-16T18:00:00Z"},
+-{"id": "587dd06b-0bc3-4a6c-99df-d1342129e588", "first_name": "Camille", "last_name": "Michel", "phone": "+33 6 75 57 54 81", "address": {"line1": "35 rue Pasteur", "postal_code": "13001", "city": "Marseille", "country": "FR"}, "iban": "FR8129468378771278164664018", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-04-13T16:00:00Z"},
+-{"id": "b639e814-99f4-4fd6-bd42-d502d87c77bf", "first_name": "Hugo", "last_name": "Richard", "phone": "+33 6 83 28 34 96", "address": {"line1": "84 avenue Jean Jaurès", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR8130042413687152962099424", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-06-12T15:00:00Z"},
+-{"id": "b8a3e2b3-b8bf-4adc-bb3f-5a47e97d933d", "first_name": "Louise", "last_name": "Garcia", "phone": "+33 6 76 83 72 65", "address": {"line1": "85 rue Victor Hugo", "postal_code": "75011", "city": "Paris", "country": "FR"}, "iban": "FR7291736357018457997075660", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-06-28T11:00:00Z"},
+-{"id": "beffb356-ead8-4745-91e5-d3727a8615d4", "first_name": "Paul", "last_name": "Michel", "phone": "+33 6 90 12 43 61", "address": {"line1": "2 place du Marché", "postal_code": "59000", "city": "Lille", "country": "FR"}, "iban": "FR0764952128014946373132857", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-10-18T11:00:00Z"},
+-{"id": "265ea8d5-ad96-43c7-8d02-87b5e9c681cd", "first_name": "Inès", "last_name": "Michel", "phone": "+33 6 11 56 45 85", "address": {"line1": "117 allée des Tilleuls", "postal_code": "33000", "city": "Bordeaux", "country": "FR"}, "iban": "FR2761667896648695460934856", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-06-17T07:00:00Z"},
+-{"id": "6a7a7af1-8695-4e02-a610-3d56e2b01dfa", "first_name": "Léa", "last_name": "Durand", "phone": "+33 6 50 57 17 45", "address": {"line1": "68 rue Victor Hugo", "postal_code": "59000", "city": "Lille", "country": "FR"}, "iban": "FR0250109208941839604396020", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-01-19T22:00:00Z"},
+-{"id": "ed950ded-5cbf-48e7-b8df-c42306ab6891", "first_name": "Lina", "last_name": "Martin", "phone": "+33 6 21 57 91 21", "address": {"line1": "107 rue Pasteur", "postal_code": "59000", "city": "Lille", "country": "FR"}, "iban": "FR8160315760577804104518246", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-03-15T07:00:00Z"},
+-{"id": "e4e38032-8853-4465-9be2-83e1a69f1385", "first_name": "Lina", "last_name": "Martin", "phone": "+33 6 49 46 62 32", "address": {"line1": "20 allée des Tilleuls", "postal_code": "44000", "city": "Nantes", "country": "FR"}, "iban": "FR2525772692815319702115977", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-03-20T11:00:00Z"},
+-{"id": "bf76cced-2944-4cb6-9dab-d868f9eb08ed", "first_name": "Louise", "last_name": "Richard", "phone": "+33 6 64 17 40 57", "address": {"line1": "83 allée des Tilleuls", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR1457701426697168068550633", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-07-20T11:00:00Z"},
+-{"id": "013fefa9-1ab6-4c3e-a8f1-2625a3510d4c", "first_name": "Alice", "last_name": "Petit", "phone": "+33 6 59 10 97 31", "address": {"line1": "48 allée des Tilleuls", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR3978272422645799819411960", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-01-06T16:00:00Z"},
+-{"id": "38184a0e-ecb4-426b-b67f-98b613aefcd7", "first_name": "Gabriel", "last_name": "Durand", "phone": "+33 6 90 36 36 44", "address": {"line1": "46 rue de la République", "postal_code": "34000", "city": "Montpellier", "country": "FR"}, "iban": "FR2168539655323260273029723", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-06-15T17:00:00Z"},
+-{"id": "201fec62-92f2-457e-bdee-e5ce4d4e5f7a", "first_name": "Manon", "last_name": "Bernard", "phone": "+33 6 52 31 34 41", "address": {"line1": "17 rue des Lilas", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR6933855919777175503316051", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-01-02T08:00:00Z"},
+-{"id": "a6a1858f-f3c1-42a5-a677-22f7b7d748dc", "first_name": "Manon", "last_name": "Leroy", "phone": "+33 6 51 71 45 58", "address": {"line1": "113 rue des Lilas", "postal_code": "13001", "city": "Marseille", "country": "FR"}, "iban": "FR3117598965104775051811560", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-04-15T15:00:00Z"},
+-{"id": "15e023d2-5e48-4159-8baa-0c27f6cb8c35", "first_name": "Zoé", "last_name": "Bernard", "phone": "+33 6 29 56 74 59", "address": {"line1": "20 boulevard Voltaire", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR5523688329661423355629250", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-10-08T19:00:00Z"},
+-{"id": "eac3ddb3-82e9-46ff-ac93-9aa95195505d", "first_name": "Jade", "last_name": "Roux", "phone": "+33 6 26 83 97 40", "address": {"line1": "13 allée des Tilleuls", "postal_code": "33000", "city": "Bordeaux", "country": "FR"}, "iban": "FR5029099396166085300956145", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-05-09T18:00:00Z"},
+-{"id": "abc0c1a5-30ef-45a9-be1e-cab897228b21", "first_name": "Louise", "last_name": "Garcia", "phone": "+33 6 19 85 32 60", "address": {"line1": "117 boulevard Voltaire", "postal_code": "35000", "city": "Rennes", "country": "FR"}, "iban": "FR7675720311334477342704425", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-03-07T17:00:00Z"},
+-{"id": "61a73a35-69ac-458f-b12f-3bf6084722f9", "first_name": "Zoé", "last_name": "Moreau", "phone": "+33 6 39 66 58 71", "address": {"line1": "109 allée des Tilleuls", "postal_code": "44000", "city": "Nantes", "country": "FR"}, "iban": "FR2518626133803417659901946", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-03-02T09:00:00Z"},
+-{"id": "d9b400ff-2681-46c4-9e8b-316d4dcd00e0", "first_name": "Inès", "last_name": "Garcia", "phone": "+33 6 46 96 21 11", "address": {"line1": "21 boulevard Voltaire", "postal_code": "59000", "city": "Lille", "country": "FR"}, "iban": "FR7417202542307994039498496", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-04-25T11:00:00Z"},
+-{"id": "8c212c36-a615-4c22-a91b-deb2daab1438", "first_name": "Gabriel", "last_name": "Michel", "phone": "+33 6 42 90 22 96", "address": {"line1": "70 rue de la République", "postal_code": "34000", "city": "Montpellier", "country": "FR"}, "iban": "FR9435190137165469035149495", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-05-16T10:00:00Z"},
+-{"id": "65965c43-3d49-492e-ba39-837084978d84", "first_name": "Gabriel", "last_name": "Dubois", "phone": "+33 6 65 27 49 25", "address": {"line1": "112 rue de la République", "postal_code": "34000", "city": "Montpellier", "country": "FR"}, "iban": "FR4763496912158407332052046", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-08-25T16:00:00Z"},
+-{"id": "3a51f3d7-2c35-439f-8a22-16d951c2064a", "first_name": "Léa", "last_name": "Leroy", "phone": "+33 6 72 24 94 95", "address": {"line1": "101 place du Marché", "postal_code": "33000", "city": "Bordeaux", "country": "FR"}, "iban": "FR4652876166517123250971093", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-07-28T12:00:00Z"},
+-{"id": "7509a154-85db-4efa-8664-08d6c8e54bd3", "first_name": "Nathan", "last_name": "Petit", "phone": "+33 6 72 34 85 76", "address": {"line1": "17 rue de la République", "postal_code": "59000", "city": "Lille", "country": "FR"}, "iban": "FR1335956767655262017883972", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-09-20T15:00:00Z"},
+-{"id": "da726a7d-ce81-4a3d-b847-1cf845549217", "first_name": "Manon", "last_name": "Lefebvre", "phone": "+33 6 10 16 69 69", "address": {"line1": "34 rue Pasteur", "postal_code": "34000", "city": "Montpellier", "country": "FR"}, "iban": "FR6250427861179716510146266", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-09-15T22:00:00Z"},
+-{"id": "79fd7395-f13d-44bb-97a5-afb282b9efc7", "first_name": "Lina", "last_name": "Garcia", "phone": "+33 6 74 70 48 54", "address": {"line1": "82 place du Marché", "postal_code": "75011", "city": "Paris", "country": "FR"}, "iban": "FR7536390410418519332846463", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-02-06T11:00:00Z"},
+-{"id": "ed4a16d3-a348-4c41-8556-9278f73cf39a", "first_name": "Louis", "last_name": "Durand", "phone": "+33 6 44 75 50 80", "address": {"line1": "31 boulevard Voltaire", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR1322717662731398324490980", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-06-07T17:00:00Z"},
+-{"id": "c5406419-d30f-49f9-9b99-054358816de3", "first_name": "Gabriel", "last_name": "Bertrand", "phone": "+33 6 79 43 72 89", "address": {"line1": "59 place du Marché", "postal_code": "33000", "city": "Bordeaux", "country": "FR"}, "iban": "FR7964630171642432311637824", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-09-08T22:00:00Z"},
+-{"id": "42e48f18-e943-46ee-b864-9e790cb3340a", "first_name": "Lina", "last_name": "Leroy", "phone": "+33 6 18 66 93 68", "address": {"line1": "24 boulevard Voltaire", "postal_code": "33000", "city": "Bordeaux", "country": "FR"}, "iban": "FR8750851723677199430185952", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-01-04T13:00:00Z"},
+-{"id": "ae8db86f-4a62-433d-98e6-b6246a73bc2d", "first_name": "Inès", "last_name": "Robert", "phone": "+33 6 74 41 91 94", "address": {"line1": "109 boulevard Voltaire", "postal_code": "67000", "city": "Strasbourg", "country": "FR"}, "iban": "FR4130075866692420924807917", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-02-23T14:00:00Z"},
+-{"id": "1bb5d0cf-9720-475b-a742-16ae314a8d68", "first_name": "Emma", "last_name": "Bernard", "phone": "+33 6 11 39 83 26", "address": {"line1": "53 place du Marché", "postal_code": "59000", "city": "Lille", "country": "FR"}, "iban": "FR8520568830593854523063149", "preferred_locale": "fr", "home_market": "FR", "created_at": "2026-03-06T08:00:00Z"}
+-]
+diff --git a/services/identity/src/onboarding/fr.ts b/services/identity/src/onboarding/fr.ts
+deleted file mode 100644
+index b6795c1..0000000
+--- a/services/identity/src/onboarding/fr.ts
++++ /dev/null
+@@ -1,24 +0,0 @@
+-import { sql } from "@quillon/db";
+-import { isValidNir, normaliseNir } from "@quillon/validation/fr";
+-import type { OnboardingModule } from "./index";
+-
+-// FR: we ask for the numéro de sécurité sociale (NIR) up front and also take it from the payslip
+-// extracted by Verifier. The NIR is the most stable identifier we have for French customers, so it is
+-// used as identity_key to detect duplicate accounts and returning applicants (ONB-512).
+-export const fr: OnboardingModule = {
+-  extraFields: [
+-    { name: "nir", required: true, i18nKey: "onboarding.fields.nir" },
+-    { name: "birthplace", required: true, i18nKey: "onboarding.fields.birthplace" },
+-  ],
+-  async afterVerification(applicationId, extracted) {
+-    const typed = await sql<{ nir: string | null }>`select nir from onboarding_applications where id = ${applicationId}`;
+-    const nir = normaliseNir(String(extracted.fr_nir ?? typed[0]?.nir ?? ""));
+-    if (!isValidNir(nir)) throw new Error("invalid NIR");
+-
+-    const dup = await sql`select profile_id from identity_documents where identity_key = ${nir} and profile_id is not null limit 1`;
+-    if (dup.length) await sql`update onboarding_applications set duplicate_of = ${dup[0].profile_id} where id = ${applicationId}`;
+-
+-    await sql`update identity_documents set nir = ${nir}, identity_key = ${nir} where application_id = ${applicationId}`;
+-    await sql`update onboarding_applications set verified_at = now() where id = ${applicationId}`;
+-  },
+-};
+diff --git a/services/identity/src/onboarding/index.ts b/services/identity/src/onboarding/index.ts
+index eb20a33..a5683ed 100644
+--- a/services/identity/src/onboarding/index.ts
++++ b/services/identity/src/onboarding/index.ts
+@@ -1,7 +1,6 @@
+ // Market-specific onboarding steps. Each market module adds fields and post-verification hooks.
+ import type { MarketCode } from "@quillon/config";
+ import { de } from "./de";
+-import { fr } from "./fr";
+ import { nl } from "./nl";
+ 
+ export interface OnboardingModule {
+@@ -9,4 +8,4 @@ export interface OnboardingModule {
+   afterVerification(applicationId: string, extracted: Record<string, unknown>): Promise<void>;
+ }
+ 
+-export const ONBOARDING: Record<MarketCode, OnboardingModule> = { DE: de, FR: fr, NL: nl };
++export const ONBOARDING: Record<MarketCode, OnboardingModule> = { DE: de, NL: nl };

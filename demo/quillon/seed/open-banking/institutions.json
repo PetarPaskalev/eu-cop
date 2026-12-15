@@ -1,0 +1,186 @@
+[
+  {
+    "id": "b7318f82-5c92-447f-97f7-6de2067e2776",
+    "name": "Rheinische Sparkasse",
+    "bic": "RHEIDEMM",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/rheidemm.svg"
+  },
+  {
+    "id": "8f61fa1c-1150-4b44-b33a-068854afad97",
+    "name": "Volksbank Mittelfranken",
+    "bic": "VOLKDE2A",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/volkde2a.svg"
+  },
+  {
+    "id": "08bafd8b-5fb1-46cf-87c7-d58d12236475",
+    "name": "Hanse Direktbank",
+    "bic": "HANSDE2A",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/hansde2a.svg"
+  },
+  {
+    "id": "d0df175a-3120-4a41-8d2b-9ad171043b4b",
+    "name": "Bayerische Landesbank Direkt",
+    "bic": "BAYEDEFF",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/bayedeff.svg"
+  },
+  {
+    "id": "6f1012d6-f2db-46bb-b105-d93836b97172",
+    "name": "Nordbank Kiel",
+    "bic": "NORDDEMM",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/norddemm.svg"
+  },
+  {
+    "id": "c408ab78-05c0-40ef-86b9-5a616bc75156",
+    "name": "Sparda Südwest",
+    "bic": "SPARDE2U",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/sparde2u.svg"
+  },
+  {
+    "id": "af71f385-b995-484e-80a4-3f1666effe05",
+    "name": "Postbank Mitte",
+    "bic": "POSTDE2A",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/postde2a.svg"
+  },
+  {
+    "id": "29d886ba-dffe-445b-9a01-e006b3a1933c",
+    "name": "Commerz Privat",
+    "bic": "COMMDEFF",
+    "country": "DE",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/commdeff.svg"
+  },
+  {
+    "id": "42d73c1b-bc93-4637-819c-a75ec858b122",
+    "name": "GLS Gemeinschaftsbank",
+    "bic": "GLSGDEMM",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/glsgdemm.svg"
+  },
+  {
+    "id": "2a63e901-1170-4292-950a-43bdc103a832",
+    "name": "Deutsche Kreditbank Online",
+    "bic": "DEUTDE33",
+    "country": "DE",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/deutde33.svg"
+  },
+  {
+    "id": "097e93d8-cf01-4b74-b9ee-479f78f70eb9",
+    "name": "Stadtsparkasse Leipzig",
+    "bic": "STADDE2A",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/stadde2a.svg"
+  },
+  {
+    "id": "2861e399-5b0c-4236-b1dc-15ae5ed44886",
+    "name": "Kreissparkasse Freiburg",
+    "bic": "KREIDE2U",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/kreide2u.svg"
+  },
+  {
+    "id": "8c2d81fe-8ba6-43b2-91a1-bcfc2558e496",
+    "name": "PSD Bank Rhein",
+    "bic": "PSDBDEMM",
+    "country": "DE",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/psdbdemm.svg"
+  },
+  {
+    "id": "ea13161d-8267-4e9b-a405-5a6559dcb005",
+    "name": "ABN Spaarbank",
+    "bic": "ABNSNL33",
+    "country": "NL",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/abnsnl33.svg"
+  },
+  {
+    "id": "9c49bc1c-d81a-44a4-829b-de02790df272",
+    "name": "ING Particulier",
+    "bic": "INGPNLMM",
+    "country": "NL",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/ingpnlmm.svg"
+  },
+  {
+    "id": "6dacb6bf-fa84-49af-9a08-2e707bf52f80",
+    "name": "Rabo Lokaal",
+    "bic": "RABONLHH",
+    "country": "NL",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/rabonlhh.svg"
+  },
+  {
+    "id": "59c65c95-61db-4df7-8933-c64c018506fc",
+    "name": "SNS Spaar",
+    "bic": "SNSSNLFF",
+    "country": "NL",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/snssnlff.svg"
+  },
+  {
+    "id": "f7d44bff-9631-446f-ab75-7497876c5f9f",
+    "name": "Triodos Particulier",
+    "bic": "TRIONLFF",
+    "country": "NL",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/trionlff.svg"
+  },
+  {
+    "id": "098d33a2-cb24-4781-8ef8-a5a736e52510",
+    "name": "Knab Online",
+    "bic": "KNABNL2U",
+    "country": "NL",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/knabnl2u.svg"
+  },
+  {
+    "id": "3c243195-bfcf-4292-89df-70ae8153dc83",
+    "name": "ASN Duurzaam",
+    "bic": "ASNDNL2A",
+    "country": "NL",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/asndnl2a.svg"
+  },
+  {
+    "id": "d677f24f-4eec-4751-a399-5934b42a032f",
+    "name": "Regio Bank Noord",
+    "bic": "REGINL2A",
+    "country": "NL",
+    "status": "live",
+    "logo_url": "https://assets.quillon.app/institutions/reginl2a.svg"
+  },
+  {
+    "id": "5a8a2bd2-dbf0-4c1a-857a-8571ba5fa2ef",
+    "name": "bunq Particulier",
+    "bic": "BUNQNL2A",
+    "country": "NL",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/bunqnl2a.svg"
+  },
+  {
+    "id": "164470cb-599f-4f33-8ff8-2af6f025e3c5",
+    "name": "Van Lanschot Prive",
+    "bic": "VANLNL2A",
+    "country": "NL",
+    "status": "degraded",
+    "logo_url": "https://assets.quillon.app/institutions/vanlnl2a.svg"
+  }
+]

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: disputes
+  labels: { app.kubernetes.io/name: disputes, app.kubernetes.io/part-of: quillon, quillon.io/team: cards }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: disputes } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: disputes, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4390" }
+    spec:
+      serviceAccountName: disputes
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: disputes
+          image: quillon/disputes:latest
+          ports: [{ name: http, containerPort: 4390 }]
+          envFrom: [{ configMapRef: { name: disputes-config } }, { secretRef: { name: disputes-db } }]
+          resources: { requests: { cpu: 250m, memory: 768Mi }, limits: { memory: 768Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

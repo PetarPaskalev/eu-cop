@@ -1,0 +1,18 @@
+groups:
+  - name: referrals
+    rules:
+      - alert: ReferralsHighErrorRate
+        expr: sum(rate(http_requests_total{job="referrals",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="referrals"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: growth-eng }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/referrals.md#higherrorrate" }
+      - alert: ReferralsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="referrals"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: growth-eng }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/referrals.md#highlatencyp99" }
+      - alert: ReferralsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="referrals"}) > 5000
+        for: 10m
+        labels: { severity: page, team: growth-eng }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/referrals.md#outboxlag" }

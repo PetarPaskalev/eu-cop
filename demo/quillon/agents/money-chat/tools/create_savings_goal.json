@@ -1,0 +1,1 @@
+{ "name": "create_savings_goal", "description": "Creates a savings goal (vault) with an optional monthly auto-transfer.", "input_schema": { "type": "object", "properties": { "name": { "type": "string" }, "target_eur": { "type": "number" }, "monthly_eur": { "type": "number" } }, "required": ["name", "target_eur"] } }

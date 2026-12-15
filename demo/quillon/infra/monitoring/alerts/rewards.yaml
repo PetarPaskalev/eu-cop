@@ -1,0 +1,18 @@
+groups:
+  - name: rewards
+    rules:
+      - alert: RewardsHighErrorRate
+        expr: sum(rate(http_requests_total{job="rewards",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="rewards"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/rewards.md#higherrorrate" }
+      - alert: RewardsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="rewards"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: money-mgmt }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/rewards.md#highlatencyp99" }
+      - alert: RewardsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="rewards"}) > 500
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/rewards.md#outboxlag" }

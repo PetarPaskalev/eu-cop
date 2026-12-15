@@ -1,0 +1,322 @@
+[
+ {
+  "month": "2026-01",
+  "total_cents": 220000,
+  "currency": "EUR",
+  "rollover": false,
+  "lines": [
+   {
+    "category_key": "insurance",
+    "planned_cents": 11413
+   },
+   {
+    "category_key": "entertainment",
+    "planned_cents": 11826
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 5028
+   },
+   {
+    "category_key": "personal_care",
+    "planned_cents": 5750
+   },
+   {
+    "category_key": "groceries",
+    "planned_cents": 7960
+   },
+   {
+    "category_key": "housing",
+    "planned_cents": 22754
+   }
+  ]
+ },
+ {
+  "month": "2026-02",
+  "total_cents": 120000,
+  "currency": "EUR",
+  "rollover": true,
+  "lines": [
+   {
+    "category_key": "travel",
+    "planned_cents": 52918
+   },
+   {
+    "category_key": "eating_out",
+    "planned_cents": 52013
+   },
+   {
+    "category_key": "shopping",
+    "planned_cents": 11797
+   },
+   {
+    "category_key": "entertainment",
+    "planned_cents": 33685
+   },
+   {
+    "category_key": "transport",
+    "planned_cents": 50178
+   },
+   {
+    "category_key": "insurance",
+    "planned_cents": 58613
+   }
+  ]
+ },
+ {
+  "month": "2026-03",
+  "total_cents": 220000,
+  "currency": "EUR",
+  "rollover": true,
+  "lines": [
+   {
+    "category_key": "groceries",
+    "planned_cents": 24367
+   },
+   {
+    "category_key": "personal_care",
+    "planned_cents": 19707
+   },
+   {
+    "category_key": "travel",
+    "planned_cents": 13719
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 45945
+   },
+   {
+    "category_key": "cash",
+    "planned_cents": 40893
+   },
+   {
+    "category_key": "shopping",
+    "planned_cents": 27517
+   }
+  ]
+ },
+ {
+  "month": "2026-04",
+  "total_cents": 220000,
+  "currency": "EUR",
+  "rollover": false,
+  "lines": [
+   {
+    "category_key": "personal_care",
+    "planned_cents": 24359
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 46411
+   },
+   {
+    "category_key": "cash",
+    "planned_cents": 45507
+   },
+   {
+    "category_key": "travel",
+    "planned_cents": 52845
+   },
+   {
+    "category_key": "transport",
+    "planned_cents": 11544
+   },
+   {
+    "category_key": "groceries",
+    "planned_cents": 11816
+   }
+  ]
+ },
+ {
+  "month": "2026-05",
+  "total_cents": 120000,
+  "currency": "EUR",
+  "rollover": true,
+  "lines": [
+   {
+    "category_key": "housing",
+    "planned_cents": 8393
+   },
+   {
+    "category_key": "transport",
+    "planned_cents": 14270
+   },
+   {
+    "category_key": "entertainment",
+    "planned_cents": 37259
+   },
+   {
+    "category_key": "health",
+    "planned_cents": 58640
+   },
+   {
+    "category_key": "cash",
+    "planned_cents": 8430
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 56841
+   }
+  ]
+ },
+ {
+  "month": "2026-06",
+  "total_cents": 150000,
+  "currency": "EUR",
+  "rollover": true,
+  "lines": [
+   {
+    "category_key": "entertainment",
+    "planned_cents": 48891
+   },
+   {
+    "category_key": "housing",
+    "planned_cents": 43681
+   },
+   {
+    "category_key": "eating_out",
+    "planned_cents": 56833
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 35355
+   },
+   {
+    "category_key": "transport",
+    "planned_cents": 47942
+   },
+   {
+    "category_key": "cash",
+    "planned_cents": 6166
+   }
+  ]
+ },
+ {
+  "month": "2026-07",
+  "total_cents": 180000,
+  "currency": "EUR",
+  "rollover": false,
+  "lines": [
+   {
+    "category_key": "housing",
+    "planned_cents": 29162
+   },
+   {
+    "category_key": "insurance",
+    "planned_cents": 11907
+   },
+   {
+    "category_key": "personal_care",
+    "planned_cents": 55371
+   },
+   {
+    "category_key": "shopping",
+    "planned_cents": 35801
+   },
+   {
+    "category_key": "entertainment",
+    "planned_cents": 59330
+   },
+   {
+    "category_key": "groceries",
+    "planned_cents": 41157
+   }
+  ]
+ },
+ {
+  "month": "2026-08",
+  "total_cents": 120000,
+  "currency": "EUR",
+  "rollover": true,
+  "lines": [
+   {
+    "category_key": "transport",
+    "planned_cents": 26706
+   },
+   {
+    "category_key": "health",
+    "planned_cents": 7963
+   },
+   {
+    "category_key": "personal_care",
+    "planned_cents": 12147
+   },
+   {
+    "category_key": "eating_out",
+    "planned_cents": 8221
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 15681
+   },
+   {
+    "category_key": "housing",
+    "planned_cents": 9516
+   }
+  ]
+ },
+ {
+  "month": "2026-09",
+  "total_cents": 150000,
+  "currency": "EUR",
+  "rollover": false,
+  "lines": [
+   {
+    "category_key": "eating_out",
+    "planned_cents": 31768
+   },
+   {
+    "category_key": "travel",
+    "planned_cents": 56280
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 34297
+   },
+   {
+    "category_key": "insurance",
+    "planned_cents": 56483
+   },
+   {
+    "category_key": "health",
+    "planned_cents": 53019
+   },
+   {
+    "category_key": "transport",
+    "planned_cents": 59798
+   }
+  ]
+ },
+ {
+  "month": "2026-10",
+  "total_cents": 260000,
+  "currency": "EUR",
+  "rollover": true,
+  "lines": [
+   {
+    "category_key": "housing",
+    "planned_cents": 16235
+   },
+   {
+    "category_key": "groceries",
+    "planned_cents": 39940
+   },
+   {
+    "category_key": "insurance",
+    "planned_cents": 52480
+   },
+   {
+    "category_key": "utilities",
+    "planned_cents": 42508
+   },
+   {
+    "category_key": "cash",
+    "planned_cents": 57006
+   },
+   {
+    "category_key": "personal_care",
+    "planned_cents": 51048
+   }
+  ]
+ }
+]

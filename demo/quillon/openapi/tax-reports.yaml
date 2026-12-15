@@ -1,0 +1,38 @@
+openapi: 3.1.0
+info:
+  title: Quillon tax-reports API
+  version: 1.26.0
+  description: "Annual interest statements and withholding records."
+servers:
+  - url: http://tax-reports.quillon.svc.cluster.local:4400
+security:
+  - serviceToken: []
+paths:
+  /v1/annual-statements:
+    get: { operationId: listAnnualStatements, tags: [annual-statements], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AnnualStatementPage' } } } } } }
+    post: { operationId: createAnnualStatement, tags: [annual-statements], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/AnnualStatementInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AnnualStatement' } } } } } }
+  /v1/annual-statements/{id}:
+    get: { operationId: getAnnualStatement, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AnnualStatement' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    AnnualStatementInput:
+      type: object
+      required: [profile_id, tax_year, interest_cents, withheld_cents, currency]
+      properties:
+        profile_id: { type: string, format: uuid }
+        tax_year: { type: integer }
+        interest_cents: { type: integer }
+        withheld_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        generated_at: { type: string, format: date-time, nullable: true }
+    AnnualStatement: { allOf: [{ $ref: '#/components/schemas/AnnualStatementInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [pending, generated, delivered] } } }] }
+    AnnualStatementPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/AnnualStatement' } }, next_cursor: { type: string } } }

@@ -1,0 +1,18 @@
+groups:
+  - name: identity
+    rules:
+      - alert: IdentityHighErrorRate
+        expr: sum(rate(http_requests_total{job="identity",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="identity"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: core-identity }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/identity.md#higherrorrate" }
+      - alert: IdentityHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="identity"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: core-identity }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/identity.md#highlatencyp99" }
+      - alert: IdentityOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="identity"}) > 500
+        for: 10m
+        labels: { severity: page, team: core-identity }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/identity.md#outboxlag" }

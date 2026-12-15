@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata: { name: rewards, labels: { app.kubernetes.io/name: rewards } }
+spec:
+  selector: { app.kubernetes.io/name: rewards }
+  ports: [{ name: http, port: 4300, targetPort: http }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rewards
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/quillon-rewards

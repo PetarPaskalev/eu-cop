@@ -1,0 +1,37 @@
+openapi: 3.1.0
+info:
+  title: Quillon fx API
+  version: 1.6.0
+  description: "Reference FX rates, quotes and conversions."
+servers:
+  - url: http://fx.quillon.svc.cluster.local:4360
+security:
+  - serviceToken: []
+paths:
+  /v1/rates:
+    get: { operationId: listRates, tags: [rates], parameters: [{ $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/RatePage' } } } } } }
+    post: { operationId: createRate, tags: [rates], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/RateInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Rate' } } } } } }
+  /v1/rates/{id}:
+    get: { operationId: getRate, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Rate' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    RateInput:
+      type: object
+      required: [base, quote, mid, source, as_of]
+      properties:
+        base: { $ref: '#/components/schemas/Currency' }
+        quote: { $ref: '#/components/schemas/Currency' }
+        mid: { type: number }
+        source: { type: string, enum: [ecb, provider_a, provider_b] }
+        as_of: { type: string, format: date-time }
+    Rate: { allOf: [{ $ref: '#/components/schemas/RateInput' }, { type: object, properties: { id: { type: string, format: uuid } } }] }
+    RatePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Rate' } }, next_cursor: { type: string } } }

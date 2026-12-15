@@ -1,0 +1,18 @@
+groups:
+  - name: scheduler
+    rules:
+      - alert: SchedulerHighErrorRate
+        expr: sum(rate(http_requests_total{job="scheduler",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="scheduler"}[5m])) > 0.02
+        for: 10m
+        labels: { severity: page, team: platform }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/scheduler.md#higherrorrate" }
+      - alert: SchedulerHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="scheduler"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: platform }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/scheduler.md#highlatencyp99" }
+      - alert: SchedulerOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="scheduler"}) > 5000
+        for: 10m
+        labels: { severity: page, team: platform }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/scheduler.md#outboxlag" }

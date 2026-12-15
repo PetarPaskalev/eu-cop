@@ -1,0 +1,142 @@
+[
+  {
+    "key": "groceries",
+    "label_key": "budgeting.groups.groceries",
+    "group_key": "food",
+    "icon": "groceries",
+    "sort_order": 0
+  },
+  {
+    "key": "eating_out",
+    "label_key": "budgeting.groups.eating_out",
+    "group_key": "food",
+    "icon": "eating-out",
+    "sort_order": 10
+  },
+  {
+    "key": "transport",
+    "label_key": "budgeting.groups.transport",
+    "group_key": "mobility",
+    "icon": "transport",
+    "sort_order": 20
+  },
+  {
+    "key": "travel",
+    "label_key": "budgeting.groups.travel",
+    "group_key": "mobility",
+    "icon": "travel",
+    "sort_order": 30
+  },
+  {
+    "key": "housing",
+    "label_key": "budgeting.groups.housing",
+    "group_key": "home",
+    "icon": "housing",
+    "sort_order": 40
+  },
+  {
+    "key": "utilities",
+    "label_key": "budgeting.groups.utilities",
+    "group_key": "home",
+    "icon": "utilities",
+    "sort_order": 50
+  },
+  {
+    "key": "shopping",
+    "label_key": "budgeting.groups.shopping",
+    "group_key": "lifestyle",
+    "icon": "shopping",
+    "sort_order": 60
+  },
+  {
+    "key": "entertainment",
+    "label_key": "budgeting.groups.entertainment",
+    "group_key": "lifestyle",
+    "icon": "entertainment",
+    "sort_order": 70
+  },
+  {
+    "key": "personal_care",
+    "label_key": "budgeting.groups.personal_care",
+    "group_key": "lifestyle",
+    "icon": "personal-care",
+    "sort_order": 80
+  },
+  {
+    "key": "health",
+    "label_key": "budgeting.groups.health",
+    "group_key": "health",
+    "icon": "health",
+    "sort_order": 90
+  },
+  {
+    "key": "insurance",
+    "label_key": "budgeting.groups.insurance",
+    "group_key": "finance",
+    "icon": "insurance",
+    "sort_order": 100
+  },
+  {
+    "key": "cash",
+    "label_key": "budgeting.groups.cash",
+    "group_key": "finance",
+    "icon": "cash",
+    "sort_order": 110
+  },
+  {
+    "key": "education",
+    "label_key": "budgeting.groups.education",
+    "group_key": "family",
+    "icon": "education",
+    "sort_order": 120
+  },
+  {
+    "key": "savings",
+    "label_key": "budgeting.groups.savings",
+    "group_key": "finance",
+    "icon": "savings",
+    "sort_order": 130
+  },
+  {
+    "key": "income",
+    "label_key": "budgeting.groups.income",
+    "group_key": "income",
+    "icon": "income",
+    "sort_order": 140
+  },
+  {
+    "key": "transfers",
+    "label_key": "budgeting.groups.transfers",
+    "group_key": "finance",
+    "icon": "transfers",
+    "sort_order": 150
+  },
+  {
+    "key": "fees",
+    "label_key": "budgeting.groups.fees",
+    "group_key": "finance",
+    "icon": "fees",
+    "sort_order": 160
+  },
+  {
+    "key": "streaming_media",
+    "label_key": "budgeting.groups.streaming_media",
+    "group_key": "lifestyle",
+    "icon": "streaming-media",
+    "sort_order": 170
+  },
+  {
+    "key": "gifts",
+    "label_key": "budgeting.groups.gifts",
+    "group_key": "lifestyle",
+    "icon": "gifts",
+    "sort_order": 180
+  },
+  {
+    "key": "uncategorised",
+    "label_key": "budgeting.groups.uncategorised",
+    "group_key": "other",
+    "icon": "uncategorised",
+    "sort_order": 190
+  }
+]

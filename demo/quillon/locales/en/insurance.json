@@ -1,0 +1,76 @@
+{
+  "renewal": "Renews on {date}",
+  "documents_title": "Policy documents",
+  "products": {
+    "travel": "Travel insurance",
+    "device": "Device insurance",
+    "liability": "Personal liability",
+    "health_topup": "Health top-up"
+  },
+  "policy": {
+    "title": "Policies",
+    "add": "Add policy",
+    "delete_confirm": "Delete this policy?",
+    "empty": "No policies yet",
+    "load_error": "We couldn’t load your policies.",
+    "search": "Search policies",
+    "details": "Policy details",
+    "count": "{count, plural, one {# policy} other {# policies}}",
+    "updated": "Policy updated",
+    "created": "Policy added",
+    "deleted": "Policy deleted",
+    "filter_status": "Filter policies by status",
+    "export": "Export policies"
+  },
+  "coverage": {
+    "title": "Covers",
+    "add": "Add cover",
+    "delete_confirm": "Delete this cover?",
+    "empty": "No covers yet",
+    "load_error": "We couldn’t load your covers.",
+    "search": "Search covers",
+    "details": "Cover details",
+    "count": "{count, plural, one {# cover} other {# covers}}",
+    "updated": "Cover updated",
+    "created": "Cover added",
+    "deleted": "Cover deleted",
+    "filter_status": "Filter covers by status",
+    "export": "Export covers"
+  },
+  "endorsement": {
+    "title": "Policy changes",
+    "add": "Add policy change",
+    "delete_confirm": "Delete this policy change?",
+    "empty": "No policy changes yet",
+    "load_error": "We couldn’t load your policy changes.",
+    "search": "Search policy changes",
+    "details": "Policy change details",
+    "count": "{count, plural, one {# policy change} other {# policy changes}}",
+    "updated": "Policy change updated",
+    "created": "Policy change added",
+    "deleted": "Policy change deleted",
+    "filter_status": "Filter policy changes by status",
+    "export": "Export policy changes"
+  },
+  "fields": {
+    "code": "Code",
+    "currency": "Currency",
+    "deductible_cents": "Deductible",
+    "ends_on": "End date",
+    "policy_number": "Policy number",
+    "premium_cents": "Premium",
+    "product": "Product",
+    "starts_on": "Start date",
+    "status": "Status",
+    "sum_insured_cents": "Sum insured"
+  },
+  "status": {
+    "active": "Active",
+    "draft": "Draft",
+    "ended": "Ended",
+    "issued": "Issued",
+    "lapsed": "Lapsed",
+    "quoted": "Quote",
+    "removed": "Removed"
+  }
+}

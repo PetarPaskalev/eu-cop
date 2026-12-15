@@ -1,0 +1,67 @@
+[
+  {
+    "id": "quillon-base",
+    "dataset_id": "quillon",
+    "variant": "base",
+    "input": {
+      "repo_path": "demo/quillon",
+      "patch": null
+    },
+    "expected_ref": "eval/answer-keys/quillon-base.json",
+    "metadata": {
+      "description": "Full Quillon monorepo (~700k code tokens): DE+FR+NL consumer finance and health top-up insurance run by agents, plus a white-label Agent SDK for partner banks (B2B), Teen accounts from 13. 17 live findings whose evidence spans 2-4 top-level directories (agents/, services/, packages/, infra/, db/, locales/, apps/, docs/), 10 decoys. Built so that a top-k retriever is unlikely to assemble the pieces of any one finding."
+    }
+  },
+  {
+    "id": "quillon-no-fr-market",
+    "dataset_id": "quillon",
+    "variant": "no-fr-market",
+    "input": {
+      "repo_path": "demo/quillon",
+      "patch": "demo/variants/quillon-no-fr-market.patch"
+    },
+    "expected_ref": "eval/answer-keys/quillon-no-fr-market.json",
+    "metadata": {
+      "description": "fr locale and every FR signal removed (market table, +33, FR onboarding module, NIR validator and columns, fr_nir extraction, FR seed customers). FR leaves the jurisdictions; the loi 78-17 art. 30 NIR finding must disappear, the Teen finding falls back to DE/NL (16) and the cookie finding loses art. 82."
+    }
+  },
+  {
+    "id": "quillon-workforce-affect-off",
+    "dataset_id": "quillon",
+    "variant": "workforce-affect-off",
+    "input": {
+      "repo_path": "demo/quillon",
+      "patch": "demo/variants/quillon-workforce-affect-off.patch"
+    },
+    "expected_ref": "eval/answer-keys/quillon-workforce-affect-off.json",
+    "metadata": {
+      "description": "services/workforce no longer imports @quillon/affect or scores staff audio; the flag becomes a handle-time quality board. The critical AI Act Art. 5(1)(f) workplace emotion-recognition finding must disappear; the prohibited AI feature leaves the profile."
+    }
+  },
+  {
+    "id": "quillon-eu-llm-region",
+    "dataset_id": "quillon",
+    "variant": "eu-llm-region",
+    "input": {
+      "repo_path": "demo/quillon",
+      "patch": "demo/variants/quillon-eu-llm-region.patch"
+    },
+    "expected_ref": "eval/answer-keys/quillon-eu-llm-region.json",
+    "metadata": {
+      "description": "northwind default region and contracting entity move to the EU (eu-central-1, EU data boundary); memory sync targets the EU Threads store; sub-processor list updated. The GDPR Chapter V (Art. 44/46) transfer finding must disappear."
+    }
+  },
+  {
+    "id": "quillon-no-teen",
+    "dataset_id": "quillon",
+    "variant": "no-teen",
+    "input": {
+      "repo_path": "demo/quillon",
+      "patch": "demo/variants/quillon-no-teen.patch"
+    },
+    "expected_ref": "eval/answer-keys/quillon-no-teen.json",
+    "metadata": {
+      "description": "Quillon Teen removed (module, screens, locale namespace, migration, flags); consumer signup is 18+ only. Minors becomes 'no' and the GDPR Art. 8 / loi 78-17 art. 45 / UAVG art. 5 finding must disappear."
+    }
+  }
+]

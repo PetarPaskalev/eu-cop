@@ -1,0 +1,8 @@
+{
+  "name": "@quillon/speech",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": { "@quillon/flags": "workspace:*", "undici": "^7.16.0" }
+}

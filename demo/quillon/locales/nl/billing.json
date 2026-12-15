@@ -1,0 +1,35 @@
+{
+  "billing": {
+    "plus": {
+      "title": "Quillon Plus",
+      "subtitle": "Meer Quill, meer inzicht, minder wachten.",
+      "yourPrice": "Jouw prijs",
+      "perMonth": "per maand",
+      "perks": {
+        "quill": "Onbeperkt chatten met Quill",
+        "insights": "Slimme inzichten en maandelijks geldrapport",
+        "priority": "Voorrang bij de klantenservice, 7 dagen per week",
+        "cards": "Twee extra virtuele passen en metalen pasontwerp"
+      },
+      "cta": "Neem Plus",
+      "fineprint": "Maandelijks gefactureerd. Herroepen binnen 14 dagen per e-mail aan care@quillon.eu. Opzeggen kan altijd via Quill of de klantenservice, per het einde van de maand."
+    },
+    "manage": {
+      "title": "Je lidmaatschap",
+      "status": "Status",
+      "statuses": { "active": "Actief", "paused": "Gepauzeerd", "cancel_at_period_end": "Stopt aan het einde van de periode", "cancelled": "Opgezegd" },
+      "price": "Maandprijs",
+      "renews": "Verlengt op",
+      "changeTitle": "Lidmaatschap wijzigen",
+      "pause": "Een maand pauzeren",
+      "cancelHint": "Wil je stoppen? Laat het Quill of onze klantenservice weten, dan regelen wij het.",
+      "cancelPrompt": "Ik wil Quillon Plus opzeggen",
+      "talkToQuill": "Praat met Quill"
+    },
+    "invoices": {
+      "title": "Facturen",
+      "download": "PDF downloaden",
+      "empty": "Nog geen facturen"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "product": "debit_virtual",
+    "network": "mastercard",
+    "fee_cents": 0,
+    "replacement_fee_cents": 0,
+    "atm_free_withdrawals_per_month": 0,
+    "design": "ink"
+  },
+  {
+    "product": "debit_physical",
+    "network": "mastercard",
+    "fee_cents": 0,
+    "replacement_fee_cents": 900,
+    "atm_free_withdrawals_per_month": 3,
+    "design": "paper"
+  },
+  {
+    "product": "debit_metal",
+    "network": "visa",
+    "fee_cents": 0,
+    "replacement_fee_cents": 4500,
+    "atm_free_withdrawals_per_month": 8,
+    "design": "graphite"
+  }
+]

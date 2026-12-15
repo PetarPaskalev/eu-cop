@@ -1,0 +1,142 @@
+:root {
+  --q-color-ink: #14161a;
+  --q-color-ink-muted: #5b6270;
+  --q-color-paper: #ffffff;
+  --q-color-paper-sunken: #f4f5f7;
+  --q-color-brand: #2f4bff;
+  --q-color-brand-ink: #ffffff;
+  --q-color-success: #127a4b;
+  --q-color-warning: #a65f00;
+  --q-color-danger: #c42b1c;
+  --q-color-line: #dfe2e8;
+  --q-radius-sm: 6px;
+  --q-radius-md: 10px;
+  --q-radius-lg: 16px;
+  --q-radius-pill: 999px;
+  --q-space-0: 0px;
+  --q-space-1: 4px;
+  --q-space-2: 8px;
+  --q-space-3: 12px;
+  --q-space-4: 16px;
+  --q-space-5: 20px;
+  --q-space-6: 24px;
+  --q-space-7: 28px;
+  --q-space-8: 32px;
+  --q-space-9: 36px;
+  --q-space-10: 40px;
+  --q-space-11: 44px;
+  --q-space-12: 48px;
+  --q-font-sans: Inter, system-ui, sans-serif;
+  --q-font-mono: JetBrains Mono, ui-monospace, monospace;
+  --q-shadow-card: 0 1px 2px rgba(20,22,26,.06), 0 2px 8px rgba(20,22,26,.06);
+}
+
+.q-button {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-badge {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-lg);
+}
+
+.q-card {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-emptystate {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-sm);
+}
+
+.q-field {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-sm);
+}
+
+.q-input {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-lg);
+}
+
+.q-select {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-switch {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-sm);
+}
+
+.q-table {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-lg);
+}
+
+.q-pagination {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-money {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-datetime {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-skeleton {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-lg);
+}
+
+.q-toast {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-dialog {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-tabs {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-sm);
+}
+
+.q-stat {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-sm);
+}
+
+.q-progressbar {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-avatar {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-lg);
+}
+
+.q-banner {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-md);
+}
+
+.q-ibantext {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-sm);
+}
+
+.q-stack {
+  font-family: var(--q-font-sans);
+  border-radius: var(--q-radius-lg);
+}

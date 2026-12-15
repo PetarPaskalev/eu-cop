@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cards
+  labels: { app.kubernetes.io/name: cards, app.kubernetes.io/part-of: quillon, quillon.io/team: cards }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: cards } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: cards, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4230" }
+    spec:
+      serviceAccountName: cards
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: cards
+          image: quillon/cards:latest
+          ports: [{ name: http, containerPort: 4230 }]
+          envFrom: [{ configMapRef: { name: cards-config } }, { secretRef: { name: cards-db } }]
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 512Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

@@ -1,0 +1,50 @@
+{
+  "topics": {
+    "payments": "Betalingen en kaartactiviteit",
+    "security": "Beveiligingsmeldingen",
+    "statements": "Nieuwe afschriften"
+  },
+  "mark_all_read": "Alles als gelezen markeren",
+  "push_disabled": "Pushmeldingen staan uit in de instellingen van je telefoon.",
+  "card_payment": "{amount} betaald bij {merchant}",
+  "incoming": "{amount} ontvangen van {name}",
+  "notification": {
+    "title": "Meldingen",
+    "add": "Melding toevoegen",
+    "delete_confirm": "Deze melding verwijderen?",
+    "empty": "Nog geen meldingen",
+    "load_error": "Meldingen konden niet worden geladen.",
+    "search": "Meldingen doorzoeken",
+    "details": "Melding: details",
+    "count": "{count, plural, one {# melding} other {# meldingen}}",
+    "updated": "Melding bijgewerkt",
+    "created": "Melding toegevoegd",
+    "deleted": "Melding verwijderd",
+    "filter_status": "Meldingen filteren op status",
+    "export": "Meldingen exporteren"
+  },
+  "channel": {
+    "title": "Kanalen",
+    "add": "Kanaal toevoegen",
+    "delete_confirm": "Dit kanaal verwijderen?",
+    "empty": "Nog geen kanalen",
+    "load_error": "Kanalen konden niet worden geladen.",
+    "search": "Kanalen doorzoeken",
+    "details": "Kanaal: details",
+    "count": "{count, plural, one {# kanaal} other {# kanalen}}",
+    "updated": "Kanaal bijgewerkt",
+    "created": "Kanaal toegevoegd",
+    "deleted": "Kanaal verwijderd",
+    "filter_status": "Kanalen filteren op status",
+    "export": "Kanalen exporteren"
+  },
+  "fields": {
+    "status": "Status"
+  },
+  "status": {
+    "delivered": "Bezorgd",
+    "disabled": "Uitgeschakeld",
+    "failed": "Mislukt",
+    "queued": "In de wachtrij"
+  }
+}

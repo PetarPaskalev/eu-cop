@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: Quillon billing API
+  version: 1.38.0
+  description: "Invoices, payment methods, credit notes and VAT rates."
+servers:
+  - url: http://billing.quillon.svc.cluster.local:4140
+security:
+  - serviceToken: []
+paths:
+  /v1/invoices:
+    get: { operationId: listInvoices, tags: [invoices], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/InvoicePage' } } } } } }
+    post: { operationId: createInvoice, tags: [invoices], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/InvoiceInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Invoice' } } } } } }
+  /v1/invoices/{id}:
+    get: { operationId: getInvoice, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Invoice' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/payment-methods:
+    get: { operationId: listPaymentMethods, tags: [payment-methods], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentMethodPage' } } } } } }
+    post: { operationId: createPaymentMethod, tags: [payment-methods], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/PaymentMethodInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentMethod' } } } } } }
+  /v1/payment-methods/{id}:
+    get: { operationId: getPaymentMethod, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentMethod' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    InvoiceInput:
+      type: object
+      required: [account_id, number, issued_on, due_on, net_cents, vat_cents, currency]
+      properties:
+        account_id: { type: string, format: uuid }
+        number: { type: string }
+        issued_on: { type: string, format: date }
+        due_on: { type: string, format: date }
+        net_cents: { type: integer }
+        vat_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+    Invoice: { allOf: [{ $ref: '#/components/schemas/InvoiceInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [draft, issued, paid, overdue, void] } } }] }
+    InvoicePage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Invoice' } }, next_cursor: { type: string } } }
+    PaymentMethodInput:
+      type: object
+      required: [profile_id, kind, iban_last4, holder_name, is_default]
+      properties:
+        profile_id: { type: string, format: uuid }
+        kind: { type: string, enum: [sepa_debit, card, wallet] }
+        iban_last4: { type: string }
+        holder_name: { type: string }
+        mandate_reference: { type: string, nullable: true }
+        is_default: { type: boolean }
+    PaymentMethod: { allOf: [{ $ref: '#/components/schemas/PaymentMethodInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, expired, removed] } } }] }
+    PaymentMethodPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/PaymentMethod' } }, next_cursor: { type: string } } }

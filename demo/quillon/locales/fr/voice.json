@@ -1,0 +1,32 @@
+{
+  "voice": {
+    "greeting": {
+      "inbound": "Bonjour, ici Léna du service client Quillon. Cet appel peut être enregistré à des fins de qualité et de formation. Comment puis-je vous aider ?",
+      "outbound": "Bonjour {firstName}, ici Léna du service client Quillon. Je vous appelle au sujet de votre échéance Pay Later. Est-ce un bon moment ?",
+      "afterHours": "Bonjour, ici Léna de Quillon. Notre service client est ouvert du lundi au samedi de 8 h à 20 h. Je peux tout de même bloquer une carte immédiatement."
+    },
+    "identity": {
+      "askDob": "Avant de continuer, pouvez-vous me donner votre date de naissance ?",
+      "askLast4": "Et les quatre derniers chiffres de votre carte, s'il vous plaît.",
+      "failed": "Je n'ai pas pu confirmer votre identité. Pour votre sécurité, je ne peux pas continuer, mais vous pouvez nous joindre à tout moment dans l'application."
+    },
+    "cards": {
+      "frozen": "C'est fait. Votre carte se terminant par {last4} est bloquée. Vous pouvez la débloquer à tout moment dans l'application.",
+      "unfrozen": "Votre carte se terminant par {last4} fonctionne à nouveau.",
+      "limitSet": "Votre plafond quotidien est maintenant de {limit}."
+    },
+    "payLater": {
+      "overdue": "Votre échéance de {amount} était due le {date}.",
+      "offerPlan": "Si cela vous aide, je peux la répartir en deux ou trois fois sans frais.",
+      "planBooked": "C'est noté : {parts} paiements de {partAmount}, le premier le {date}."
+    },
+    "voicemail": {
+      "reminder": "Bonjour {firstName}, ici Léna du service client Quillon. Votre échéance Pay Later de {amount} est en retard. Ouvrez l'application ou rappelez-nous, nous pouvons mettre en place un échéancier."
+    },
+    "handover": {
+      "complaint": "Je vous mets en relation avec une collègue qui va enregistrer votre réclamation.",
+      "bereavement": "Toutes mes condoléances. Je vous mets en relation avec un collègue qui s'en occupera personnellement."
+    },
+    "closing": "Merci d'avoir appelé Quillon. Bonne journée !"
+  }
+}

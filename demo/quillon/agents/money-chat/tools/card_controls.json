@@ -1,0 +1,1 @@
+{ "name": "card_controls", "description": "Freezes or unfreezes one of the customer's cards.", "input_schema": { "type": "object", "properties": { "card_id": { "type": "string" }, "action": { "type": "string", "enum": ["freeze", "unfreeze"] } }, "required": ["card_id", "action"] } }

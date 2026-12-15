@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata: { name: search, labels: { app.kubernetes.io/name: search } }
+spec:
+  selector: { app.kubernetes.io/name: search }
+  ports: [{ name: http, port: 4330, targetPort: http }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: search
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/quillon-search

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telephony
+  labels: { app.kubernetes.io/name: telephony, app.kubernetes.io/part-of: quillon, quillon.io/team: customer-care }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: telephony } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: telephony, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4170" }
+    spec:
+      serviceAccountName: telephony
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: telephony
+          image: quillon/telephony:latest
+          ports: [{ name: http, containerPort: 4170 }]
+          envFrom: [{ configMapRef: { name: telephony-config } }, { secretRef: { name: telephony-db } }]
+          resources: { requests: { cpu: 200m, memory: 768Mi }, limits: { memory: 768Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

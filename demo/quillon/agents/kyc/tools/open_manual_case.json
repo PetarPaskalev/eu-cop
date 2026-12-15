@@ -1,0 +1,1 @@
+{ "name": "open_manual_case", "description": "Opens a manual verification case for the onboarding team (status machine in services/identity verification-cases).", "input_schema": { "type": "object", "properties": { "application_id": { "type": "string" }, "reason": { "type": "string" } }, "required": ["application_id", "reason"] } }

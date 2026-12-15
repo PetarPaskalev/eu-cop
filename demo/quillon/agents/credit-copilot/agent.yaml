@@ -1,0 +1,32 @@
+name: credit-copilot
+display_name: Credit Copilot
+owner: team-lending
+version: 7.2.0
+summary: >
+  Decides the Pay Later spending limit of a natural person: on application, every
+  `lending.limits.recheckDays` days, and after a missed instalment. Output is a limit
+  in EUR (0 = declined) plus internal reason codes.
+intended_purpose: creditworthiness assessment for consumer Pay Later instalment credit
+model:
+  provider: northwind
+  name: nw-reasoner-2
+  temperature: 0
+  max_output_tokens: 2048
+scorecard: "@quillon/scorecard#bnpl-v7"
+entrypoint: services/lending-core (POST /v1/limits/decide)
+surfaces:
+  - quillon-app          # checkout and Pay Later tab
+  - partner-sdk          # CreditWidget, deployed by partner banks under their own brand
+tools:
+  - tools/read_cashflow.json
+  - tools/read_repayment_history.json
+  - tools/apply_limit.json
+  - tools/notify_customer.json
+policies:
+  - policies/limit-policy.yaml
+evals:
+  suite: evals/limit-regression.jsonl
+  gate: { min_agreement_with_v6: 0.93, max_default_rate_delta: 0.004 }
+docs:
+  dpia: docs/dpia/credit-copilot.md
+  partner_guide: docs/partner/integration-guide.md

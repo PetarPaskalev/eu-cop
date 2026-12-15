@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audit-log
+  labels: { app.kubernetes.io/name: audit-log, app.kubernetes.io/part-of: quillon, quillon.io/team: platform }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: audit-log } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: audit-log, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4320" }
+    spec:
+      serviceAccountName: audit-log
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: audit-log
+          image: quillon/audit-log:latest
+          ports: [{ name: http, containerPort: 4320 }]
+          envFrom: [{ configMapRef: { name: audit-log-config } }, { secretRef: { name: audit-log-db } }]
+          resources: { requests: { cpu: 500m, memory: 512Mi }, limits: { memory: 512Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

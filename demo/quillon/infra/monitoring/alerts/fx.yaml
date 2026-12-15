@@ -1,0 +1,18 @@
+groups:
+  - name: fx
+    rules:
+      - alert: FxHighErrorRate
+        expr: sum(rate(http_requests_total{job="fx",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="fx"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: payments }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/fx.md#higherrorrate" }
+      - alert: FxHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="fx"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: payments }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/fx.md#highlatencyp99" }
+      - alert: FxOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="fx"}) > 1000
+        for: 10m
+        labels: { severity: page, team: payments }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/fx.md#outboxlag" }

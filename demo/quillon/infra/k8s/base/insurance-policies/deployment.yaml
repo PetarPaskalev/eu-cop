@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insurance-policies
+  labels: { app.kubernetes.io/name: insurance-policies, app.kubernetes.io/part-of: quillon, quillon.io/team: insurance }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: insurance-policies } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: insurance-policies, app.kubernetes.io/part-of: quillon }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "4380" }
+    spec:
+      serviceAccountName: insurance-policies
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: insurance-policies
+          image: quillon/insurance-policies:latest
+          ports: [{ name: http, containerPort: 4380 }]
+          envFrom: [{ configMapRef: { name: insurance-policies-config } }, { secretRef: { name: insurance-policies-db } }]
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 512Mi } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, initialDelaySeconds: 10 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }

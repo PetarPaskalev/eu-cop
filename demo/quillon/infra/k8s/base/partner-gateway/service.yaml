@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata: { name: partner-gateway, labels: { app.kubernetes.io/name: partner-gateway } }
+spec:
+  selector: { app.kubernetes.io/name: partner-gateway }
+  ports: [{ name: http, port: 4210, targetPort: http }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: partner-gateway
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/quillon-partner-gateway

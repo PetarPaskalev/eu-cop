@@ -1,0 +1,35 @@
+{
+  "billing": {
+    "plus": {
+      "title": "Quillon Plus",
+      "subtitle": "More Quill, more insight, less waiting.",
+      "yourPrice": "Your price",
+      "perMonth": "per month",
+      "perks": {
+        "quill": "Unlimited conversations with Quill",
+        "insights": "Smart insights and monthly money report",
+        "priority": "Priority care, 7 days a week",
+        "cards": "Two extra virtual cards and metal card design"
+      },
+      "cta": "Get Plus",
+      "fineprint": "Billed monthly. You can withdraw within 14 days by e-mail to care@quillon.eu. Cancel any time via Quill or care, effective at the end of the month."
+    },
+    "manage": {
+      "title": "Your membership",
+      "status": "Status",
+      "statuses": { "active": "Active", "paused": "Paused", "cancel_at_period_end": "Ends at period end", "cancelled": "Cancelled" },
+      "price": "Monthly price",
+      "renews": "Renews on",
+      "changeTitle": "Change membership",
+      "pause": "Pause for a month",
+      "cancelHint": "Want to leave? Tell Quill or our care team and we'll take care of it.",
+      "cancelPrompt": "I want to cancel Quillon Plus",
+      "talkToQuill": "Talk to Quill"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "download": "Download PDF",
+      "empty": "No invoices yet"
+    }
+  }
+}

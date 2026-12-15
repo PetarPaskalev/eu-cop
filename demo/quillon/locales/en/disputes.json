@@ -1,0 +1,75 @@
+{
+  "reasons": {
+    "not_received": "I didn’t receive the goods",
+    "not_as_described": "Not as described",
+    "duplicate": "I was charged twice",
+    "unrecognised": "I don’t recognise this payment"
+  },
+  "respond_by": "Please respond by {date}",
+  "provisional_credit": "We’ve credited {amount} provisionally.",
+  "dispute": {
+    "title": "Disputes",
+    "add": "Add dispute",
+    "delete_confirm": "Delete this dispute?",
+    "empty": "No disputes yet",
+    "load_error": "We couldn’t load your disputes.",
+    "search": "Search disputes",
+    "details": "Dispute details",
+    "count": "{count, plural, one {# dispute} other {# disputes}}",
+    "updated": "Dispute updated",
+    "created": "Dispute added",
+    "deleted": "Dispute deleted",
+    "filter_status": "Filter disputes by status",
+    "export": "Export disputes"
+  },
+  "chargeback": {
+    "title": "Chargebacks",
+    "add": "Add chargeback",
+    "delete_confirm": "Delete this chargeback?",
+    "empty": "No chargebacks yet",
+    "load_error": "We couldn’t load your chargebacks.",
+    "search": "Search chargebacks",
+    "details": "Chargeback details",
+    "count": "{count, plural, one {# chargeback} other {# chargebacks}}",
+    "updated": "Chargeback updated",
+    "created": "Chargeback added",
+    "deleted": "Chargeback deleted",
+    "filter_status": "Filter chargebacks by status",
+    "export": "Export chargebacks"
+  },
+  "evidence_item": {
+    "title": "Supporting documents",
+    "add": "Add supporting document",
+    "delete_confirm": "Delete this supporting document?",
+    "empty": "No supporting documents yet",
+    "load_error": "We couldn’t load your supporting documents.",
+    "search": "Search supporting documents",
+    "details": "Supporting document details",
+    "count": "{count, plural, one {# supporting document} other {# supporting documents}}",
+    "updated": "Supporting document updated",
+    "created": "Supporting document added",
+    "deleted": "Supporting document deleted",
+    "filter_status": "Filter supporting documents by status",
+    "export": "Export supporting documents"
+  },
+  "fields": {
+    "amount_cents": "Amount",
+    "currency": "Currency",
+    "due_by": "Respond by",
+    "opened_at": "Opened",
+    "reason": "Reason",
+    "stage": "Stage",
+    "status": "Status"
+  },
+  "status": {
+    "accepted": "Accepted",
+    "closed": "Closed",
+    "evidence_required": "Evidence required",
+    "lost": "Lost",
+    "open": "Open",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "submitted": "Submitted",
+    "won": "Won"
+  }
+}

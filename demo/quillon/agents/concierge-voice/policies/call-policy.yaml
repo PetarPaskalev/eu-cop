@@ -1,0 +1,15 @@
+version: 6
+recording:
+  enabled: true
+  announce: true                 # "this call may be recorded for quality and training"
+  retention_days: 90
+outbound:
+  purpose: payment_reminder_only
+  hours_local: "09:00-19:00"
+  max_attempts_per_instalment: 3
+  voicemail_drop_after_attempt: 2
+identity_check:
+  inbound: [date_of_birth, last_4_card]
+  outbound: [date_of_birth]
+handover:
+  intents: [complaint, bereavement, fraud_report]

@@ -1,0 +1,76 @@
+{
+  "renewal": "Renouvellement le {date}",
+  "documents_title": "Documents contractuels",
+  "products": {
+    "travel": "Assurance voyage",
+    "device": "Assurance appareil",
+    "liability": "Responsabilité civile",
+    "health_topup": "Complémentaire santé"
+  },
+  "policy": {
+    "title": "Contrats",
+    "add": "Ajouter un contrat",
+    "delete_confirm": "Supprimer ce contrat ?",
+    "empty": "Pas encore de contrats",
+    "load_error": "Impossible de charger les contrats.",
+    "search": "Rechercher dans les contrats",
+    "details": "Détails du contrat",
+    "count": "{count, plural, one {# contrat} other {# contrats}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les contrats par statut",
+    "export": "Exporter les contrats"
+  },
+  "coverage": {
+    "title": "Garanties",
+    "add": "Ajouter une garantie",
+    "delete_confirm": "Supprimer cette garantie ?",
+    "empty": "Pas encore de garanties",
+    "load_error": "Impossible de charger les garanties.",
+    "search": "Rechercher dans les garanties",
+    "details": "Détails de la garantie",
+    "count": "{count, plural, one {# garantie} other {# garanties}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les garanties par statut",
+    "export": "Exporter les garanties"
+  },
+  "endorsement": {
+    "title": "Avenants",
+    "add": "Ajouter un avenant",
+    "delete_confirm": "Supprimer cet avenant ?",
+    "empty": "Pas encore d’avenants",
+    "load_error": "Impossible de charger les avenants.",
+    "search": "Rechercher dans les avenants",
+    "details": "Détails de l’avenant",
+    "count": "{count, plural, one {# avenant} other {# avenants}}",
+    "updated": "Modification enregistrée",
+    "created": "Ajout enregistré",
+    "deleted": "Suppression effectuée",
+    "filter_status": "Filtrer les avenants par statut",
+    "export": "Exporter les avenants"
+  },
+  "fields": {
+    "code": "Code",
+    "currency": "Devise",
+    "deductible_cents": "Franchise",
+    "ends_on": "Date de fin",
+    "policy_number": "Numéro de contrat",
+    "premium_cents": "Prime",
+    "product": "Produit",
+    "starts_on": "Date de début",
+    "status": "Statut",
+    "sum_insured_cents": "Montant assuré"
+  },
+  "status": {
+    "active": "Actif",
+    "draft": "Brouillon",
+    "ended": "Terminé",
+    "issued": "Émis",
+    "lapsed": "Échu",
+    "quoted": "Devis",
+    "removed": "Retiré"
+  }
+}

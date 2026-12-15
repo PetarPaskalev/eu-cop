@@ -1,0 +1,18 @@
+groups:
+  - name: budgeting
+    rules:
+      - alert: BudgetingHighErrorRate
+        expr: sum(rate(http_requests_total{job="budgeting",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="budgeting"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/budgeting.md#higherrorrate" }
+      - alert: BudgetingHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="budgeting"}[5m]))) > 0.5
+        for: 15m
+        labels: { severity: ticket, team: money-mgmt }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/budgeting.md#highlatencyp99" }
+      - alert: BudgetingOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="budgeting"}) > 5000
+        for: 10m
+        labels: { severity: page, team: money-mgmt }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/budgeting.md#outboxlag" }

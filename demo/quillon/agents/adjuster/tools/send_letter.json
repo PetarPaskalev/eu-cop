@@ -1,0 +1,9 @@
+{
+  "name": "send_letter",
+  "description": "Generates the settlement letter (PDF, in the customer's language) and posts it to the in-app inbox.",
+  "input_schema": {
+    "type": "object",
+    "properties": { "claim_id": { "type": "string" }, "template": { "type": "string", "enum": ["settlement_approved", "settlement_partial", "settlement_denied"] } },
+    "required": ["claim_id", "template"]
+  }
+}

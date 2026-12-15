@@ -1,0 +1,18 @@
+groups:
+  - name: statements
+    rules:
+      - alert: StatementsHighErrorRate
+        expr: sum(rate(http_requests_total{job="statements",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="statements"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: finance-eng }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/statements.md#higherrorrate" }
+      - alert: StatementsHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="statements"}[5m]))) > 1.5
+        for: 15m
+        labels: { severity: ticket, team: finance-eng }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/statements.md#highlatencyp99" }
+      - alert: StatementsOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="statements"}) > 5000
+        for: 10m
+        labels: { severity: page, team: finance-eng }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/statements.md#outboxlag" }

@@ -1,0 +1,18 @@
+groups:
+  - name: telephony
+    rules:
+      - alert: TelephonyHighErrorRate
+        expr: sum(rate(http_requests_total{job="telephony",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="telephony"}[5m])) > 0.01
+        for: 10m
+        labels: { severity: page, team: customer-care }
+        annotations: { summary: "More than {{ $value | humanizePercentage }} of requests fail.", runbook: "docs/runbooks/telephony.md#higherrorrate" }
+      - alert: TelephonyHighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="telephony"}[5m]))) > 0.8
+        for: 15m
+        labels: { severity: ticket, team: customer-care }
+        annotations: { summary: "p99 latency above target.", runbook: "docs/runbooks/telephony.md#highlatencyp99" }
+      - alert: TelephonyOutboxLag
+        expr: max(quillon_outbox_pending_rows{service="telephony"}) > 5000
+        for: 10m
+        labels: { severity: page, team: customer-care }
+        annotations: { summary: "Domain events are not being relayed to Kafka.", runbook: "docs/runbooks/telephony.md#outboxlag" }

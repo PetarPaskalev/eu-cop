@@ -1,0 +1,39 @@
+{
+  "onboarding": {
+    "welcome": { "title": "Eröffne dein Quillon-Konto", "subtitle": "Dauert etwa 5 Minuten. Du brauchst einen Ausweis und dein Handy." },
+    "steps": { "email": "E-Mail", "phone": "Telefon", "personal": "Über dich", "verify": "Verifizieren", "done": "Fertig" },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "dateOfBirth": "Geburtsdatum",
+      "birthplace": "Geburtsort",
+      "nationality": "Staatsangehörigkeit",
+      "street": "Straße und Hausnummer",
+      "postcode": "Postleitzahl",
+      "city": "Ort",
+      "country": "Wohnsitzland",
+      "occupation": "Beruf",
+      "income": "Monatliches Nettoeinkommen"
+    },
+    "adultOnly": "Für ein Quillon-Konto musst du mindestens 18 sein. Du suchst ein Konto für dein Kind? Schau dir Quillon Teen an.",
+    "marketingOptIn": "Schickt mir Tipps und Angebote per E-Mail und SMS (optional)",
+    "terms": "Ich akzeptiere die AGB und habe die Datenschutzhinweise gelesen",
+    "documents": {
+      "title": "Identität bestätigen",
+      "pickType": "Dokument wählen",
+      "idCard": "Personalausweis",
+      "passport": "Reisepass",
+      "residencePermit": "Aufenthaltstitel",
+      "incomeTitle": "Einkommensnachweis (für Pay Later)",
+      "payslip": "Aktuelle Gehaltsabrechnung",
+      "employmentContract": "Arbeitsvertrag",
+      "upload": "Foto aufnehmen oder hochladen",
+      "checking": "Verifier prüft dein Dokument..."
+    },
+    "errors": {
+      "tooYoung": "Du musst mindestens 18 Jahre alt sein.",
+      "documentExpired": "Dieses Dokument ist abgelaufen.",
+      "unreadable": "Wir konnten das Foto nicht lesen. Versuch es bei gutem Licht noch einmal."
+    }
+  }
+}

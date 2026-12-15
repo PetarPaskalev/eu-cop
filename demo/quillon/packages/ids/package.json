@@ -1,0 +1,14 @@
+{
+  "name": "@quillon/ids",
+  "version": "0.28.5",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {}
+}

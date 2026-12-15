@@ -1,0 +1,74 @@
+openapi: 3.1.0
+info:
+  title: Quillon payments API
+  version: 1.31.0
+  description: "SEPA credit transfers, payees, standing orders and direct-debit mandates."
+servers:
+  - url: http://payments.quillon.svc.cluster.local:4220
+security:
+  - serviceToken: []
+paths:
+  /v1/transfers:
+    get: { operationId: listTransfers, tags: [transfers], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TransferPage' } } } } } }
+    post: { operationId: createTransfer, tags: [transfers], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/TransferInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Transfer' } } } } } }
+  /v1/transfers/{id}:
+    get: { operationId: getTransfer, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Transfer' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/beneficiaries:
+    get: { operationId: listBeneficiaries, tags: [beneficiaries], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BeneficiaryPage' } } } } } }
+    post: { operationId: createBeneficiary, tags: [beneficiaries], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/BeneficiaryInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Beneficiary' } } } } } }
+  /v1/beneficiaries/{id}:
+    get: { operationId: getBeneficiary, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Beneficiary' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+  /v1/standing-orders:
+    get: { operationId: listStandingOrders, tags: [standing-orders], parameters: [{ $ref: '#/components/parameters/Cursor' }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/StandingOrderPage' } } } } } }
+    post: { operationId: createStandingOrder, tags: [standing-orders], requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/StandingOrderInput' } } } }, responses: { '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/StandingOrder' } } } } } }
+  /v1/standing-orders/{id}:
+    get: { operationId: getStandingOrder, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/StandingOrder' } } } }, '404': { $ref: '#/components/responses/Problem' } } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+  responses:
+    Problem: { description: Problem details }
+  schemas:
+    Currency: { type: string, enum: [EUR, GBP, CHF, PLN, SEK, DKK, CZK] }
+    Iban: { type: string, pattern: '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$' }
+    TransferInput:
+      type: object
+      required: [source_account_id, beneficiary_id, amount_cents, currency, reference, scheme]
+      properties:
+        source_account_id: { type: string, format: uuid }
+        beneficiary_id: { type: string, format: uuid }
+        amount_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        reference: { type: string }
+        scheme: { type: string, enum: [sepa_ct, sepa_inst, internal] }
+        executed_at: { type: string, format: date-time, nullable: true }
+    Transfer: { allOf: [{ $ref: '#/components/schemas/TransferInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [created, screening, submitted, executed, returned, failed] } } }] }
+    TransferPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Transfer' } }, next_cursor: { type: string } } }
+    BeneficiaryInput:
+      type: object
+      required: [profile_id, name, iban, name_check]
+      properties:
+        profile_id: { type: string, format: uuid }
+        name: { type: string }
+        iban: { $ref: '#/components/schemas/Iban' }
+        bic: { type: string, maxLength: 11, nullable: true }
+        nickname: { type: string, nullable: true }
+        name_check: { type: string, enum: [match, close_match, no_match, unavailable] }
+    Beneficiary: { allOf: [{ $ref: '#/components/schemas/BeneficiaryInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, blocked, deleted] } } }] }
+    BeneficiaryPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Beneficiary' } }, next_cursor: { type: string } } }
+    StandingOrderInput:
+      type: object
+      required: [source_account_id, beneficiary_id, amount_cents, currency, interval, next_run_on]
+      properties:
+        source_account_id: { type: string, format: uuid }
+        beneficiary_id: { type: string, format: uuid }
+        amount_cents: { type: integer }
+        currency: { $ref: '#/components/schemas/Currency' }
+        interval: { type: string, enum: [weekly, monthly, quarterly] }
+        next_run_on: { type: string, format: date }
+        end_on: { type: string, format: date, nullable: true }
+    StandingOrder: { allOf: [{ $ref: '#/components/schemas/StandingOrderInput' }, { type: object, properties: { id: { type: string, format: uuid }, status: { type: string, enum: [active, paused, ended] } } }] }
+    StandingOrderPage: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/StandingOrder' } }, next_cursor: { type: string } } }
