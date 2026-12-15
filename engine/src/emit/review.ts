@@ -131,6 +131,8 @@ export function toReview(a: AuditOutput, o: ReviewOptions): ReviewOutput {
   const bits = [
     c ? `Read **${tok(c.total)} tokens** (${tok(c.code)} code + ${tok(c.law)} law) in one SubQ Savant request` : "Read in one SubQ Savant request",
     a.meta?.usage ? `$${a.meta.usage.cost_usd.toFixed(3)}` : "",
+    // CAG: share of input tokens SubQ served from its prompt cache (the law is shared by every audit)
+    a.meta?.usage?.prompt_tokens ? `${Math.round((100 * a.meta.usage.cached_tokens) / a.meta.usage.prompt_tokens)}% from cache` : "",
     o.minutes !== undefined ? `${Math.max(1, Math.round(o.minutes))} min` : "",
     o.commit ? `commit ${o.commit.slice(0, 7)}` : "",
   ].filter(Boolean);

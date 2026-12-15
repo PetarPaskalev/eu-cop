@@ -146,10 +146,17 @@ export async function runAudit(o: RunAuditOptions): Promise<AuditResult> {
       emit({ type: "stage", stage: "stage1" });
       const span = startObservation(o.db, trace.id, { type: "span", name: "stage1" });
       const t0 = Date.now();
-      const r = await o.gateway.structured({
-        ...common, parent_id: span.id, name: "stage1", schema: ApplicabilityProfile, maxOutputTokens: STAGE1_MAX_TOKENS,
+      const call1 = (maxOutputTokens: number) => o.gateway.structured({
+        ...common, parent_id: span.id, name: "stage1", schema: ApplicabilityProfile, maxOutputTokens,
         task: prompts.render("stage1", { today, diff_block: diffBlock }),
       });
+      let r;
+      try {
+        r = await call1(STAGE1_MAX_TOKENS);
+      } catch (e) {
+        if (!(e instanceof TruncatedError)) throw e;
+        r = await call1(STAGE1_MAX_TOKENS * 2); // cut off mid-reasoning (Quillon, live): one retry with twice the room
+      }
       profile = { ...r.object, overrides: [] };
       endObservation(o.db, span.id, { output: profile, latency_ms: Date.now() - t0 });
       emit({ type: "stage", stage: "verify1" });

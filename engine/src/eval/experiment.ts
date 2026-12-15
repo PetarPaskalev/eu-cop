@@ -36,6 +36,8 @@ export interface RunExperimentOptions {
   onProgress?: (msg: string) => void;
   /** Items run in parallel (bounded by the gateway's token budget). Default 1. */
   concurrency?: number;
+  /** Runs once before the first item (CAG: preload the law into SubQ's cache). A failure is logged, not fatal. */
+  warm?: () => Promise<unknown>;
 }
 
 /** Copy the item's repo to a temp dir (stable basename so repeated runs share SubQ's cache) and apply its patch. */
@@ -126,6 +128,14 @@ export async function runExperiment(o: RunExperimentOptions): Promise<Experiment
       endTrace(o.db, trace.id);
     }
   };
+  if (o.warm) {
+    try {
+      const w = await o.warm();
+      o.onProgress?.(`warm-up done${w ? ` ${JSON.stringify(w)}` : ""}`);
+    } catch (e) {
+      o.onProgress?.(`warm-up failed: ${(e as Error).message}; continuing without it`);
+    }
+  }
   const queue = [...o.items];
   const workers = Array.from({ length: Math.max(1, Math.min(o.concurrency ?? 1, queue.length)) }, async () => {
     for (let item = queue.shift(); item; item = queue.shift()) await runItem(item);

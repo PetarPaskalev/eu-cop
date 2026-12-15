@@ -4,14 +4,12 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { Db } from "../store/db.ts";
 import { startTrace, endTrace } from "../store/traces.ts";
 import type { Corpus } from "../corpus/load.ts";
-import { renderCorpus } from "../corpus/render.ts";
 import type { Pack } from "../pack/pack.ts";
-import { systemPrompt, PROMPT_BUDGET, BudgetError } from "../prompt/build.ts";
+import { systemPrompt, lawPrefix, lawCacheKey, PROMPT_BUDGET, BudgetError } from "../prompt/build.ts";
 import { estimateTokens, langOf } from "../prompt/tokens.ts";
 import { loadPrompts, type Prompts } from "./prompts.ts";
 import type { Gateway } from "../subq/gateway.ts";
@@ -58,14 +56,14 @@ export async function explainFlip(o: {
 }): Promise<{ explanation: FlipExplanation; estTokens: number; trace_id: string; diff: string }> {
   const prompts = o.prompts ?? loadPrompts();
   const system = systemPrompt();
-  const law = `<LAW corpus_version="${o.corpus.version}">\n${renderCorpus(o.corpus)}\n</LAW>`;
+  const law = lawPrefix(o.corpus);
   const prefix = `${law}\n\n<REPO name="base" hash="${o.basePack.hash}" files="${o.basePack.files.length}">\n${o.basePack.text}\n</REPO>\n\n<REPO name="variant" hash="${o.variantPack.hash}" files="${o.variantPack.files.length}">\n${o.variantPack.text}\n</REPO>`;
   const lawTokens = o.corpus.laws.reduce((s, l) => s + estimateTokens(l.text, langOf(l.meta.language)), 0);
   const estTokens = estimateTokens(system, "en") + lawTokens + o.basePack.manifest.est_tokens + o.variantPack.manifest.est_tokens;
   if (estTokens > (Number(process.env.EUCOP_PROMPT_BUDGET) || PROMPT_BUDGET)) throw new BudgetError(estTokens, [["base repo", o.basePack.manifest.est_tokens], ["variant repo", o.variantPack.manifest.est_tokens]]);
   const diff = unifiedDiff(o.basePack, o.variantPack);
   const trace_id = o.trace_id ?? startTrace(o.db, { name: "flip explain", kind: "audit", metadata: { mode: "flip", base: o.basePack.hash, variant: o.variantPack.hash, est_tokens: estTokens } }).id;
-  const cacheKey = createHash("sha256").update(`flip|${o.corpus.version}|${o.basePack.hash}|${o.variantPack.hash}|${prompts.version}`).digest("hex").slice(0, 32);
+  const cacheKey = lawCacheKey(o.corpus, prompts.version); // CAG: the law is read from the cache every audit shares
   try {
     const r = await o.gateway.structured({
       schema: FlipExplanation, system, prefix, cacheKey, trace_id, name: "flip-explain", effort: "high", estTokens, promptVersion: prompts.version,

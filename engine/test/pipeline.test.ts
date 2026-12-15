@@ -142,6 +142,19 @@ test("pipeline: applyOverrides sets business_model and adds jurisdictions", () =
   assert.deepEqual(p.jurisdictions.map((j) => j.code).sort(), ["BG", "NL"]);
 });
 
+test("pipeline: TruncatedError on stage 1 → one retry with doubled maxOutputTokens (Savant's reasoning counts toward the cap)", async () => {
+  let first = true;
+  const gw = new FakeGateway(byName({
+    stage1: () => (first ? ((first = false), new TruncatedError("stage1: output hit max tokens")) : profile),
+    stage2: () => ({ findings: [goodFinding()] }),
+  }));
+  const { res } = await run(gw);
+  const s1 = gw.calls.filter((c) => c.name === "stage1");
+  assert.equal(s1.length, 2);
+  assert.equal(s1[1].maxOutputTokens, s1[0].maxOutputTokens! * 2);
+  assert.equal(res.findings.length, 1);
+});
+
 test("pipeline: TruncatedError on stage 2 → one retry with doubled maxOutputTokens, then three topic batches merged", async () => {
   const gw = new FakeGateway(byName({
     stage1: () => profile,

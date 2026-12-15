@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildPrefix, BudgetError, PROMPT_BUDGET } from "../src/prompt/build.ts";
+import { buildPrefix, lawPrefix, lawCacheKey, BudgetError, PROMPT_BUDGET } from "../src/prompt/build.ts";
 import { loadCorpus } from "../src/corpus/load.ts";
 import { packRepo, type Pack } from "../src/pack/pack.ts";
 
@@ -23,13 +23,20 @@ test("prompt: prefix puts <LAW> before <REPO> and the system prompt carries the 
   assert.ok(p.estTokens > 100_000, "corpus alone is hundreds of thousands of tokens");
 });
 
-test("prompt: cacheKey is identical for the same inputs and changes when any input changes", () => {
+test("prompt: cacheKey (CAG) is shared by every repo and changes only with the law or the prompts", () => {
   const pack = repo("export const a = 1;\n");
   const a = buildPrefix(corpus, pack, "v1").cacheKey;
-  assert.equal(buildPrefix(corpus, pack, "v1").cacheKey, a);
+  assert.equal(buildPrefix(corpus, repo("export const a = 2;\n"), "v1").cacheKey, a, "another repo asks SubQ for the same cached law");
+  assert.equal(lawCacheKey(corpus, "v1"), a);
   assert.notEqual(buildPrefix(corpus, pack, "v2").cacheKey, a);
-  assert.notEqual(buildPrefix(corpus, repo("export const a = 2;\n"), "v1").cacheKey, a);
   assert.notEqual(buildPrefix({ ...corpus, version: "other" }, pack, "v1").cacheKey, a);
+});
+
+test("prompt: lawPrefix is exactly the start of every audit prefix (what the warm-up caches)", () => {
+  const p = buildPrefix(corpus, repo("export const a = 1;\n"), "v1");
+  const law = lawPrefix(corpus);
+  assert.ok(law.endsWith("</LAW>"));
+  assert.ok(p.prefix.startsWith(law + "\n\n<REPO"));
 });
 
 test("prompt: an oversized repo throws BudgetError naming the largest dirs and --exclude", () => {

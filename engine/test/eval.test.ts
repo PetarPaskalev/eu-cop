@@ -227,3 +227,26 @@ test("matcher: recall_cross_file counts only expected findings whose evidence sp
   assert.equal(r.cross_file_total, 2);
   assert.equal(r.recall_cross_file, 0.5);
 });
+
+test("experiment: warm runs once before the first item; a failed warm-up is logged and the run goes on", async () => {
+  const order: string[] = [];
+  const logs: string[] = [];
+  const key: AnswerKey = {
+    canary: "EUCOP-CANARY-7f3a9c", variant: "base",
+    expected_profile: { jurisdictions: ["BG"], business_model: "b2c", minors: "possible", ai_features: [], gdpr_roles: [] },
+    expected_findings: [], decoys: [],
+  };
+  const items = ["a", "b"].map((v) => ({ id: v, dataset_id: "mini", variant: v, input: { repo_path: "engine/test/fixtures/mini-repo", patch: null }, expected_ref: "x", metadata: {} }));
+  const common = {
+    datasetId: "mini", items, target: "auditor" as const, promptVersion: "p1", corpus, loadKey: () => key,
+    runTarget: async ({ item, trace_id }: { item: { variant: string }; trace_id: string }) => { order.push(item.variant); return { profile, findings: [], trace_id }; },
+    onProgress: (m: string) => logs.push(m),
+  };
+  await runExperiment({ ...common, db: openDb(":memory:"), warm: async () => { order.push("warm"); } });
+  assert.deepEqual(order, ["warm", "a", "b"]);
+  order.length = 0;
+  const ex = await runExperiment({ ...common, db: openDb(":memory:"), warm: async () => { throw new Error("SubQ down"); } });
+  assert.deepEqual(order, ["a", "b"]);
+  assert.ok(logs.some((l) => /warm-up failed: SubQ down/.test(l)));
+  assert.equal(ex.status, "done");
+});

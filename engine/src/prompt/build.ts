@@ -25,7 +25,7 @@ export class BudgetError extends Error {
 }
 
 const corpusTokens = new Map<string, number>();
-function corpusEstimate(c: Corpus): number {
+export function corpusEstimate(c: Corpus): number {
   let n = corpusTokens.get(c.version);
   if (n === undefined) {
     n = c.laws.reduce((sum, l) => sum + estimateTokens(l.text, langOf(l.meta.language)), 0);
@@ -50,6 +50,20 @@ export interface Prefix {
   estTokens: number;
 }
 
+/** The <LAW> block: the start of every full-context prompt, identical for every repo. */
+export function lawPrefix(corpus: Corpus): string {
+  return `<LAW corpus_version="${corpus.version}">\n${renderCorpus(corpus)}\n</LAW>`;
+}
+
+/**
+ * Cache-augmented generation: the SubQ prompt_cache_key depends only on what precedes the repo
+ * (system prompt + law), so every audit of every repo asks for the same cached ~1.4M law tokens.
+ * Keying on the repo too made cross-repo reuse luck (law came from cache on ~half of new repos).
+ */
+export function lawCacheKey(corpus: Corpus, promptVersion: string): string {
+  return createHash("sha256").update(`law|${corpus.version}|${promptVersion}`).digest("hex").slice(0, 32);
+}
+
 export function buildPrefix(corpus: Corpus, pack: Pack, promptVersion: string): Prefix {
   const system = systemPrompt();
   const estTokens = estimateTokens(system, "en") + corpusEstimate(corpus) + pack.manifest.est_tokens;
@@ -58,8 +72,8 @@ export function buildPrefix(corpus: Corpus, pack: Pack, promptVersion: string): 
     throw new BudgetError(estTokens, largest, budget());
   }
   const prefix =
-    `<LAW corpus_version="${corpus.version}">\n${renderCorpus(corpus)}\n</LAW>\n\n` +
+    `${lawPrefix(corpus)}\n\n` +
     `<REPO name="${basename(pack.root)}" hash="${pack.hash}" files="${pack.files.length}">\n${pack.text}\n</REPO>`;
-  const cacheKey = createHash("sha256").update(`${corpus.version}|${pack.hash}|${promptVersion}`).digest("hex").slice(0, 32);
+  const cacheKey = lawCacheKey(corpus, promptVersion);
   return { system, prefix, cacheKey, estTokens };
 }

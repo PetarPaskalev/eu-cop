@@ -14,13 +14,14 @@ import { packRepo } from "../src/pack/pack.ts";
 import { runExperiment, loadDataset, loadAnswerKey, materializeItem } from "../src/eval/experiment.ts";
 import { auditorTarget, ragTarget, makeJudge, type JudgeMode } from "../src/eval/targets.ts";
 import { explainFlip } from "../src/audit/flip.ts";
+import { warmLawCache } from "../src/audit/warm.ts";
 import { toSarif } from "../src/emit/sarif.ts";
 import { toMarkdown } from "../src/emit/markdown.ts";
 import { toVault } from "../src/emit/vault.ts";
 import { toCanvas } from "../src/emit/canvas.ts";
 import { DISCLAIMER, type ApplicabilityProfile, type Finding } from "../src/contract.ts";
 
-const { values } = parseArgs({ options: { dataset: { type: "string", default: "hireflow" }, only: { type: "string" }, judge: { type: "string", default: "snap" }, "skip-rag": { type: "boolean", default: false }, "skip-flips": { type: "boolean", default: false }, concurrency: { type: "string", default: "2" } } });
+const { values } = parseArgs({ options: { dataset: { type: "string", default: "hireflow" }, only: { type: "string" }, judge: { type: "string", default: "snap" }, "skip-rag": { type: "boolean", default: false }, "skip-flips": { type: "boolean", default: false }, "rag-only": { type: "string" }, concurrency: { type: "string", default: "2" } } });
 const datasetId = values.dataset!;
 const env = loadEnv();
 const db = openDb(env.DB_PATH);
@@ -29,6 +30,8 @@ const corpus = loadCorpus();
 const prompts = loadPrompts();
 let items = loadDataset(db, datasetId);
 if (values.only) items = items.filter((i) => values.only!.split(",").includes(i.variant));
+// --rag-only: a different variant list for the RAG side (e.g. re-run only the cases that failed there)
+const ragItems = values["rag-only"] ? loadDataset(db, datasetId).filter((i) => values["rag-only"]!.split(",").includes(i.variant)) : items;
 const deps = { db, corpus, gateway, prompts };
 const judge = makeJudge(values.judge as JudgeMode, { ...deps, apiKey: env.SUBQ_API_KEY, baseURL: env.SUBQ_BASE_URL });
 const today = new Date().toISOString().slice(0, 10);
@@ -41,8 +44,9 @@ log(`dataset ${datasetId}: ${items.map((i) => i.variant).join(", ")} · corpus $
 const common = { db, corpus, datasetId, items, promptVersion: prompts.version, loadKey: loadAnswerKey, judge, onProgress: log };
 // auditor (≈1.5M tokens per item, N at a time) and RAG (≈0.2M) share the gateway's 4.5M in-flight budget
 const [aud, rag] = await Promise.all([
-  runExperiment({ ...common, target: "auditor", runTarget: auditorTarget(deps), concurrency: Number(values.concurrency) }).then((x) => { log(`auditor experiment ${x.id} done`); return x; }),
-  values["skip-rag"] ? Promise.resolve(null) : ragTarget(deps).then((rt) => runExperiment({ ...common, target: "rag", runTarget: rt })).then((x) => { log(`rag experiment ${x.id} done`); return x; }),
+  // CAG: preload the law into SubQ's cache once, so every item's ~1.4M law tokens are cache reads
+  runExperiment({ ...common, target: "auditor", runTarget: auditorTarget(deps), concurrency: Number(values.concurrency), warm: () => warmLawCache({ db, corpus, gateway, promptVersion: prompts.version }) }).then((x) => { log(`auditor experiment ${x.id} done`); return x; }),
+  values["skip-rag"] ? Promise.resolve(null) : ragTarget(deps).then((rt) => runExperiment({ ...common, items: ragItems, target: "rag", runTarget: rt })).then((x) => { log(`rag experiment ${x.id} done`); return x; }),
 ]);
 
 type Out = { profile: ApplicabilityProfile; findings: Finding[] };

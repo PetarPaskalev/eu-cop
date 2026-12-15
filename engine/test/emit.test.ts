@@ -113,7 +113,7 @@ test("review v2: summary header, SubQ line with commit, table of new findings, h
   const lines = r.body.split("\n");
   assert.equal(lines[0], "<!-- eu-cop:summary -->");
   assert.match(r.body, /### EU Cop: 2 new findings/);
-  assert.match(r.body, /Read \*\*2\.87M tokens\*\* \(1\.44M code \+ 1\.43M law\) in one SubQ Savant request · \$0\.02\d · 5 min · commit a1b2c3d/);
+  assert.match(r.body, /Read \*\*2\.87M tokens\*\* \(1\.44M code \+ 1\.43M law\) in one SubQ Savant request · \$0\.02\d · 94% from cache · 5 min · commit a1b2c3d/);
   assert.match(r.body, /\| 🔴 High \| Chatbot does not disclose it is an AI \| AI Act Art\. 50 \| `app\/chat\.tsx:10` \|/);
   assert.match(r.body, /Not legal advice/);
   const state = parseState(r.body)!;

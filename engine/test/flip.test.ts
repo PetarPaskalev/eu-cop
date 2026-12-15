@@ -4,6 +4,8 @@ import { mkdtempSync, cpSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { explainFlip, unifiedDiff } from "../src/audit/flip.ts";
+import { lawPrefix, lawCacheKey } from "../src/prompt/build.ts";
+import { loadPrompts } from "../src/audit/prompts.ts";
 import { loadCorpus } from "../src/corpus/load.ts";
 import { packRepo } from "../src/pack/pack.ts";
 import { openDb } from "../src/store/db.ts";
@@ -57,6 +59,8 @@ test("flip: Savant sees law + both whole repos in one context, plus the diff and
   assert.match(c.prefix, /<REPO name="base"/);
   assert.match(c.prefix, /<REPO name="variant"/);
   assert.ok(c.prefix.indexOf("<LAW") < c.prefix.indexOf('<REPO name="base"'));
+  assert.ok(c.prefix.startsWith(lawPrefix(corpus) + "\n\n"), "same law block as audits");
+  assert.equal(c.cacheKey, lawCacheKey(corpus, loadPrompts().version), "reads the law from the shared SubQ cache");
   assert.match(c.task, /Sign up/, "the diff is in the task");
   assert.match(c.task, /BASE_AUDIT/);
   assert.match(c.task, /VARIANT_AUDIT/);
