@@ -5,6 +5,7 @@ import type { Corpus } from "../corpus/load.ts";
 import type { Gateway } from "../subq/gateway.ts";
 import type { AuditRunner } from "./jobs.ts";
 import type { AuditRecord } from "../contract.ts";
+import { registerChatRoutes } from "../chat/routes.ts";
 
 export interface ExtensionDeps {
   db: Db;
@@ -14,4 +15,6 @@ export interface ExtensionDeps {
   sourceDir: (a: AuditRecord) => string;
 }
 
-export function registerExtensions(_app: Hono, _deps: ExtensionDeps): void {}
+export function registerExtensions(app: Hono, deps: ExtensionDeps): void {
+  registerChatRoutes(app, deps);
+}
