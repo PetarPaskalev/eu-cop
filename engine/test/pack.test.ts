@@ -92,3 +92,10 @@ test("tokens: national-language text is estimated higher than English for the sa
   assert.ok(estimateTokens(text, "bg") > estimateTokens(text, "en"));
   assert.ok(estimateTokens("", "code") === 0);
 });
+
+test("pack: tool caches and AI-agent folders are skipped by default", () => {
+  const paths = packRepo(makeRepo({
+    ".pytest_cache/v/cache/nodeids": "[]\n", ".mypy_cache/x.json": "{}\n", ".ruff_cache/a": "x\n", ".claude/skills/x.md": "# skill\n",
+  })).files.map((f) => f.path);
+  for (const p of [".pytest_cache/v/cache/nodeids", ".mypy_cache/x.json", ".ruff_cache/a", ".claude/skills/x.md"]) assert.ok(!paths.includes(p), p);
+});

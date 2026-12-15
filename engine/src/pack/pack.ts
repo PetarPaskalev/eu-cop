@@ -26,6 +26,8 @@ export interface Pack {
 const SKIP_DIRS = new Set([
   "node_modules", ".git", ".next", "dist", "build", "out", "coverage", "vendor", ".venv", "venv",
   "__pycache__", ".turbo", ".vercel", ".cache", ".idea", ".vscode", "target",
+  ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox", ".gradle", ".parcel-cache", ".svelte-kit",
+  ".claude", ".cursor", ".superpowers",
 ]);
 const LOCKFILES = new Set([
   "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock", "Cargo.lock", "poetry.lock",
