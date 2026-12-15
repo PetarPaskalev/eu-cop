@@ -90,7 +90,15 @@ test("pipeline: stage 2's task carries the stage-1 profile and both calls share 
   assert.equal(s1.prefix, s2.prefix, "identical prefix → cache hit");
   assert.ok(s2.task.includes('"code": "BG"'), "profile JSON in the stage 2 task");
   assert.ok(s2.task.includes("2026-12-15"));
-  assert.ok(!s1.prefix.includes("2026-12-15"), "today's date stays out of the cached prefix");
+});
+
+test("pipeline: the cached prefix does not change when the date changes", async () => {
+  const gw = new FakeGateway(byName({ stage1: () => profile, stage2: () => ({ findings: [] }) }));
+  await run(gw, { today: "2026-12-15" });
+  await run(gw, { today: "2027-01-31" });
+  assert.equal(gw.calls[0].prefix, gw.calls[2].prefix);
+  assert.equal(gw.calls[0].cacheKey, gw.calls[2].cacheKey);
+  assert.notEqual(gw.calls[0].task, gw.calls[2].task);
 });
 
 test("pipeline: a bad quote triggers exactly one repair call; a failed repair keeps the finding with quotes_ok:false", async () => {
