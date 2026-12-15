@@ -105,6 +105,8 @@ Tests: `cd engine && npm test` (node:test; no network).
 
 **Leakage guard:** answer keys live in `eval/answer-keys/` and carry a canary string. The packer refuses any file containing it, so keys can never enter the model context.
 
+**A real codebase (an example, not a benchmark):** [`docs/real-case.md`](docs/real-case.md) compares full context and RAG on a private logistics-agent repo, with the owner's permission. Both runs found three verified findings, two of them shared; full context also found a German employee-monitoring issue that needed a project note, code in another folder and the BDSG read together.
+
 **RAG baseline:** same model, prompts, schemas, verification and repair. The only difference is the context: BM25 retrieval over code chunks and law articles, about 100k + 100k tokens, using SubQ-generated queries.
 
 ### Results
