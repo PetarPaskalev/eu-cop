@@ -228,7 +228,7 @@ runs:
           // Infra / SubQ errors are never a failure: the check run is neutral and says nothing was checked.
           const result = ok
             ? { conclusion: review.check.conclusion, output: { title: review.check.title, summary: review.check.summary } }
-            : { conclusion: "neutral", output: { title: "EU Cop could not complete", summary: `SubQ didn't answer or the context was too large; nothing was checked. This is not a compliance result.\n\n${process.env.ERROR_MESSAGE || ""}` } };
+            : { conclusion: "neutral", output: { title: "EU Cop could not complete", summary: `EU Cop couldn't run; nothing was checked. This is not a compliance result.\n\n${process.env.ERROR_MESSAGE || ""}` } };
           const conclusion = result.conclusion;
           core.setOutput("conclusion", conclusion);
           if (process.env.CHECK_ID) {
@@ -238,7 +238,7 @@ runs:
           const issue = { ...repo, issue_number: context.issue.number };
           const body = ok
             ? review.body
-            : `${marker}\n### EU Cop could not complete this run\nSubQ, infrastructure or the context budget failed. This is **not** a compliance result and does not block the merge.\n\n\`${(process.env.ERROR_MESSAGE || "unknown error").replace(/\`/g, "'")}\`\n\n> Not legal advice.`;
+            : `${marker}\n### EU Cop could not complete this run\nEU Cop couldn't run, so nothing was checked. This is **not** a compliance result and does not block the merge. Reason:\n\n\`${(process.env.ERROR_MESSAGE || "unknown error").replace(/\`/g, "'")}\`\n\n> Not legal advice.`;
           const comments = await github.paginate(github.rest.issues.listComments, issue);
           const mine = comments.find((c) => c.body && c.body.includes(marker));
           if (mine) await github.rest.issues.updateComment({ ...issue, comment_id: mine.id, body });
