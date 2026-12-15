@@ -1,0 +1,740 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c6b63d2..cd0ef02 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -10,7 +10,6 @@
+ - Sub-processor list updated.
+ 
+ ## 2.12.0 (2026-09-08)
+-- Student jobs: added country selector (NL/BG).
+ - Premium: intro offer timer on the Premium and checkout pages.
+ 
+ ## 2.11.0 (2026-07-14)
+@@ -22,7 +21,6 @@
+ - Ranker v3 (adds stability and language features).
+ 
+ ## 2.9.0 (2026-03-02)
+-- Bulgarian market launch: `bg` locale, +359 phone validation, EGN field for BG applicants, BG VAT numbers.
+ - Terms of Service and DPA v2026-03.
+ 
+ ## 2.8.0 (2026-01-19)
+diff --git a/README.md b/README.md
+index d1554d8..ca87ade 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ HireFlow is a recruitment platform for European hiring teams. Employers publish jobs, get every application screened and ranked, run async video interviews and manage their pipeline. Candidates get a free profile, apply in one click, and can chat with Mila, our career coach. Students can sign up for weekend and holiday jobs.
+ 
+-Production: https://hireflow.eu · Locales: `en`, `nl`, `bg`
++Production: https://hireflow.eu · Locales: `en`, `nl`
+ 
+ ## Stack
+ 
+@@ -31,9 +31,9 @@ app/[locale]/(employer)    employer app (dashboard, jobs, candidates, interviews
+ app/api                    route handlers (signup, applications, billing, webhooks, cron)
+ lib/ai                     CV parsing, Match Score, Mila, job-ad wording, interview insights
+ lib/screening              screening pipeline + auto-screening rules
+-lib/validation             phone (NL/BG), Dutch postcode, EGN, VAT format checks
++lib/validation             phone, Dutch postcode, VAT format checks
+ config/                    pricing, feature flags, retention, consent categories, markets
+-content/legal              terms, privacy policies (en/nl/bg), DPA, sub-processors
++content/legal              terms, privacy policies (en/nl), DPA, sub-processors
+ infra/terraform            AWS resources (RDS, S3)
+ ```
+ 
+diff --git a/app/[locale]/(candidate)/signup/page.tsx b/app/[locale]/(candidate)/signup/page.tsx
+index 7d389e6..e5ffc0d 100644
+--- a/app/[locale]/(candidate)/signup/page.tsx
++++ b/app/[locale]/(candidate)/signup/page.tsx
+@@ -1,7 +1,7 @@
+ import { getTranslations, setRequestLocale } from "next-intl/server";
+ import { Link } from "@/i18n/routing";
+ 
+-const COUNTRIES = ["NL", "BG", "Other"];
++const COUNTRIES = ["NL", "Other"];
+ 
+ export default async function CandidateSignupPage({ params }: { params: Promise<{ locale: string }> }) {
+   const { locale } = await params;
+diff --git a/app/api/applications/route.ts b/app/api/applications/route.ts
+index 993da27..6f7ce88 100644
+--- a/app/api/applications/route.ts
++++ b/app/api/applications/route.ts
+@@ -6,19 +6,16 @@ import { extractText } from "@/lib/cv-text";
+ import { enqueue } from "@/lib/queue";
+ import { isValidMobile, normalizePhone } from "@/lib/validation/phone";
+ import { isValidNlPostcode, normalizeNlPostcode } from "@/lib/validation/postcode";
+-import { isValidEgn } from "@/lib/validation/egn";
+ 
+ const Details = z
+   .object({
+     phone: z.string(),
+     country: z.string().length(2),
+     postcode: z.string().optional(),
+-    egn: z.string().optional(),
+     talentPool: z.boolean(),
+   })
+   .refine((d) => isValidMobile(d.phone, d.country), { path: ["phone"] })
+-  .refine((d) => d.country !== "NL" || !d.postcode || isValidNlPostcode(d.postcode), { path: ["postcode"] })
+-  .refine((d) => d.country !== "BG" || (!!d.egn && isValidEgn(d.egn)), { path: ["egn"] });
++  .refine((d) => d.country !== "NL" || !d.postcode || isValidNlPostcode(d.postcode), { path: ["postcode"] });
+ 
+ export async function POST(req: Request) {
+   const user = await requireUser();
+@@ -33,7 +30,6 @@ export async function POST(req: Request) {
+       phone: normalizePhone(details.phone, details.country),
+       country: details.country,
+       postcode: details.postcode ? normalizeNlPostcode(details.postcode) : undefined,
+-      egn: details.egn,
+       talentPoolConsent: details.talentPool,
+     },
+   });
+diff --git a/app/api/billing/checkout/route.ts b/app/api/billing/checkout/route.ts
+index f84273a..b927bde 100644
+--- a/app/api/billing/checkout/route.ts
++++ b/app/api/billing/checkout/route.ts
+@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth";
+ import { stripe } from "@/lib/billing/stripe";
+ import { candidatePremium } from "@/config/pricing";
+ 
+-const Body = z.object({ autoRenew: z.boolean(), locale: z.enum(["en", "nl", "bg"]) });
++const Body = z.object({ autoRenew: z.boolean(), locale: z.enum(["en", "nl"]) });
+ 
+ /**
+  * Candidate Premium checkout (Stripe Checkout, subscription mode).
+@@ -23,7 +23,7 @@ export async function POST(req: Request) {
+   const session = await stripe.checkout.sessions.create({
+     mode: "subscription",
+     customer_email: user.email,
+-    locale: locale === "bg" ? "bg" : locale,
++    locale,
+     line_items: [{ price: process.env.STRIPE_PRICE_PREMIUM_INTRO, quantity: 1 }],
+     subscription_data: {
+       metadata: { userId: user.id, autoRenew: String(autoRenew) },
+diff --git a/app/api/candidates/signup/route.ts b/app/api/candidates/signup/route.ts
+index bdfed8c..405e39d 100644
+--- a/app/api/candidates/signup/route.ts
++++ b/app/api/candidates/signup/route.ts
+@@ -9,7 +9,7 @@ const Body = z.object({
+   firstName: z.string().min(1).max(80),
+   lastName: z.string().min(1).max(80),
+   country: z.string().length(2).or(z.literal("Other")),
+-  locale: z.enum(["en", "nl", "bg"]).default("en"),
++  locale: z.enum(["en", "nl"]).default("en"),
+   adult: z.literal("on"),
+   privacy: z.literal("on"),
+ });
+diff --git a/components/LocaleSwitcher.tsx b/components/LocaleSwitcher.tsx
+index dfdb40a..c0c7aae 100644
+--- a/components/LocaleSwitcher.tsx
++++ b/components/LocaleSwitcher.tsx
+@@ -3,7 +3,7 @@
+ import { useLocale } from "next-intl";
+ import { usePathname, useRouter } from "@/i18n/routing";
+ 
+-const NAMES = { en: "English", nl: "Nederlands", bg: "Български" } as const;
++const NAMES = { en: "English", nl: "Nederlands" } as const;
+ 
+ export function LocaleSwitcher() {
+   const locale = useLocale();
+diff --git a/components/candidate/PersonalDetailsForm.tsx b/components/candidate/PersonalDetailsForm.tsx
+index f419479..8178b1e 100644
+--- a/components/candidate/PersonalDetailsForm.tsx
++++ b/components/candidate/PersonalDetailsForm.tsx
+@@ -4,13 +4,11 @@ import { useState } from "react";
+ import { useTranslations } from "next-intl";
+ import { isValidMobile } from "@/lib/validation/phone";
+ import { isValidNlPostcode } from "@/lib/validation/postcode";
+-import { isValidEgn } from "@/lib/validation/egn";
+ 
+ export type PersonalDetails = {
+   phone: string;
+   country: string;
+   postcode?: string;
+-  egn?: string;
+   talentPool: boolean;
+ };
+ 
+@@ -23,14 +21,12 @@ export function PersonalDetailsForm(props: {
+     phone: props.initial.phone ?? "",
+     country: props.initial.country ?? "NL",
+     postcode: props.initial.postcode ?? "",
+-    egn: props.initial.egn ?? "",
+     talentPool: props.initial.talentPool ?? false,
+   });
+ 
+   const errors = {
+     phone: v.phone && !isValidMobile(v.phone, v.country) ? t("phoneInvalid") : null,
+     postcode: v.country === "NL" && v.postcode && !isValidNlPostcode(v.postcode) ? t("postcodeInvalid") : null,
+-    egn: v.country === "BG" && (!v.egn || !isValidEgn(v.egn)) ? t("egnInvalid") : null,
+   };
+ 
+   function update(patch: Partial<PersonalDetails>) {
+@@ -57,15 +53,6 @@ export function PersonalDetailsForm(props: {
+         </label>
+       )}
+ 
+-      {v.country === "BG" && (
+-        <label className="block">
+-          <span className="label">{t("egn")} *</span>
+-          <input className="input" inputMode="numeric" maxLength={10} required value={v.egn} onChange={(e) => update({ egn: e.target.value })} />
+-          <span className="hint">{t("egnHint")}</span>
+-          {errors.egn && <span className="error">{errors.egn}</span>}
+-        </label>
+-      )}
+-
+       <label className="flex items-start gap-2 text-sm">
+         <input type="checkbox" checked={v.talentPool} onChange={(e) => update({ talentPool: e.target.checked })} />
+         {t("talentPool")}
+diff --git a/config/markets.ts b/config/markets.ts
+index c22fe2c..7d99cc0 100644
+--- a/config/markets.ts
++++ b/config/markets.ts
+@@ -1,3 +1,3 @@
+ // Countries where we run local job boards (localised UI, phone formats, local job feeds).
+-export const MARKETS = ["NL", "BG"] as const;
++export const MARKETS = ["NL"] as const;
+ export type Market = (typeof MARKETS)[number];
+diff --git a/content/legal/privacy.bg.md b/content/legal/privacy.bg.md
+deleted file mode 100644
+index 385a74a..0000000
+--- a/content/legal/privacy.bg.md
++++ /dev/null
+@@ -1,37 +0,0 @@
+-# Политика за поверителност на HireFlow
+-
+-Версия 2026-04 · Последна актуализация: 14 април 2026 г.
+-
+-HireFlow B.V. („HireFlow“, „ние“) се грижи за вашите лични данни. Тази политика обяснява какви данни обработваме, защо и какви са вашите права.
+-
+-## 1. Кои сме ние
+-
+-HireFlow B.V., Keizersgracht 520, 1017 EK Амстердам, Нидерландия, KvK 92815534. Длъжностното лице по защита на данните: dpo@hireflow.eu.
+-
+-## 2. Две роли
+-
+-- **За работодатели клиенти** компанията използва HireFlow, за да получава и оценява кандидатури. Работодателят е администратор на тези данни, а ние сме обработващ лични данни.
+-- **За вашия профил на кандидат**, Мила, Premium и обявите за ученици ние сме администратор.
+-
+-## 3. Какви данни обработваме
+-
+-- Данни за профила: име, имейл, език, държава.
+-- Профил и кандидатури: автобиография, телефон, умения, образование, професионален опит и ЕГН за български граждани.
+-- Видео интервюта: записи и транскрипции.
+-- Разговори с Мила, нашия кариерен коуч.
+-- Данни за плащане за Premium (чрез Stripe).
+-- Бисквитки и данни за използване, само с ваше съгласие.
+-
+-## 4. Къде се съхраняват данните
+-
+-Съхраняваме и обработваме данните ви изключително в рамките на Европейското икономическо пространство (ЕИП), в центрове за данни във Франкфурт, Германия.
+-
+-## 5. Срок на съхранение
+-
+-- Отхвърлени или оттеглени кандидатури: 24 месеца след решението, за да могат работодателите да се свържат с вас за нови позиции.
+-- Видео записи от интервюта: 180 дни.
+-- Разговори с Мила: 90 дни.
+-
+-## 6. Вашите права
+-
+-Имате право на достъп, коригиране, изтриване, ограничаване, възражение и преносимост. Можете да изтеглите данните си от Профил > Изтегли моите данни. Можете да подадете жалба до Комисията за защита на личните данни.
+diff --git a/content/legal/privacy.en.md b/content/legal/privacy.en.md
+index 94a4574..30d9e8a 100644
+--- a/content/legal/privacy.en.md
++++ b/content/legal/privacy.en.md
+@@ -16,7 +16,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Amsterdam, the Netherlands, KvK 928155
+ ## 3. What we process
+ 
+ - Account data: name, email address, language, country.
+-- Profile and applications: CV, phone number, postcode, skills, education, work history and, for Bulgarian applicants, the EGN.
++- Profile and applications: CV, phone number, postcode, skills, education and work history.
+ - Video interviews: recordings and transcripts.
+ - Conversations with Mila, our career coach.
+ - Payment data for Premium (via Stripe).
+@@ -49,4 +49,4 @@ We share your data with employers you apply to and with our sub-processors (host
+ 
+ You have the right of access, rectification, erasure, restriction, objection and portability. You can download your data yourself under Profile > Download my data. You can withdraw consent at any time. For other requests email privacy@hireflow.eu.
+ 
+-You can lodge a complaint with your national data protection authority (Autoriteit Persoonsgegevens in the Netherlands; Комисия за защита на личните данни in Bulgaria).
++You can lodge a complaint with the Autoriteit Persoonsgegevens.
+diff --git a/content/legal/privacy.nl.md b/content/legal/privacy.nl.md
+index e492021..9b9c5fe 100644
+--- a/content/legal/privacy.nl.md
++++ b/content/legal/privacy.nl.md
+@@ -16,7 +16,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Amsterdam, KvK 92815534. Onze function
+ ## 3. Welke gegevens verwerken wij?
+ 
+ - Accountgegevens: naam, e-mailadres, taal, land.
+-- Profiel en sollicitaties: cv, telefoonnummer, postcode, vaardigheden, opleiding, werkervaring, en voor Bulgaarse sollicitanten het EGN.
++- Profiel en sollicitaties: cv, telefoonnummer, postcode, vaardigheden, opleiding en werkervaring.
+ - Video-interviews: opnames en transcripties.
+ - Gesprekken met Mila, onze loopbaancoach.
+ - Betaalgegevens voor Premium (via Stripe).
+diff --git a/docs/ai/ranking.md b/docs/ai/ranking.md
+index a94431e..1576e1b 100644
+--- a/docs/ai/ranking.md
++++ b/docs/ai/ranking.md
+@@ -28,7 +28,7 @@ If a job has auto-screening on (default) and the score is below the threshold (d
+ 
+ - Parsing errors on scanned PDFs lower the score (no skills found).
+ - The stability feature penalises career breaks regardless of reason.
+-- No per-market calibration yet (NL and BG share one model).
++- No per-market calibration yet.
+ 
+ ## Evaluation
+ 
+diff --git a/docs/architecture.md b/docs/architecture.md
+index a926ef5..04378e0 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -30,4 +30,4 @@ Every employer query is scoped by `companyId`; `requireRecruiter(companyId)` in
+ 
+ ## i18n
+ 
+-`en` (default), `nl`, `bg`. Messages in `locales/`. Legal pages are Markdown in `content/legal/`, localised where a translation exists.
++`en` (default), `nl`. Messages in `locales/`. Legal pages are Markdown in `content/legal/`, localised where a translation exists.
+diff --git a/i18n/routing.ts b/i18n/routing.ts
+index dc56a87..9b6b570 100644
+--- a/i18n/routing.ts
++++ b/i18n/routing.ts
+@@ -2,7 +2,7 @@ import { defineRouting } from "next-intl/routing";
+ import { createNavigation } from "next-intl/navigation";
+ 
+ export const routing = defineRouting({
+-  locales: ["en", "nl", "bg"],
++  locales: ["en", "nl"],
+   defaultLocale: "en",
+   localePrefix: "as-needed",
+ });
+diff --git a/lib/ai/assistant/prompt.ts b/lib/ai/assistant/prompt.ts
+index ccb3f31..676315c 100644
+--- a/lib/ai/assistant/prompt.ts
++++ b/lib/ai/assistant/prompt.ts
+@@ -1,7 +1,7 @@
+ import { persona } from "./persona";
+ 
+ export function systemPrompt(opts: { locale: string; firstName?: string; isPremium: boolean }) {
+-  const language = { en: "English", nl: "Dutch", bg: "Bulgarian" }[opts.locale] ?? "English";
++  const language = { en: "English", nl: "Dutch" }[opts.locale] ?? "English";
+   return `You are ${persona.name}, a ${persona.title.toLowerCase()} on the HireFlow candidate team.
+ You help job seekers with CVs, cover letters, job search strategy and interview preparation.
+ 
+diff --git a/lib/email/templates/rejection.ts b/lib/email/templates/rejection.ts
+index d5c3050..0ad1fd1 100644
+--- a/lib/email/templates/rejection.ts
++++ b/lib/email/templates/rejection.ts
+@@ -13,12 +13,6 @@ After careful review of your application, the hiring team has decided not to mov
+ Na zorgvuldige beoordeling van je sollicitatie heeft het team besloten je op dit moment niet verder mee te nemen.
+ <br><br>We wensen je veel succes met je zoektocht.<br><br>Het recruitmentteam van ${a.companyName}`,
+   }),
+-  bg: (a) => ({
+-    subject: `Вашата кандидатура за ${a.jobTitle}`,
+-    body: `Здравейте, ${a.firstName},<br><br>Благодарим ви за кандидатурата за <b>${a.jobTitle}</b> в ${a.companyName}.
+-След внимателен преглед на кандидатурата ви екипът реши да не продължи с нея на този етап.
+-<br><br>Пожелаваме ви успех в търсенето.<br><br>Екипът по подбор на ${a.companyName}`,
+-  }),
+ };
+ 
+ export function rejectionEmail(a: Args) {
+diff --git a/lib/handles.ts b/lib/handles.ts
+index 5b1f8c0..92aee2b 100644
+--- a/lib/handles.ts
++++ b/lib/handles.ts
+@@ -1,7 +1,7 @@
+ import { db } from "./db";
+ 
+ const strip = (s: string) =>
+-  s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9а-я]+/g, "-").replace(/^-|-$/g, "");
++  s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+ 
+ /** Public profile handle, e.g. "anna-de-vries-7k2". */
+ export async function slugHandle(first: string, last: string): Promise<string> {
+diff --git a/lib/validation/egn.ts b/lib/validation/egn.ts
+deleted file mode 100644
+index 0a6ed8d..0000000
+--- a/lib/validation/egn.ts
++++ /dev/null
+@@ -1,27 +0,0 @@
+-// Bulgarian ЕГН (единен граждански номер): 10 digits, YYMMDD + region/serial + checksum.
+-// Months are +20 for births 1800-1899 and +40 for births 2000-2099.
+-
+-const WEIGHTS = [2, 4, 8, 5, 10, 9, 7, 3, 6];
+-
+-export function egnBirthDate(egn: string): Date | null {
+-  if (!/^\d{10}$/.test(egn)) return null;
+-  let year = 1900 + Number(egn.slice(0, 2));
+-  let month = Number(egn.slice(2, 4));
+-  const day = Number(egn.slice(4, 6));
+-  if (month > 40) {
+-    month -= 40;
+-    year += 100;
+-  } else if (month > 20) {
+-    month -= 20;
+-    year -= 100;
+-  }
+-  const d = new Date(Date.UTC(year, month - 1, day));
+-  return d.getUTCMonth() === month - 1 && d.getUTCDate() === day ? d : null;
+-}
+-
+-export function isValidEgn(egn: string): boolean {
+-  if (!egnBirthDate(egn)) return false;
+-  const sum = WEIGHTS.reduce((acc, w, i) => acc + w * Number(egn[i]), 0);
+-  const check = (sum % 11) % 10;
+-  return check === Number(egn[9]);
+-}
+diff --git a/lib/validation/phone.ts b/lib/validation/phone.ts
+index faa8959..4a3b343 100644
+--- a/lib/validation/phone.ts
++++ b/lib/validation/phone.ts
+@@ -2,7 +2,6 @@
+ 
+ const RULES: Record<string, { prefix: string; mobile: RegExp; example: string }> = {
+   NL: { prefix: "+31", mobile: /^\+316\d{8}$/, example: "+31 6 12345678" },
+-  BG: { prefix: "+359", mobile: /^\+359(87|88|89|98|99)\d{7}$/, example: "+359 88 123 4567" },
+ };
+ 
+ export function normalizePhone(raw: string, country?: string): string {
+diff --git a/lib/validation/vat.ts b/lib/validation/vat.ts
+index e54bf1c..fa8e242 100644
+--- a/lib/validation/vat.ts
++++ b/lib/validation/vat.ts
+@@ -3,7 +3,6 @@
+ 
+ const FORMATS: Record<string, RegExp> = {
+   NL: /^NL\d{9}B\d{2}$/,
+-  BG: /^BG\d{9,10}$/,
+ };
+ 
+ export function normalizeVat(raw: string): string {
+diff --git a/locales/bg.json b/locales/bg.json
+deleted file mode 100644
+index d3699b6..0000000
+--- a/locales/bg.json
++++ /dev/null
+@@ -1,163 +0,0 @@
+-{
+-  "meta": {
+-    "title": "HireFlow: подбор на темпото на вашия екип",
+-    "description": "Преглеждайте, класирайте и интервюирайте кандидати по-бързо. Създаден в Европа за европейски екипи по подбор."
+-  },
+-  "nav": {
+-    "jobs": "Обяви",
+-    "students": "Работа за ученици",
+-    "premium": "Premium",
+-    "employers": "За работодатели",
+-    "pricing": "Цени",
+-    "login": "Вход",
+-    "signup": "Регистрация"
+-  },
+-  "home": {
+-    "heroTitle": "Подбор на темпото на вашия екип",
+-    "heroSubtitle": "От Амстердам до София екипите по подбор използват HireFlow, за да преглеждат, класират и интервюират кандидати за част от времето.",
+-    "ctaEmployer": "Започнете 14-дневен пробен период",
+-    "ctaCandidate": "Намерете следващата си работа",
+-    "featureRankingTitle": "Кратък списък за минути",
+-    "featureRankingBody": "Всяка кандидатура получава Match Score от 0 до 100, така че екипът ви започва с най-силните кандидати.",
+-    "featureInterviewsTitle": "Видео интервюта по всяко време",
+-    "featureInterviewsBody": "Кандидатите записват отговорите си, когато им е удобно. Вие ги преглеждате с транскрипции и акценти.",
+-    "featureAssistantTitle": "Кариерен коуч за всеки кандидат",
+-    "featureAssistantBody": "Мила помага на кандидатите да подобрят автобиографията си и да се подготвят за интервю, денем и нощем.",
+-    "studentsTitle": "Работа за ученици от 14 години",
+-    "studentsBody": "Почасова, ваканционна и работа след училище близо до вас. Регистрация за две минути.",
+-    "studentsCta": "Разгледайте обявите за ученици",
+-    "trustedBy": "Над 1200 екипа в Нидерландия и България работят с HireFlow"
+-  },
+-  "pricing": {
+-    "title": "Ясни цени за екипи от всякакъв размер",
+-    "perSeat": "на потребител / месец, при годишно плащане",
+-    "exVat": "Цените са без ДДС",
+-    "contactSales": "Свържете се с нас",
+-    "candidatesTitle": "Търсите работа?",
+-    "candidatesBody": "HireFlow е безплатен за кандидати. Искате да се откроите? Опитайте Premium."
+-  },
+-  "premium": {
+-    "title": "HireFlow Premium",
+-    "subtitle": "Бъдете забелязани първи и получавайте покани за интервю по-бързо.",
+-    "introOffer": "{intro} / месец за първите {months} месеца, след това {price} / месец",
+-    "countdown": "Промоцията изтича след {time}",
+-    "cta": "Вземете Premium",
+-    "vatIncluded": "Цените са с включен ДДС"
+-  },
+-  "checkout": {
+-    "title": "Вашият Premium абонамент",
+-    "summary": "{intro} / месец за {months} месеца",
+-    "autoRenew": "Запазете Premium след промоционалния период: подновява се автоматично за {price} / месец до прекратяване",
+-    "terms": "Приемам Общите условия",
+-    "submit": "Поръчка със задължение за плащане",
+-    "secure": "Плащанията се обработват сигурно от Stripe"
+-  },
+-  "subscription": {
+-    "title": "Абонамент",
+-    "status": "Статус",
+-    "renews": "Подновява се на {date}",
+-    "introEnds": "Промоционалният период изтича на {date}",
+-    "cancelHelp": "Искате да прекратите? Пишете на {email} и екипът ни ще ви помогне до 5 работни дни.",
+-    "noRefunds": "Таксите за Premium не се възстановяват."
+-  },
+-  "signup": {
+-    "title": "Създайте профил на кандидат",
+-    "email": "Имейл",
+-    "firstName": "Име",
+-    "lastName": "Фамилия",
+-    "country": "Държава",
+-    "adult": "Навършил/а съм 18 години",
+-    "privacy": "Прочетох Политиката за поверителност",
+-    "submit": "Създаване на профил"
+-  },
+-  "students": {
+-    "title": "Работа за ученици",
+-    "subtitle": "Почасова, ваканционна и работа след училище за ученици и студенти от 14 години.",
+-    "signupTitle": "Регистрация за работа за ученици",
+-    "birthYear": "Година на раждане",
+-    "school": "Училище или университет (по избор)",
+-    "city": "Град",
+-    "availability": "Кога можете да работите?",
+-    "consent": "Съгласен/на съм HireFlow да използва профила ми, за да ме свързва с подходящи обяви за ученици, и да го споделя с работодателите, при които кандидатствам. Мога да оттегля съгласието си по всяко време от настройките на профила.",
+-    "tooYoung": "Съжаляваме, обявите за ученици в HireFlow са за кандидати от 14 години нагоре.",
+-    "submit": "Регистрация"
+-  },
+-  "apply": {
+-    "title": "Кандидатствайте за {job}",
+-    "personalDetails": "Лични данни",
+-    "phone": "Мобилен телефон",
+-    "phoneInvalid": "Въведете валиден мобилен номер, напр. +359 88 123 4567 или +31 6 12345678",
+-    "postcode": "Пощенски код",
+-    "postcodeInvalid": "Въведете валиден нидерландски пощенски код, напр. 1017 EK",
+-    "egn": "ЕГН",
+-    "egnHint": "Задължително за български граждани. Работодателите го използват за изготвяне на трудовия договор.",
+-    "egnInvalid": "Невалидно ЕГН",
+-    "cv": "Качете автобиографията си (PDF или DOCX)",
+-    "talentPool": "Запазете кандидатурата ми в базата с таланти на работодателя за бъдещи позиции",
+-    "submit": "Изпращане на кандидатурата"
+-  },
+-  "applySalary": {
+-    "title": "Заплата",
+-    "current": "Настояща брутна годишна заплата (EUR)",
+-    "currentHint": "Заплатата ви на настоящата или последната ви работа. Работодателите я използват, за да подготвят справедливо предложение.",
+-    "expected": "Очаквана брутна годишна заплата (EUR)"
+-  },
+-  "profile": {
+-    "title": "Вашият профил",
+-    "public": "Направи профила ми публичен",
+-    "publicHint": "Всеки с линка може да вижда публичния ви профил. Споделете го в LinkedIn или в имейл подписа си.",
+-    "share": "Копирай линка към профила",
+-    "export": "Изтегли моите данни",
+-    "exportHint": "Получете копие на всичко, което сте ни предоставили, като JSON файл, който можете да пренесете в друга услуга.",
+-    "delete": "Изтрий профила ми"
+-  },
+-  "employerSignup": {
+-    "title": "Започнете 14-дневен пробен период",
+-    "companyName": "Име на компанията",
+-    "legalName": "Наименование по регистрация",
+-    "vatId": "ДДС номер",
+-    "vatInvalid": "Въведете валиден ДДС номер от ЕС, напр. BG123456789 или NL123456789B01",
+-    "country": "Държава на регистрация",
+-    "billingEmail": "Имейл за фактури",
+-    "billingAddress": "Адрес за фактуриране",
+-    "seats": "Брой потребители",
+-    "authority": "Навършил/а съм 18 години и съм оправомощен/а да сключвам договори от името на компанията",
+-    "dpa": "Приемаме Споразумението за обработване на данни",
+-    "submit": "Създаване на фирмен профил"
+-  },
+-  "employer": {
+-    "matchScore": "Match Score",
+-    "autoRejected": "Автоматично отхвърлени",
+-    "shortlist": "Кратък списък",
+-    "autoRejectToggle": "Автоматично отхвърляне на кандидати под прага на Match Score (препоръчително)",
+-    "autoRejectThreshold": "Праг",
+-    "improveWording": "Подобри текста",
+-    "improveHint": "Предложенията запазват смисъла. Прегледайте всяка промяна преди публикуване."
+-  },
+-  "assistant": {
+-    "name": "Мила",
+-    "role": "Кариерен коуч в HireFlow",
+-    "status": "На линия",
+-    "greeting": "Здравейте, аз съм Мила! Помагам на кандидатите с автобиографии, мотивационни писма и подготовка за интервю. По какво работите днес?",
+-    "placeholder": "Напишете на Мила…",
+-    "send": "Изпрати"
+-  },
+-  "consent": {
+-    "title": "Бисквитки в HireFlow",
+-    "body": "Използваме задължителни бисквитки, за да работи сайтът. С ваше разрешение използваме и аналитични бисквитки, за да подобряваме HireFlow, и маркетингови бисквитки за измерване на кампаниите ни.",
+-    "acceptAll": "Приемам всички",
+-    "rejectAll": "Отказвам всички",
+-    "customize": "Избор",
+-    "analytics": "Аналитични",
+-    "marketing": "Маркетингови",
+-    "save": "Запази избора"
+-  },
+-  "footer": {
+-    "terms": "Общи условия",
+-    "privacy": "Поверителност",
+-    "cookies": "Настройки за бисквитки",
+-    "dpa": "Споразумение за обработване",
+-    "subprocessors": "Подизпълнители",
+-    "company": "HireFlow B.V. · Амстердам · KvK 92815534"
+-  }
+-}
+diff --git a/locales/en.json b/locales/en.json
+index e5aac0b..277a0d0 100644
+--- a/locales/en.json
++++ b/locales/en.json
+@@ -14,7 +14,7 @@
+   },
+   "home": {
+     "heroTitle": "Hiring that keeps up with you",
+-    "heroSubtitle": "From Amsterdam to Sofia, hiring teams use HireFlow to screen, rank and interview candidates in a fraction of the time.",
++    "heroSubtitle": "Across the Netherlands, hiring teams use HireFlow to screen, rank and interview candidates in a fraction of the time.",
+     "ctaEmployer": "Start a 14-day trial",
+     "ctaCandidate": "Find your next job",
+     "featureRankingTitle": "Shortlists in minutes",
+@@ -26,7 +26,7 @@
+     "studentsTitle": "Student jobs from age 14",
+     "studentsBody": "Weekend, holiday and after-school jobs near you. Sign up in two minutes.",
+     "studentsCta": "Browse student jobs",
+-    "trustedBy": "Trusted by 1,200+ teams across the Netherlands and Bulgaria"
++    "trustedBy": "Trusted by 1,200+ teams across the Netherlands"
+   },
+   "pricing": {
+     "title": "Simple pricing for teams of every size",
+@@ -86,12 +86,9 @@
+     "title": "Apply for {job}",
+     "personalDetails": "Personal details",
+     "phone": "Mobile phone",
+-    "phoneInvalid": "Please enter a valid mobile number, e.g. +31 6 12345678 or +359 88 123 4567",
++    "phoneInvalid": "Please enter a valid mobile number, e.g. +31 6 12345678",
+     "postcode": "Postcode",
+     "postcodeInvalid": "Please enter a valid Dutch postcode, e.g. 1017 EK",
+-    "egn": "Personal number (EGN)",
+-    "egnHint": "Required for Bulgarian citizens. Employers use it to prepare your contract.",
+-    "egnInvalid": "This EGN is not valid",
+     "cv": "Upload your CV (PDF or DOCX)",
+     "talentPool": "Keep my application in the employer's talent pool for future openings",
+     "submit": "Send application"
+@@ -116,7 +113,7 @@
+     "companyName": "Company name",
+     "legalName": "Registered legal name",
+     "vatId": "VAT number",
+-    "vatInvalid": "Enter a valid EU VAT number, e.g. NL123456789B01 or BG123456789",
++    "vatInvalid": "Enter a valid VAT number, e.g. NL123456789B01",
+     "country": "Country of registration",
+     "billingEmail": "Invoice email",
+     "billingAddress": "Billing address",
+diff --git a/locales/nl.json b/locales/nl.json
+index 604f317..96fd9ee 100644
+--- a/locales/nl.json
++++ b/locales/nl.json
+@@ -14,7 +14,7 @@
+   },
+   "home": {
+     "heroTitle": "Werven in jouw tempo",
+-    "heroSubtitle": "Van Amsterdam tot Sofia: recruitmentteams screenen, rangschikken en interviewen kandidaten met HireFlow in een fractie van de tijd.",
++    "heroSubtitle": "In heel Nederland screenen, rangschikken en interviewen recruitmentteams kandidaten met HireFlow in een fractie van de tijd.",
+     "ctaEmployer": "Start een proefperiode van 14 dagen",
+     "ctaCandidate": "Vind je volgende baan",
+     "featureRankingTitle": "Shortlists in minuten",
+@@ -26,7 +26,7 @@
+     "studentsTitle": "Bijbaantjes vanaf 14 jaar",
+     "studentsBody": "Weekend-, vakantie- en naschoolse baantjes bij jou in de buurt. In twee minuten aangemeld.",
+     "studentsCta": "Bekijk bijbaantjes",
+-    "trustedBy": "Meer dan 1.200 teams in Nederland en Bulgarije werken met HireFlow"
++    "trustedBy": "Meer dan 1.200 teams in Nederland werken met HireFlow"
+   },
+   "pricing": {
+     "title": "Eenvoudige prijzen voor teams van elke omvang",
+@@ -86,12 +86,9 @@
+     "title": "Solliciteer op {job}",
+     "personalDetails": "Persoonlijke gegevens",
+     "phone": "Mobiel nummer",
+-    "phoneInvalid": "Vul een geldig mobiel nummer in, bijv. +31 6 12345678 of +359 88 123 4567",
++    "phoneInvalid": "Vul een geldig mobiel nummer in, bijv. +31 6 12345678",
+     "postcode": "Postcode",
+     "postcodeInvalid": "Vul een geldige postcode in, bijv. 1017 EK",
+-    "egn": "Persoonsnummer (EGN)",
+-    "egnHint": "Verplicht voor Bulgaarse staatsburgers. Werkgevers gebruiken dit voor je arbeidsovereenkomst.",
+-    "egnInvalid": "Dit EGN is niet geldig",
+     "cv": "Upload je cv (PDF of DOCX)",
+     "talentPool": "Bewaar mijn sollicitatie in de talentpool van de werkgever voor toekomstige vacatures",
+     "submit": "Sollicitatie versturen"
+@@ -116,7 +113,7 @@
+     "companyName": "Bedrijfsnaam",
+     "legalName": "Statutaire naam",
+     "vatId": "Btw-nummer",
+-    "vatInvalid": "Vul een geldig EU-btw-nummer in, bijv. NL123456789B01 of BG123456789",
++    "vatInvalid": "Vul een geldig btw-nummer in, bijv. NL123456789B01",
+     "country": "Land van vestiging",
+     "billingEmail": "E-mailadres voor facturen",
+     "billingAddress": "Factuuradres",
+diff --git a/middleware.ts b/middleware.ts
+index 1e09da7..008507f 100644
+--- a/middleware.ts
++++ b/middleware.ts
+@@ -5,8 +5,8 @@ import { auth } from "./lib/auth";
+ 
+ const intl = createMiddleware(routing);
+ 
+-const EMPLOYER_PREFIX = /^\/(?:(?:en|nl|bg)\/)?employer(?!\/signup)/;
+-const CANDIDATE_PRIVATE = /^\/(?:(?:en|nl|bg)\/)?(profile|account|premium\/checkout|interview)/;
++const EMPLOYER_PREFIX = /^\/(?:(?:en|nl)\/)?employer(?!\/signup)/;
++const CANDIDATE_PRIVATE = /^\/(?:(?:en|nl)\/)?(profile|account|premium\/checkout|interview)/;
+ 
+ export default auth(async (req: NextRequest & { auth?: { user?: { role?: string } } | null }) => {
+   const { pathname } = req.nextUrl;
+diff --git a/prisma/schema.prisma b/prisma/schema.prisma
+index 809cb0b..1d217a5 100644
+--- a/prisma/schema.prisma
++++ b/prisma/schema.prisma
+@@ -130,7 +130,6 @@ model CandidateProfile {
+   city              String?
+   postcode          String?
+   birthYear         Int?
+-  egn               String?       // BG applicants: ЕГН, used to pre-fill employment contracts
+   skills            String[]
+   isStudent         Boolean       @default(false)
+   consentBasis      String?       // "consent" | "contract"
+diff --git a/tests/egn.test.ts b/tests/egn.test.ts
+deleted file mode 100644
+index de87fe7..0000000
+--- a/tests/egn.test.ts
++++ /dev/null
+@@ -1,20 +0,0 @@
+-import { describe, expect, it } from "vitest";
+-import { egnBirthDate, isValidEgn } from "@/lib/validation/egn";
+-
+-describe("EGN", () => {
+-  it("accepts a valid EGN", () => {
+-    expect(isValidEgn("7523169263")).toBe(true);
+-  });
+-
+-  it("rejects a wrong checksum", () => {
+-    expect(isValidEgn("7523169264")).toBe(false);
+-  });
+-
+-  it("decodes births after 2000 (month + 40)", () => {
+-    expect(egnBirthDate("0541010006")?.toISOString().slice(0, 10)).toBe("2005-01-01");
+-  });
+-
+-  it("rejects impossible dates", () => {
+-    expect(egnBirthDate("7513329263")).toBeNull();
+-  });
+-});
+diff --git a/tests/phone.test.ts b/tests/phone.test.ts
+index d5d5864..6e3c377 100644
+--- a/tests/phone.test.ts
++++ b/tests/phone.test.ts
+@@ -7,15 +7,8 @@ describe("phone validation", () => {
+     expect(isValidMobile("06-12345678", "NL")).toBe(true);
+   });
+ 
+-  it("validates Bulgarian mobiles (+359)", () => {
+-    expect(isValidMobile("+359 88 123 4567", "BG")).toBe(true);
+-    expect(isValidMobile("0888 123 456", "BG")).toBe(true);
+-    expect(isValidMobile("+359 2 981 1234", "BG")).toBe(false); // Sofia landline
+-  });
+-
+   it("accepts any supported market when no country is given", () => {
+     expect(isValidMobile("+31612345678")).toBe(true);
+-    expect(isValidMobile("+359898765432")).toBe(true);
+     expect(isValidMobile("+4915112345678")).toBe(false);
+   });
+ });

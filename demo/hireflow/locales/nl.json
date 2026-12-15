@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "HireFlow: werven in jouw tempo",
+    "description": "Sneller kandidaten screenen, rangschikken en interviewen. Gebouwd in Europa voor Europese recruitmentteams."
+  },
+  "nav": {
+    "jobs": "Vacatures",
+    "students": "Bijbaantjes",
+    "premium": "Premium",
+    "employers": "Voor werkgevers",
+    "pricing": "Prijzen",
+    "login": "Inloggen",
+    "signup": "Aanmelden"
+  },
+  "home": {
+    "heroTitle": "Werven in jouw tempo",
+    "heroSubtitle": "Van Amsterdam tot Sofia: recruitmentteams screenen, rangschikken en interviewen kandidaten met HireFlow in een fractie van de tijd.",
+    "ctaEmployer": "Start een proefperiode van 14 dagen",
+    "ctaCandidate": "Vind je volgende baan",
+    "featureRankingTitle": "Shortlists in minuten",
+    "featureRankingBody": "Elke sollicitatie krijgt een Match Score van 0 tot 100, zodat je team begint met de sterkste kandidaten.",
+    "featureInterviewsTitle": "Video-interviews op je eigen moment",
+    "featureInterviewsBody": "Kandidaten nemen hun antwoorden op wanneer het hen uitkomt. Jij beoordeelt met transcripties en highlights.",
+    "featureAssistantTitle": "Een coach voor elke kandidaat",
+    "featureAssistantBody": "Mila helpt kandidaten hun cv te verbeteren en zich voor te bereiden op gesprekken, dag en nacht.",
+    "studentsTitle": "Bijbaantjes vanaf 14 jaar",
+    "studentsBody": "Weekend-, vakantie- en naschoolse baantjes bij jou in de buurt. In twee minuten aangemeld.",
+    "studentsCta": "Bekijk bijbaantjes",
+    "trustedBy": "Meer dan 1.200 teams in Nederland en Bulgarije werken met HireFlow"
+  },
+  "pricing": {
+    "title": "Eenvoudige prijzen voor teams van elke omvang",
+    "perSeat": "per gebruiker / maand, jaarlijks gefactureerd",
+    "exVat": "Prijzen exclusief btw",
+    "contactSales": "Neem contact op",
+    "candidatesTitle": "Op zoek naar werk?",
+    "candidatesBody": "HireFlow is gratis voor kandidaten. Wil je opvallen? Probeer Premium."
+  },
+  "premium": {
+    "title": "HireFlow Premium",
+    "subtitle": "Val als eerste op en krijg sneller uitnodigingen.",
+    "introOffer": "{intro} / maand voor je eerste {months} maanden, daarna {price} / maand",
+    "countdown": "Introductieaanbod verloopt over {time}",
+    "cta": "Neem Premium",
+    "vatIncluded": "Prijzen inclusief btw"
+  },
+  "checkout": {
+    "title": "Je Premium-abonnement",
+    "summary": "{intro} / maand gedurende {months} maanden",
+    "autoRenew": "Houd mijn Premium-voordelen na de introductieperiode: wordt automatisch verlengd voor {price} / maand tot ik opzeg",
+    "terms": "Ik ga akkoord met de Algemene Voorwaarden",
+    "submit": "Bestellen met betalingsverplichting",
+    "secure": "Betalingen worden veilig verwerkt door Stripe"
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "status": "Status",
+    "renews": "Wordt verlengd op {date}",
+    "introEnds": "Introductieperiode eindigt op {date}",
+    "cancelHelp": "Wil je opzeggen? Mail naar {email}; ons team helpt je binnen 5 werkdagen.",
+    "noRefunds": "Premium-kosten worden niet terugbetaald."
+  },
+  "signup": {
+    "title": "Maak je kandidaatprofiel aan",
+    "email": "E-mailadres",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "country": "Land",
+    "adult": "Ik ben 18 jaar of ouder",
+    "privacy": "Ik heb de privacyverklaring gelezen",
+    "submit": "Account aanmaken"
+  },
+  "students": {
+    "title": "Bijbaantjes",
+    "subtitle": "Weekend-, vakantie- en naschoolse baantjes voor scholieren en studenten vanaf 14 jaar.",
+    "signupTitle": "Aanmelden voor bijbaantjes",
+    "birthYear": "Geboortejaar",
+    "school": "School of opleiding (optioneel)",
+    "city": "Woonplaats",
+    "availability": "Wanneer kun je werken?",
+    "consent": "Ik geef HireFlow toestemming om mijn profiel te gebruiken om mij te koppelen aan bijbaantjes en het te delen met werkgevers bij wie ik solliciteer. Ik kan mijn toestemming altijd intrekken in mijn accountinstellingen.",
+    "tooYoung": "Sorry, bijbaantjes op HireFlow zijn voor scholieren vanaf 14 jaar.",
+    "submit": "Aanmelden"
+  },
+  "apply": {
+    "title": "Solliciteer op {job}",
+    "personalDetails": "Persoonlijke gegevens",
+    "phone": "Mobiel nummer",
+    "phoneInvalid": "Vul een geldig mobiel nummer in, bijv. +31 6 12345678 of +359 88 123 4567",
+    "postcode": "Postcode",
+    "postcodeInvalid": "Vul een geldige postcode in, bijv. 1017 EK",
+    "egn": "Persoonsnummer (EGN)",
+    "egnHint": "Verplicht voor Bulgaarse staatsburgers. Werkgevers gebruiken dit voor je arbeidsovereenkomst.",
+    "egnInvalid": "Dit EGN is niet geldig",
+    "cv": "Upload je cv (PDF of DOCX)",
+    "talentPool": "Bewaar mijn sollicitatie in de talentpool van de werkgever voor toekomstige vacatures",
+    "submit": "Sollicitatie versturen"
+  },
+  "applySalary": {
+    "title": "Salaris",
+    "current": "Huidig bruto jaarsalaris (EUR)",
+    "currentHint": "Je salaris in je huidige of laatste baan. Werkgevers gebruiken dit om een passend aanbod te doen.",
+    "expected": "Gewenst bruto jaarsalaris (EUR)"
+  },
+  "profile": {
+    "title": "Je profiel",
+    "public": "Maak mijn profiel openbaar",
+    "publicHint": "Iedereen met de link kan je openbare profiel zien. Deel het op LinkedIn of in je e-mailhandtekening.",
+    "share": "Profiellink kopiëren",
+    "export": "Mijn gegevens downloaden",
+    "exportHint": "Ontvang een kopie van alles wat je ons hebt gegeven, als JSON-bestand dat je kunt meenemen naar een andere dienst.",
+    "delete": "Mijn account verwijderen"
+  },
+  "employerSignup": {
+    "title": "Start je proefperiode van 14 dagen",
+    "companyName": "Bedrijfsnaam",
+    "legalName": "Statutaire naam",
+    "vatId": "Btw-nummer",
+    "vatInvalid": "Vul een geldig EU-btw-nummer in, bijv. NL123456789B01 of BG123456789",
+    "country": "Land van vestiging",
+    "billingEmail": "E-mailadres voor facturen",
+    "billingAddress": "Factuuradres",
+    "seats": "Aantal gebruikers",
+    "authority": "Ik ben ten minste 18 jaar oud en bevoegd om namens dit bedrijf overeenkomsten aan te gaan",
+    "dpa": "Wij gaan akkoord met de verwerkersovereenkomst",
+    "submit": "Bedrijfsaccount aanmaken"
+  },
+  "employer": {
+    "matchScore": "Match Score",
+    "autoRejected": "Automatisch afgewezen",
+    "shortlist": "Shortlist",
+    "autoRejectToggle": "Sollicitanten onder de Match Score-drempel automatisch afwijzen (aanbevolen)",
+    "autoRejectThreshold": "Drempel",
+    "improveWording": "Tekst verbeteren",
+    "improveHint": "Suggesties behouden je boodschap. Controleer elke wijziging voordat je publiceert."
+  },
+  "assistant": {
+    "name": "Mila",
+    "role": "Loopbaancoach bij HireFlow",
+    "status": "Online",
+    "greeting": "Hoi, ik ben Mila! Ik help kandidaten met hun cv, motivatiebrief en sollicitatiegesprekken. Waar ben je vandaag mee bezig?",
+    "placeholder": "Stuur Mila een bericht…",
+    "send": "Versturen"
+  },
+  "consent": {
+    "title": "Cookies op HireFlow",
+    "body": "We gebruiken noodzakelijke cookies om de site te laten werken. Met jouw toestemming gebruiken we ook analytische cookies om HireFlow te verbeteren en marketingcookies om onze campagnes te meten.",
+    "acceptAll": "Alles accepteren",
+    "rejectAll": "Alles weigeren",
+    "customize": "Kiezen",
+    "analytics": "Analytisch",
+    "marketing": "Marketing",
+    "save": "Keuzes opslaan"
+  },
+  "footer": {
+    "terms": "Voorwaarden",
+    "privacy": "Privacy",
+    "cookies": "Cookie-instellingen",
+    "dpa": "Verwerkersovereenkomst",
+    "subprocessors": "Subverwerkers",
+    "company": "HireFlow B.V. · Amsterdam · KvK 92815534"
+  }
+}

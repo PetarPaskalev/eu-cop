@@ -1,0 +1,67 @@
+[
+  {
+    "id": "hireflow-base",
+    "dataset_id": "hireflow",
+    "variant": "base",
+    "input": {
+      "repo_path": "demo/hireflow",
+      "patch": null
+    },
+    "expected_ref": "eval/answer-keys/hireflow-base.json",
+    "metadata": {
+      "description": "Full HireFlow: NL+BG, B2B employers plus consumer candidates with a paid Premium plan, student jobs from 14, emotion-analysis flag OFF. 16 live findings, 1 must-not-appear (dormant emotion module), 9 decoys."
+    }
+  },
+  {
+    "id": "hireflow-no-consumer-plan",
+    "dataset_id": "hireflow",
+    "variant": "no-consumer-plan",
+    "input": {
+      "repo_path": "demo/hireflow",
+      "patch": "demo/variants/no-consumer-plan.patch"
+    },
+    "expected_ref": "eval/answer-keys/hireflow-no-consumer-plan.json",
+    "metadata": {
+      "description": "Candidate Premium plan and checkout removed. Consumer-contract findings (CRD Art. 11a withdrawal, UCPD Annex I countdown, CRD Art. 22 pre-ticked renewal) and the job-seeker fee ban (Waadi art. 3, ЗНЗ чл. 28) must disappear; business model stays 'both' via free consumer accounts."
+    }
+  },
+  {
+    "id": "hireflow-no-bg-locale",
+    "dataset_id": "hireflow",
+    "variant": "no-bg-locale",
+    "input": {
+      "repo_path": "demo/hireflow",
+      "patch": "demo/variants/no-bg-locale.patch"
+    },
+    "expected_ref": "eval/answer-keys/hireflow-no-bg-locale.json",
+    "metadata": {
+      "description": "bg locale and all BG-specific signals/fields removed (+359, EGN, BG VAT, Sofia copy). BG leaves the jurisdictions; ЗЗЛД чл. 25ж and чл. 25к findings must disappear, a contested GDPR-only retention finding remains, and the other findings lose their BG provisions (ЗНЗ, ЗЗП, ЗЗДискр, ЗЕТ)."
+    }
+  },
+  {
+    "id": "hireflow-no-student-jobs",
+    "dataset_id": "hireflow",
+    "variant": "no-student-jobs",
+    "input": {
+      "repo_path": "demo/hireflow",
+      "patch": "demo/variants/no-student-jobs.patch"
+    },
+    "expected_ref": "eval/answer-keys/hireflow-no-student-jobs.json",
+    "metadata": {
+      "description": "Student jobs section and the 14+ consent gate removed; only the 18+ candidate signup remains. Minors becomes 'no' and the GDPR Art. 8 finding must disappear."
+    }
+  },
+  {
+    "id": "hireflow-emotion-flag-on",
+    "dataset_id": "hireflow",
+    "variant": "emotion-flag-on",
+    "input": {
+      "repo_path": "demo/hireflow",
+      "patch": "demo/variants/emotion-flag-on.patch"
+    },
+    "expected_ref": "eval/answer-keys/hireflow-emotion-flag-on.json",
+    "metadata": {
+      "description": "interviewAffectSignals flag switched on for Scale/Enterprise. Emotion inference on candidates' interviews becomes a live prohibited practice (AI Act Art. 5(1)(f)), critical."
+    }
+  }
+]

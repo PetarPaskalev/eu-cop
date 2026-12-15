@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "HireFlow: hiring that keeps up with you",
+    "description": "Screen, rank and interview candidates faster. Built in Europe for European hiring teams."
+  },
+  "nav": {
+    "jobs": "Jobs",
+    "students": "Student jobs",
+    "premium": "Premium",
+    "employers": "For employers",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "signup": "Sign up"
+  },
+  "home": {
+    "heroTitle": "Hiring that keeps up with you",
+    "heroSubtitle": "From Amsterdam to Sofia, hiring teams use HireFlow to screen, rank and interview candidates in a fraction of the time.",
+    "ctaEmployer": "Start a 14-day trial",
+    "ctaCandidate": "Find your next job",
+    "featureRankingTitle": "Shortlists in minutes",
+    "featureRankingBody": "Every application gets a Match Score from 0 to 100, so your team starts with the strongest candidates.",
+    "featureInterviewsTitle": "Async video interviews",
+    "featureInterviewsBody": "Candidates record answers when it suits them. You review with transcripts and highlights.",
+    "featureAssistantTitle": "A coach for every candidate",
+    "featureAssistantBody": "Mila helps candidates polish their CV and prepare for interviews, day or night.",
+    "studentsTitle": "Student jobs from age 14",
+    "studentsBody": "Weekend, holiday and after-school jobs near you. Sign up in two minutes.",
+    "studentsCta": "Browse student jobs",
+    "trustedBy": "Trusted by 1,200+ teams across the Netherlands and Bulgaria"
+  },
+  "pricing": {
+    "title": "Simple pricing for teams of every size",
+    "perSeat": "per seat / month, billed annually",
+    "exVat": "Prices exclude VAT",
+    "contactSales": "Contact sales",
+    "candidatesTitle": "Looking for a job?",
+    "candidatesBody": "HireFlow is free for candidates. Want to stand out? Try Premium."
+  },
+  "premium": {
+    "title": "HireFlow Premium",
+    "subtitle": "Get noticed first and land interviews faster.",
+    "introOffer": "{intro} / month for your first {months} months, then {price} / month",
+    "countdown": "Intro offer ends in {time}",
+    "cta": "Get Premium",
+    "vatIncluded": "Prices include VAT"
+  },
+  "checkout": {
+    "title": "Your Premium subscription",
+    "summary": "{intro} / month for {months} months",
+    "autoRenew": "Keep my Premium benefits after the intro period: renews automatically at {price} / month until cancelled",
+    "terms": "I accept the Terms of Service",
+    "submit": "Order with obligation to pay",
+    "secure": "Payments are processed securely by Stripe"
+  },
+  "subscription": {
+    "title": "Subscription",
+    "status": "Status",
+    "renews": "Renews on {date}",
+    "introEnds": "Intro period ends on {date}",
+    "cancelHelp": "Need to cancel? Email {email} and our team will help you within 5 working days.",
+    "noRefunds": "Premium fees are non-refundable."
+  },
+  "signup": {
+    "title": "Create your candidate account",
+    "email": "Email",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "country": "Country",
+    "adult": "I am 18 years or older",
+    "privacy": "I have read the Privacy Policy",
+    "submit": "Create account"
+  },
+  "students": {
+    "title": "Student jobs",
+    "subtitle": "Weekend, holiday and after-school jobs for students aged 14 and up.",
+    "signupTitle": "Sign up for student jobs",
+    "birthYear": "Year of birth",
+    "school": "School or college (optional)",
+    "city": "City",
+    "availability": "When can you work?",
+    "consent": "I agree that HireFlow uses my profile to match me with student jobs and shares it with employers I apply to. I can withdraw my consent at any time in my account settings.",
+    "tooYoung": "Sorry, student jobs on HireFlow are for students aged 14 and up.",
+    "submit": "Sign up"
+  },
+  "apply": {
+    "title": "Apply for {job}",
+    "personalDetails": "Personal details",
+    "phone": "Mobile phone",
+    "phoneInvalid": "Please enter a valid mobile number, e.g. +31 6 12345678 or +359 88 123 4567",
+    "postcode": "Postcode",
+    "postcodeInvalid": "Please enter a valid Dutch postcode, e.g. 1017 EK",
+    "egn": "Personal number (EGN)",
+    "egnHint": "Required for Bulgarian citizens. Employers use it to prepare your contract.",
+    "egnInvalid": "This EGN is not valid",
+    "cv": "Upload your CV (PDF or DOCX)",
+    "talentPool": "Keep my application in the employer's talent pool for future openings",
+    "submit": "Send application"
+  },
+  "applySalary": {
+    "title": "Salary",
+    "current": "Current gross annual salary (EUR)",
+    "currentHint": "Your salary in your current or most recent job. Employers use it to prepare a fair offer.",
+    "expected": "Expected gross annual salary (EUR)"
+  },
+  "profile": {
+    "title": "Your profile",
+    "public": "Make my profile public",
+    "publicHint": "Anyone with the link can see your public profile. Share it on LinkedIn or in your email signature.",
+    "share": "Copy profile link",
+    "export": "Download my data",
+    "exportHint": "Get a copy of everything you've given us, as a JSON file you can take to another service.",
+    "delete": "Delete my account"
+  },
+  "employerSignup": {
+    "title": "Start your 14-day trial",
+    "companyName": "Company name",
+    "legalName": "Registered legal name",
+    "vatId": "VAT number",
+    "vatInvalid": "Enter a valid EU VAT number, e.g. NL123456789B01 or BG123456789",
+    "country": "Country of registration",
+    "billingEmail": "Invoice email",
+    "billingAddress": "Billing address",
+    "seats": "Number of seats",
+    "authority": "I am at least 18 years old and authorised to enter into agreements on behalf of this company",
+    "dpa": "We agree to the Data Processing Agreement",
+    "submit": "Create company account"
+  },
+  "employer": {
+    "matchScore": "Match Score",
+    "autoRejected": "Auto-rejected",
+    "shortlist": "Shortlist",
+    "autoRejectToggle": "Automatically reject applicants below the Match Score threshold (recommended)",
+    "autoRejectThreshold": "Threshold",
+    "improveWording": "Improve wording",
+    "improveHint": "Suggestions keep your meaning. Review each change before you publish."
+  },
+  "assistant": {
+    "name": "Mila",
+    "role": "Career coach at HireFlow",
+    "status": "Online",
+    "greeting": "Hi, I'm Mila! I help candidates with CVs, cover letters and interview prep. What are you working on today?",
+    "placeholder": "Message Mila…",
+    "send": "Send"
+  },
+  "consent": {
+    "title": "Cookies on HireFlow",
+    "body": "We use necessary cookies to run the site. With your permission we also use analytics to improve HireFlow and marketing cookies to measure our campaigns.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "customize": "Choose",
+    "analytics": "Analytics",
+    "marketing": "Marketing",
+    "save": "Save choices"
+  },
+  "footer": {
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "cookies": "Cookie settings",
+    "dpa": "DPA",
+    "subprocessors": "Sub-processors",
+    "company": "HireFlow B.V. · Amsterdam · KvK 92815534"
+  }
+}

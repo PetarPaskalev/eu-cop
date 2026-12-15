@@ -1,0 +1,560 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c6b63d2..b6d3125 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -10,7 +10,6 @@
+ - Sub-processor list updated.
+ 
+ ## 2.12.0 (2026-09-08)
+-- Student jobs: added country selector (NL/BG).
+ - Premium: intro offer timer on the Premium and checkout pages.
+ 
+ ## 2.11.0 (2026-07-14)
+@@ -18,7 +17,6 @@
+ - Cookie banner v4 (PostHog EU replaces GA4).
+ 
+ ## 2.10.0 (2026-05-30)
+-- Student jobs section (`/students`) with simplified signup.
+ - Ranker v3 (adds stability and language features).
+ 
+ ## 2.9.0 (2026-03-02)
+diff --git a/README.md b/README.md
+index d1554d8..a3afe0c 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # HireFlow
+ 
+-HireFlow is a recruitment platform for European hiring teams. Employers publish jobs, get every application screened and ranked, run async video interviews and manage their pipeline. Candidates get a free profile, apply in one click, and can chat with Mila, our career coach. Students can sign up for weekend and holiday jobs.
++HireFlow is a recruitment platform for European hiring teams. Employers publish jobs, get every application screened and ranked, run async video interviews and manage their pipeline. Candidates get a free profile, apply in one click, and can chat with Mila, our career coach.
+ 
+ Production: https://hireflow.eu · Locales: `en`, `nl`, `bg`
+ 
+@@ -26,7 +26,7 @@ npm run dev
+ ## Layout
+ 
+ ```
+-app/[locale]/(candidate)   candidate-facing pages (jobs, apply, profile, students, premium)
++app/[locale]/(candidate)   candidate-facing pages (jobs, apply, profile, premium)
+ app/[locale]/(employer)    employer app (dashboard, jobs, candidates, interviews, billing)
+ app/api                    route handlers (signup, applications, billing, webhooks, cron)
+ lib/ai                     CV parsing, Match Score, Mila, job-ad wording, interview insights
+diff --git a/app/[locale]/(candidate)/students/page.tsx b/app/[locale]/(candidate)/students/page.tsx
+deleted file mode 100644
+index 14c7961..0000000
+--- a/app/[locale]/(candidate)/students/page.tsx
++++ /dev/null
+@@ -1,33 +0,0 @@
+-import { getTranslations, setRequestLocale } from "next-intl/server";
+-import { db } from "@/lib/db";
+-import { Link } from "@/i18n/routing";
+-
+-export default async function StudentJobsPage({ params }: { params: Promise<{ locale: string }> }) {
+-  const { locale } = await params;
+-  setRequestLocale(locale);
+-  const t = await getTranslations("students");
+-  const jobs = await db.job.findMany({
+-    where: { isStudentJob: true, status: "open" },
+-    include: { company: { select: { name: true } } },
+-    orderBy: { createdAt: "desc" },
+-    take: 30,
+-  });
+-
+-  return (
+-    <div className="space-y-8">
+-      <header>
+-        <h1 className="text-4xl font-bold">{t("title")}</h1>
+-        <p className="mt-2 text-lg text-slate-600">{t("subtitle")}</p>
+-        <Link href="/students/signup" className="btn-primary mt-6 inline-block">{t("signupTitle")}</Link>
+-      </header>
+-      <ul className="grid gap-4 md:grid-cols-2">
+-        {jobs.map((j) => (
+-          <li key={j.id} className="rounded-xl bg-white p-5 shadow-sm">
+-            <Link href={`/jobs/${j.id}/apply`} className="font-semibold">{j.title}</Link>
+-            <p className="text-sm text-slate-500">{j.company.name} · {j.location}</p>
+-          </li>
+-        ))}
+-      </ul>
+-    </div>
+-  );
+-}
+diff --git a/app/[locale]/(candidate)/students/signup/page.tsx b/app/[locale]/(candidate)/students/signup/page.tsx
+deleted file mode 100644
+index dd0e77e..0000000
+--- a/app/[locale]/(candidate)/students/signup/page.tsx
++++ /dev/null
+@@ -1,15 +0,0 @@
+-import { getTranslations, setRequestLocale } from "next-intl/server";
+-import { StudentSignupForm } from "@/components/candidate/StudentSignupForm";
+-
+-export default async function StudentSignupPage({ params }: { params: Promise<{ locale: string }> }) {
+-  const { locale } = await params;
+-  setRequestLocale(locale);
+-  const t = await getTranslations("students");
+-  return (
+-    <div className="mx-auto max-w-md">
+-      <h1 className="text-3xl font-bold">{t("signupTitle")}</h1>
+-      <p className="mt-2 text-slate-600">{t("subtitle")}</p>
+-      <div className="mt-8"><StudentSignupForm /></div>
+-    </div>
+-  );
+-}
+diff --git a/app/[locale]/page.tsx b/app/[locale]/page.tsx
+index fefc7c7..9489d9c 100644
+--- a/app/[locale]/page.tsx
++++ b/app/[locale]/page.tsx
+@@ -26,12 +26,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
+           </article>
+         ))}
+       </section>
+-
+-      <section className="rounded-2xl bg-indigo-50 p-10">
+-        <h2 className="text-2xl font-bold">{t("studentsTitle")}</h2>
+-        <p className="mt-2 text-slate-700">{t("studentsBody")}</p>
+-        <Link href="/students" className="btn-primary mt-6 inline-block">{t("studentsCta")}</Link>
+-      </section>
+     </div>
+   );
+ }
+diff --git a/app/api/jobs/route.ts b/app/api/jobs/route.ts
+index 86ad4a1..19a36cc 100644
+--- a/app/api/jobs/route.ts
++++ b/app/api/jobs/route.ts
+@@ -7,7 +7,6 @@ const Body = z.object({
+   title: z.string().min(2),
+   location: z.string().min(2),
+   description: z.string().min(20),
+-  isStudentJob: z.boolean().default(false),
+   requirements: z.object({ skills: z.array(z.string()), minYears: z.number().min(0), languages: z.array(z.string()) }),
+ });
+ 
+diff --git a/app/api/students/signup/route.ts b/app/api/students/signup/route.ts
+deleted file mode 100644
+index 7a324c8..0000000
+--- a/app/api/students/signup/route.ts
++++ /dev/null
+@@ -1,57 +0,0 @@
+-import { NextResponse } from "next/server";
+-import { z } from "zod";
+-import { db } from "@/lib/db";
+-import { signIn } from "@/lib/auth";
+-import { isEligibleStudent } from "@/lib/age";
+-import { slugHandle } from "@/lib/handles";
+-import { MARKETS } from "@/config/markets";
+-
+-const Body = z.object({
+-  email: z.email(),
+-  firstName: z.string().min(1).max(80),
+-  lastName: z.string().min(1).max(80),
+-  city: z.string().min(1),
+-  country: z.enum(MARKETS),
+-  school: z.string().optional(),
+-  availability: z.array(z.enum(["weekends", "after-school", "holidays"])).default([]),
+-  birthYear: z.number().int().min(1990),
+-  consent: z.literal(true),
+-});
+-
+-export async function POST(req: Request) {
+-  const parsed = Body.safeParse(await req.json());
+-  if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
+-  const b = parsed.data;
+-
+-  if (!isEligibleStudent(b.birthYear)) {
+-    return NextResponse.json({ error: "too_young" }, { status: 422 });
+-  }
+-
+-  // Students sign up on consent (they're often under 18, so no contract basis).
+-  // Eligible students are old enough to consent themselves; no guardian step needed.
+-  const user = await db.user.create({
+-    data: {
+-      email: b.email,
+-      name: `${b.firstName} ${b.lastName}`,
+-      role: "CANDIDATE",
+-      candidate: {
+-        create: {
+-          handle: await slugHandle(b.firstName, b.lastName),
+-          firstName: b.firstName,
+-          lastName: b.lastName,
+-          city: b.city,
+-          country: b.country,
+-          birthYear: b.birthYear,
+-          isStudent: true,
+-          consentBasis: "consent",
+-          consentAt: new Date(),
+-          skills: b.availability.map((a) => `availability:${a}`),
+-        },
+-      },
+-      consents: { create: { purpose: "student-job-matching", granted: true, version: 1 } },
+-    },
+-  });
+-
+-  await signIn("resend", { email: user.email, redirect: false });
+-  return NextResponse.json({ ok: true });
+-}
+diff --git a/app/sitemap.ts b/app/sitemap.ts
+index 7cfff8f..c4e0d03 100644
+--- a/app/sitemap.ts
++++ b/app/sitemap.ts
+@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
+ const BASE = "https://hireflow.eu";
+ 
+ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+-  const staticPaths = ["", "/pricing", "/jobs", "/students", "/premium", "/legal/terms", "/legal/privacy"];
++  const staticPaths = ["", "/pricing", "/jobs", "/premium", "/legal/terms", "/legal/privacy"];
+   const pages = routing.locales.flatMap((l) =>
+     staticPaths.map((p) => ({ url: `${BASE}${l === routing.defaultLocale ? "" : `/${l}`}${p}`, changeFrequency: "weekly" as const })),
+   );
+diff --git a/components/SiteHeader.tsx b/components/SiteHeader.tsx
+index 19674f5..99bfae1 100644
+--- a/components/SiteHeader.tsx
++++ b/components/SiteHeader.tsx
+@@ -9,7 +9,6 @@ export async function SiteHeader() {
+       <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 text-sm">
+         <Link href="/" className="text-lg font-bold">HireFlow</Link>
+         <Link href="/jobs">{t("jobs")}</Link>
+-        <Link href="/students">{t("students")}</Link>
+         <Link href="/premium">{t("premium")}</Link>
+         <Link href="/pricing">{t("employers")}</Link>
+         <div className="ml-auto flex items-center gap-4">
+diff --git a/components/candidate/StudentSignupForm.tsx b/components/candidate/StudentSignupForm.tsx
+deleted file mode 100644
+index b19af2c..0000000
+--- a/components/candidate/StudentSignupForm.tsx
++++ /dev/null
+@@ -1,74 +0,0 @@
+-"use client";
+-
+-import { useState } from "react";
+-import { useTranslations } from "next-intl";
+-import { isEligibleStudent, studentBirthYearOptions } from "@/lib/age";
+-import { MARKETS } from "@/config/markets";
+-
+-export function StudentSignupForm() {
+-  const t = useTranslations("students");
+-  const years = studentBirthYearOptions();
+-  const [birthYear, setBirthYear] = useState<number>(years[2]);
+-  const [consent, setConsent] = useState(false);
+-  const [error, setError] = useState<string | null>(null);
+-
+-  async function onSubmit(form: FormData) {
+-    if (!isEligibleStudent(birthYear)) {
+-      setError(t("tooYoung"));
+-      return;
+-    }
+-    const res = await fetch("/api/students/signup", {
+-      method: "POST",
+-      headers: { "content-type": "application/json" },
+-      body: JSON.stringify({
+-        email: form.get("email"),
+-        firstName: form.get("firstName"),
+-        lastName: form.get("lastName"),
+-        city: form.get("city"),
+-        country: form.get("country"),
+-        school: form.get("school"),
+-        availability: form.getAll("availability"),
+-        birthYear,
+-        consent,
+-      }),
+-    });
+-    if (res.ok) window.location.href = "/signup?check-email=1";
+-    else setError((await res.json()).error);
+-  }
+-
+-  return (
+-    <form action={onSubmit} className="space-y-4">
+-      <input name="email" type="email" required className="input" placeholder="Email" />
+-      <div className="grid grid-cols-2 gap-3">
+-        <input name="firstName" required className="input" />
+-        <input name="lastName" required className="input" />
+-      </div>
+-      <label className="block">
+-        <span className="label">{t("birthYear")}</span>
+-        <select className="input" value={birthYear} onChange={(e) => setBirthYear(Number(e.target.value))}>
+-          {years.map((y) => <option key={y} value={y}>{y}</option>)}
+-        </select>
+-      </label>
+-      <div className="grid grid-cols-[2fr_1fr] gap-3">
+-        <label className="block"><span className="label">{t("city")}</span><input name="city" required className="input" /></label>
+-        <label className="block">
+-          <span className="label">&nbsp;</span>
+-          <select name="country" className="input">{MARKETS.map((m) => <option key={m}>{m}</option>)}</select>
+-        </label>
+-      </div>
+-      <label className="block"><span className="label">{t("school")}</span><input name="school" className="input" /></label>
+-      <fieldset>
+-        <legend className="label">{t("availability")}</legend>
+-        {["weekends", "after-school", "holidays"].map((a) => (
+-          <label key={a} className="mr-4 text-sm"><input type="checkbox" name="availability" value={a} /> {a}</label>
+-        ))}
+-      </fieldset>
+-      <label className="flex items-start gap-2 text-sm">
+-        <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+-        {t("consent")}
+-      </label>
+-      {error && <p className="error">{error}</p>}
+-      <button className="btn-primary w-full" type="submit">{t("submit")}</button>
+-    </form>
+-  );
+-}
+diff --git a/content/legal/privacy.bg.md b/content/legal/privacy.bg.md
+index 385a74a..fa4c863 100644
+--- a/content/legal/privacy.bg.md
++++ b/content/legal/privacy.bg.md
+@@ -11,7 +11,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Амстердам, Нидерланд
+ ## 2. Две роли
+ 
+ - **За работодатели клиенти** компанията използва HireFlow, за да получава и оценява кандидатури. Работодателят е администратор на тези данни, а ние сме обработващ лични данни.
+-- **За вашия профил на кандидат**, Мила, Premium и обявите за ученици ние сме администратор.
++- **За вашия профил на кандидат**, Мила и Premium ние сме администратор.
+ 
+ ## 3. Какви данни обработваме
+ 
+diff --git a/content/legal/privacy.en.md b/content/legal/privacy.en.md
+index 94a4574..eacb8b7 100644
+--- a/content/legal/privacy.en.md
++++ b/content/legal/privacy.en.md
+@@ -11,7 +11,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Amsterdam, the Netherlands, KvK 928155
+ ## 2. Two roles
+ 
+ - **For employer customers**, a company uses HireFlow to receive and assess applications. The employer is the controller of those applications and we act as its processor. Please also read the employer's privacy notice.
+-- **For your candidate profile**, Mila, Premium and student jobs, we are the controller.
++- **For your candidate profile**, Mila and Premium, we are the controller.
+ 
+ ## 3. What we process
+ 
+@@ -25,7 +25,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Amsterdam, the Netherlands, KvK 928155
+ ## 4. Why we use your data
+ 
+ - To run your account and profile (performance of a contract).
+-- To match you with jobs and student jobs (consent).
++- To match you with jobs (performance of a contract).
+ - To screen applications automatically and compute a Match Score on behalf of the employer.
+ - To provide and bill Premium (performance of a contract).
+ - To improve the service with analytics cookies (consent).
+diff --git a/content/legal/privacy.nl.md b/content/legal/privacy.nl.md
+index e492021..db0d46a 100644
+--- a/content/legal/privacy.nl.md
++++ b/content/legal/privacy.nl.md
+@@ -11,7 +11,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Amsterdam, KvK 92815534. Onze function
+ ## 2. Twee rollen
+ 
+ - **Als werkgever-klant** gebruikt een bedrijf HireFlow om sollicitaties te ontvangen en te beoordelen. Voor die sollicitaties is de werkgever de verwerkingsverantwoordelijke en zijn wij verwerker. Lees ook de privacyverklaring van de werkgever.
+-- **Voor je kandidaatprofiel**, Mila, Premium en bijbaantjes zijn wij zelf verwerkingsverantwoordelijke.
++- **Voor je kandidaatprofiel**, Mila en Premium zijn wij zelf verwerkingsverantwoordelijke.
+ 
+ ## 3. Welke gegevens verwerken wij?
+ 
+@@ -25,7 +25,7 @@ HireFlow B.V., Keizersgracht 520, 1017 EK Amsterdam, KvK 92815534. Onze function
+ ## 4. Waarvoor gebruiken wij je gegevens?
+ 
+ - Om je account en profiel te beheren (uitvoering overeenkomst).
+-- Om je te koppelen aan vacatures en bijbaantjes (toestemming).
++- Om je te koppelen aan vacatures (uitvoering overeenkomst).
+ - Om sollicitaties automatisch te screenen en een Match Score te berekenen namens de werkgever.
+ - Om Premium te leveren en te factureren (uitvoering overeenkomst).
+ - Om de dienst te verbeteren met analytische cookies (toestemming).
+diff --git a/lib/age.ts b/lib/age.ts
+deleted file mode 100644
+index 9ab3b59..0000000
+--- a/lib/age.ts
++++ /dev/null
+@@ -1,17 +0,0 @@
+-// Student jobs: weekend, holiday and after-school work for younger candidates.
+-export const STUDENT_MIN_AGE = 14;
+-export const STUDENT_MAX_BIRTH_YEAR_SPAN = 12; // 14..26 shown in the birth-year dropdown
+-
+-/** Age in whole years. The student signup only asks for the birth year. */
+-export function ageFromBirthYear(birthYear: number, now: Date = new Date()): number {
+-  return now.getFullYear() - birthYear;
+-}
+-
+-export function isEligibleStudent(birthYear: number, now: Date = new Date()): boolean {
+-  return ageFromBirthYear(birthYear, now) >= STUDENT_MIN_AGE;
+-}
+-
+-export function studentBirthYearOptions(now: Date = new Date()): number[] {
+-  const newest = now.getFullYear() - STUDENT_MIN_AGE;
+-  return Array.from({ length: STUDENT_MAX_BIRTH_YEAR_SPAN + 1 }, (_, i) => newest - i);
+-}
+diff --git a/locales/bg.json b/locales/bg.json
+index d3699b6..2b42d64 100644
+--- a/locales/bg.json
++++ b/locales/bg.json
+@@ -5,7 +5,6 @@
+   },
+   "nav": {
+     "jobs": "Обяви",
+-    "students": "Работа за ученици",
+     "premium": "Premium",
+     "employers": "За работодатели",
+     "pricing": "Цени",
+@@ -23,9 +22,6 @@
+     "featureInterviewsBody": "Кандидатите записват отговорите си, когато им е удобно. Вие ги преглеждате с транскрипции и акценти.",
+     "featureAssistantTitle": "Кариерен коуч за всеки кандидат",
+     "featureAssistantBody": "Мила помага на кандидатите да подобрят автобиографията си и да се подготвят за интервю, денем и нощем.",
+-    "studentsTitle": "Работа за ученици от 14 години",
+-    "studentsBody": "Почасова, ваканционна и работа след училище близо до вас. Регистрация за две минути.",
+-    "studentsCta": "Разгледайте обявите за ученици",
+     "trustedBy": "Над 1200 екипа в Нидерландия и България работят с HireFlow"
+   },
+   "pricing": {
+@@ -70,18 +66,6 @@
+     "privacy": "Прочетох Политиката за поверителност",
+     "submit": "Създаване на профил"
+   },
+-  "students": {
+-    "title": "Работа за ученици",
+-    "subtitle": "Почасова, ваканционна и работа след училище за ученици и студенти от 14 години.",
+-    "signupTitle": "Регистрация за работа за ученици",
+-    "birthYear": "Година на раждане",
+-    "school": "Училище или университет (по избор)",
+-    "city": "Град",
+-    "availability": "Кога можете да работите?",
+-    "consent": "Съгласен/на съм HireFlow да използва профила ми, за да ме свързва с подходящи обяви за ученици, и да го споделя с работодателите, при които кандидатствам. Мога да оттегля съгласието си по всяко време от настройките на профила.",
+-    "tooYoung": "Съжаляваме, обявите за ученици в HireFlow са за кандидати от 14 години нагоре.",
+-    "submit": "Регистрация"
+-  },
+   "apply": {
+     "title": "Кандидатствайте за {job}",
+     "personalDetails": "Лични данни",
+diff --git a/locales/en.json b/locales/en.json
+index e5aac0b..60549fd 100644
+--- a/locales/en.json
++++ b/locales/en.json
+@@ -5,7 +5,6 @@
+   },
+   "nav": {
+     "jobs": "Jobs",
+-    "students": "Student jobs",
+     "premium": "Premium",
+     "employers": "For employers",
+     "pricing": "Pricing",
+@@ -23,9 +22,6 @@
+     "featureInterviewsBody": "Candidates record answers when it suits them. You review with transcripts and highlights.",
+     "featureAssistantTitle": "A coach for every candidate",
+     "featureAssistantBody": "Mila helps candidates polish their CV and prepare for interviews, day or night.",
+-    "studentsTitle": "Student jobs from age 14",
+-    "studentsBody": "Weekend, holiday and after-school jobs near you. Sign up in two minutes.",
+-    "studentsCta": "Browse student jobs",
+     "trustedBy": "Trusted by 1,200+ teams across the Netherlands and Bulgaria"
+   },
+   "pricing": {
+@@ -70,18 +66,6 @@
+     "privacy": "I have read the Privacy Policy",
+     "submit": "Create account"
+   },
+-  "students": {
+-    "title": "Student jobs",
+-    "subtitle": "Weekend, holiday and after-school jobs for students aged 14 and up.",
+-    "signupTitle": "Sign up for student jobs",
+-    "birthYear": "Year of birth",
+-    "school": "School or college (optional)",
+-    "city": "City",
+-    "availability": "When can you work?",
+-    "consent": "I agree that HireFlow uses my profile to match me with student jobs and shares it with employers I apply to. I can withdraw my consent at any time in my account settings.",
+-    "tooYoung": "Sorry, student jobs on HireFlow are for students aged 14 and up.",
+-    "submit": "Sign up"
+-  },
+   "apply": {
+     "title": "Apply for {job}",
+     "personalDetails": "Personal details",
+diff --git a/locales/nl.json b/locales/nl.json
+index 604f317..43b5664 100644
+--- a/locales/nl.json
++++ b/locales/nl.json
+@@ -5,7 +5,6 @@
+   },
+   "nav": {
+     "jobs": "Vacatures",
+-    "students": "Bijbaantjes",
+     "premium": "Premium",
+     "employers": "Voor werkgevers",
+     "pricing": "Prijzen",
+@@ -23,9 +22,6 @@
+     "featureInterviewsBody": "Kandidaten nemen hun antwoorden op wanneer het hen uitkomt. Jij beoordeelt met transcripties en highlights.",
+     "featureAssistantTitle": "Een coach voor elke kandidaat",
+     "featureAssistantBody": "Mila helpt kandidaten hun cv te verbeteren en zich voor te bereiden op gesprekken, dag en nacht.",
+-    "studentsTitle": "Bijbaantjes vanaf 14 jaar",
+-    "studentsBody": "Weekend-, vakantie- en naschoolse baantjes bij jou in de buurt. In twee minuten aangemeld.",
+-    "studentsCta": "Bekijk bijbaantjes",
+     "trustedBy": "Meer dan 1.200 teams in Nederland en Bulgarije werken met HireFlow"
+   },
+   "pricing": {
+@@ -70,18 +66,6 @@
+     "privacy": "Ik heb de privacyverklaring gelezen",
+     "submit": "Account aanmaken"
+   },
+-  "students": {
+-    "title": "Bijbaantjes",
+-    "subtitle": "Weekend-, vakantie- en naschoolse baantjes voor scholieren en studenten vanaf 14 jaar.",
+-    "signupTitle": "Aanmelden voor bijbaantjes",
+-    "birthYear": "Geboortejaar",
+-    "school": "School of opleiding (optioneel)",
+-    "city": "Woonplaats",
+-    "availability": "Wanneer kun je werken?",
+-    "consent": "Ik geef HireFlow toestemming om mijn profiel te gebruiken om mij te koppelen aan bijbaantjes en het te delen met werkgevers bij wie ik solliciteer. Ik kan mijn toestemming altijd intrekken in mijn accountinstellingen.",
+-    "tooYoung": "Sorry, bijbaantjes op HireFlow zijn voor scholieren vanaf 14 jaar.",
+-    "submit": "Aanmelden"
+-  },
+   "apply": {
+     "title": "Solliciteer op {job}",
+     "personalDetails": "Persoonlijke gegevens",
+diff --git a/prisma/schema.prisma b/prisma/schema.prisma
+index 809cb0b..dd0c902 100644
+--- a/prisma/schema.prisma
++++ b/prisma/schema.prisma
+@@ -106,7 +106,6 @@ model Job {
+   description       String
+   location          String
+   remote            Boolean       @default(false)
+-  isStudentJob      Boolean       @default(false)
+   requirements      Json          // { skills: string[], minYears: number, languages: string[] }
+   autoRejectEnabled Boolean       @default(true)
+   autoRejectBelow   Int           @default(45)
+@@ -132,7 +131,6 @@ model CandidateProfile {
+   birthYear         Int?
+   egn               String?       // BG applicants: ЕГН, used to pre-fill employment contracts
+   skills            String[]
+-  isStudent         Boolean       @default(false)
+   consentBasis      String?       // "consent" | "contract"
+   consentAt         DateTime?
+   talentPoolConsent Boolean       @default(false)
+diff --git a/tests/age.test.ts b/tests/age.test.ts
+deleted file mode 100644
+index a228f0d..0000000
+--- a/tests/age.test.ts
++++ /dev/null
+@@ -1,21 +0,0 @@
+-import { describe, expect, it } from "vitest";
+-import { ageFromBirthYear, isEligibleStudent, studentBirthYearOptions, STUDENT_MIN_AGE } from "@/lib/age";
+-
+-const now = new Date("2026-09-01T10:00:00Z");
+-
+-describe("student age", () => {
+-  it("computes age from birth year", () => {
+-    expect(ageFromBirthYear(2010, now)).toBe(16);
+-  });
+-
+-  it("accepts students from the minimum age", () => {
+-    expect(isEligibleStudent(now.getFullYear() - STUDENT_MIN_AGE, now)).toBe(true);
+-    expect(isEligibleStudent(now.getFullYear() - STUDENT_MIN_AGE + 1, now)).toBe(false);
+-  });
+-
+-  it("offers birth years from the youngest eligible year down", () => {
+-    const years = studentBirthYearOptions(now);
+-    expect(years[0]).toBe(2012);
+-    expect(years).toHaveLength(13);
+-  });
+-});
+diff --git a/tests/serialize.test.ts b/tests/serialize.test.ts
+index e6dbd83..db8da28 100644
+--- a/tests/serialize.test.ts
++++ b/tests/serialize.test.ts
+@@ -16,7 +16,6 @@ const profile = {
+   postcode: "3511 AB",
+   birthYear: 1994,
+   skills: ["React"],
+-  isStudent: false,
+   consentBasis: "contract",
+   consentAt: null,
+   talentPoolConsent: true,

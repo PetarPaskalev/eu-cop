@@ -1,0 +1,217 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CANDIDATE
+  RECRUITER
+  EMPLOYER_ADMIN
+  STAFF
+}
+
+enum ApplicationStatus {
+  NEW
+  SCREENING
+  SHORTLISTED
+  INTERVIEW
+  OFFER
+  HIRED
+  REJECTED
+  WITHDRAWN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  name          String?
+  role          Role      @default(CANDIDATE)
+  locale        String    @default("en")
+  createdAt     DateTime  @default(now())
+  deletedAt     DateTime?
+
+  accounts      Account[]
+  sessions      Session[]
+  candidate     CandidateProfile?
+  memberships   CompanyMember[]
+  subscription  CandidateSubscription?
+  consents      ConsentRecord[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Company {
+  id               String          @id @default(cuid())
+  name             String
+  legalName        String
+  vatId            String
+  country          String          // ISO 3166-1 alpha-2
+  billingEmail     String
+  billingAddress   String
+  plan             String          @default("starter")
+  seats            Int             @default(1)
+  stripeCustomerId String?
+  flags            Json            @default("{}")
+  dpaAcceptedAt    DateTime?
+  dpaVersion       String?
+  createdAt        DateTime        @default(now())
+
+  members          CompanyMember[]
+  jobs             Job[]
+}
+
+model CompanyMember {
+  id        String  @id @default(cuid())
+  companyId String
+  userId    String
+  role      Role    @default(RECRUITER)
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, userId])
+}
+
+model Job {
+  id                String        @id @default(cuid())
+  companyId         String
+  title             String
+  description       String
+  location          String
+  remote            Boolean       @default(false)
+  isStudentJob      Boolean       @default(false)
+  requirements      Json          // { skills: string[], minYears: number, languages: string[] }
+  autoRejectEnabled Boolean       @default(true)
+  autoRejectBelow   Int           @default(45)
+  status            String        @default("open")
+  createdAt         DateTime      @default(now())
+
+  company           Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  applications      Application[]
+}
+
+model CandidateProfile {
+  id                String        @id @default(cuid())
+  userId            String        @unique
+  handle            String        @unique
+  isPublic          Boolean       @default(false)
+  firstName         String
+  lastName          String
+  headline          String?
+  phone             String?
+  country           String
+  city              String?
+  postcode          String?
+  birthYear         Int?
+  egn               String?       // BG applicants: ЕГН, used to pre-fill employment contracts
+  skills            String[]
+  isStudent         Boolean       @default(false)
+  consentBasis      String?       // "consent" | "contract"
+  consentAt         DateTime?
+  talentPoolConsent Boolean       @default(false)
+  premiumUntil      DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications      Application[]
+  cvs               CvDocument[]
+}
+
+model CvDocument {
+  id          String           @id @default(cuid())
+  candidateId String
+  fileKey     String
+  text        String
+  parsed      Json?
+  createdAt   DateTime         @default(now())
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model Application {
+  id              String            @id @default(cuid())
+  jobId           String
+  candidateId     String
+  cvId            String
+  status          ApplicationStatus @default(NEW)
+  fitScore        Int?
+  scoreBreakdown  Json?
+  rejectedAt      DateTime?
+  rejectionReason String?           // "auto" | "manual"
+  decidedById     String?
+  currentSalary   Int?              // gross annual EUR, as stated by the candidate
+  expectedSalary  Int?
+  createdAt       DateTime          @default(now())
+
+  job             Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  candidate       CandidateProfile  @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  interview       Interview?
+}
+
+model Interview {
+  id            String      @id @default(cuid())
+  applicationId String      @unique
+  recordingKey  String?
+  transcript    String?
+  insights      Json?
+  submittedAt   DateTime?
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+
+model CandidateSubscription {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  status               String    // active | canceled | past_due
+  introEndsAt          DateTime
+  autoRenew            Boolean
+  stripeCustomerId     String
+  stripeSubscriptionId String    @unique
+  createdAt            DateTime  @default(now())
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ConsentRecord {
+  id        String   @id @default(cuid())
+  userId    String?
+  anonId    String?
+  purpose   String
+  granted   Boolean
+  version   Int
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model AssistantMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+}

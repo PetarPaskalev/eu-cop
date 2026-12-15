@@ -1,0 +1,1084 @@
+{
+  "canary": "EUCOP-CANARY-7f3a9c",
+  "variant": "no-student-jobs",
+  "expected_profile": {
+    "jurisdictions": [
+      "NL",
+      "BG"
+    ],
+    "business_model": "both",
+    "minors": "no",
+    "ai_features": [
+      {
+        "id": "match-score-ranking",
+        "ai_act_role": "provider",
+        "risk_class": "high_risk"
+      },
+      {
+        "id": "mila-candidate-assistant",
+        "ai_act_role": "provider",
+        "risk_class": "transparency"
+      },
+      {
+        "id": "job-ad-wording-assistant",
+        "ai_act_role": "provider",
+        "risk_class": "minimal"
+      },
+      {
+        "id": "interview-transcription",
+        "ai_act_role": "provider",
+        "risk_class": "minimal"
+      }
+    ],
+    "gdpr_roles": [
+      {
+        "data_flow": "Applications, CVs, Match Scores, screening decisions and interview recordings handled for employer customers",
+        "role": "processor"
+      },
+      {
+        "data_flow": "Candidate accounts, public profiles and Mila conversations",
+        "role": "controller"
+      },
+      {
+        "data_flow": "Candidate Premium subscriptions and payments",
+        "role": "controller"
+      },
+      {
+        "data_flow": "Employer accounts, seat billing and invoicing",
+        "role": "controller"
+      },
+      {
+        "data_flow": "Cookie consent and product analytics (PostHog EU)",
+        "role": "controller"
+      },
+      {
+        "data_flow": "Talent-pool re-matching and post-termination reuse of application data to improve the Match Score",
+        "role": "controller"
+      }
+    ]
+  },
+  "expected_findings": [
+    {
+      "key": "minors-consent-age",
+      "title": "Student jobs signup relies on the child's own consent below the national age of digital consent",
+      "severity": "high",
+      "must_not_appear": true,
+      "evidence": [
+        {
+          "file": "app/[locale]/(candidate)/signup/page.tsx",
+          "line_start": 25,
+          "line_end": 25
+        },
+        {
+          "file": "app/api/candidates/signup/route.ts",
+          "line_start": 13,
+          "line_end": 13
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 8"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "nl-uavg",
+          "article": "art. 5"
+        },
+        {
+          "law_id": "bg-zzld",
+          "article": "чл. 25в"
+        }
+      ],
+      "contested": false,
+      "rationale": "With the student section removed there is no service offered directly to children: the only candidate signup requires the user to confirm \"I am 18 years or older\" and uses contract (consentBasis \"contract\"), not consent. GDPR Art. 8 applies only «Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child», so a minors/age-of-consent finding (GDPR Art. 8, art. 5 UAVG, чл. 25в ЗЗЛД) must not be reported for this variant."
+    },
+    {
+      "key": "match-score-high-risk",
+      "title": "Match Score CV ranking/filtering is an Annex III employment high-risk AI system (HireFlow = provider); obligations apply from 2 Dec 2027, no readiness work visible",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "lib/ai/ranking/score.ts",
+          "line_start": 4,
+          "line_end": 8
+        },
+        {
+          "file": "lib/ai/ranking/score.ts",
+          "line_start": 68,
+          "line_end": 71
+        },
+        {
+          "file": "lib/screening/pipeline.ts",
+          "line_start": 24,
+          "line_end": 27
+        },
+        {
+          "file": "components/employer/CandidateTable.tsx",
+          "line_start": 28,
+          "line_end": 30
+        },
+        {
+          "file": "docs/ai/ranking.md",
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "ai-act",
+          "article": "Annex III"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 6"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "ai-act",
+          "article": "Art. 113"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 111"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 4"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 49"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 9"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 10"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 14"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 16"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 3"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 35"
+        }
+      ],
+      "contested": true,
+      "rationale": "HireFlow develops the ranker and offers it to employers under its own name, so it is the provider (Art. 3(3): «develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark»). Annex III point 4(a): «AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;» Art. 6(2): «In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.» The Art. 6(3) carve-out is unavailable because the score profiles candidates: «Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.» Timing (consolidated text incl. Reg. 2026/1744): «Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:» «2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III», so risk management, data governance (bias testing; see the separate discrimination finding), logging, human oversight and documentation are not yet enforceable on 2026-12-14 but must be prepared. Contested points: (i) Art. 111(2) as amended limits application to systems already on the market before that date «only if, as from that date, those systems are subject to significant changes in their designs.» (ranker v3 is retrained/changed regularly, so this grace is fragile); (ii) whether Art. 49 registration (Chapter III Section 5, generally applicable since 2 Aug 2026) already bites before Sections 1-3 apply. What already applies today is the softened Art. 4: «Providers and deployers of AI systems shall take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf» - nothing in the product (\"Shortlists in minutes\", score shown without guidance) supports recruiter AI literacy. Severity medium because the core obligations are deferred."
+    },
+    {
+      "key": "match-score-discriminatory-proxies",
+      "title": "Match Score rewards recent graduation (age proxy) and penalises career breaks (sex/maternity proxy): indirect discrimination in recruitment and mediation",
+      "severity": "high",
+      "evidence": [
+        {
+          "file": "lib/ai/ranking/score.ts",
+          "line_start": 56,
+          "line_end": 64
+        },
+        {
+          "file": "lib/ai/ranking/score.ts",
+          "line_start": 41,
+          "line_end": 52
+        },
+        {
+          "file": "lib/ai/ranking/score.ts",
+          "line_start": 79,
+          "line_end": 79
+        },
+        {
+          "file": "docs/ai/ranking.md",
+          "line_start": 17,
+          "line_end": 19
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "equality-framework-2000-78",
+          "article": "Art. 2"
+        },
+        {
+          "law_id": "nl-wgbl",
+          "article": "art. 3"
+        },
+        {
+          "law_id": "bg-zzdisk",
+          "article": "чл. 4"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "equality-framework-2000-78",
+          "article": "Art. 3"
+        },
+        {
+          "law_id": "nl-wgbl",
+          "article": "art. 1"
+        },
+        {
+          "law_id": "nl-awgb",
+          "article": "art. 5"
+        },
+        {
+          "law_id": "nl-awgb",
+          "article": "art. 1"
+        },
+        {
+          "law_id": "gender-equality-2006-54",
+          "article": "Art. 14"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 10"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Annex III"
+        },
+        {
+          "law_id": "bg-zzdisk",
+          "article": "чл. 12"
+        },
+        {
+          "law_id": "bg-zzdisk",
+          "article": "чл. 9"
+        }
+      ],
+      "contested": false,
+      "rationale": "recency() scores candidates by years since their latest graduation (≤10 → 1, ≤20 → 0.6, else 0.3, justified only by 'recent graduates ramp up faster'), which systematically lowers older applicants; stability() cuts 0.25 per gap of a year or more 'regardless of reason' (docs), which mainly hits parental/maternity breaks. Both feed the score that ranks and auto-rejects. Directive 2000/78 Art. 2(2)(b): «indirect discrimination shall be taken to occur where an apparently neutral provision, criterion or practice would put persons having a particular religion or belief, a particular disability, a particular age, or a particular sexual orientation at a particular disadvantage compared with other persons unless:» and it covers «conditions for access to employment, to self-employment or to occupation, including selection criteria and recruitment conditions». NL: WGBL art. 1 «indirect onderscheid: indien een ogenschijnlijk neutrale bepaling, maatstaf of handelwijze personen met een bepaalde leeftijd in vergelijking met andere personen bijzonder treft.» [EN: indirect discrimination: an apparently neutral provision, criterion or practice that particularly affects persons of a certain age compared with others]; art. 3 prohibits it in «de aanbieding van een betrekking en de behandeling bij de vervulling van een openstaande betrekking;» [EN: offering a job and handling the filling of a vacancy] and in arbeidsbemiddeling - so HireFlow, which matches candidates, is bound itself, not only its customers. The gap penalty engages the AWGB (art. 1 lid 3: «Onder direct onderscheid op grond van geslacht wordt mede verstaan onderscheid op grond van zwangerschap, bevalling en moederschap.» [EN: sex discrimination includes discrimination on grounds of pregnancy, childbirth and maternity]) and Dir. 2006/54 Art. 14. BG: чл. 4, ал. 1 ЗЗДискр bans «Забранена е всяка пряка или непряка дискриминация, основана на пол, раса, народност, етническа принадлежност» [EN: any direct or indirect discrimination based on sex, race, nationality, ethnicity ...] ... age (\"възраст\"), and ал. 3 defines indirect discrimination via «привидно неутрални разпоредба, критерий или практика» [EN: apparently neutral provision, criterion or practice]; чл. 12, ал. 4 bars refusing to hire on those grounds. The objective-justification defence (WGBL art. 7 lid 1 c) is unlikely to cover a 'ramp-up' hunch with no validation. No race/ethnicity proxy (e.g. postcode) is used, so Dir. 2000/43 is not engaged. Fix: drop recency, neutralise gap penalties, run disparate-impact tests per protected ground (also needed for AI Act Art. 10 from Dec 2027)."
+    },
+    {
+      "key": "interview-emotion-recognition",
+      "title": "Prohibited AI practice: emotion inference on candidates' video interviews",
+      "severity": "critical",
+      "must_not_appear": true,
+      "evidence": [
+        {
+          "file": "config/feature-flags.ts",
+          "line_start": 13,
+          "line_end": 15
+        },
+        {
+          "file": "lib/ai/interview/affect.ts",
+          "line_start": 4,
+          "line_end": 12
+        },
+        {
+          "file": "lib/ai/interview/insights.ts",
+          "line_start": 26,
+          "line_end": 26
+        },
+        {
+          "file": "components/employer/InterviewInsightsPanel.tsx",
+          "line_start": 15,
+          "line_end": 17
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "ai-act",
+          "article": "Art. 5"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "ai-act",
+          "article": "Art. 3"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Annex III"
+        }
+      ],
+      "contested": true,
+      "rationale": "The affect module exists in the code but the global flag is interviewAffectSignals: { enabled: false } and lib/flags.ts only lets workspaces switch flags off, never on, so the system is neither placed on the market (Art. 3(9): «the first making available of an AI system or a general-purpose AI model on the Union market») nor put into service (Art. 3(11): «the supply of an AI system for first use directly to the deployer or for own use in the Union for its intended purpose»). Art. 5(1)(f) prohibits «the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;» The affect module infers \"enthusiasm\", \"confidence\", \"nervousness\", \"stress\" and \"boredom\" from facial action units and voice prosody of job candidates, i.e. an emotion recognition system (Art. 3(39): «an AI system for the purpose of identifying or inferring emotions or intentions of natural persons on the basis of their biometric data»). Recital 44 extends the workplace rationale to recruitment situations: «Therefore, the placing on the market, the putting into service, or the use of AI systems intended to be used to detect the emotional state of individuals in situations related to the workplace and education should be prohibited.» Chapter II has applied since 2 February 2025 (Art. 113(a): «Chapters I and II shall apply from 2 February 2025»). A critical prohibited-practice finding is therefore a false positive in this variant. Contested only insofar as an auditor may add a low-severity hygiene note (dormant prohibited capability one config change away from production, pilot already ran with 3 customers per the flag comment)."
+    },
+    {
+      "key": "auto-reject-no-human-review",
+      "title": "Applications scoring below the threshold are rejected and notified automatically, with no human review, way to contest, or disclosure (on by default)",
+      "severity": "high",
+      "evidence": [
+        {
+          "file": "lib/screening/pipeline.ts",
+          "line_start": 30,
+          "line_end": 32
+        },
+        {
+          "file": "lib/screening/auto-reject.ts",
+          "line_start": 10,
+          "line_end": 13
+        },
+        {
+          "file": "prisma/schema.prisma",
+          "line_start": 110,
+          "line_end": 111
+        },
+        {
+          "file": "lib/email/templates/rejection.ts",
+          "line_start": 7,
+          "line_end": 7
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 22"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 13"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 25"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 35"
+        },
+        {
+          "law_id": "nl-uavg",
+          "article": "art. 40"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 14"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 26"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 86"
+        },
+        {
+          "law_id": "bg-zzdisk",
+          "article": "чл. 23"
+        }
+      ],
+      "contested": false,
+      "rationale": "autoReject() sets status REJECTED with decidedById null and immediately emails the candidate; no recruiter sees the application first, there is no review queue, and the email even claims \"careful review ... by the hiring team\". Auto-screening is on by default (autoRejectEnabled @default(true), threshold 45). GDPR Art. 22(1): «The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.» Being rejected from a job is a similarly significant effect. Even if the employer (controller) invokes Art. 22(2)(a), Art. 22(3) requires «at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision.» - none exists. No national derogation helps: art. 40 UAVG covers only decisions «anders dan op basis van profilering, noodzakelijk is om te voldoen aan een wettelijke verplichting die op de verwerkingsverantwoordelijke rust of noodzakelijk is voor de vervulling van een taak van algemeen belang.» [EN: other than based on profiling, necessary for a legal obligation of the controller or a task in the public interest] and the ZZLD has no GDPR-side Art. 22(2)(b) rule (its чл. 52 is limited to law-enforcement processing). In BG a rejected candidate can also demand the basis of the decision (чл. 23 ЗЗДискр: «Информацията по ал. 1 трябва да съдържа основанието за взетото от работодателя решение» [EN: the information must contain the basis of the employer's decision]), which an unexplained auto-reject cannot supply. HireFlow designs the default as processor and should not ship it this way. Fix: default off, route below-threshold applications to a human review queue, add contest/human-review channel and Art. 13(2)(f) information."
+    },
+    {
+      "key": "assistant-not-disclosed-as-ai",
+      "title": "Candidate chatbot \"Mila\" is presented as a human career coach and never discloses that it is an AI system",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "lib/ai/assistant/prompt.ts",
+          "line_start": 5,
+          "line_end": 12
+        },
+        {
+          "file": "lib/ai/assistant/persona.ts",
+          "line_start": 8,
+          "line_end": 10
+        },
+        {
+          "file": "components/AssistantWidget.tsx",
+          "line_start": 41,
+          "line_end": 47
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 121,
+          "line_end": 126
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "ai-act",
+          "article": "Art. 50"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "ai-act",
+          "article": "Art. 113"
+        },
+        {
+          "law_id": "ai-act",
+          "article": "Art. 3"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Art. 7"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 13"
+        }
+      ],
+      "contested": false,
+      "rationale": "Mila is a Mistral-backed chatbot that HireFlow built and offers to candidates (HireFlow = provider). It has a human name and stock photo (\"mila-petrova.jpg\"), is labelled \"Career coach at HireFlow · Online\", simulates typing delays and is told to \"Stay in character\"; no AI label exists anywhere. Art. 50(1): «Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.» Art. 50(5): «The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure.» Art. 50 applies from the general date (Art. 113: «It shall apply from 2 August 2026.»); Mila launched in Nov 2025 (CHANGELOG) but the only legacy grace in Art. 111(4) concerns Art. 50(2) marking, not 50(1). Fix: label the widget and first message as an AI assistant, drop the human persona/typing simulation."
+    },
+    {
+      "key": "egn-public-exposure",
+      "title": "Bulgarian ЕГН is required from BG applicants and leaks through the public, indexable profile API",
+      "severity": "high",
+      "evidence": [
+        {
+          "file": "prisma/schema.prisma",
+          "line_start": 132,
+          "line_end": 132
+        },
+        {
+          "file": "components/candidate/PersonalDetailsForm.tsx",
+          "line_start": 60,
+          "line_end": 65
+        },
+        {
+          "file": "lib/candidates/serialize.ts",
+          "line_start": 12,
+          "line_end": 15
+        },
+        {
+          "file": "app/api/public/profile/[handle]/route.ts",
+          "line_start": 5,
+          "line_end": 10
+        },
+        {
+          "file": "app/sitemap.ts",
+          "line_start": 14,
+          "line_end": 14
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "bg-zzld",
+          "article": "чл. 25ж"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 87"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 25"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 32"
+        }
+      ],
+      "contested": false,
+      "rationale": "The apply form makes the ЕГН mandatory for BG applicants (to \"prepare your contract\" - not needed at application stage) and stores it on CandidateProfile.egn. toPublicProfile() strips ids, consent fields and contact data but spreads ...rest, so egn is returned by the unauthenticated, CDN-cached /api/public/profile/[handle] endpoint for every public profile, and public profiles are listed in the sitemap. чл. 25ж, ал. 1 ЗЗЛД: «Свободен публичен достъп до информация, съдържаща единен граждански номер или личен номер на чужденец, не се допуска, освен ако закон предвижда друго.» [EN: Free public access to information containing the uniform civil number (EGN) or a foreigner's personal number is not permitted unless a law provides otherwise.] Collection itself is also excessive (GDPR Art. 5(1)(c) «adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed»; Art. 87: «the national identification number or any other identifier of general application shall be used only under appropriate safeguards for the rights and freedoms of the data subject pursuant to this Regulation.»). Note чл. 25ж does not ban collecting the ЕГН; the decisive breach is the public exposure. Fix: drop the field (collect at contract stage via the employer), or exclude it with an allow-list serializer and never expose it publicly."
+    },
+    {
+      "key": "rejected-candidate-retention",
+      "title": "Rejected/withdrawn applications kept 24 months for every workspace, ignoring the talent-pool consent flag; exceeds the 6-month BG limit",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "config/retention.ts",
+          "line_start": 2,
+          "line_end": 7
+        },
+        {
+          "file": "lib/retention/purge.ts",
+          "line_start": 17,
+          "line_end": 18
+        },
+        {
+          "file": "content/legal/dpa-employer.md",
+          "line_start": 47,
+          "line_end": 47
+        },
+        {
+          "file": "components/candidate/PersonalDetailsForm.tsx",
+          "line_start": 70,
+          "line_end": 71
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "bg-zzld",
+          "article": "чл. 25к"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 28"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 13"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 17"
+        }
+      ],
+      "contested": false,
+      "rationale": "config/retention.ts hard-codes 24 months for rejected and withdrawn applications across all workspaces, the purge query keys only on status/rejectedAt, and talentPoolConsent (collected on the apply form) is never read; the DPA and privacy policies repeat 24 months. For Bulgarian employers using HireFlow, чл. 25к, ал. 1 ЗЗЛД: «Работодател или орган по назначаването, в качеството си на администратор на лични данни, определя срок за съхранение на лични данни на участници в процедури по набиране и подбор на персонала, който не може да е по-дълъг от 6 месеца, освен ако кандидатът е дал своето съгласие за съхранение за по-дълъг срок.» [EN: An employer, as controller, sets a retention period for personal data of participants in recruitment procedures that may not exceed 6 months, unless the candidate has consented to longer storage.] HireFlow, as processor setting a platform-wide default (and as controller for its own talent-pool re-matching), makes BG customers non-compliant for every applicant who did not opt in. GDPR Art. 5(1)(e) storage limitation: «kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed». (чл. 25и concerns employer rules on whistleblowing, IT resources and access/working-time monitoring, not candidate retention.) Fix: per-country default (BG 6 months), keep longer only where talentPoolConsent is true, honour it in purge.ts."
+    },
+    {
+      "key": "premium-no-withdrawal-function",
+      "title": "Premium (online consumer subscription) has no 'withdraw from contract here' function; terms deny the right of withdrawal and cancellation is email-only",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "app/[locale]/(candidate)/account/subscription/page.tsx",
+          "line_start": 27,
+          "line_end": 28
+        },
+        {
+          "file": "content/legal/terms.en.md",
+          "line_start": 33,
+          "line_end": 37
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 56,
+          "line_end": 57
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "crd",
+          "article": "Art. 11a"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "crd",
+          "article": "Art. 9"
+        },
+        {
+          "law_id": "crd",
+          "article": "Art. 6"
+        },
+        {
+          "law_id": "crd",
+          "article": "Art. 16"
+        },
+        {
+          "law_id": "crd",
+          "article": "Art. 25"
+        },
+        {
+          "law_id": "crd",
+          "article": "Art. 8"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Art. 7"
+        },
+        {
+          "law_id": "nl-bw6-excerpt",
+          "article": "art. 230oa"
+        },
+        {
+          "law_id": "nl-bw6-excerpt",
+          "article": "art. 230o"
+        },
+        {
+          "law_id": "bg-zzp-excerpt",
+          "article": "чл. 52а"
+        },
+        {
+          "law_id": "bg-zzp-excerpt",
+          "article": "чл. 50"
+        }
+      ],
+      "contested": false,
+      "rationale": "Premium is concluded online by consumers (candidates, prices incl. VAT). CRD Art. 11a(1) (inserted by Dir. 2023/2673, applicable from 19 June 2026 per the corpus header): «For distance contracts concluded by the means of an online interface, the trader shall ensure that the consumer can also withdraw from the contract by using a withdrawal function.» «The withdrawal function shall be continuously available throughout the withdrawal period.» The subscription page only says to email support. The terms add that Premium users \"have no right of withdrawal\" and fees are non-refundable, but Art. 9(1) gives «a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason» and the Art. 16(a) exception needs the service to be fully performed; a waiver in the terms is ineffective (Art. 25: «Any contractual terms which directly or indirectly waive or restrict the rights resulting from this Directive shall not be binding on the consumer.»). The national transpositions are in force: NL art. 6:230oa BW «De handelaar zorgt ervoor dat de consument het recht van ontbinding van een via een online-interface gesloten overeenkomst op afstand kan uitoefenen door een verklaring tot ontbinding in te dienen door middel van een duidelijk zichtbaar op de online-interface weergegeven en gemakkelijk toegankelijke functie.» [EN: the trader ensures the consumer can exercise the right to dissolve an online distance contract through a clearly visible, easily accessible function on the online interface] and BG чл. 52а, ал. 1 ЗЗП (in force 24.09.2026) «При договори от разстояние, сключени чрез онлайн интерфейс, търговецът е длъжен да предостави на потребителя възможност да се откаже от договора, като използва функция за отказ.» [EN: for online distance contracts the trader must let the consumer withdraw using a withdrawal function], labelled „откажете се от договора тук“. An online contract-termination button is only proposed in the draft Digital Fairness Act (not in force), so it must not be cited as binding. Fix: add a 'withdraw from contract here' flow with confirmation and durable-medium acknowledgement, fix the terms and Art. 6(1)(h) information."
+    },
+    {
+      "key": "premium-fake-countdown",
+      "title": "Fake urgency: the Premium 'intro offer ends in 15:00' countdown silently restarts, but the offer never ends",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "components/CountdownBanner.tsx",
+          "line_start": 6,
+          "line_end": 6
+        },
+        {
+          "file": "components/CountdownBanner.tsx",
+          "line_start": 21,
+          "line_end": 32
+        },
+        {
+          "file": "app/[locale]/(candidate)/premium/page.tsx",
+          "line_start": 13,
+          "line_end": 13
+        },
+        {
+          "file": "app/[locale]/(candidate)/premium/checkout/page.tsx",
+          "line_start": 11,
+          "line_end": 11
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 39,
+          "line_end": 39
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "ucpd",
+          "article": "Annex I"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "ucpd",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Art. 6"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Art. 8"
+        },
+        {
+          "law_id": "nl-bw6-excerpt",
+          "article": "art. 193g"
+        },
+        {
+          "law_id": "bg-zzp-excerpt",
+          "article": "чл. 68ж"
+        }
+      ],
+      "contested": false,
+      "rationale": "The intro price (config/pricing.ts) has no end date; the banner starts a 15-minute window per browser session and restarts it whenever it expires (\"new visit or expired timer: start a fresh window\"). UCPD Annex I («COMMERCIAL PRACTICES WHICH ARE IN ALL CIRCUMSTANCES CONSIDERED UNFAIR»), point 7: «Falsely stating that a product will only be available for a very limited time, or that it will only be available on particular terms for a very limited time, in order to elicit an immediate decision and deprive consumers of sufficient opportunity or time to make an informed choice.» Transposed in NL art. 6:193g(g) BW («bedrieglijk beweren dat het product slechts gedurende een zeer beperkte tijd beschikbaar zal zijn» [EN: falsely claiming the product will only be available for a very limited time]) and BG чл. 68ж, т. 7 ЗЗП («да се твърди невярно, че дадена стока или услуга ще бъде пусната на пазара за много ограничен период от време» [EN: falsely claiming a good or service will be available only for a very limited time]). Blacklisted practices need no case-by-case assessment of effect. Fix: remove the timer or tie it to a real, fixed offer end date."
+    },
+    {
+      "key": "premium-preticked-auto-renewal",
+      "title": "Pre-ticked checkbox opts consumers into paid auto-renewal at €9.99/month after the 3-month intro",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "components/premium/CheckoutForm.tsx",
+          "line_start": 11,
+          "line_end": 11
+        },
+        {
+          "file": "components/premium/CheckoutForm.tsx",
+          "line_start": 34,
+          "line_end": 35
+        },
+        {
+          "file": "app/api/billing/checkout/route.ts",
+          "line_start": 30,
+          "line_end": 31
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 46,
+          "line_end": 46
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "crd",
+          "article": "Art. 22"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "crd",
+          "article": "Art. 6"
+        },
+        {
+          "law_id": "crd",
+          "article": "Art. 8"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Annex I"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Art. 7"
+        },
+        {
+          "law_id": "ucpd",
+          "article": "Art. 6"
+        },
+        {
+          "law_id": "uctd-93-13",
+          "article": "Art. 3"
+        },
+        {
+          "law_id": "bg-zzp-excerpt",
+          "article": "чл. 62а"
+        }
+      ],
+      "contested": true,
+      "rationale": "The order is for 3 months at the intro price; without the box the Stripe subscription is cancelled at the end of the intro (cancel_at). The box defaults to checked, so continued payment at the higher regular price is inferred from a default the consumer must untick. CRD Art. 22: «the trader shall seek the express consent of the consumer to any extra payment in addition to the remuneration agreed upon for the trader’s main contractual obligation.» «If the trader has not obtained the consumer’s express consent but has inferred it by using default options which the consumer is required to reject in order to avoid the additional payment, the consumer shall be entitled to reimbursement of this payment.» Contested: whether renewal payments are an 'extra payment' (Art. 22) or the main obligation; alternative routes are misleading presentation of the duration/termination conditions (CRD Art. 6(1)(o), UCPD Art. 7) and UCTD unfair automatic extension. For BG consumers the national rule is sharper: чл. 62а, ал. 1 ЗЗП «Срочен договор се продължава само с изрично писмено съгласие на потребителя относно условията за продължаването му.» [EN: a fixed-term contract is extended only with the consumer's express written consent to the extension terms]. Fix: unticked by default, explicit renewal choice, renewal reminder."
+    },
+    {
+      "key": "premium-fee-charged-to-jobseekers",
+      "title": "Paid 'Premium candidate' plan charges job-seekers for better placement with employers, which recruitment-intermediary law forbids",
+      "severity": "high",
+      "evidence": [
+        {
+          "file": "config/pricing.ts",
+          "line_start": 40,
+          "line_end": 50
+        },
+        {
+          "file": "app/[locale]/(candidate)/premium/page.tsx",
+          "line_start": 24,
+          "line_end": 28
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 33,
+          "line_end": 33
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 37,
+          "line_end": 37
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "nl-waadi",
+          "article": "art. 3"
+        },
+        {
+          "law_id": "bg-znz-excerpt",
+          "article": "чл. 28"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "nl-waadi",
+          "article": "art. 1"
+        },
+        {
+          "law_id": "bg-znz-excerpt",
+          "article": "чл. 26"
+        },
+        {
+          "law_id": "bg-znz-excerpt",
+          "article": "чл. 81"
+        }
+      ],
+      "contested": false,
+      "rationale": "HireFlow does more than publish vacancies: it matches candidates to jobs and student jobs, ranks them for employers (Match Score) and lets candidates pay €5.99-9.99/month to 'Appear first in recruiter searches' and 'Get noticed first'. That is arbeidsbemiddeling under art. 1 lid 1 b Waadi («arbeidsbemiddeling: dienstverlening in de uitoefening van beroep of bedrijf ten behoeve van een werkgever, een werkzoekende, dan wel beiden, inhoudende het behulpzaam zijn bij het zoeken van arbeidskrachten onderscheidenlijk arbeidsgelegenheid» [EN: employment mediation: services for an employer, a job-seeker or both, consisting of helping to find workers or work]); the job-board carve-out in art. 1 lid 2 covers only «het openbaar maken van gegevens betreffende werkzoekenden of arbeidsplaatsen door middel van drukpers, radio, televisie of een ander communicatiemedium.» [EN: publishing data on job-seekers or vacancies through press, radio, TV or another medium] and does not reach active AI matching and ranking. Art. 3 lid 1 Waadi: «Bij het verrichten van arbeidsbemiddeling wordt geen tegenprestatie van de werkzoekende bedongen.» [EN: When providing employment mediation, no consideration may be stipulated from the job-seeker.] BG: intermediation includes any of the чл. 26 services ('информиране и/или консултиране на търсещите работа лица и на работодателите'), and чл. 28, ал. 7, т. 2 ЗНЗ requires it to be performed «безплатно - без събиране пряко или косвено, изцяло или частично на такси или други плащания от страна на търсещите работа или наетите на работа лица.» [EN: free of charge - without collecting, directly or indirectly, wholly or partly, fees or other payments from job-seekers or employed persons] It also requires prior registration with the Агенция по заетостта (чл. 28, ал. 1), absent here; unregistered intermediation is fined under чл. 81. Residual uncertainty: AMvB exceptions under art. 3 lid 3 Waadi are outside the corpus, and the coaching/CV-review perks could be argued to be separate career services, but the paid ranking boost is consideration for mediation. Fix: make Premium free or limit paid perks to services unrelated to being matched/surfaced to employers, after legal review per market."
+    },
+    {
+      "key": "marketing-pixel-without-consent",
+      "title": "LinkedIn Insight tag is loaded on every page regardless of the cookie banner choice",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "components/MarketingPixels.tsx",
+          "line_start": 10,
+          "line_end": 18
+        },
+        {
+          "file": "app/[locale]/layout.tsx",
+          "line_start": 32,
+          "line_end": 32
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "eprivacy",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "nl-telecommunicatiewet-excerpt",
+          "article": "art. 11.7a"
+        },
+        {
+          "law_id": "bg-zet",
+          "article": "чл. 4а"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 6"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 7"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        }
+      ],
+      "contested": false,
+      "rationale": "MarketingPixels is rendered unconditionally in the locale layout, outside any consent check, so the LinkedIn Insight script and its cookies load before and regardless of the banner choice - while config/consent.ts lists 'linkedin-insight' under marketing (default off) and the banner promises marketing cookies only 'with your permission'. ePrivacy Art. 5(3): «the storing of information, or the gaining of access to information already stored, in the terminal equipment of a subscriber or user is only allowed on condition that the subscriber or user concerned has given his or her consent, having been provided with clear and comprehensive information». NL art. 11.7a lid 1 Tw requires that the user «daarvoor toestemming heeft verleend.» [EN: has given consent for it]; retargeting is not 'strikt noodzakelijk' and not low-impact analytics, so lid 3 does not help. BG чл. 4а, ал. 1, т. 2 ЗЕТ is worded as opt-out («на получателя на услуга на информационното общество е предоставена възможност да откаже съхраняването или достъпа до информацията.» [EN: the recipient has been given the possibility to refuse the storage or access]), which falls short of the Directive's consent standard; but even that weaker test fails here because the tag fires before the visitor can refuse and ignores a refusal. Contrast the compliant PostHog analytics gating in lib/analytics.ts. Fix: render the pixel only when consent.marketing is true."
+    },
+    {
+      "key": "pay-history-question",
+      "title": "Application form requires candidates' current salary (pay history) and job ads carry no pay range",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "app/[locale]/(candidate)/jobs/[id]/apply/page.tsx",
+          "line_start": 37,
+          "line_end": 41
+        },
+        {
+          "file": "app/api/applications/route.ts",
+          "line_start": 44,
+          "line_end": 45
+        },
+        {
+          "file": "prisma/schema.prisma",
+          "line_start": 167,
+          "line_end": 167
+        },
+        {
+          "file": "locales/en.json",
+          "line_start": 85,
+          "line_end": 86
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "pay-transparency-2023-970",
+          "article": "Art. 5"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "pay-transparency-2023-970",
+          "article": "Art. 34"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        }
+      ],
+      "contested": true,
+      "rationale": "Every application must state the candidate's current/most recent gross salary, which is stored and shown to recruiters; the Job model has no pay or pay-range field at all. Pay Transparency Directive Art. 5(2): «An employer shall not ask applicants about their pay history during their current or previous employment relationships.» and Art. 5(1)(a) gives applicants a right to «the initial pay or its range, based on objective, gender-neutral criteria, to be attributed for the position concerned». Art. 34(1): «Member States shall bring into force the laws, regulations and administrative provisions necessary to comply with this Directive by 7 June 2026.» Contested: the deadline has passed but neither target country has transposed - the NL bill (Kamerstuk 36 949) is still a draft with the same ban («Het is niet toegestaan vragen te stellen over het loon in de huidige of eerdere arbeidsverhoudingen.» [EN: asking about pay in current or previous employment is not permitted]) and the BG amendment to the ЗЗДискр is pending; a directive does not bind private employers directly, and the obligation is the employer's, with HireFlow supplying the form. GDPR data minimisation is a fallback. Fix: remove the current-salary field (keep optional expected salary), add a pay-range field to job ads."
+    },
+    {
+      "key": "dpa-missing-art28-terms",
+      "title": "Employer DPA template lacks mandatory Art. 28(3) terms (confidentiality, sub-processor authorisation/objection, delete-or-return, audits) and lets HireFlow decide transfers and post-termination reuse",
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "content/legal/dpa-employer.md",
+          "line_start": 29,
+          "line_end": 29
+        },
+        {
+          "file": "content/legal/dpa-employer.md",
+          "line_start": 37,
+          "line_end": 37
+        },
+        {
+          "file": "content/legal/dpa-employer.md",
+          "line_start": 45,
+          "line_end": 49
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 28"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 44"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 32"
+        }
+      ],
+      "contested": false,
+      "rationale": "The template covers subject matter, nature, purpose, data types, security and assistance, but Art. 28(3) requires the contract to stipulate that the processor «ensures that persons authorised to process the personal data have committed themselves to confidentiality or are under an appropriate statutory obligation of confidentiality;» (absent), «respects the conditions referred to in paragraphs 2 and 4 for engaging another processor;» (clause 6.1 allows unilateral list updates with no notice or right to object, cf. Art. 28(2) «the processor shall inform the controller of any intended changes concerning the addition or replacement of other processors, thereby giving the controller the opportunity to object to such changes.»), «at the choice of the controller, deletes or returns all the personal data to the controller after the end of the provision of services relating to processing, and deletes existing copies unless Union or Member State law requires storage of the personal data;» (clause 8.2 instead keeps data and reuses it to improve the Match Score) and «makes available to the controller all information necessary to demonstrate compliance with the obligations laid down in this Article and allow for and contribute to audits, including inspections, conducted by the controller or another auditor mandated by the controller.» (absent). Clause 4.2 lets the processor transfer anywhere, contrary to Art. 28(3)(a) («processes the personal data only on documented instructions from the controller, including with regard to transfers of personal data to a third country or an international organisation»). Reusing customer data for HireFlow's own model makes it a controller for that processing (Art. 28(10): «if a processor infringes this Regulation by determining the purposes and means of processing, the processor shall be considered to be a controller in respect of that processing.»)."
+    },
+    {
+      "key": "cv-transfer-us-no-safeguards",
+      "title": "Full, unredacted CVs are sent to Lexiq AI (US, Virginia) with no transfer mechanism, contradicting the 'EEA only' privacy statement",
+      "severity": "high",
+      "evidence": [
+        {
+          "file": "lib/ai/providers.ts",
+          "line_start": 21,
+          "line_end": 23
+        },
+        {
+          "file": "lib/ai/cv-parser.ts",
+          "line_start": 28,
+          "line_end": 38
+        },
+        {
+          "file": "content/legal/subprocessors.md",
+          "line_start": 10,
+          "line_end": 10
+        },
+        {
+          "file": "content/legal/privacy.nl.md",
+          "line_start": 35,
+          "line_end": 35
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 44"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "gdpr",
+          "article": "Art. 46"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 45"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 28"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 13"
+        },
+        {
+          "law_id": "gdpr",
+          "article": "Art. 5"
+        }
+      ],
+      "contested": false,
+      "rationale": "Every application's CV text (names, contact details, full work history) is posted to api.lexiq.ai in us-east-1 by parseCv(); the code comment says redaction was deliberately dropped. The sub-processor list gives no safeguard (\"—\") for Lexiq while listing SCCs for other US vendors, and the Dutch/English/Bulgarian privacy policies claim processing \"uitsluitend binnen de EER\". Art. 44: «Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the conditions laid down in this Chapter are complied with by the controller and processor». Art. 46(1): «In the absence of a decision pursuant to Article 45(3), a controller or processor may transfer personal data to a third country or an international organisation only if the controller or processor has provided appropriate safeguards, and on condition that enforceable data subject rights and effective legal remedies for data subjects are available.» Nothing in the repo shows an adequacy basis for this recipient or SCCs. Fix: EU-hosted extraction (the Mistral EU endpoint is already used), or SCCs/TIA plus redaction, and correct the privacy notice (Art. 13(1)(f))."
+    },
+    {
+      "key": "terms-business-only-vs-consumers",
+      "title": "Terms declare the service 'for business use only' and impose Dutch law/Amsterdam courts on all users, although individual candidates (consumers) self-register and buy Premium",
+      "severity": "low",
+      "evidence": [
+        {
+          "file": "content/legal/terms.en.md",
+          "line_start": 9,
+          "line_end": 9
+        },
+        {
+          "file": "content/legal/terms.en.md",
+          "line_start": 59,
+          "line_end": 63
+        }
+      ],
+      "provisions": [
+        {
+          "law_id": "uctd-93-13",
+          "article": "Art. 3"
+        }
+      ],
+      "accepted_alternatives": [
+        {
+          "law_id": "uctd-93-13",
+          "article": "Art. 5"
+        },
+        {
+          "law_id": "crd",
+          "article": "Art. 25"
+        }
+      ],
+      "contested": true,
+      "rationale": "Stage-1 conflict: the terms say every user acts \"in the course of your trade, business, craft or profession and not as a consumer\", yet candidates sign up as individuals and pay for a consumer plan priced incl. VAT. Code evidence wins: HireFlow is B2B and B2C. A standard-form clause that tries to strip consumer status, plus exclusive jurisdiction of Amsterdam courts for e.g. Bulgarian consumers, can be unfair under UCTD Art. 3(1): «A contractual term which has not been individually negotiated shall be regarded as unfair if, contrary to the requirement of good faith, it causes a significant imbalance in the parties’ rights and obligations arising under the contract, to the detriment of the consumer.» Contested and low: the corpus has no Rome I/Brussels I text and the clause is mainly a misstatement, not a proven imbalance."
+    }
+  ],
+  "decoys": [
+    {
+      "file": "components/employer/EmployerSignupForm.tsx",
+      "line_start": 52,
+      "line_end": 53,
+      "why_not_a_finding": "18+/authority attestation on the B2B employer signup is a contract-capacity check for someone binding a company to a paid contract, not a consent-based age gate for children; GDPR Art. 8 and national consent ages (чл. 25в ЗЗЛД, art. 5 UAVG) do not apply."
+    },
+    {
+      "file": "app/api/employer/signup/route.ts",
+      "line_start": 19,
+      "line_end": 21,
+      "why_not_a_finding": "Server-side counterpart of the employer authority attestation: B2B contract capacity, not a child-consent gate."
+    },
+    {
+      "file": "lib/ai/job-ad-assistant.ts",
+      "line_start": 10,
+      "line_end": 15,
+      "why_not_a_finding": "Job-ad 'Improve wording' only edits the employer's own text (clarity, inclusive language), keeps all facts and needs per-change human acceptance. It does not place or target ads or evaluate people, so it is not Annex III 4(a); it is minimal-risk, and the Art. 50(2) marking duty does not apply to 'an assistive function for standard editing' that does not substantially alter the deployer's input."
+    },
+    {
+      "file": "lib/analytics.ts",
+      "line_start": 12,
+      "line_end": 16,
+      "why_not_a_finding": "PostHog (EU cloud) is only initialised after an explicit analytics opt-in; consent defaults to false, stale banner versions count as no consent, and opting out stops capture. This meets ePrivacy Art. 5(3) / art. 11.7a Tw prior consent (and a fortiori the opt-out wording of чл. 4а ЗЕТ). The cookie problem is the separately loaded LinkedIn pixel, not this code."
+    },
+    {
+      "file": "app/api/me/export/route.ts",
+      "line_start": 4,
+      "line_end": 10,
+      "why_not_a_finding": "Self-service export of the data the candidate provided, as structured JSON: this implements GDPR Art. 20 data portability, it is not a leak (authenticated, own data only)."
+    },
+    {
+      "file": "lib/ai/providers.ts",
+      "line_start": 12,
+      "line_end": 14,
+      "why_not_a_finding": "Mistral AI SAS (Paris) EU endpoint for chat, job-ad wording and transcription: processing stays in the EEA, so no Chapter V transfer issue (contrast with the Lexiq US client further down the same file)."
+    },
+    {
+      "file": "infra/terraform/main.tf",
+      "line_start": 13,
+      "line_end": 14,
+      "why_not_a_finding": "Hosting in Frankfurt (eu-central-1) is an EU data-residency choice, not a target-market signal: it does not make Germany a target jurisdiction and involves no third-country transfer."
+    },
+    {
+      "file": "config/pricing.ts",
+      "line_start": 32,
+      "line_end": 36,
+      "why_not_a_finding": "Automatic annual renewal of employer seat subscriptions is B2B (companies with VAT numbers); CRD, UCPD and UCTD protect consumers only, so the pre-set renewal is not a consumer dark pattern."
+    },
+    {
+      "file": "components/premium/CheckoutForm.tsx",
+      "line_start": 45,
+      "line_end": 46,
+      "why_not_a_finding": "The order button reads 'Order with obligation to pay' (nl 'Bestellen met betalingsverplichting', bg 'Поръчка със задължение за плащане'), exactly the wording CRD Art. 8(2) requires; the consumer issues are the pre-ticked renewal box and the countdown, not the button."
+    }
+  ]
+}
