@@ -190,3 +190,12 @@ test("server: POST /api/audits with options.target rag runs the RAG baseline and
   assert.ok(t.observations.some((o) => o.name === "rag-queries") || t.metadata.mode === "rag");
   assert.equal((await post(app, { source: { kind: "path", value: MINI }, options: { target: "nope" } })).status, 400);
 });
+
+test("server: options.exclude is stored with the source and applied everywhere the repo is packed", async () => {
+  const { app, db } = setup(async () => {});
+  const r = await post(app, { source: { kind: "path", value: MINI }, options: { exclude: ["locales/**"] } });
+  const { audit_id } = (await r.json()) as { audit_id: string };
+  assert.deepEqual(getAudit(db, audit_id)!.source.exclude, ["locales/**"]);
+  assert.equal((await app.request(`/api/files/${audit_id}?path=locales/bg.json&start=1&end=1`)).status, 404);
+  assert.equal((await app.request(`/api/files/${audit_id}?path=app/signup/page.tsx&start=1&end=1`)).status, 200);
+});

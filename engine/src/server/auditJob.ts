@@ -37,7 +37,7 @@ export function createAuditJob(deps: { db: Db; corpus: Corpus; gateway: Gateway 
     if (!a) throw new Error(`no audit ${audit_id}`);
     const prompts = loadPrompts();
     try {
-      const pack = packRepo(ensureSource(a));
+      const pack = packRepo(ensureSource(a), { exclude: a.source.exclude });
       updateAudit(deps.db, audit_id, { status: job.baseProfile ? "stage2" : "stage1", stage: "pack", corpus_version: deps.corpus.version, prompt_version: prompts.version });
       const onEvent = (e: Parameters<NonNullable<Parameters<typeof runAudit>[0]["onEvent"]>>[0]) => {
           if (e.type === "stage") {

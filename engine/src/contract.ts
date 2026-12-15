@@ -145,7 +145,7 @@ export const Usage = z.object({
 });
 export type Usage = z.infer<typeof Usage>;
 
-export const AuditSource = z.object({ kind: z.enum(["path", "git"]), value: z.string() });
+export const AuditSource = z.object({ kind: z.enum(["path", "git"]), value: z.string(), exclude: z.array(z.string()).optional() });
 export type AuditSource = z.infer<typeof AuditSource>;
 
 export const AuditRecord = z.object({

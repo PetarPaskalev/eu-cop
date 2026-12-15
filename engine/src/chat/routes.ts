@@ -17,7 +17,7 @@ export function registerChatRoutes(app: Hono, d: ExtensionDeps): void {
     const key = `${audit.id}:${audit.cache_key}`;
     let pack = packs.get(key);
     if (!pack) {
-      pack = packRepo(dir);
+      pack = packRepo(dir, { exclude: audit.source.exclude });
       packs.set(key, pack);
     }
     const body = (await c.req.json().catch(() => null)) as { messages?: unknown } | null;

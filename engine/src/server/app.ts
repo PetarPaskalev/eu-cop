@@ -55,7 +55,7 @@ export function createApp(d: AppDeps): Hono {
     if (hit) return hit;
     const dir = sourceDir(a);
     if (!existsSync(dir)) return null;
-    const p = packRepo(dir);
+    const p = packRepo(dir, { exclude: a.source.exclude });
     packs.set(a.id, p);
     return p;
   };
@@ -64,7 +64,7 @@ export function createApp(d: AppDeps): Hono {
     c.json({ ok: true, model: d.modelId ?? "subq-savant-1.4", corpus_version: d.corpus.version, laws: d.corpus.laws.length, disclaimer: DISCLAIMER }));
 
   app.post("/api/audits", async (c) => {
-    const body = z.object({ source: AuditSource, options: z.object({ target: z.enum(["auditor", "rag"]).default("auditor") }).optional() })
+    const body = z.object({ source: AuditSource, options: z.object({ target: z.enum(["auditor", "rag"]).default("auditor"), exclude: z.array(z.string()).max(50).optional() }).optional() })
       .safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: "body must be {source:{kind:'path'|'git', value}, options?:{target:'auditor'|'rag'}}" }, 400);
     const source = body.data.source;
@@ -77,6 +77,7 @@ export function createApp(d: AppDeps): Hono {
     } else if (!/^https:\/\/[\w.-]+\/[\w.\-/]+$/.test(source.value)) {
       return c.json({ error: "git source must be an https URL" }, 400);
     }
+    if (body.data.options?.exclude?.length) source.exclude = body.data.options.exclude;
     const a = createAudit(d.db, source, body.data.options?.target ?? "auditor");
     d.runner.enqueue(a.id);
     return c.json({ audit_id: a.id }, 201);
