@@ -22,5 +22,8 @@ export function isLive(path: string) {
   return !USE_MOCKS && LIVE.some((r) => r.test(path));
 }
 
+/** The public source repository. */
+export const REPO_URL = "https://github.com/PetarPaskalev/eu-cop";
+
 /** POST /api/audits/:id/chat is live on the engine (AI SDK 7 UI message stream). */
 export const CHAT_LIVE = true;

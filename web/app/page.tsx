@@ -4,6 +4,7 @@ import { EvidenceChain } from "@/components/site/evidence-chain";
 import { FlipTest } from "@/components/site/flip-test";
 import { RealCase } from "@/components/site/real-case";
 import { Mark, Wordmark } from "@/components/site/mark";
+import { REPO_URL } from "@/lib/config";
 
 const steps = [
   {
@@ -71,6 +72,7 @@ export default function Home() {
             <li><a className="hover:text-ink" href="#run">Where it runs</a></li>
             <li><a className="hover:text-ink" href="#laws">Laws</a></li>
             <li><a className="hover:text-ink" href="#evals">Evals</a></li>
+            <li><a className="hover:text-ink" href={REPO_URL}>GitHub</a></li>
             <li><Link className="font-medium text-eu hover:underline" href="/audits">App preview</Link></li>
           </ul>
           <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-[0.85rem] text-quiet">
@@ -396,15 +398,15 @@ export default function Home() {
               Built for the SubQ Contextmaxxing competition
             </h2>
             <p className="relative mt-5 max-w-[36rem] text-[1.05rem] leading-[1.65] text-white/80">
-              EU Cop runs on SubQ Savant and its 4M-token context. We&rsquo;re
-              building it in the open; the first real audit is above, and the
+              EU Cop runs on SubQ Savant and its 4M-token context. The code is
+              open under the MIT license; the first real audit is above, and the
               scored results land here as the runs finish.
             </p>
             <a
-              href="#how"
+              href={REPO_URL}
               className="relative mt-8 inline-flex h-11 items-center rounded-lg bg-white px-5 text-[0.98rem] font-medium text-eu transition-colors hover:bg-gold hover:text-ink"
             >
-              See how it works
+              Read the code on GitHub
             </a>
           </div>
         </section>

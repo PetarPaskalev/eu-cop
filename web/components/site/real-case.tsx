@@ -1,3 +1,4 @@
+import { REPO_URL } from "@/lib/config";
 import { showcase } from "@/lib/showcase";
 
 const m = (n: number) => `${(n / 1_000_000).toFixed(2)}M`;
@@ -36,7 +37,11 @@ export function RealCase() {
             <a href="#evals" className="font-medium text-eu underline-offset-4 hover:underline">
               HireFlow
             </a>
-            , where the answer key is known.
+            , where the answer key is known.{" "}
+            <a href={`${REPO_URL}/blob/main/docs/real-case.md`} className="font-medium text-eu underline-offset-4 hover:underline">
+              Full write-up
+            </a>
+            , with how to rerun both.
           </p>
         </div>
 
