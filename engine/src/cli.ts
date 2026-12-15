@@ -57,8 +57,10 @@ function gitPrefix(repo: string): string {
  * files — all with paths relative to the audited folder (git prints repo-root paths unless told otherwise). */
 function diffContext(repo: string, baseRef: string): { base: string; patch: string; changed: string[] } {
   const dir = mkdtempSync(join(tmpdir(), "eucop-base-"));
+  // Run from the repo root: inside a subfolder git would resolve `<ref>:<prefix>` relative to that subfolder (empty).
+  const top = git(repo, ["rev-parse", "--show-toplevel"]).toString().trim();
   const prefix = gitPrefix(repo).replace(/\/$/, "");
-  const tar = git(repo, ["archive", "--format=tar", prefix ? `${baseRef}:${prefix}` : baseRef]);
+  const tar = git(top, ["archive", "--format=tar", prefix ? `${baseRef}:${prefix}` : baseRef]);
   const t = spawnSync("tar", ["-x", "-C", dir], { input: tar });
   if (t.status !== 0) throw new UsageError(`could not extract ${baseRef}`);
   const patch = git(repo, ["diff", "--no-color", "--no-ext-diff", "--relative", "--src-prefix=a/", "--dst-prefix=b/", baseRef]).toString();

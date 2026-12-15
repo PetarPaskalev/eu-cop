@@ -125,4 +125,5 @@ test("cli: --diff on a SUBFOLDER of a git repo — changed lines match, comments
   assert.equal(sarif.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, "demo/app/app/signup/page.tsx");
   const findings = JSON.parse(readFileSync(join(out, "findings.json"), "utf8"));
   assert.equal(findings.findings[0].chain.evidence[0].file, "app/signup/page.tsx", "findings stay path-relative for the app");
+  assert.ok(findings.meta.context.code > 0, "the whole BASE repo is in context in PR mode (not just the diff)");
 });

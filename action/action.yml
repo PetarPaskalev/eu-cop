@@ -33,9 +33,9 @@ inputs:
     required: false
     default: "."
   upload-sarif:
-    description: Upload results to GitHub code scanning (free for public repositories).
+    description: "auto (default): upload to GitHub code scanning on pushes, not on pull requests (on PRs the sticky comment and inline comments already show the findings; SARIF would duplicate them). true: always. false: never."
     required: false
-    default: "true"
+    default: auto
   post-review:
     description: Keep a sticky PR summary comment and add inline comments for new findings.
     required: false
@@ -200,7 +200,7 @@ runs:
         cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Upload SARIF to code scanning
-      if: inputs.upload-sarif == 'true' && steps.audit.outputs.status == 'ok'
+      if: steps.audit.outputs.status == 'ok' && (inputs.upload-sarif == 'true' || (inputs.upload-sarif == 'auto' && github.event_name != 'pull_request'))
       uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ steps.audit.outputs.sarif-path }}

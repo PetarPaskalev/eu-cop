@@ -67,6 +67,11 @@ export function verifyProvision(corpus: Corpus, p: Provision): ProvisionCheck {
   return { ok: false, reason: "quote_not_found" };
 }
 
+/** The corpus fields may carry OJ references after the URL ("https://… (OJ L, …); amendment: …"). */
+function firstUrl(v: unknown): string {
+  return (/https?:\/\/[^\s()<>"']+/.exec(String(v ?? ""))?.[0] ?? "").replace(/[.,;]+$/, "");
+}
+
 function canonicalProvision(corpus: Corpus, p: Provision): Provision {
   const law = getLaw(corpus, p.law_id);
   if (!law) return p;
@@ -74,7 +79,7 @@ function canonicalProvision(corpus: Corpus, p: Provision): Provision {
     ...p,
     status: law.meta.status,
     layer: law.meta.layer,
-    url: String(law.meta.official_url ?? law.meta.source_url ?? p.url),
+    url: firstUrl(law.meta.official_url) || firstUrl(law.meta.source_url) || firstUrl(p.url) || "",
   };
 }
 

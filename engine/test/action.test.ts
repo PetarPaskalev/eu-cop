@@ -124,3 +124,10 @@ test("hireflow workflow: audits only demo/hireflow on PRs that touch it, with th
   const dogfood = parse(readFileSync(resolve(REPO_ROOT, ".github/workflows/eu-cop.yml"), "utf8"));
   assert.ok(!dogfood.on.pull_request.paths.some((p: string) => p.startsWith("demo/")), "the dogfood check does not also fire on HireFlow PRs");
 });
+
+test("action: SARIF is uploaded on pushes by default, not on PRs (avoids duplicate code-scanning threads)", () => {
+  assert.equal(action.inputs["upload-sarif"].default, "auto");
+  const step = (action.runs.steps as Array<{ uses?: string; if?: string }>).find((s) => s.uses?.startsWith("github/codeql-action/upload-sarif@"))!;
+  assert.match(step.if!, /upload-sarif == 'auto' && github\.event_name != 'pull_request'/);
+  assert.match(step.if!, /upload-sarif == 'true'/);
+});

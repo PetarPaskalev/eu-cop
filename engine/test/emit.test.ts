@@ -141,11 +141,11 @@ test("review v2: inline comments only on changed lines, severity-sorted, capped 
   const changed = new Map([["app/premium/page.tsx", new Set(Array.from({ length: 40 }, (_, i) => i + 1))]]);
   const r = toReview({ ...withCtx, findings: many }, { changedFiles: ["app/premium/page.tsx"], changedLines: changed, previousFingerprints: [] });
   assert.equal(r.comments.length, 20);
-  assert.match(r.comments[0].body, /^🔴 \*\*Critical\*\* · AI Act Art\. 4 · NL/);
+  assert.match(r.comments[0].body, /^🔴 \*\*Critical\*\* · AI Act Art\. 4\n/, "head names severity + first provision only");
   const c = toReview(withCtx, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([11])]]), previousFingerprints: [] }).comments[0];
   assert.match(c.body, /\*\*Chatbot does not disclose it is an AI\*\*/);
-  assert.match(c.body, /> natural persons concerned are informed/);
-  assert.match(c.body, /<details><summary>Prompt for an AI agent<\/summary>/);
+  assert.match(c.body, /> "natural persons concerned are informed/);
+  assert.match(c.body, /<details><summary>Why it applies · evidence · prompt for an AI agent<\/summary>/);
   assert.match(c.body, /Quote and lines verified/);
   assert.match(c.body, new RegExp(`<!-- eu-cop:fp=${fingerprint(f1)} -->`));
   const off = toReview(withCtx, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([99])]]), previousFingerprints: [] });
@@ -186,4 +186,21 @@ test("review fix: fingerprints normalise the article (Art. 13(1)(e) ≡ Art. 13 
   assert.equal(fingerprint(variant("Art. 13(1)(e)")), fingerprint(variant("Art. 13")));
   assert.equal(fingerprint(variant("Article 13")), fingerprint(variant("Art. 13")));
   assert.notEqual(fingerprint(variant("Art. 14")), fingerprint(variant("Art. 13")));
+});
+
+test("review: inline comments are concise — one screen, details folded, evidence chain shown", () => {
+  const long = { ...f1, title: "x".repeat(120),
+    chain: { ...f1.chain,
+      evidence: [{ file: "app/chat.tsx", line_start: 10, line_end: 12, snippet: "a" }, { file: "lib/ai/hiro.ts", line_start: 26, line_end: 26, snippet: "b" }],
+      provisions: [{ ...f1.chain.provisions[0], quote: "q ".repeat(200) }, { ...f1.chain.provisions[0], article: "Art. 113" }, { ...f1.chain.provisions[0], article: "Annex III" }] } };
+  const c = toReview({ ...withCtx, findings: [long] }, { changedFiles: ["app/chat.tsx"], changedLines: new Map([["app/chat.tsx", new Set([11])]]), previousFingerprints: [] }).comments[0];
+  const [head] = c.body.split("\n");
+  assert.equal(head, "🔴 **High** · AI Act Art. 50");
+  const visible = c.body.split("<details>")[0];
+  assert.ok(visible.length < 700, `visible part ${visible.length} chars`);
+  assert.match(visible, /\*\*x{79}…\*\*/, "title capped at 80 chars");
+  assert.match(c.body, /<details><summary>Why it applies · evidence · prompt for an AI agent<\/summary>/);
+  assert.match(c.body, /`app\/chat\.tsx:10-12` → `lib\/ai\/hiro\.ts:26`/);
+  assert.match(c.body, /Also cites: AI Act Art\. 113, AI Act Annex III/);
+  assert.match(c.body, /✓ Quote and lines verified · Not legal advice/);
 });

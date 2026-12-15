@@ -123,3 +123,9 @@ test("verify: file:line references inside applies_because are checked (refs_ok)"
   const { problems } = checkFinding(pack, corpus, { ...draft([prov({})]), applies_because: "x app/signup/page.tsx:99" });
   assert.ok(problems.some((p) => /applies_because/.test(p)));
 });
+
+test("review fix: provision url is a bare URL (the corpus field may carry OJ references after it)", () => {
+  const f = verifyFinding(pack, corpus, { ...draft([prov({ law_id: "ai-act", article: "Art. 50", quote: "natural persons" })]) });
+  const url = f.chain.provisions[0].url;
+  assert.match(url, /^https?:\/\/\S+$/, url);
+});

@@ -184,23 +184,32 @@ function cleanSuggestion(patch: string | null): string | null {
 }
 
 function inlineBody(f: Finding, at: { path: string; line: number }, lawLabel: (p: Pick<Provision, "law_id" | "article"> | undefined) => string, auditUrl?: string): string {
-  const p = f.chain.provisions[0];
-  const head = `${SEV_BOLD[f.severity]} · ${f.chain.provisions.map(lawLabel).join(", ") || "unverified"} · ${f.jurisdictions.join(", ") || "EU"}${f.citation_check.draft_only ? " · 🟨 **Draft law**" : ""}`;
-  const quote = p ? `> ${p.quote.replace(/\s+/g, " ").slice(0, 300)}${p.quote.length > 300 ? " …" : ""}\n> ${lawLabel(p)}${p.url ? `, [source](${p.url})` : ""}` : "";
-  const because = f.applies_because.replace(/^applies because:\s*/i, "");
+  const [p, ...rest] = f.chain.provisions;
+  const head = `${SEV_BOLD[f.severity]} · ${p ? lawLabel(p) : "unverified"}${f.citation_check.draft_only ? " · 🟨 **Draft law**" : ""}`;
+  const title = f.title.length > 80 ? `${f.title.slice(0, 79)}…` : f.title;
+  const q = p ? p.quote.replace(/\s+/g, " ").trim() : "";
+  const quote = p ? `> "${q.length > 150 ? `${q.slice(0, 149)}…` : q}" (${lawLabel(p)}${p.url ? `, [source](${p.url})` : ""})` : "";
   const suggestion = cleanSuggestion(f.chain.fix.patch);
-  const verified = f.citation_check.evidence_ok && f.citation_check.quotes_ok
-    ? "Quote and lines verified against the law text and the code."
-    : `⚠ Not fully verified (${[!f.citation_check.evidence_ok && "evidence", !f.citation_check.quotes_ok && "quote"].filter(Boolean).join(", ")}).`;
+  const ok = f.citation_check.evidence_ok && f.citation_check.quotes_ok;
+  const verified = ok
+    ? "✓ Quote and lines verified · Not legal advice"
+    : `⚠ Not fully verified (${[!f.citation_check.evidence_ok && "evidence", !f.citation_check.quotes_ok && "quote"].filter(Boolean).join(", ")}) · Not legal advice`;
+  const chain = f.chain.evidence.map((e) => `\`${e.file}:${e.line_start}${e.line_end !== e.line_start ? `-${e.line_end}` : ""}\``).join(" → ");
+  const details = [
+    `Applies because: ${f.applies_because.replace(/^applies because:\s*/i, "")}`,
+    `Evidence: ${chain}`,
+    rest.length ? `Also cites: ${rest.map(lawLabel).join(", ")}` : "",
+    `Prompt for an AI agent: In ${at.path} around line ${at.line}, ${f.chain.fix.description}`,
+    auditUrl ? `[View in EU Cop](${auditUrl})` : "",
+  ].filter(Boolean).join("\n\n");
   return [
     head,
-    `**${f.title}**`,
+    `**${title}**`,
     firstSentence(f.chain.finding),
     quote,
-    `Applies because: ${because}`,
     suggestion ? "```suggestion\n" + suggestion + "\n```" : "",
-    `<details><summary>Prompt for an AI agent</summary>\n\nIn ${at.path} around line ${at.line}: ${f.chain.fix.description} Legal basis: ${f.chain.provisions.map(lawLabel).join(", ")}. ${f.chain.applicability.explanation}\n</details>`,
-    `${verified}${auditUrl ? ` [View in EU Cop](${auditUrl})` : ""} ${DISCLAIMER.split(".")[0]}.`,
+    `<details><summary>Why it applies · evidence · prompt for an AI agent</summary>\n\n${details}\n</details>`,
+    verified,
     fpMarker(fingerprint(f)),
   ].filter(Boolean).join("\n\n");
 }
